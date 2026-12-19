@@ -2,8 +2,8 @@
  * The Sở Thú map (downloaded the first time the 🗺 button is pressed; the button is ./plugin.js's): a top-down picture of the
  * walled piece drawn once on a canvas (ground of the zones, paths, water, pens, the stage), with the places on it (./map-spots.js reads
  * them from the room's layout): a tap walks there (AutoWalk) and the panel closes. While it is open the red dot of me follows, my
- * friends in the room follow as green dots with their names (a tap walks to them), the Thú Hoang's word sits under the stage and the
- * moment that is on pulses. The panel itself is ui/plazamap-view.js (pure view, UI v2): this file draws the picture and feeds it.
+ * friends in the room follow as green dots with their names (a tap walks to them), the Thú Hoang's word sits under the stage, the
+ * moment that is on pulses and each Cà khịa fight going on is a spot (hook khia.fights). The panel itself is ui/plazamap-view.js (pure view, UI v2): this file draws the picture and feeds it.
  */
 import gameData from '@shared/game-data';
 import { nextSlot } from '@shared/wild-beast';
@@ -97,6 +97,13 @@ function raceData() {
   return { rings: r.rings.map(q => ({ ...at(q.x, q.z), finish: !!q.finish })), next: r.next, racers };
 }
 
+/** The Cà khịa fights going on (hook khia.fights of that plug-in; none without it): a spot each, the turning star over the dust (khia.css), a tap walks there. */
+const FIGHT = 'khia:';
+function fightRows() {
+  const list = Hooks.call('khia.fights', null) || [];
+  return list.map(f => ({ id: FIGHT + f.id, icon: 'star', label: t('khia.mapFight'), ...at(f.x, f.z), sub: '', subOn: false }));
+}
+
 /** The moving parts and the places, as the view's data (the view writes only what changed). */
 function data() {
   const word = gameData.wildBeast && gameData.wildBeast.open ? wildWord(nextSlot(Date.now(), gameData), Date.now()) : null;
@@ -105,7 +112,8 @@ function data() {
   const m = Hooks.call('moment.now', null);
   return {
     picture: canvas,
-    spots: spots.map(s => ({ id: s.id, icon: s.icon || 'pin', label: s.key ? t(s.key) : s.text, ...at(s.x, s.z), ...(s.id === 'stage' ? stage : { sub: '', subOn: false }) })),
+    spots: spots.map(s => ({ id: s.id, icon: s.icon || 'pin', label: s.key ? t(s.key) : s.text, ...at(s.x, s.z), ...(s.id === 'stage' ? stage : { sub: '', subOn: false }) }))
+      .concat(fightRows()),
     you: p ? at(p.x, p.z) : null,
     friends: friendRows(),
     moment: m ? { label: t(`moment.name_${m.kind}`), ...at(m.x, m.z) } : null,
@@ -118,7 +126,10 @@ function tick() { if (shell && shell.isOpen) feed(); }
 Hooks.on('race.map', tick); // (a round started or ended: the race marks change at once)
 
 function hide() { if (shell) shell.close(); }
-const goSpot = (id) => { const s = spots.find(q => q.id === id); if (s) go(s, walkTo, hide, toast); };
+const goSpot = (id) => {
+  if (String(id).startsWith(FIGHT)) { const f = (Hooks.call('khia.fights', null) || []).find(q => FIGHT + q.id === id); if (f) go({ to: { x: f.x + 2, z: f.z } }, walkTo, hide, toast); return; }
+  const s = spots.find(q => q.id === id); if (s) go(s, walkTo, hide, toast);
+};
 const goFriend = (id) => { const m = friendModels.get(String(id)), q = m && m.g && m.g.position; if (q) go({ to: { x: q.x, z: q.z } }, walkTo, hide, toast); };
 const goMoment = () => { const q = Hooks.call('moment.now', null); if (q) go({ to: { x: q.x, z: q.z } }, walkTo, hide, toast); };
 

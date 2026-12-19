@@ -6,7 +6,9 @@
  *
  * grid=1 plays the recipe in all six elements at once (one lane each). __lab.play(recipe, element, tier),
  * __lab.shoot(sec) (advance the clock by sec, paused, and render), __lab.grid(recipe, tier), __lab.perf(sec)
- * (ms per frame, GL draw calls), __lab.stats().
+ * (ms per frame, GL draw calls), __lab.stats(). The "Brawl" button: two squads of real beasts brawl on loop through game/brawl-fx
+ * (dust cloud, five blows, flash + knock, dizzy stars, pop words, spit), quality low|medium|high: ?brawl=1&bq=low|medium|high;
+ * __lab.brawl(quality), __lab.brawlStats().
  */
 import './engine/look.js'; // three draws as r128 did (colours, lights): before anything makes a colour
 import * as THREE from 'three';
@@ -28,6 +30,7 @@ import { LOOK } from './game/ambience.js';
 import { Settings } from './game/settings.js';
 import { updateFx, clearFx } from './game/fx.js';
 import { tickLuxe } from './game/flair/luxe-metal.js';
+import { createBrawlFx } from './game/brawl-fx/index.js';
 import { playSkillFx, impact, cast, statusFx, preloadSkillFx, skillFxStats, RECIPES, ELEMENTS } from './game/skill-fx/index.js';
 
 setPersonAI(PersonAI);
@@ -141,13 +144,99 @@ function play(r = recipe, el = element, tr = tier) {
   sync();
 }
 function playGrid(r = recipe, tr = tier) {
+  if (brawl) { stopBrawl(); setLanes(1); }
   if (!grid) { grid = true; clearFx(); setLanes(6); setCam(); }
   play(r, element, tr);
 }
 function playOne(r = recipe, el = element, tr = tier) {
+  if (brawl) { stopBrawl(); setLanes(1); }
   if (grid) { grid = false; clearFx(); setLanes(1); setCam(); }
   play(r, el, tr);
 }
+
+
+/* ── Brawl: two squads of beasts, on loop (game/brawl-fx) ───────── */
+const SQUAD = [['wolf', 1], ['fox', 0.6], ['tiger', 1.6]], FOES = [['rhino', 3], ['raccoon', 0.6], ['panda', 1.8]];
+const WORDS = ['POW!', 'BAM!', 'WHAM!'];
+let brawl = null;
+function brawlQuality() { return ['low', 'medium', 'high'].includes(Q.get('bq')) ? Q.get('bq') : 'medium'; }
+function stopBrawl() {
+  if (!brawl) return;
+  brawl.fx.dispose();
+  for (const b of brawl.beasts) if (b.a.g.parent) b.a.g.parent.remove(b.a.g);
+  brawl = null;
+}
+const LAB_BEASTS = ['wolf', 'rhino', 'fox', 'raccoon', 'tiger', 'panda', 'wolf'], MASS = { wolf: 1, fox: 0.6, tiger: 1.6, rhino: 3, raccoon: 0.6, panda: 1.8 };
+const brawlGroups = () => Math.max(1, Math.min(8, +Q.get('brawls') || 1)), brawlBeasts = () => Math.max(2, Math.min(7, +Q.get('beasts') || 6));
+function startBrawl(quality = brawlQuality()) {
+  stopBrawl();
+  for (const l of lanes) dropLane(l);
+  lanes.length = 0; grid = false;
+  clearFx();
+  const fx = createBrawlFx({ root: world.dynamicRoot, toonMat: kit.toonMat, quality, onShake: () => {} });
+  const beasts = [], N = brawlGroups(), M = brawlBeasts();
+  for (let g = 0; g < N; g++) {
+    const ox = (g % 2) * 14 - (N > 1 ? 7 : 0), oz = Math.floor(g / 2) * 9 - (N > 2 ? 4.5 : 0);
+    const left = [], right = [];
+    for (let k = 0; k < M; k++) {
+      const side = k % 2 ? 1 : -1, i = Math.floor(k / 2), id = N === 1 && M === 6 ? (side < 0 ? SQUAD : FOES)[i][0] : LAB_BEASTS[k % LAB_BEASTS.length];
+      const a = beast(id, 0, 0, 0);
+      if (!a) continue;
+      a.mass = MASS[id] || 1;
+      beasts.push({ a, side, i, g, home: { x: ox + side * 5, z: oz + (i - 1) * 1.8 }, ox });
+    }
+  }
+  brawl = { fx, beasts, quality, clock: 0, groups: Array.from({ length: N }, () => ({ cloud: null })), upMs: [], apMs: [] };
+  resetBrawl();
+  cam = 'close'; setCam(); sync();
+}
+function resetBrawl() {
+  for (const b of brawl.beasts) {
+    brawl.fx.release(b.a);
+    b.a.g.position.set(b.home.x, 0, b.home.z);
+    b.a.heading = b.side < 0 ? 0 : Math.PI; b.a.g.rotation.y = b.a.heading;
+  }
+  brawl.clock = 0; for (const g of brawl.groups) g.cloud = null;
+}
+const squad = (grp, side, i) => brawl.beasts.find(b => b.g === grp && b.side === side && b.i === i) || brawl.beasts.find(b => b.g === grp && b.side === side);
+function brawlTick(dt) {
+  const B = brawl, fx = B.fx, c0 = B.clock;
+  B.clock += dt;
+  const at = sec => c0 < sec && B.clock >= sec;
+  // 0..1.2 s: both squads run at each other
+  if (B.clock < 1.2) for (const b of B.beasts) b.a.g.position.x += -b.side * 3.6 * dt;
+  B.groups.forEach((G, grp) => {
+    if (at(1.2)) {
+      G.cloud = fx.cloud(B.beasts.filter(b => b.g === grp).map(b => ({ a: b.a, color: b.side < 0 ? 0xd8a060 : 0x8a5530 })), { words: WORDS });
+    }
+    if (at(3.4) && G.cloud) G.cloud.burst();
+    // then single blows, one of each kind
+    [[3.9, -1, 0, 1, 0, 'bite'], [4.2, -1, 2, 1, 1, 'ram'], [4.9, 1, 0, -1, 2, 'stomp'], [5.4, -1, 1, 1, 2, 'spit'], [5.9, 1, 1, -1, 1, 'dive']].forEach(([sec, s1, i1, s2, i2, kind]) => {
+      if (!at(sec)) return;
+      const u = squad(grp, s1, i1), v = squad(grp, s2, i2);
+      if (!u || !v) return;
+      fx.blow(u.a, kind, { toward: v.a, onStrike: k => {
+        if (k === 'spit') fx.spit({ x: u.a.g.position.x, y: 0.8, z: u.a.g.position.z }, { x: v.a.g.position.x, y: 0.6, z: v.a.g.position.z }, { onLand: () => fx.hit(v.a, u.a, 'spit', { word: WORDS[0] }) });
+        else fx.hit(v.a, u.a, k, { word: WORDS[1] });
+      } });
+    });
+    if (at(6.6)) for (const [s2, i2] of [[1, 1], [1, 2], [-1, 1]]) { const v = squad(grp, s2, i2); if (v) fx.dizzy(v.a); }
+  });
+  if (B.clock > 9.4) resetBrawl();
+  const t0 = performance.now();
+  fx.update(dt);
+  const t1 = performance.now();
+  for (const b of B.beasts) {
+    const a = b.a, moving = B.clock < 1.2;
+    if (!fx.frozen(a)) { a.vel = moving ? 3 : 0; a.state = moving ? 'run' : 'called'; AnimalAI.pose(a, dt, t); }
+  }
+  const t2 = performance.now();
+  fx.apply();
+  const t3 = performance.now();
+  B.upMs.push(t1 - t0 + (t3 - t2)); // update() + apply(): the library's own cost (the pose in between is the host's)
+  if (B.upMs.length > 4000) B.upMs.shift();
+}
+function brawlStats() { return brawl ? { quality: brawl.quality, clock: +brawl.clock.toFixed(2), ...brawl.fx.stats() } : null; }
 
 /* ── Panel ─────────────────────────────────────────────────── */
 const panel = document.getElementById('panel');
@@ -168,6 +257,8 @@ panel.innerHTML = `
     <button type="button" data-cam="close">Gần</button>
     <button type="button" data-cam="race">Đua</button>
   </div>
+  <h3>Brawl</h3>
+  <div class="btns">${['low', 'medium', 'high'].map(q => `<button type="button" data-brawl="${q}">Brawl ${q}</button>`).join('')}</div>
   <div class="stat" id="stat"></div>`;
 panel.addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -178,12 +269,14 @@ panel.addEventListener('click', e => {
   else if (b.dataset.opt === 'grid') (grid ? playOne : playGrid)(recipe);
   else if (b.dataset.opt === 'again') play();
   else if (b.dataset.opt === 'night') { night = !night; applySky(); sync(); }
+  else if (b.dataset.brawl) { paused = false; startBrawl(b.dataset.brawl); }
   else if (b.dataset.cam) { cam = b.dataset.cam; setCam(); sync(); }
 });
 function sync() {
   panel.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === recipe));
   panel.querySelectorAll('[data-e]').forEach(b => b.classList.toggle('on', !grid && b.dataset.e === element));
   panel.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', +b.dataset.t === tier));
+  panel.querySelectorAll('[data-brawl]').forEach(b => b.classList.toggle('on', !!brawl && b.dataset.brawl === brawl.quality));
   panel.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('on', b.dataset.cam === cam));
   panel.querySelector('[data-opt="grid"]').classList.toggle('on', grid);
   panel.querySelector('[data-opt="night"]').classList.toggle('on', night);
@@ -225,6 +318,7 @@ function setCam() {
 
 function tick(dt) {
   t += dt;
+  if (brawl) brawlTick(dt);
   tickLuxe(t, night ? 1 : 0);
   for (const l of lanes) {
     const c = l.caster;
@@ -250,7 +344,8 @@ function frame(now) {
   engine.render();
   perfFrame(now);
   const st = document.getElementById('stat');
-  if (st && !paused) { const s = skillFxStats(); st.textContent = `${s.live} hiệu ứng · ${s.pieces} khối 3D · ${engine.drawStats().calls} lệnh vẽ`; }
+  if (st && !paused && brawl) { const s = brawlStats(); st.textContent = `Brawl ${s.quality} · ${s.pieces} khối 3D · ${s.drawn} lệnh vẽ của hiệu ứng · ${engine.drawStats().calls} lệnh vẽ`; }
+  else if (st && !paused) { const s = skillFxStats(); st.textContent = `${s.live} hiệu ứng · ${s.pieces} khối 3D · ${engine.drawStats().calls} lệnh vẽ`; }
 }
 let perfRun = null;
 function perfFrame(now) {
@@ -299,7 +394,7 @@ setCam();
 window.__lab = {
   ready: false,
   play: (r, el, tr) => { paused = false; if (grid) playGrid(r || recipe, tr || tier); else playOne(r || recipe, el || element, tr || tier); },
-  one: playOne, grid: playGrid, shoot, perf, cost, stats: skillFxStats,
+  brawl: q => { paused = false; startBrawl(q); return brawlStats(); }, brawlStats, brawlMs: () => { const m = brawl ? brawl.upMs.splice(0) : []; return m; }, mem: () => ({ meshes: (() => { let n = 0; world.dynamicRoot.traverse(() => n++); return n; })(), kinds: world.dynamicRoot.children.map(c => c.type + ':' + (c.name || (c.geometry && c.geometry.type) || '')), info: engine.drawStats() }), stopBrawl, one: playOne, grid: playGrid, shoot, perf, cost, stats: skillFxStats,
   /** Drop every effect at once (a clean frame before a screenshot). */
   clear: () => { for (const l of lanes) l.handles = []; clearFx(); },
   pause: on => { paused = !!on; },
@@ -309,7 +404,7 @@ window.__lab = {
 };
 preloadSkillFx().then(() => {
   window.__lab.ready = true;
-  play();
+  if (Q.get('brawl') === '1') startBrawl(); else play();
   if (Q.get('at')) shoot(+Q.get('at') || 0);
   requestAnimationFrame(frame);
 }, e => { console.error(e); requestAnimationFrame(frame); });

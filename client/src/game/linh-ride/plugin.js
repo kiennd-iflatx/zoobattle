@@ -5,6 +5,9 @@
  * Space action reads "Cưỡi {name}" when I stand by one of my Linh Thú that rides (★ linhPen.rideStars: the server's list, MSG.SPIRIT
  * op 'rides') — the one walking beside me in Sở Thú, or one roaming my home (the duel's yard, the Chuồng Linh Thú) — and
  * "Xuống" while I ride (the hand, only when nothing else is in reach: game/action-pick.js; key T on PC always). The one ridden leaves the ground while ridden and is back where I got off.
+ * Press and hold (HOLD_MS, a ring fills under the finger) on one of my riding Linh Thú = ride that one (I walk to it first when it
+ * is far); a short tap stays what it was (a walk, its sheet at home). The held press is cancelled for the game (a pointercancel on
+ * the canvas), so its release is no tap. Ring styles: ui-packs/v1/features/ride.css.
  */
 import gameData from '@shared/game-data';
 import { MSG } from '@shared/protocol';
@@ -20,6 +23,11 @@ import { heldId } from '../action-pick.js';
 import { nearestRide } from '../spirit-ride-rules.js';
 import { Auth } from '../../auth.js';
 import { t } from '../../i18n.js';
+import { getEngine } from '../state.js';
+import { tapRays, bodyDist } from '../tap-pick.js';
+import { AutoWalk } from '../auto-walk.js';
+import { tapSlop } from '../../ui/canvas-tap.js';
+import { loadFeature } from '../../ui-packs/loader.js';
 
 const REACH = 3.2;     // m from the Linh Thú: Space offers the ride (the squad in Sở Thú trails 2.5-2.8 m behind: 2.6 flickered)
 const RIDE_SLACK = 0.6;    // m more while it is the one on offer (action-pick.js: the label stays till she is clearly out of reach)
@@ -157,7 +165,72 @@ Registry.defineAction({
   },
 });
 
-onFrame('linhRide', hideRidden); // (without `real`: a race's mount hides its twin before any Linh Thú ride was loaded)
+/* ── Press and hold on my Linh Thú: ride it ─────────────── */
+const HOLD_MS = 500, HOLD_WALK_MS = 10000;
+let hold = null, walkRide = null; // hold: { id, x, y, type, a, ring, timer }; walkRide: { a, until } (walking to the one held)
+/** My riding Linh Thú whose drawn body is under the finger, or null. */
+function mineUnder(px, py) {
+  const me = app.player, eng = getEngine();
+  if (!where || !me || !Profile.online || ridingOf(me) || !eng || !eng.camera) return null;
+  const cand = where === 'zoo' ? (me._plazaSquad || []) : (getWorld() ? getWorld().animals : []).filter(a => a.isSpirit && !a.isPet);
+  const list = cand.filter(a => a && a.g && a.g.visible && a.g.parent && rides.has(a.type));
+  if (!list.length) return null;
+  const rays = tapRays(eng.camera, px, py, window.innerWidth, window.innerHeight);
+  let best = null, bd = Infinity;
+  for (const a of list) { const d = bodyDist(rays, a.g); if (d != null && d < bd) { bd = d; best = a; } }
+  return best;
+}
+function ringAt(x, y) {
+  loadFeature('ride').catch(() => {});
+  const ring = document.createElement('div');
+  ring.className = 'lr-hold';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.innerHTML = '<svg viewBox="0 0 40 40"><circle class="lr-hold-bg" cx="20" cy="20" r="16"/><circle class="lr-hold-fill" cx="20" cy="20" r="16" pathLength="100"/></svg>';
+  ring.style.left = `${x}px`; ring.style.top = `${y}px`;
+  document.body.append(ring);
+  return ring;
+}
+function endHold(done) {
+  if (!hold) return;
+  clearTimeout(hold.timer);
+  const ring = hold.ring;
+  if (done) { ring.classList.add('lr-done'); setTimeout(() => ring.remove(), 260); } else ring.remove();
+  hold = null;
+}
+/** Ride `a` now, or walk to it and ride it there. */
+function rideOrWalk(a) {
+  const me = app.player;
+  if (!me || !a || !a.g) return;
+  if (Math.hypot(a.g.position.x - me.g.position.x, a.g.position.z - me.g.position.z) <= REACH) { door.ride(a.type).catch(e => console.error('[ride]', e)); return; }
+  const plan = AutoWalk.pick(a.g.position.x, a.g.position.z);
+  if (plan.error) return;
+  AutoWalk.go({ quiet: true });
+  walkRide = { a, until: performance.now() + HOLD_WALK_MS };
+}
+function held() {
+  if (!hold) return;
+  const { a, id } = hold, eng = getEngine(), canvas = eng && eng.renderer && eng.renderer.domElement;
+  endHold(true);
+  if (canvas && typeof PointerEvent === 'function') canvas.dispatchEvent(new PointerEvent('pointercancel', { pointerId: id, bubbles: true })); // (the release is no tap: no walk, no sheet)
+  rideOrWalk(a);
+}
+document.addEventListener('pointerdown', e => {
+  const eng = getEngine();
+  if (hold || !e.isPrimary || !eng || !eng.renderer || e.target !== eng.renderer.domElement) return;
+  const a = mineUnder(e.clientX, e.clientY);
+  if (!a) return;
+  hold = { id: e.pointerId, x: e.clientX, y: e.clientY, type: e.pointerType, a, ring: ringAt(e.clientX, e.clientY), timer: setTimeout(held, HOLD_MS) };
+}, true);
+document.addEventListener('pointermove', e => { if (hold && e.pointerId === hold.id && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > tapSlop(hold.type)) endHold(false); }, true);
+for (const k of ['pointerup', 'pointercancel']) document.addEventListener(k, e => { if (hold && e.pointerId === hold.id) endHold(false); }, true);
+function walkRideStep() {
+  if (!walkRide) return;
+  const me = app.player, a = walkRide.a;
+  if (!me || !a.g || !a.g.parent || performance.now() > walkRide.until || ridingOf(me)) { walkRide = null; return; }
+  if (Math.hypot(a.g.position.x - me.g.position.x, a.g.position.z - me.g.position.z) <= REACH) { walkRide = null; AutoWalk.cancel(); door.ride(a.type).catch(e => console.error('[ride]', e)); }
+}
+
+onFrame('linhRide', () => { hideRidden(); walkRideStep(); }); // (without `real`: a race's mount hides its twin before any Linh Thú ride was loaded)
 Hooks.define('ride.takes', a => !!(a && where && rides.has(a.type))); // (homequest/beast.js: Space by one that rides is "Cưỡi", not a pat)
 // What the core asks (game/player.js context): am I in the saddle, and "get off first" for what is done on foot
 Hooks.define('ride.riding', a => !!ridingOf(a));

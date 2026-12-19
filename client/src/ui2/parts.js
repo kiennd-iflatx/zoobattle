@@ -49,7 +49,7 @@ export function liveLine(data = {}) {
 }
 
 /**
- * A progress row: optional picture, a title (and note) over a bar with its text on it ("3/5"), a node at the right
+ * A progress row: optional picture, a title (and note, with an optional green `noteTail`) over a bar with its text on it ("3/5"), a node at the right
  * (a reward chip, a claim button, a tick). `state`: '' | 'ready' | 'done' | 'wait'.
  */
 export function progress(data = {}) {
@@ -59,6 +59,9 @@ export function progress(data = {}) {
   const main = div('ui-progress-main');
   const title = div('ui-progress-title', 'p');
   const note = div('ui-progress-note', 'p');
+  const noteText = div('', 'span');
+  const noteTail = div('ui-progress-note-tail', 'span'); // `noteTail`: a green extra after the note ("13 h · -24%")
+  note.append(noteText, noteTail);
   const meter = div('ui-meter');
   const num = div('ui-meter-text', 'span');
   const fillBar = bar({ value: 0, max: 1 });
@@ -72,7 +75,7 @@ export function progress(data = {}) {
   const api = view(el, (d) => {
     setUi(el, d);
     setText(title, d.title || '');
-    if (d.note) { setText(note, d.note); if (note.parentNode !== main) main.append(note); } else if (note.parentNode) note.remove();
+    if (d.note) { setText(noteText, d.note); setText(noteTail, d.noteTail ? ' · ' + d.noteTail : '');  if (note.parentNode !== main) main.append(note); } else if (note.parentNode) note.remove();
     const hasBar = d.max != null;
     if (hasBar) {
       fillBar.update({ value: d.value ?? 0, max: d.max, label: d.label || d.title || null });

@@ -64,7 +64,7 @@ describe('bag glue', () => {
 
   it('first open: the "All" tab is on and the grid shows everything; no foot band (no ways, nothing picked)', () => {
     const labels = tabs().map(b => b.dataset.id);
-    expect(labels).toEqual(['all', 'fruit', 'veg', 'trophy']);
+    expect(labels).toEqual(['home', 'trophy']);
     expect(tabs()[0].textContent).toBe('home.kindAll');
     expect(tabs()[0].getAttribute('aria-pressed')).toBe('true');
     expect(tabs().slice(1).every(b => b.getAttribute('aria-pressed') !== 'true')).toBe(true);
@@ -74,22 +74,15 @@ describe('bag glue', () => {
     expect(p.querySelector('.ui-liveline')).toBeNull();
   });
 
-  it('onTab: a kind tab filters (no toggle-off), "All" goes back, an extra tab shows its list, tapping it again comes back', () => {
+  it('onTab: no kind tabs; an extra tab shows its list, tapping it again comes back to "All"', () => {
     expect(tiles().length).toBe(2);
-    const veg = () => tabs().find(b => b.dataset.id === 'veg');
-    veg().click();
-    expect(tiles().map(b => b.dataset.id)).toEqual(['carrot']);
-    expect(veg().getAttribute('aria-pressed')).toBe('true');
-    expect(tabs()[0].getAttribute('aria-pressed')).not.toBe('true');
-    veg().click(); // (the picked kind again: stays on it)
-    expect(tiles().map(b => b.dataset.id)).toEqual(['carrot']);
-    tabs()[0].click();
-    expect(tiles().length).toBe(2);
-    expect(tabs()[0].getAttribute('aria-pressed')).toBe('true');
     tabs().find(b => b.dataset.id === 'trophy').click();
     expect(tiles().map(b => b.dataset.id)).toEqual(['cup']);
+    expect(tabs()[0].getAttribute('aria-pressed')).not.toBe('true');
     tabs().find(b => b.dataset.id === 'trophy').click();
     expect(tiles().length).toBe(2);
+    expect(tabs()[0].getAttribute('aria-pressed')).toBe('true');
+    expect(tabs().length).toBeLessThanOrEqual(3);
   });
 
   it('onPick: the tile is picked and the foot says which animals like it; nothing picked, no foot', () => {
@@ -153,7 +146,7 @@ describe('bag glue', () => {
     expect(isOpen()).toBe(false);
   });
 
-  it('one kind only: no "All" tab (the tabs stay hidden as before, only the home and the extra tab); an empty bag says so, no foot band', () => {
+  it('one kind only: the same "All" + the extra tab; an empty bag says so, no foot band', () => {
     if (!isOpen()) mockHud.def.onClick();
     mockBag.entries = [['apple', 5]];
     mockBag.listeners.forEach(f => f());

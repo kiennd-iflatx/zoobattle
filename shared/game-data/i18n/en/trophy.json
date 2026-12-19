@@ -20,6 +20,38 @@
    "cup_herd60": {
     "name": "Full Herd Cup",
     "desc": "The gold cup of someone who has all 60 Spirit Beasts. Tap it: the crown sparkles!"
+   },
+   "cup_khia_king": {
+    "name": "Banter King Cup",
+    "desc": "The cup of the King of Banter title at Gold (Banter). Tap it: the crown sparkles!"
+   },
+   "cup_khia_starter": {
+    "name": "Troublemaker Cup",
+    "desc": "The cup of the Troublemaker title at Gold (Banter). Tap it: a cheeky horn!"
+   },
+   "cup_khia_tough": {
+    "name": "Tough Nut Cup",
+    "desc": "The cup of the King of Taking Hits title at Gold (Banter). Tap it: it yelps ouch!"
+   },
+   "cup_khia_sandbag": {
+    "name": "Punching Bag Cup",
+    "desc": "The cup of the Walking Punching Bag title at Gold (Banter). Tap it: the punching bag goes thud!"
+   },
+   "cup_khia_helper": {
+    "name": "Join-In Saint Cup",
+    "desc": "The cup of the Saint of Joining In title at Gold (Banter). Tap it: the yard cheers!"
+   },
+   "cup_khia_rescuer": {
+    "name": "Rescue Knight Cup",
+    "desc": "The cup of the Rescue Knight title at Gold (Banter). Tap it: victory horn!"
+   },
+   "cup_khia_boss": {
+    "name": "Gang Boss Cup",
+    "desc": "The cup of the Gang Boss title at Gold (Banter). Tap it: the whole gang cheers!"
+   },
+   "cup_khia_rooster": {
+    "name": "Crowing Rooster Cup",
+    "desc": "The cup of the All Crow, No Claw title at Gold (Banter). Tap it: cock-a-doodle-doo!"
    }
   }
  }

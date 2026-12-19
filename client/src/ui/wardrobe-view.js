@@ -26,7 +26,6 @@ const COIN = '\u{1FA99}';
 const LOCK = '\u{1F512}';
 const SIGNS = new RegExp('(' + COIN + '|' + LOCK + ')', 'u');
 const NONE_ID = '(none)';
-const MISS_MS = 1600;
 
 function setHidden(n, on) {
   if (n.hidden !== !!on) n.hidden = !!on;
@@ -128,43 +127,28 @@ export function createWardrobeView({
   bar.hidden = true;
   const note = el('p', 'wd-note');
   note.hidden = true;
-  let missTimer = 0;
-  let missing = false;
   let buySent = false;
   const buyData = () => {
     const b = (last.offer && last.offer.button) || {};
     const short = b.state === 'short';
-    const label = missing ? str(b.missText) : str(b.label);
+    const label = str(b.label);
     return {
       kind: 'price',
-      className: 'wd-buy-btn' + (short ? ' is-poor' : ''),
+      className: 'wd-buy-btn',
       label: richParts(label, buySlot),
       ariaLabel: plain(label),
+      /* short of coins: a tap never reaches the game; the shared button shakes and says "Thiếu n" for a moment */
+      poor: short,
+      shortText: short && b.missText ? richParts(str(b.missText), missSlot) : null,
       act: 'buy',
       onClick: pressBuy,
     };
   };
   const buySlot = {};
+  const missSlot = {};
   function pressBuy() {
     const b = last.offer && last.offer.button;
-    if (!b) return;
-    if (b.state === 'short') {
-      /* short of coins: no call to the game; the button says "Thiếu n" for a moment */
-      if (!b.missText) return;
-      missing = true;
-      buyBtn.update(buyData());
-      if (typeof buyBtn.el.animate === 'function') {
-        buyBtn.el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3%)' }, { transform: 'translateX(3%)' }, { transform: 'translateX(0)' }], { duration: 240 });
-      }
-      clearTimeout(missTimer);
-      missTimer = setTimeout(() => {
-        missTimer = 0;
-        if (dead) return;
-        missing = false;
-        buyBtn.update(buyData());
-      }, MISS_MS);
-      return;
-    }
+    if (!b || b.state === 'short') return;
     if (buySent) return;
     buySent = true;
     fire(onBuy);
@@ -463,8 +447,6 @@ export function createWardrobeView({
   function drawOffer(offer) {
     setHidden(bar, !offer);
     if (!offer) {
-      if (missTimer) { clearTimeout(missTimer); missTimer = 0; }
-      missing = false;
       return;
     }
     const b = offer.button;
@@ -474,7 +456,6 @@ export function createWardrobeView({
     }
     if (buyBtn) setHidden(buyBtn.el, !b);
     if (b) {
-      if (missing && !b.missText) missing = false;
       buyBtn.update(buyData());
       setAttr(buyBtn.el, 'aria-disabled', b.state === 'short' ? 'true' : null);
     }
@@ -536,7 +517,7 @@ export function createWardrobeView({
   function destroy() {
     if (dead) return;
     dead = true;
-    clearTimeout(missTimer);
+    if (buyBtn && buyBtn.destroy) buyBtn.destroy();
     if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
     grid.removeEventListener('scroll', scheduleCue);
     dotRow.removeEventListener('scroll', scheduleCue);

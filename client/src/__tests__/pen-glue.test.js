@@ -146,8 +146,9 @@ describe('pen glue: every callback reaches the same message as the old panel', (
   it('upgrade short of coins: dimmed, a tap sends nothing and no "sure?" step', () => {
     mockProfile.state = { coins: 10, finds: {} };
     open();
-    expect(ui('pen-upgrade').disabled).toBe(true);
+    expect(ui('pen-upgrade').textContent).not.toContain('spend.missing'); // no standing red line
     ui('pen-upgrade').click();
+    expect(ui('pen-upgrade').textContent).toContain('spend.missing'); // a tap flashes "short n" in the button
     expect(sent('upgrade')).toHaveLength(0);
   });
   it('upgrade into a new look family closes the panel (the pen rises in the world)', () => {
@@ -184,8 +185,9 @@ describe('pen glue: every callback reaches the same message as the old panel', (
     Network.send.mockClear();
     mockProfile.state = { coins: 5, finds: {} };
     PenPanel.heard(view());
-    expect(speed().disabled).toBe(true);
+    expect(speed().textContent).not.toContain('spend.missing');
     speed().click();
+    expect(speed().textContent).toContain('spend.missing');
     expect(sent('speed')).toHaveLength(0);
   });
   it('straw: spends a find (sends straw {egg}); no finds or all linings used sends nothing', () => {

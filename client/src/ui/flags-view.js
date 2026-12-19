@@ -63,14 +63,12 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
     txt.append(name, taunt, nem.el);
     const beatBtn = button({ label: t('friends.beat'), kind: 'primary', className: 'fl-beat' });
     const pullBtn = button({ label: t('friends.pullOne'), className: 'fl-sbtn' });
-    const short = hint({ tone: 'bad' });
-    short.el.hidden = true;
     const pullBox = el('span', 'fl-pull');
-    pullBox.append(pullBtn.el, short.el);
+    pullBox.append(pullBtn.el);
     const acts = el('div', 'fl-acts');
     acts.append(beatBtn.el, pullBox);
     root.append(face, txt, acts);
-    return { root, face, name, taunt, acts, beatBtn, pullBtn, short, nem, coinBox: {} };
+    return { root, face, name, taunt, acts, beatBtn, pullBtn, nem, coinBox: {} };
   }
 
   /** "PRACTICE MORE, BUDDY!" -> “Practice more, buddy!” (the name inside stays as it is). */
@@ -111,6 +109,7 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
         kind: 'price',
         className: 'fl-sbtn',
         poor,
+        shortText: poor ? t('spend.missing', { n: big(short) }) : null,
         busy: !!d.pulling && tapped === key,
         onClick: () => {
           if (last.pulling || poor) return;
@@ -119,13 +118,10 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
         },
       });
       setAttr(r.pullBtn.el, 'aria-disabled', poor ? 'true' : null);
-      show(r.short.el, poor);
-      if (poor) r.short.update({ tone: 'bad', text: t('spend.missing', { n: big(short) }) });
     } else {
       const hours = Math.max(1, Math.ceil(num(row.wait) / HOUR));
       r.pullBtn.update({ label: plural('friends.pullWait', hours, { n: hours }), kind: 'ghost', className: 'fl-sbtn', icon: r.lock || (r.lock = pic('lock')), disabled: true });
       setAttr(r.pullBtn.el, 'aria-disabled', null);
-      show(r.short.el, false);
     }
   }
 
@@ -140,8 +136,7 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
   const allBtn = button({ label: t('friends.pullOne'), kind: 'secondary', className: 'fl-all' });
   const allBox = el('div', 'fl-allbox');
   const allCoin = {};
-  const allShort = hint({ tone: 'bad' });
-  allBox.append(allBtn.el, allShort.el);
+  allBox.append(allBtn.el);
 
   const shell = {
     kind: 'side',
@@ -174,6 +169,7 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
       className: 'fl-all',
       ui: 'flags-pull-all',
       poor,
+      shortText: poor ? t('spend.missing', { n: big(short) }) : null,
       busy: !!d.pulling && tapped === 'all',
       onClick: () => {
         if (last.pulling || last.poorAll) return;
@@ -182,8 +178,6 @@ export function createFlagsView({ t, tn, icon, formatBig, close, beat, pullOne, 
       },
     });
     setAttr(allBtn.el, 'aria-disabled', poor ? 'true' : null);
-    show(allShort.el, poor);
-    if (poor) allShort.update({ tone: 'bad', text: t('spend.missing', { n: big(short) }) });
     frame.update({ ...shell, foot: [allBox] });
     return poor;
   }

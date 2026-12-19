@@ -9,6 +9,7 @@ jest.mock('../ui2/ref.js', () => ({
 }));
 
 const { button } = require('../ui2/button.js');
+const { listen } = require('../ui2/live.js');
 const { tabs, chip } = require('../ui2/tabs.js');
 const { anchor } = require('../ui2/anchor.js');
 const { label } = require('../ui2/label.js');
@@ -112,5 +113,49 @@ describe('update(sameData) writes nothing', () => {
     expect(hits).toBe(1);
     const held = dock(frame);
     expect(held.el.classList.contains('ui-dock')).toBe(true);
+  });
+});
+
+describe('price button short of coins (poor + shortText)', () => {
+  let unlisten;
+  beforeEach(() => { jest.useFakeTimers(); unlisten = listen(document.body); });
+  afterEach(() => { unlisten(); document.body.replaceChildren(); jest.useRealTimers(); });
+  const mk = (extra) => {
+    const sent = [];
+    const b = button({ kind: 'price', label: '1,700', shortText: 'Short 799', poor: true, onClick: () => sent.push(1), ...extra });
+    document.body.append(b.el);
+    return { b, sent, say: () => b.el.textContent };
+  };
+  it('stays grey and tappable, says the price, a tap flashes the short words and sends nothing', () => {
+    const { b, sent, say } = mk();
+    expect(b.el.disabled).toBe(false);
+    expect(b.el.classList.contains('is-poor')).toBe(true);
+    expect(say()).toBe('1,700');
+    b.el.click();
+    expect(say()).toBe('Short 799');
+    jest.advanceTimersByTime(1000);
+    b.el.click(); // a second tap restarts the timer
+    jest.advanceTimersByTime(1000);
+    expect(say()).toBe('Short 799');
+    jest.advanceTimersByTime(700);
+    expect(say()).toBe('1,700');
+    expect(sent).toEqual([]);
+  });
+  it('coins arrive while flashing: the price is back at once and a tap works', () => {
+    const { b, sent, say } = mk();
+    b.el.click();
+    b.update({ kind: 'price', label: '1,700', shortText: null, poor: false, onClick: () => sent.push(1) });
+    expect(say()).toBe('1,700');
+    b.el.click();
+    expect(sent).toEqual([1]);
+  });
+  it('a disabled one does not flash; destroy leaves no timer', () => {
+    const d = mk({ disabled: true });
+    d.b.el.click();
+    expect(d.say()).toBe('1,700');
+    const { b } = mk();
+    b.el.click();
+    b.destroy();
+    expect(jest.getTimerCount()).toBe(0);
   });
 });

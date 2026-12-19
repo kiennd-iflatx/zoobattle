@@ -13,6 +13,8 @@
  *   hatch.mult(bac)   the egg hatch time multiplier of a Bậc (spirit-nest; 1 without)
  *   hatch.fasterPct(bac)  the same as "% faster" (spirit-panel; 0 without)
  *   prank.stache(id)  my beast `id` wears a prank moustache now (home-friends; the duel's flat pictures draw it)
+ *   khia.mine(id)     my beast `id` wears a Cà khịa bandage now (ca-khia; the duel's flat pictures draw it)
+ *   khia.fights()     the Cà khịa fights going on here [{ id, x, z }] (ca-khia; Sở Thú's map)
  * A leaf: it imports nothing.
  */
 const slots = new Map();

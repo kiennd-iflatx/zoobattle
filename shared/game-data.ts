@@ -38,6 +38,7 @@ import plaza from './game-data/plaza.json' with { type: 'json' };
 import linhPen from './game-data/linhPen.json' with { type: 'json' };
 import wildBeast from './game-data/wildBeast.json' with { type: 'json' };
 import moment from './game-data/moment.json' with { type: 'json' };
+import caKhia from './game-data/caKhia.json' with { type: 'json' };
 import trophy from './game-data/trophy.json' with { type: 'json' };
 import skillLooks from './game-data/skillLooks.json' with { type: 'json' };
 import resume from './game-data/resume.json' with { type: 'json' };
@@ -85,6 +86,7 @@ const merged = {
   ...linhPen,
   ...wildBeast,
   ...moment,
+  ...caKhia,
   ...trophy,
   ...skillLooks,
   ...resume,

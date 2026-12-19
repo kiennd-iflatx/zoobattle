@@ -1,0 +1,21 @@
+{
+  "far": "Đứng gần hơn chút mới cà khịa được",
+  "gone": "Người đó không còn ở đây",
+  "self": "Không tự cà khịa mình được",
+  "closed": "Cà khịa đang nghỉ",
+  "bandagedMe": "Đang băng bó, nghỉ đã rồi cà khịa tiếp",
+  "bandagedThem": "Người đó đang băng bó, tha cho người ta",
+  "busyMe": "Bạn đang bận trò khác",
+  "busyThem": "Người đó đang bận trò khác",
+  "restToday": "Hôm nay nó nghỉ cà khịa",
+  "roomFull": "Đang đông, thử lại chút",
+  "noSquadMe": "Chưa có Linh Thú đi theo thì lấy gì cà khịa",
+  "noSquadThem": "Người đó chưa có Linh Thú đi theo",
+  "lateHelp": "Trận đã ngã ngũ, không kịp giúp",
+  "helpTwice": "Bạn đã giúp trận này rồi",
+  "noFight": "Trận này xong rồi",
+  "noTitle": "Chưa có danh hiệu đó",
+  "payWin": "⚔️ Cà khịa thắng {name}",
+  "payLoss": "🩹 Cà khịa thua {name}, có quà an ủi",
+  "payHelp": "🤜 Đánh ké giúp {name}"
+}

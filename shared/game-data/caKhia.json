@@ -1,0 +1,64 @@
+{
+  "caKhia": {
+    "_doc": "Cà khịa ở Sở Thú (luật: docs/nana/luat-choi.md \"Cà khịa\"; luật thuần shared/ca-khia.ts; máy chủ server/src/ca-khia; thưởng rewards.khia). Bấm vào một người (cả bot) đứng trong startM mét là hai đàn Linh Thú lao vào nhau, không xin phép. Máy chủ quyết hết: sức đàn (tổng sức từng con của đàn đi theo) × may rủi nhỏ (luck: mỗi bên × 1 ± luck theo hạt giống) + viện binh (mỗi người giúp góp helpShare sức đàn của họ). Trận dài fightSec giây (sát sức thì dài hơn); viện binh chỉ vào được trong phần helpOpen đầu trận, sau đó kết quả chốt (lock), phần còn lại máy người chơi diễn. even: tỉ lệ sức đàn mình/đối thủ trong khoảng này là ngang sức (ngoài là mạnh/yếu hơn rõ). Mục tiêu: mỗi người (kể cả bot) bị cà khịa tối đa targetPerDay lần một ngày. Đếm danh hiệu: tối đa countPerDay trận và countHelpPerDay lần giúp mỗi ngày, một cặp tối đa pairCountPerDay trận một ngày; cùng máy / cùng mạng không đếm. Băng bó (bandage, phút): người hiền thua meekBase + meekSpan × (1 − r) kẹp meek; kẻ gây sự thua starterBase × (r ≥ close: closeMult | r < crush: crushMult | 1) × (strongerMult nếu trước trận mạnh hơn mà thua) × lossStep^n (n = số lần thua hôm nay, tối đa lossMax) kẹp starter; r = sức bên thua / bên thắng lúc chốt. Đang băng: không bị chọn, không đi cà khịa, không giúp. bots: mỗi bot nghỉ restMin phút sau mỗi trận / lần giúp; mỗi phòng bot khởi xướng tối đa 1 trận mỗi everySec giây; mỗi phòng tối đa maxFights trận cùng lúc (bot khởi xướng tối đa maxBotFights); bot chọn bot khác với tỉ lệ preferBots; một người thật bị bot chọn tối đa personPerHour lần một giờ; bot nhắm người / bot trong reachM mét; bot ở trong helpM mét quanh trận vào giúp bên yếu với cơ hội helpChance mỗi con, tối đa helpMax con; bot đi bộ tới cách mục tiêu walkM mét rồi mới đánh (quá walkSec giây thì thôi); bot thua nhớ kẻ thắng grudgeMin phút sau khi hết băng và có thể quay lại trả đũa (vẫn theo nhịp bot); bot đi ngang trong watch.m mét dừng lại đứng xem thành vòng bán kính watch.r (tối đa watch.max con, mỗi con cơ hội watch.chance), hết trận thì đi tiếp. titles: danh hiệu, đếm cái gì (counts), mốc 3 bậc (tiers) và ba thành tích của nó (achievements, mỗi cái có title = id danh hiệu; bậc 3 cho cúp). historyMax: số dòng lịch sử giữ mỗi người. script: nhịp đòn để máy người chơi diễn (một đòn mỗi hitSec giây, đòn cuối văng flyMs trước khi hết).",
+    "open": true,
+    "startM": 8,
+    "helpM": 14,
+    "even": [0.67, 1.5],
+    "luck": 0.15,
+    "fightSec": [15, 30],
+    "helpOpen": 0.45,
+    "helpShare": 0.5,
+    "targetPerDay": 6,
+    "countPerDay": 10,
+    "countHelpPerDay": 6,
+    "pairCountPerDay": 3,
+    "historyMax": 30,
+    "bandage": {
+      "meekBase": 5,
+      "meekSpan": 10,
+      "meek": [5, 15],
+      "starterBase": 15,
+      "close": 0.8,
+      "crush": 0.5,
+      "closeMult": 0.7,
+      "crushMult": 1.5,
+      "strongerMult": 1.5,
+      "lossStep": 1.25,
+      "lossMax": 4,
+      "starter": [5, 60]
+    },
+    "bots": {
+      "on": true,
+      "restMin": 20,
+      "everySec": 30,
+      "maxFights": 4,
+      "maxBotFights": 3,
+      "preferBots": 0.7,
+      "personPerHour": 2,
+      "reachM": 25,
+      "helpM": 20,
+      "helpChance": 0.25,
+      "helpMax": 3,
+      "walkM": 4,
+      "walkSec": 14,
+      "grudgeMin": 60,
+      "watch": { "m": 14, "max": 4, "chance": 0.6, "r": 5.5 }
+    },
+    "titles": {
+      "king": { "counts": "startWin", "tiers": [10, 50, 200], "achievements": ["khia_king_1", "khia_king_2", "khia_king_3"] },
+      "starter": { "counts": "start", "tiers": [20, 100, 400], "achievements": ["khia_starter_1", "khia_starter_2", "khia_starter_3"] },
+      "tough": { "counts": "loss", "tiers": [15, 60, 250], "achievements": ["khia_tough_1", "khia_tough_2", "khia_tough_3"] },
+      "sandbag": { "counts": "targetLoss", "tiers": [10, 40, 150], "achievements": ["khia_sandbag_1", "khia_sandbag_2", "khia_sandbag_3"] },
+      "helper": { "counts": "help", "tiers": [10, 50, 250], "achievements": ["khia_helper_1", "khia_helper_2", "khia_helper_3"] },
+      "rescuer": { "counts": "rescue", "tiers": [5, 25, 100], "achievements": ["khia_rescuer_1", "khia_rescuer_2", "khia_rescuer_3"] },
+      "boss": { "counts": "gangWin", "tiers": [5, 25, 100], "achievements": ["khia_boss_1", "khia_boss_2", "khia_boss_3"] },
+      "rooster": { "counts": "cockyLoss", "tiers": [3, 10, 30], "achievements": ["khia_rooster_1", "khia_rooster_2", "khia_rooster_3"] }
+    },
+    "gangMin": 3,
+    "script": {
+      "hitSec": [0.6, 1.4],
+      "flyMs": 1500
+    }
+  }
+}

@@ -180,7 +180,6 @@ export function createPenView({
   const lvTitle = el('span', 'pn-level-title');
   const maxChip = count({ text: t('pen.maxChip') });
   maxChip.el.classList.add('pn-max');
-  const upShort = hint({ text: '', tone: 'bad' });
   const level = el('div', 'pn-level');
   const levelBox = el('div', 'pn-levelbox');
 
@@ -207,15 +206,14 @@ export function createPenView({
       className: 'pn-up',
       ui: 'pen-upgrade',
       poor,
+      shortText: poor ? t('spend.missing', { n: big(price - num(d.coins)) }) : null,
       disabled: !d.home,
       onClick: () => fire(upgrade),
     });
     /* what the next level gives is the row's hint */
     setAttr(level, 'title', bare(t('pen.levelNext', { slots: num(next.slots), hours: num(next.jarHours), cap: big(next.dailyCap), hatch: Math.round(num(next.hatch, 1) * 100) })));
-    const missing = poor && !!d.home;
-    if (missing) upShort.update({ text: t('spend.missing', { n: big(price - num(d.coins)) }), tone: 'bad' });
     keep(level, [lvTitle, upBtn.el]);
-    keep(levelBox, [level, missing ? upShort.el : null]);
+    keep(levelBox, [level]);
   }
 
   /* ---------- beasts ---------- */
@@ -414,13 +412,11 @@ export function createPenView({
     const strawBtn = button({ label: t('pen.strawBtn'), className: 'pn-sbtn', onClick: () => fire(straw, id) });
     const hatchBtn = button({ label: t('pen.hatch'), kind: 'primary', className: 'pn-sbtn pn-hatch', onClick: () => fire(hatch, id) });
     const acts = btnGroup({ items: [speedBtn.el, strawBtn.el] });
-    const speedNote = hint({ text: '', tone: 'bad' });
-    const strawNote = hint({ text: '' });
     const endBox = el('div', 'ui-progress'); // the kit's padded one-column grid keeps the buttons and notes inside the card
     const prog = progress({ title: '', max: 1, value: 0, icon: face });
     const box = rowEl('card', 'div', 'pn-egg');
     box.append(prog.el, endBox);
-    return { box, prog, face, coinBox, speedBtn, strawBtn, hatchBtn, acts, speedNote, strawNote, endBox };
+    return { box, prog, face, coinBox, speedBtn, strawBtn, hatchBtn, acts, endBox };
   }
 
   function paintEgg(g, e, d) {
@@ -432,9 +428,11 @@ export function createPenView({
     tint(g.prog.el.querySelector('.ui-progress-title'), rk);
     const ready = num(e.leftMs) <= 0;
     setClass(g.box, 'pn-ready', ready);
+    const lined = num(e.straw);
     const data = {
       title: t('duel.rank_' + rk),
       note: ready ? t('pen.eggReady') : time(e.leftMs),
+      noteTail: !ready && lined > 0 ? t('pen.strawSum', { sum: Math.round(num((d.straw || {}).cut) * lined * 100) }) : '',
       max: 1,
       value: ready ? 1 : Math.min(0.98, Math.max(0.02, num(e.progress))),
       icon: g.face,
@@ -457,12 +455,12 @@ export function createPenView({
       ariaLabel: words,
       className: 'pn-sbtn',
       poor,
+      shortText: poor ? t('spend.missing', { n: big(price - num(d.coins)) }) : null,
       disabled: !d.home,
       onClick: () => fire(speed, id),
     });
     const s = d.straw || {};
     const per = num(s.perEgg, 3);
-    const lined = num(e.straw);
     const finds = num(d.finds);
     g.strawBtn.update({
       label: t('pen.strawBtn') + ' ' + lined + '/' + per,
@@ -472,10 +470,7 @@ export function createPenView({
       disabled: !d.home || lined >= per,
       onClick: () => fire(straw, id),
     });
-    const missing = poor && !!d.home;
-    if (missing) g.speedNote.update({ text: t('spend.missing', { n: big(price - num(d.coins)) }), tone: 'bad' });
-    if (lined > 0) g.strawNote.update({ text: t('pen.strawSum', { sum: Math.round(num(s.cut) * lined * 100) }) });
-    keep(g.endBox, [g.acts.el, missing ? g.speedNote.el : null, lined > 0 ? g.strawNote.el : null]);
+    keep(g.endBox, [g.acts.el]);
     g.prog.update(data);
   }
 

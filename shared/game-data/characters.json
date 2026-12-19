@@ -15,6 +15,8 @@
     "guide"
   ],
   "companion": {
+    "_walks": "Công tắc: false = thú đi cùng không đi theo ai nữa (mã cũ giữ nguyên, bật true là về như cũ); tình bạn, thưởng cho ăn, danh hiệu, cưỡi theo tình bạn không đổi",
+    "walks": false,
     "_care": "Tự cho ăn / vuốt ve thú đồng hành của mình (MSG.COMPANION_FEED / COMPANION_PET): chưa có thưởng, chỉ hồi chiêu (giây)",
     "feedCooldownSec": 20,
     "petCooldownSec": 4,

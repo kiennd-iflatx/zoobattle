@@ -1,4 +1,4 @@
-import { kindOf, groupBag, showKindTabs, likedBy } from '../ui/home-bag-rules.js';
+import { kindOf, groupBag, likedBy } from '../ui/home-bag-rules.js';
 
 const crops = {
   veg_bed: { items: { carrot: 'carrot', cabbage: 'cabbage' } },
@@ -19,12 +19,6 @@ test('groups: most things first, biggest count first inside', () => {
   const g = groupBag([['carrot', 3], ['corn', 20], ['cabbage', 9], ['wheat', 1]], crops);
   expect(g.map(x => x.kind)).toEqual(['grain', 'veg']);
   expect(g[1].items).toEqual([['cabbage', 9], ['carrot', 3]]);
-});
-
-test('kind tabs need 2 kinds', () => {
-  expect(showKindTabs(1)).toBe(false);
-  expect(showKindTabs(2)).toBe(true);
-  expect(showKindTabs(4)).toBe(true);
 });
 
 test('likedBy lists each home species once', () => {

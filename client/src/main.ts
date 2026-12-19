@@ -71,6 +71,7 @@ import './game/lane-race/zoo-door.js'; // Đua Mây at Sở Thú on demand: the 
 import './game/race/zoo-door.js'; // Đua Thú at Sở Thú: the old animal race and its block of the 🎮 booth's games card, downloaded in the zoo (server: server/src/race/zoo.js)
 import './game/moment/plugin.js'; // Sở Thú moments: a penguin parade, monkeys' banana peels, the elephant's spray, a firefly swarm, one every 6-8 minutes (server: server/src/moment/plugin.js)
 import './game/wild-beast/plugin.js'; // Thú Hoang: a giant wild Linh Thú at Sở Thú's stage on its hours, the room's raid boss (server: server/src/wild-beast/plugin.js)
+import './game/ca-khia/plugin.js'; // Cà khịa at Sở Thú: the Tương tác card's button, the squads' brawl, bandages, titles, help (server: server/src/ca-khia/plugin.js)
 import './game/home-social/plugin.js'; // two players together (greet, hug, dance, photo, hold hands, piggyback): the old actions, downloaded once the page is up (server: the old server/src/interactions.js)
 import { HudBar } from './ui/hud-registry.js';
 import { installMultiTouchTaps } from './ui/tap.js';

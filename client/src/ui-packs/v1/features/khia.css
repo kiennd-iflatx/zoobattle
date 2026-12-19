@@ -1,0 +1,77 @@
+@layer ui-features {
+  /* Cà khịa (game/ca-khia), prefix kh-. Buttons, cards and the ✕ are the kit's; this file only places and tints. */
+
+  /* The block at the end of the Tương tác card: a rule, the orange-red button (it acts at once), its line, the small history link. */
+  /* The card pins it under its scroll (ui/playtogether-view.js .pt-extra, its height in --pt-extra-h): the scroll gives up that room,
+     so the button is seen without scrolling on a small screen (800×600, a phone held upright). */
+  .pt-act .pt-scroll { max-height: calc(var(--pt-room) - var(--pt-extra-h, 0px)); }
+  .kh-sec { display: flex; flex-direction: column; gap: var(--ui-space-1); margin-top: var(--ui-space-1); min-width: 0; }
+  .kh-rule { height: calc(var(--ui-border-hair) * 2); margin-bottom: var(--ui-space-1); border-radius: var(--ui-radius-pill); background: var(--ui-roof); opacity: 0.55; }
+  .kh-go {
+    border-color: var(--ui-roof-d);
+    background: linear-gradient(180deg, var(--ui-time-warm) 0%, var(--ui-roof) 100%);
+    color: var(--ui-white);
+    text-shadow: 0 var(--ui-border-hair) 0 var(--ui-roof-d), 0 0 var(--ui-border-thin) var(--ui-roof-d);
+  }
+  .kh-line { margin: 0; color: var(--ui-ink-2); font: var(--ty-fw-semi) var(--ty-caption-fs)/1.25 var(--ui-font); text-align: center; overflow-wrap: anywhere; }
+  .kh-off .kh-line { color: var(--ui-roof-d); }
+  .kh-more { align-self: center; min-height: 0; font: var(--ty-fw-semi) var(--ty-caption-fs)/1.2 var(--ui-font); }
+
+  /* The result notice: one place, top centre under the HUD row. */
+  .kh-note {
+    position: fixed;
+    top: calc(var(--ui-hud-row-h) + var(--ui-safe-top) + var(--ui-gap-2));
+    left: 50%;
+    z-index: var(--ui-z-notice);
+    width: min(calc(100vw - 2 * var(--ui-margin)), calc(420 * var(--ui-u)));
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .kh-note[hidden] { display: none; }
+  .kh-note p { margin: 0 0 var(--ui-space-1); font: var(--ty-fw-semi) var(--ty-body-fs)/1.3 var(--ui-font); overflow-wrap: anywhere; }
+  .kh-note p[hidden] { display: none; }
+  .kh-note-band { color: var(--ui-roof-d); }
+  .kh-note-up { color: var(--ui-sun-d); }
+  .kh-note-acts { display: flex; flex-wrap: wrap; gap: var(--ui-gap-1); justify-content: center; }
+
+  /* My titles and history (a side panel). */
+  .kh-panel { width: min(calc(100vw - 2 * var(--ui-margin)), var(--ui-panel-side)); }
+  .kh-scroll { display: flex; flex-direction: column; gap: var(--ui-space-1); max-height: calc(100dvh - var(--ui-hud-row-h) - 160 * var(--ui-u)); overflow: auto; overscroll-behavior: contain; }
+  .kh-head { margin: var(--ui-space-2) 0 var(--ui-space-1); font: var(--ty-fw-heavy) var(--ty-row-fs)/1.2 var(--ui-font); }
+  .kh-titles { display: flex; flex-direction: column; gap: var(--ui-gap-1); }
+  .kh-title-row { justify-content: flex-start; text-align: start; }
+  .kh-hist { display: flex; flex-direction: column; gap: var(--ui-space-1); }
+  .kh-hist-row, .kh-empty { margin: 0; padding: var(--ui-space-1) var(--ui-space-2); border-radius: var(--ui-radius-s); background: var(--ui-paper-2); font: var(--ty-fw-medium) var(--ty-caption-fs)/1.3 var(--ui-font); overflow-wrap: anywhere; }
+
+  /* "Giúp {tên}" over a fight still open to helpers. */
+  .kh-help { position: fixed; top: 0; left: 0; z-index: var(--ui-z-anchor); display: flex; gap: var(--ui-gap-1); pointer-events: auto; }
+  .kh-help[hidden] { display: none; }
+  .kh-help-btn { min-height: var(--ui-seg-h); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); }
+
+  /* A title under a name in Sở Thú (the name tag is hud's; this plate sits just below it). */
+  .kh-tts { position: fixed; inset: 0; z-index: var(--ui-z-label); pointer-events: none; }
+  .kh-tt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0 var(--ui-space-1);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper);
+    color: var(--ui-ink-2);
+    font: var(--ty-fw-bold) var(--ty-badge-fs)/1.35 var(--ui-font);
+    white-space: nowrap;
+    transform-origin: 50% 0;
+  }
+  .kh-tt[hidden] { display: none; }
+  .kh-tt.kh-tier-2 { background: var(--ui-star-silver); color: var(--ui-ink); }
+  .kh-tt.kh-tier-3 { background: var(--ui-sun); color: var(--ui-ink); }
+
+  /* A fight going on, on Sở Thú's map: its star turns over a pulse of dust. */
+  .pm-spot[data-id^="khia:"] .pm-ico { animation: kh-spin calc(var(--ui-dur-slower) * 2.4) linear infinite; }
+  .pm-spot[data-id^="khia:"] .pm-chip { animation: kh-dust calc(var(--ui-dur-slower) * 1.2) ease-in-out infinite; }
+  @keyframes kh-spin { to { transform: rotate(360deg); } }
+  @keyframes kh-dust { 50% { transform: scale(1.12); filter: brightness(1.08); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-spot[data-id^="khia:"] .pm-ico, .pm-spot[data-id^="khia:"] .pm-chip { animation: none; }
+  }
+}

@@ -108,6 +108,7 @@ const handlers = {
   onMoment: [], // moment — a Sở Thú moment (game/moment)
   onResume: [], // resume — a held seat taken back after a reload / reconnect (server/src/seats.js; multiplayer.js → Games.resume)
   onWild: [], // wild — Thú Hoang at Sở Thú's stage (game/wild-beast)
+  onKhia: [], // khia — Cà khịa at Sở Thú (game/ca-khia)
 };
 
 
@@ -341,6 +342,7 @@ function connect(serverUrl) {
   socket.on('home:trophy', (data) => { _emit('onHomeTrophy', data); }); // the yard's trophies (game/trophy)
   socket.on('moment', (data) => { _emit('onMoment', data); }); // Sở Thú moments (game/moment)
   socket.on('wild', (data) => { _emit('onWild', data); }); // Thú Hoang (game/wild-beast)
+  socket.on('khia', (data) => { _emit('onKhia', data); }); // Cà khịa (game/ca-khia)
   socket.on('resume', (data) => { _emit('onResume', data); }); // (held while the world is built, like every message: not in NOT_HELD)
 
   socket.on('kick', (data) => {

@@ -1,5 +1,205 @@
 {
   "achievements": {
+    "khia_king_1": {
+      "name": "Vua Cà Khịa · Đồng",
+      "title": "king",
+      "icon": "👑",
+      "desc": "Cà khịa: thắng trận mình đi cà khịa 10 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"startWin": true}, "count": 10}
+    },
+    "khia_king_2": {
+      "name": "Vua Cà Khịa · Bạc",
+      "title": "king",
+      "icon": "👑",
+      "desc": "Cà khịa: thắng trận mình đi cà khịa 50 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"startWin": true}, "count": 50}
+    },
+    "khia_king_3": {
+      "name": "Vua Cà Khịa · Vàng",
+      "title": "king",
+      "icon": "👑",
+      "desc": "Cà khịa: thắng trận mình đi cà khịa 200 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"startWin": true}, "count": 200},
+      "gift": {"trophy": "cup_khia_king"}
+    },
+    "khia_starter_1": {
+      "name": "Kẻ Gây Sự · Đồng",
+      "title": "starter",
+      "icon": "😤",
+      "desc": "Cà khịa: đi cà khịa người khác 20 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"start": true}, "count": 20}
+    },
+    "khia_starter_2": {
+      "name": "Kẻ Gây Sự · Bạc",
+      "title": "starter",
+      "icon": "😤",
+      "desc": "Cà khịa: đi cà khịa người khác 100 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"start": true}, "count": 100}
+    },
+    "khia_starter_3": {
+      "name": "Kẻ Gây Sự · Vàng",
+      "title": "starter",
+      "icon": "😤",
+      "desc": "Cà khịa: đi cà khịa người khác 400 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"start": true}, "count": 400},
+      "gift": {"trophy": "cup_khia_starter"}
+    },
+    "khia_tough_1": {
+      "name": "Vua Lỳ Đòn · Đồng",
+      "title": "tough",
+      "icon": "🩹",
+      "desc": "Cà khịa: thua cà khịa mà vẫn đánh tiếp 15 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"loss": true}, "count": 15}
+    },
+    "khia_tough_2": {
+      "name": "Vua Lỳ Đòn · Bạc",
+      "title": "tough",
+      "icon": "🩹",
+      "desc": "Cà khịa: thua cà khịa mà vẫn đánh tiếp 60 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"loss": true}, "count": 60}
+    },
+    "khia_tough_3": {
+      "name": "Vua Lỳ Đòn · Vàng",
+      "title": "tough",
+      "icon": "🩹",
+      "desc": "Cà khịa: thua cà khịa mà vẫn đánh tiếp 250 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"loss": true}, "count": 250},
+      "gift": {"trophy": "cup_khia_tough"}
+    },
+    "khia_sandbag_1": {
+      "name": "Bao Cát Di Động · Đồng",
+      "title": "sandbag",
+      "icon": "🥊",
+      "desc": "Cà khịa: bị cà khịa và thua 10 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"targetLoss": true}, "count": 10}
+    },
+    "khia_sandbag_2": {
+      "name": "Bao Cát Di Động · Bạc",
+      "title": "sandbag",
+      "icon": "🥊",
+      "desc": "Cà khịa: bị cà khịa và thua 40 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"targetLoss": true}, "count": 40}
+    },
+    "khia_sandbag_3": {
+      "name": "Bao Cát Di Động · Vàng",
+      "title": "sandbag",
+      "icon": "🥊",
+      "desc": "Cà khịa: bị cà khịa và thua 150 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"targetLoss": true}, "count": 150},
+      "gift": {"trophy": "cup_khia_sandbag"}
+    },
+    "khia_helper_1": {
+      "name": "Thánh Đánh Ké · Đồng",
+      "title": "helper",
+      "icon": "🤜",
+      "desc": "Cà khịa: giúp người khác cà khịa 10 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"help": true}, "count": 10}
+    },
+    "khia_helper_2": {
+      "name": "Thánh Đánh Ké · Bạc",
+      "title": "helper",
+      "icon": "🤜",
+      "desc": "Cà khịa: giúp người khác cà khịa 50 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"help": true}, "count": 50}
+    },
+    "khia_helper_3": {
+      "name": "Thánh Đánh Ké · Vàng",
+      "title": "helper",
+      "icon": "🤜",
+      "desc": "Cà khịa: giúp người khác cà khịa 250 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"help": true}, "count": 250},
+      "gift": {"trophy": "cup_khia_helper"}
+    },
+    "khia_rescuer_1": {
+      "name": "Hiệp Sĩ Giải Cứu · Đồng",
+      "title": "rescuer",
+      "icon": "🛡️",
+      "desc": "Cà khịa: giúp bên yếu hơn rõ mà thắng 5 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"rescue": true}, "count": 5}
+    },
+    "khia_rescuer_2": {
+      "name": "Hiệp Sĩ Giải Cứu · Bạc",
+      "title": "rescuer",
+      "icon": "🛡️",
+      "desc": "Cà khịa: giúp bên yếu hơn rõ mà thắng 25 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"rescue": true}, "count": 25}
+    },
+    "khia_rescuer_3": {
+      "name": "Hiệp Sĩ Giải Cứu · Vàng",
+      "title": "rescuer",
+      "icon": "🛡️",
+      "desc": "Cà khịa: giúp bên yếu hơn rõ mà thắng 100 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"rescue": true}, "count": 100},
+      "gift": {"trophy": "cup_khia_rescuer"}
+    },
+    "khia_boss_1": {
+      "name": "Đại Ca Hội Đồng · Đồng",
+      "title": "boss",
+      "icon": "😎",
+      "desc": "Cà khịa: thắng khi có từ 3 viện binh 5 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"gangWin": true}, "count": 5}
+    },
+    "khia_boss_2": {
+      "name": "Đại Ca Hội Đồng · Bạc",
+      "title": "boss",
+      "icon": "😎",
+      "desc": "Cà khịa: thắng khi có từ 3 viện binh 25 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"gangWin": true}, "count": 25}
+    },
+    "khia_boss_3": {
+      "name": "Đại Ca Hội Đồng · Vàng",
+      "title": "boss",
+      "icon": "😎",
+      "desc": "Cà khịa: thắng khi có từ 3 viện binh 100 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"gangWin": true}, "count": 100},
+      "gift": {"trophy": "cup_khia_boss"}
+    },
+    "khia_rooster_1": {
+      "name": "Gà Mà Hay Gáy · Đồng",
+      "title": "rooster",
+      "icon": "🐓",
+      "desc": "Cà khịa: đi cà khịa khi mạnh hơn mà vẫn thua 3 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"cockyLoss": true}, "count": 3}
+    },
+    "khia_rooster_2": {
+      "name": "Gà Mà Hay Gáy · Bạc",
+      "title": "rooster",
+      "icon": "🐓",
+      "desc": "Cà khịa: đi cà khịa khi mạnh hơn mà vẫn thua 10 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"cockyLoss": true}, "count": 10}
+    },
+    "khia_rooster_3": {
+      "name": "Gà Mà Hay Gáy · Vàng",
+      "title": "rooster",
+      "icon": "🐓",
+      "desc": "Cà khịa: đi cà khịa khi mạnh hơn mà vẫn thua 30 lần",
+      "live": true,
+      "when": {"event": "khia:fought", "match": {"cockyLoss": true}, "count": 30},
+      "gift": {"trophy": "cup_khia_rooster"}
+    },
     "boss_1": {
       "name": "Hạ Trùm Đầu Tiên",
       "icon": "🏆",

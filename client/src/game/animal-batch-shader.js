@@ -64,6 +64,16 @@ export function animRecvHook(sh) {
     'bool animRecvOn = receiveShadow && vAnimRecv > 0.5;\n#define receiveShadow animRecvOn\n\t#include <lights_fragment_begin>');
 }
 
+/**
+ * A white flash of one animal (header .y below 0: `a._flash` 0..1, game/brawl-fx: a beast struck). Always compiled; 0 for
+ * every animal that sets nothing, so it changes no picture elsewhere. WebGPU twin: engine/gpu/looks.js animInst.
+ */
+export function animFlashHook(sh) {
+  sh.fragmentShader = (sh.fragmentShader.includes('varying float vAnimTint;') ? sh.fragmentShader : 'varying float vAnimTint;\n' + sh.fragmentShader).replace('#include <color_fragment>',
+    '#include <color_fragment>\n\tif ( vAnimTint < -0.001 ) diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 1.0 ), clamp( -vAnimTint, 0.0, 1.0 ) );')
+    .replace('vec3 totalEmissiveRadiance = vAnimEm * vColor.rgb;', 'vec3 totalEmissiveRadiance = vAnimEm * vColor.rgb + vec3( max( 0.0, -vAnimTint ) * 0.55 );');
+}
+
 /** `?instAnimals=tint`: the batched animals in a pink wash (debug shots only). */
 export function animTintHook(sh) {
   sh.fragmentShader = 'varying float vAnimTint;\n' + sh.fragmentShader.replace('#include <color_fragment>',

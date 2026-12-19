@@ -41,12 +41,60 @@ const bolts = g => { for (const sx of [-1, 1]) { B(0.07, 0.2, 0.05, 0xffd23f, sx
 const band = g => { B(0.6, 0.05, 0.6, CREAM, 0, 0.82, 0, g); };                                                                                     // the thirty: a cream band
 const crown = g => { B(0.36, 0.06, 0.3, GOLD, 0, 1.37, 0, g); for (const x of [-0.12, 0, 0.12]) B(0.08, 0.14, 0.08, GOLD, x, 1.5, 0, g); B(0.12, 0.12, 0.05, 0xd8483c, 0, 0.88, 0.3, g); }; // the sixty: a crown over the paw and a ruby
 
+/* ── The Cà khịa cups (achievements khia_<title>_3): each a small funny statue on the cup's plinth, the title's own joke ── */
+const BAND = 0xfbf7ee, PLASTER = 0xe8b07a, BRUISE = 0x9a6bd6, SKIN = 0xf2c9a0, RED = 0xd8483c;
+/** The plinth of the cups (three steps, the plaque) and `figure(g)` on top (y from 0.26 up); one merged mesh. */
+function statue(key, plinth, h, figure) {
+  const g = grp(0, 0, 0, 0, 1, null);
+  B(0.8, 0.1, 0.8, WOOD_D, 0, 0.05, 0, g); B(0.62, 0.1, 0.62, plinth, 0, 0.15, 0, g); B(0.5, 0.06, 0.5, WOOD_D, 0, 0.23, 0, g);
+  B(0.34, 0.12, 0.04, GOLD, 0, 0.12, 0.33, g); B(0.26, 0.03, 0.05, INK, 0, 0.14, 0.34, g); B(0.18, 0.03, 0.05, INK, 0, 0.09, 0.34, g);
+  figure(g);
+  mergeParts(g, 'trophy-khia-' + key);
+  return { g, top: h };
+}
+const tilt = (m, x, y, z) => { m.rotation.set(x, y, z); return m; };
+/** A fist: the knuckles block, the thumb across, the wrist (bottom at y). */
+const fist = (g, c, x, y, k = 1) => {
+  B(0.2 * k, 0.12 * k, 0.16 * k, c, x, y, 0, g);                        // the wrist
+  B(0.3 * k, 0.24 * k, 0.26 * k, c, x, y + 0.12 * k, 0, g);              // the hand
+  for (let i = 0; i < 4; i++) B(0.065 * k, 0.07 * k, 0.04 * k, GOLD_D, x - 0.105 * k + i * 0.07 * k, y + 0.3 * k, 0.12 * k, g); // the knuckles
+  B(0.2 * k, 0.07 * k, 0.05 * k, c, x, y + 0.16 * k, 0.14 * k, g);       // the thumb
+};
+/** A head wrapped in a bandage with a swollen eye (the beaten one's look; bottom at y). */
+const beatenHead = (g, c, x, y) => {
+  B(0.34, 0.3, 0.3, c, x, y, 0, g);
+  B(0.37, 0.09, 0.33, BAND, x, y + 0.17, 0, g); B(0.08, 0.1, 0.06, BAND, x - 0.12, y + 0.2, -0.18, g); // the wrap and its knot
+  B(0.1, 0.1, 0.04, BRUISE, x + 0.08, y + 0.1, 0.15, g); B(0.06, 0.04, 0.04, 0xffffff, x - 0.08, y + 0.12, 0.15, g);
+  tilt(B(0.14, 0.04, 0.03, PLASTER, x - 0.07, y + 0.03, 0.16, g), 0, 0, 0.7); tilt(B(0.14, 0.04, 0.03, PLASTER, x - 0.07, y + 0.03, 0.16, g), 0, 0, -0.7);
+};
+const crownOn = (g, x, y, w = 0.3) => { B(w, 0.07, w * 0.85, GOLD, x, y, 0, g); for (const dx of [-1, 0, 1]) B(0.06, 0.12, 0.06, GOLD, x + dx * w * 0.36, y + 0.07, 0, g); B(0.06, 0.06, 0.04, RED, x, y + 0.02, w * 0.44, g); };
+const KHIA = {
+  // Vua Cà Khịa: a raised golden fist with a crown on it
+  king: g => { fist(g, GOLD, 0, 0.26, 1.3); crownOn(g, 0, 0.74, 0.34); },
+  // Kẻ Gây Sự: a red loudhailer on a stand, shouting
+  starter: g => { B(0.08, 0.36, 0.08, WOOD, 0, 0.26, 0, g); tilt(B(0.2, 0.18, 0.18, RED, 0, 0.6, 0, g), 0, 0, 0.35); tilt(B(0.3, 0.3, 0.3, RED, 0.14, 0.58, 0, g), 0, 0, 0.35); tilt(B(0.06, 0.24, 0.24, CREAM, 0.27, 0.62, 0, g), 0, 0, 0.35); for (const dy of [0, 0.12]) B(0.12, 0.03, 0.03, INK, 0.42, 0.74 + dy, 0, g); },
+  // Vua Lỳ Đòn: a bandaged head giving a thumbs-up
+  tough: g => { beatenHead(g, SKIN, -0.08, 0.3); B(0.14, 0.16, 0.14, SKIN, 0.22, 0.3, 0, g); B(0.06, 0.16, 0.06, SKIN, 0.22, 0.46, 0, g); },
+  // Bao Cát Di Động: a bandaged punching bag hanging from its post
+  sandbag: g => { B(0.07, 0.86, 0.07, WOOD, -0.26, 0.26, 0, g); B(0.36, 0.06, 0.07, WOOD, -0.1, 1.06, 0, g); B(0.02, 0.12, 0.02, INK, 0.04, 0.94, 0, g); B(0.26, 0.46, 0.26, 0xb4472e, 0.04, 0.48, 0, g); B(0.28, 0.07, 0.28, BAND, 0.04, 0.78, 0, g); tilt(B(0.16, 0.04, 0.03, PLASTER, 0.04, 0.6, 0.14, g), 0, 0, 0.7); tilt(B(0.16, 0.04, 0.03, PLASTER, 0.04, 0.6, 0.14, g), 0, 0, -0.7); },
+  // Thánh Đánh Ké: a small fist peeking out behind a big one
+  helper: g => { fist(g, 0xd8a060, -0.14, 0.26, 1.1); fist(g, GOLD, 0.16, 0.26, 0.75); },
+  // Hiệp Sĩ Giải Cứu: a knight's shield with a star
+  rescuer: g => { B(0.42, 0.44, 0.08, 0x4fb0e6, 0, 0.3, 0, g); B(0.3, 0.1, 0.08, 0x4fb0e6, 0, 0.24, 0, g); B(0.44, 0.06, 0.1, GOLD, 0, 0.74, 0, g); B(0.14, 0.14, 0.04, GOLD, 0, 0.48, 0.06, g); tilt(B(0.14, 0.14, 0.04, GOLD, 0, 0.48, 0.06, g), 0, 0, Math.PI / 4); },
+  // Đại Ca Hội Đồng: three fists up together, the boss's in the middle in gold with a red sash
+  boss: g => { fist(g, 0xd8a060, -0.2, 0.26, 0.8); fist(g, 0xd8a060, 0.2, 0.26, 0.8); fist(g, GOLD, 0, 0.26, 1.05); B(0.5, 0.06, 0.3, RED, 0, 0.36, 0, g); },
+  // Gà Mà Hay Gáy: a bandaged rooster on a crutch, still crowing
+  rooster: g => { B(0.3, 0.26, 0.36, 0xfff6e4, 0, 0.4, 0, g); B(0.16, 0.22, 0.16, 0xfff6e4, 0, 0.66, 0.12, g); B(0.06, 0.12, 0.14, RED, 0, 0.88, 0.12, g); B(0.12, 0.06, 0.1, 0xe9a21e, 0, 0.74, 0.24, g); B(0.18, 0.06, 0.18, BAND, 0, 0.8, 0.12, g); B(0.05, 0.14, 0.05, 0xe9a21e, -0.08, 0.26, 0, g); B(0.05, 0.14, 0.05, 0xe9a21e, 0.08, 0.26, 0, g); tilt(B(0.04, 0.5, 0.04, WOOD, 0.22, 0.26, 0.04, g), 0, 0, -0.12); B(0.14, 0.04, 0.06, WOOD, 0.26, 0.74, 0.04, g); B(0.3, 0.2, 0.06, 0xd8483c, 0, 0.46, -0.2, g); },
+};
+const khiaCup = key => () => statue(key, key === 'king' || key === 'boss' ? 0x8a2a2a : WOOD, key === 'sandbag' ? 1.15 : key === 'king' ? 1.0 : 0.95, KHIA[key]);
+
 const SHAPES = {
   cup_boss: () => cup({ c: GOLD, cd: GOLD_D, l1: WOOD_D, l2: 0x8a2a2a, plaque: GOLD, h: 1.55, key: 'boss' }, boss, stars),
   cup_wild: () => cup({ c: 0xe8a23a, cd: 0xa86a1c, l1: WOOD, l2: WOOD_D, plaque: CREAM, h: 1.5, key: 'wild' }, wild, laurel),
   cup_nemesis: () => cup({ c: 0x9a6bd6, cd: 0x5e3f8f, l1: 0x3a2a55, l2: 0x5e3f8f, plaque: 0xd8c8f0, h: 1.45, key: 'nemesis' }, mask, bolts),
   cup_herd30: () => cup({ c: 0x3fae7a, cd: 0x23704c, l1: WOOD_D, l2: 0x23704c, plaque: CREAM, h: 1.5, key: 'herd30' }, paw, band),
   cup_herd60: () => cup({ c: GOLD, cd: GOLD_D, l1: 0x23704c, l2: GOLD_D, plaque: GOLD_L, h: 1.7, key: 'herd60' }, paw, crown),
+  ...Object.fromEntries(Object.keys(KHIA).map(k => [`cup_khia_${k}`, khiaCup(k)])),
 };
 
 export function buildTrophy(id) {

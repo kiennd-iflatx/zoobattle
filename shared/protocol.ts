@@ -17,6 +17,7 @@ export const MSG = Object.freeze({
   HOME_TROPHY:   'home:trophy',    // both ways, the yard's trophies and slippers (server/src/trophy/index.js): C→S { op: 'open' | 'place' (id) | 'pick' (id) } · S→C { op: 'look', owner, mine, owned: { id: n }, placed: [{ id, x, z, yaw }], slippers } | { op: 'no', code }
   MOMENT:        'moment',         // S→C, a Sở Thú moment (server/src/moment): { op: 'start' | 'upd' (4 Hz) | 'end' | 'joined' }
   WILD:          'wild',           // both ways, Thú Hoang at the zoo's stage (server/src/wild-beast/index.js has every op): C→S { op: 'skill' (team slot i) | 'dev' }; S→C { op: 'soon' | 'start' | 'upd' (4 Hz) | 'no' | 'end' | 'result' }
+  KHIA:          'khia',           // both ways, Cà khịa at Sở Thú (server/src/ca-khia/index.js has every op and field): C→S { op: 'look' (who) | 'start' (who) | 'help' (id, side) | 'me' | 'history' | 'title' (id | null) }; S→C { op: 'look' | 'start' | 'join' | 'lock' | 'end' | 'result' | 'fights' | 'marks' | 'me' | 'history' | 'no', … }
   ACTION:        'action',         // { actionId, targetIdx? }
   SIT:           'sit',            // { seatIdx }
   INTERACT:      'interact',       // { pointIdx }

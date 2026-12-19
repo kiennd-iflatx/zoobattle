@@ -83,6 +83,7 @@ const DRAWN_BASELINE = {
   'game/animal-actions.js': 3, 'game/arena/fx.js': 4,
   'game/comedy/comedy-fx.js': 4, 'game/fx-warm.js': 2, 'game/fx.js': 3,
   'game/lane-race/fx.js': 1, 'game/pixel-fx.js': 2, 'game/race/index.js': 11, 'game/raid/egg-hatch.js': 4,
+  'game/brawl-fx/pieces.js': 2, 'game/brawl-fx/words.js': 2, // brawl-fx: fixed pools made once per createBrawlFx (instanced puffs/limbs/stars/shots, one word-sprite pool), nothing per blow
   'game/skill-fx/stage.js': 4, 'game/skill-show/vfx.js': 8, // vfx.js: a fixed pool made once in the VFX constructor (instanced layers, 2 ribbon sets, 2 decals), reused by every skill, nothing per cast
   'game/spirit-fx/burst.js': 9,
   'game/world-life-fx.js': 5,

@@ -5,7 +5,7 @@
  * Side panel: header (title, the player's coins line, close) · body (1 or 2 shelves of the kit's shop cards, 3 a row on a phone;
  * the only part that scrolls). Shop card = picture (owned count as a small badge on it) · one-line name, the price button
  * at the bottom, full width, a "Favourite" flag on the liked food. The whole tile buys one. Short of coins (Tile.poor): the button is
- * dimmed, reads the short-by line and nothing buys.
+ * dimmed (grey, the price stays), a tap shows the short-by line in the button for a moment and nothing buys.
  *
  * createStallView({ t, tn, icon, onBuy, onClose }) -> { el, update(data), destroy() }
  * data: { title, coinsText, buyText, favText, shelves: [{ heading: string|null, tiles: [{ id, name, icon, owned, favorite,
@@ -44,13 +44,14 @@ export function createStallView({ t, tn, icon, onBuy, onClose }) {
     let b = buys.get(id);
     if (!b) { b = button(' ', { kind: 'price', act: 'buy', id }); b.coin = pic('coin'); buys.set(id, b); }
     const poor = !!it.poor;
-    /* the one money button: coin picture + the price (a short purse says what is missing); "Buy" is its accessible name */
+    /* the one money button: coin picture + the price (a short purse: a tap says what is missing); "Buy" is its accessible name */
     const price = str(it.priceText).replace(/\u{1FA99}\s*/gu, '').trim();
     b.update({
       kind: 'price',
-      label: (poor && str(it.shortText)) || (b.coin && price ? [b.coin, ' ', price] : (price || str(buyText) || ' ')),
+      label: (b.coin && price ? [b.coin, ' ', price] : (price || str(buyText) || ' ')),
       ariaLabel: [str(buyText), price].filter(Boolean).join(' ') || str(it.label) || null,
       poor,
+      shortText: poor && str(it.shortText) ? str(it.shortText) : null,
       act: 'buy',
       id,
       onClick: () => fire(onBuy, id),

@@ -1,5 +1,8 @@
 import { arm, blocked, need, node, setAttr, setDisabled, setOwn, setText, view } from './live.js';
 
+/** How long a short-of-coins button says "Thiếu n" in place of its price. */
+const SHORT_MS = 1600;
+
 const KINDS = ['primary', 'secondary', 'ghost', 'icon', 'gold', 'leaf', 'price', 'tile'];
 
 /** The words of a label: a string, or the strings of a rich label (an array of strings and nodes). */
@@ -42,6 +45,8 @@ function fillRich(box, v) {
  * `stack` = the icon above the label (is-stack), a tile-like button in a row of actions.
  * `iconOnly` = only the `icon` picture shows, the words are the aria-label, and the button keeps its kind's look
  * (an on/off picture filter in a row of word buttons, target 25 element chips).
+ * `shortText` (a string or rich label, with `poor`) = the "short by n" words: the poor button stays tappable and grey,
+ * a tap shakes it and shows these words in the button for a moment (never calls onClick); no standing red line.
  */
 export function button(label, opt) {
   const initial = label && typeof label === 'object' && !Array.isArray(label) ? label : { ...(opt || {}), label: label || '' };
@@ -57,11 +62,22 @@ export function button(label, opt) {
   el.append(inner);
   let mode = '';
   let own = [];
-  const api = view(el, (data) => {
+  let flashing = false;
+  let softOff = false;
+  let flashTimer = 0;
+  const stopFlash = () => {
+    if (flashTimer) { clearTimeout(flashTimer); flashTimer = 0; }
+    flashing = false;
+  };
+  /** Poor + shortText, and nothing else blocks it: a tap flashes the short words. */
+  const flashable = (d) => !!(d && d.poor && d.shortText && !d.locked && !d.disabled && !d.pending && !d.busy);
+  const paint = (data) => {
+    if (flashing && !flashable(data)) stopFlash();
     const kind = KINDS.includes(data.kind) ? data.kind : 'secondary';
     const icon = kind === 'icon' || !!data.iconOnly;
-    const rich = Array.isArray(data.label);
-    const words = plain(data.label);
+    const shown = flashing ? data.shortText : data.label;
+    const rich = Array.isArray(shown);
+    const words = plain(shown);
     const toggle = typeof data.pressed === 'boolean';
     const extra = String(data.className || '').split(/\s+/);
     own = setOwn(el, own, [
@@ -75,7 +91,9 @@ export function button(label, opt) {
       data.stack ? 'is-stack' : '',
       ...extra,
     ]);
-    setDisabled(el, blocked(data));
+    setDisabled(el, blocked(data) && !flashable(data));
+    if (flashable(data)) { setAttr(el, 'aria-disabled', 'true'); softOff = true; }
+    else if (softOff) { setAttr(el, 'aria-disabled', null); softOff = false; }
     setAttr(el, 'aria-pressed', toggle ? (data.pressed ? 'true' : 'false') : null);
     if (data.locked && !data.reason && !data.lockText) need(null, 'reason');
     setAttr(el, 'title', data.locked ? (data.reason || data.lockText || null) : (data.title || null));
@@ -96,16 +114,32 @@ export function button(label, opt) {
     } else {
       const want = withIco ? 'text-pic' : 'text';
       if (mode !== want) { inner.replaceChildren(...(withIco ? [ico, text] : [text])); mode = want; }
-      if (rich) fillRich(text, data.label);
+      if (rich) fillRich(text, shown);
       else setText(text, words);
-      setAttr(el, 'aria-label', data.ariaLabel || (rich ? words || null : null));
+      setAttr(el, 'aria-label', data.ariaLabel || (rich ? plain(data.label) || null : null));
     }
     arm(el, { ...data, act: data.act || 'go' }, () => {
       const d = api.bag.data || {};
+      if (flashable(d)) { flash(); return; }
       if (blocked(d)) return;
       if (d.onClick) d.onClick();
     });
-  });
+  };
+  function flash() {
+    flashing = true;
+    paint(api.bag.data);
+    if (typeof el.animate === 'function') {
+      el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3%)' }, { transform: 'translateX(3%)' }, { transform: 'translateX(0)' }], { duration: 240 });
+    }
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => {
+      flashTimer = 0;
+      flashing = false;
+      paint(api.bag.data);
+    }, SHORT_MS);
+  }
+  const api = view(el, paint);
+  api.destroy = stopFlash;
   api.update(initial);
   return api;
 }

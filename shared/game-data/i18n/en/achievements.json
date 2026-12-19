@@ -103,6 +103,102 @@
   "quest_100": {
    "name": "A Hundred Diligent Days",
    "desc": "Finish every daily quest on 100 days (not in a row)"
+  },
+  "khia_king_1": {
+   "name": "King of Banter · Bronze",
+   "desc": "Banter: win a banter fight you started 10 times"
+  },
+  "khia_king_2": {
+   "name": "King of Banter · Silver",
+   "desc": "Banter: win a banter fight you started 50 times"
+  },
+  "khia_king_3": {
+   "name": "King of Banter · Gold",
+   "desc": "Banter: win a banter fight you started 200 times"
+  },
+  "khia_starter_1": {
+   "name": "Troublemaker · Bronze",
+   "desc": "Banter: start banter fights 20 times"
+  },
+  "khia_starter_2": {
+   "name": "Troublemaker · Silver",
+   "desc": "Banter: start banter fights 100 times"
+  },
+  "khia_starter_3": {
+   "name": "Troublemaker · Gold",
+   "desc": "Banter: start banter fights 400 times"
+  },
+  "khia_tough_1": {
+   "name": "King of Taking Hits · Bronze",
+   "desc": "Banter: lose banter fights and keep going 15 times"
+  },
+  "khia_tough_2": {
+   "name": "King of Taking Hits · Silver",
+   "desc": "Banter: lose banter fights and keep going 60 times"
+  },
+  "khia_tough_3": {
+   "name": "King of Taking Hits · Gold",
+   "desc": "Banter: lose banter fights and keep going 250 times"
+  },
+  "khia_sandbag_1": {
+   "name": "Walking Punching Bag · Bronze",
+   "desc": "Banter: get picked on and lose 10 times"
+  },
+  "khia_sandbag_2": {
+   "name": "Walking Punching Bag · Silver",
+   "desc": "Banter: get picked on and lose 40 times"
+  },
+  "khia_sandbag_3": {
+   "name": "Walking Punching Bag · Gold",
+   "desc": "Banter: get picked on and lose 150 times"
+  },
+  "khia_helper_1": {
+   "name": "Saint of Joining In · Bronze",
+   "desc": "Banter: join someone else's banter fight 10 times"
+  },
+  "khia_helper_2": {
+   "name": "Saint of Joining In · Silver",
+   "desc": "Banter: join someone else's banter fight 50 times"
+  },
+  "khia_helper_3": {
+   "name": "Saint of Joining In · Gold",
+   "desc": "Banter: join someone else's banter fight 250 times"
+  },
+  "khia_rescuer_1": {
+   "name": "Rescue Knight · Bronze",
+   "desc": "Banter: help the clearly weaker side win 5 times"
+  },
+  "khia_rescuer_2": {
+   "name": "Rescue Knight · Silver",
+   "desc": "Banter: help the clearly weaker side win 25 times"
+  },
+  "khia_rescuer_3": {
+   "name": "Rescue Knight · Gold",
+   "desc": "Banter: help the clearly weaker side win 100 times"
+  },
+  "khia_boss_1": {
+   "name": "Gang Boss · Bronze",
+   "desc": "Banter: win with 3 or more helpers 5 times"
+  },
+  "khia_boss_2": {
+   "name": "Gang Boss · Silver",
+   "desc": "Banter: win with 3 or more helpers 25 times"
+  },
+  "khia_boss_3": {
+   "name": "Gang Boss · Gold",
+   "desc": "Banter: win with 3 or more helpers 100 times"
+  },
+  "khia_rooster_1": {
+   "name": "All Crow, No Claw · Bronze",
+   "desc": "Banter: start a fight as the stronger one and still lose 3 times"
+  },
+  "khia_rooster_2": {
+   "name": "All Crow, No Claw · Silver",
+   "desc": "Banter: start a fight as the stronger one and still lose 10 times"
+  },
+  "khia_rooster_3": {
+   "name": "All Crow, No Claw · Gold",
+   "desc": "Banter: start a fight as the stronger one and still lose 30 times"
   }
  }
 }

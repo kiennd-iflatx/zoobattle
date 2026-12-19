@@ -1,0 +1,21 @@
+{
+  "far": "Get a little closer to pick a fight",
+  "gone": "That person isn't here any more",
+  "self": "You can't pick on yourself",
+  "closed": "Banter is closed for now",
+  "bandagedMe": "You're bandaged, rest up first",
+  "bandagedThem": "They're bandaged, give them a break",
+  "busyMe": "You're busy with another game",
+  "busyThem": "They're busy with another game",
+  "restToday": "They're done being picked on today",
+  "roomFull": "Too crowded, try again in a moment",
+  "noSquadMe": "No Spirit Beasts by your side to fight with",
+  "noSquadThem": "They have no Spirit Beasts by their side",
+  "lateHelp": "The fight is decided, too late to help",
+  "helpTwice": "You already helped in this fight",
+  "noFight": "That fight is over",
+  "noTitle": "You don't have that title yet",
+  "payWin": "⚔️ Banter win against {name}",
+  "payLoss": "🩹 Banter loss to {name}, a little comfort",
+  "payHelp": "🤜 Joined in to help {name}"
+}

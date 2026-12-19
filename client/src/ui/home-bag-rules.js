@@ -33,11 +33,6 @@ export function groupBag(entries, crops) {
   return groups.sort((a, b) => b.total - a.total);
 }
 
-/** Kind tabs (words) show whenever the bag holds 2 kinds or more, however few the items (the owner wants the word tabs always). */
-export function showKindTabs(kinds) {
-  return kinds >= 2;
-}
-
 /** Species ids living in the yard (homestead.animals) whose favourite food includes `item`. */
 export function likedBy(item, homeAnimals, species) {
   const out = [];

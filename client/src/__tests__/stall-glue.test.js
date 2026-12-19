@@ -84,8 +84,9 @@ describe('stall glue', () => {
 
   it('short of coins: the tile is poor, shows "short by", and a tap sends nothing; coins arriving makes it buyable at once', () => {
     mockSent.length = 0;
-    expect(buyBtn('fish').textContent).toContain('spend.missing'); // 50 > 30 coins
+    expect(buyBtn('fish').textContent).not.toContain('spend.missing'); // 50 > 30 coins: the price stays, no standing line
     buyBtn('fish').click();
+    expect(buyBtn('fish').textContent).toContain('spend.missing'); // a tap flashes the short words in the button
     tile('fish').click();
     expect(mockSent.length).toBe(0);
     mockProfile.state = { coins: 100, food: { carrot: 12 } };

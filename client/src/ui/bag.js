@@ -17,10 +17,9 @@ import { itemIcon, pixelIcon } from './icons.js';
 import { getEngine } from '../game/state.js';
 import { canvasRect } from './canvas-rect.js';
 import { t, tn, hasText } from '../i18n.js';
-import { groupBag, showKindTabs, likedBy } from './home-bag-rules.js';
+import { groupBag, likedBy } from './home-bag-rules.js';
 
 const MAX_NAMES = 3;
-let kindFilter = null; // a kind picked on a tab (null: all, the "All" tab is on)
 const extras = [];      // other screens' tabs (Bag.tab): { id, icon, label, items() → [[id, n]], describe(id) }
 let extra = null;       // the extra tab shown (null: what she picked at home)
 let picked = null;     // the tile whose name and use show at the foot
@@ -48,21 +47,12 @@ function data() {
   if (extra && !more.includes(extra)) extra = null;
   if (!entries.length && !more.length) { picked = null; return { ...base, emptyText: t('home.bagEmpty') }; }
   const groups = groupBag(entries, gameData.homestead.crops);
-  if (kindFilter && !groups.some(g => g.kind === kindFilter)) kindFilter = null;
   const shown = extra ? extra.items() : null;
   if (picked && !(shown ? shown.some(([id]) => id === picked) : Carry.countOf(picked))) picked = null; // (gone: no stale highlight or foot)
-  const kinds = showKindTabs(groups.length);
-  // one tab row, the same whichever tab is picked: the home's kinds (or its own tab), then other screens' tabs
+  // one tab row, the same whichever tab is picked: the home's one tab, then other screens' tabs (a lone home tab shows no row)
   const tabs = [];
-  if (kinds || more.length) {
-    if (!kinds) tabs.push({ id: 'home', label: t('home.bagHomeTab'), title: t('home.bagTitle'), on: !extra });
-    else {
-      tabs.push({ id: 'all', label: t('home.kindAll'), title: t('home.kindAll'), on: !extra && !kindFilter });
-      for (const g of groups) {
-        const name = 'home.kind' + g.kind[0].toUpperCase() + g.kind.slice(1);
-        tabs.push({ id: g.kind, label: t(name), title: hasText(name + 'Full') ? t(name + 'Full') : t(name), on: !extra && kindFilter === g.kind });
-      }
-    }
+  if (more.length) {
+    tabs.push({ id: 'home', label: t('home.kindAll'), title: t('home.bagTitle'), on: !extra });
     for (const x of more) tabs.push({ id: x.id, label: x.label, title: x.title || x.label, on: extra === x });
   }
   if (extra) {
@@ -77,7 +67,6 @@ function data() {
   if (!entries.length) return { ...base, tabs, emptyText: t('home.bagEmpty') };
   const items = [];
   for (const g of groups) {
-    if (kindFilter && g.kind !== kindFilter) continue;
     for (const [id, n] of g.items) items.push(tileOf(id, n));
   }
   return { ...base, tabs, items, foot: picked ? { text: describe(picked), action: null } : null };
@@ -91,7 +80,6 @@ function onTab(id) {
   const x = extras.find(e => e.id === id);
   if (id === 'home') extra = null;
   else if (x) extra = extra === x ? null : x;
-  else { kindFilter = id === 'all' ? null : id; extra = null; } // (a kind tab picks that kind; "All" goes back: no toggle-off)
   picked = null;
   redraw();
 }

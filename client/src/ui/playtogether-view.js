@@ -15,7 +15,8 @@
  * `el` is a click-through layer that holds the three surfaces; each part keeps working on its own.
  *
  * update(data):
- *   card     null (closed) or { name, friend, why, kinds: [{ kind, name, icon, group, off }] }
+ *   card     null (closed) or { name, friend, why, kinds: [{ kind, name, icon, group, off }], extra?: [node] }
+ *            `extra`: sections other plug-ins add at the end of the card (their own nodes, placed in this order)
  *            `why` is a reason key (piCloser, piBusy, piCarrying, piCarried, piTrainLead, piTrainIn, piHolding, with or
  *            without `social.`) or ready text; `icon` is a node, a pack icon name or the kind's emoji key.
  *   incoming [{ inviteId, fromName, kindName, kindIcon, kind, secondsTotal, secondsLeft }] oldest first
@@ -107,10 +108,11 @@ export function createPlayTogetherView({ t, tn, icon, invite, closeCard, accept,
     groups[g].el.classList.add('pt-group');
   }
   const groupsEl = el('div', 'pt-groups');
+  const extraEl = el('div', 'pt-extra'); // the sections other plug-ins put at the end of the card (`card.extra`: nodes they own), pinned under the scroll: always seen
   const scroll = el('div', 'pt-scroll');
   scroll.append(who, groupsEl);
   const sheetFoot = el('div', 'pt-sheet-foot');
-  const actCard = card({ section: true, ui: 'play-card', title: t('social.piTitle'), band: true, action: closeBtn.el, content: [scroll, sheetFoot] });
+  const actCard = card({ section: true, ui: 'play-card', title: t('social.piTitle'), band: true, action: closeBtn.el, content: [scroll, extraEl, sheetFoot] });
   actCard.el.classList.add('pt-card', 'pt-act');
   const kindBtns = new Map();
 
@@ -159,6 +161,7 @@ export function createPlayTogetherView({ t, tn, icon, invite, closeCard, accept,
   function updateA(a) {
     const open = !!(a && typeof a === 'object');
     show(actCard.el, open);
+    place(extraEl, open && Array.isArray(a.extra) ? a.extra.filter((n) => n && n.nodeType) : []);
     if (!open) { lastA = null; return; }
     const shape = { name: a.name, friend: !!a.friend, why: a.why == null ? null : a.why, kinds: a.kinds };
     if (!lastA || !same(lastA, snap(shape))) {
@@ -307,10 +310,11 @@ export function createPlayTogetherView({ t, tn, icon, invite, closeCard, accept,
   show(linkCard.el, false);
 
   /* The link bar is the sheet's footer while the sheet is open on a phone held upright (target 19), else its own bar.
-     The heights of the invitation card and of the footer go to CSS: the sheet's scroll area shrinks by them. */
+     The heights of the invitation card, of the footer and of the pinned sections go to CSS: the scroll area shrinks by them. */
   let seated = null;
   let hInv = '';
   let hLink = '';
+  let hExtra = '';
   function seat() {
     const phone = typeof document !== 'undefined' && document.documentElement.classList.contains('scr-phone');
     const inSheet = phone && !actCard.el.hidden && !linkCard.el.hidden;
@@ -323,10 +327,14 @@ export function createPlayTogetherView({ t, tn, icon, invite, closeCard, accept,
     if (inv !== hInv) { hInv = inv; root.style.setProperty('--pt-inv-h', inv); }
     const lk = inSheet ? linkCard.el.offsetHeight + 'px' : '0px';
     if (lk !== hLink) { hLink = lk; root.style.setProperty('--pt-link-h', lk); }
+    const ex = actCard.el.hidden || !extraEl.firstChild ? '0px' : extraEl.offsetHeight + 'px';
+    if (ex !== hExtra) { hExtra = ex; root.style.setProperty('--pt-extra-h', ex); }
   }
 
   const onResize = () => seat();
   if (typeof window !== 'undefined') window.addEventListener('resize', onResize);
+  const extraObs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => seat()) : null; // (a section's own line changed its height)
+  if (extraObs) extraObs.observe(extraEl);
   const css = loadFeature('playtogether');
   if (css && typeof css.then === 'function') css.then(seat);
 
@@ -345,6 +353,7 @@ export function createPlayTogetherView({ t, tn, icon, invite, closeCard, accept,
 
   function destroy() {
     if (typeof window !== 'undefined') window.removeEventListener('resize', onResize);
+    if (extraObs) extraObs.disconnect();
     actCard.destroy();
     invCard.destroy();
     linkCard.destroy();

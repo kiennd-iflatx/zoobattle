@@ -441,7 +441,7 @@ function animInst(tint) {
     const R0 = textureLoad(tex, at(bone, 0)), R1 = textureLoad(tex, at(bone, 1)), R2 = textureLoad(tex, at(bone, 2));
     const place = p => { const h = vec4(p, 1); return vec3(R0.dot(h), R1.dot(h), R2.dot(h)).mul(H.z); };
     const turn = n => vec3(R0.xyz.dot(n), R1.xyz.dot(n), R2.xyz.dot(n));
-    const em = varying(H.x), tinted = varying(H.y), recv = varying(H.w.mod(2)); // header .w: bit 0 receives shadows, bit 1 casts them
+    const em = varying(H.x), tinted = varying(H.y), flash = clamp(tinted.negate(), 0, 1), recv = varying(H.w.mod(2)); // header .w: bit 0 receives shadows, bit 1 casts them
     const pos = Fn(() => { normalLocal.assign(turn(normalLocal)); return place(positionLocal); })();
     // the sun's shadow pass draws the classic material's own nodes: the same placed vertices; an animal whose own skin
     // receives no shadow (a Linh Thú) is not shaded by them here either
@@ -454,8 +454,12 @@ function animInst(tint) {
     }
     return {
       position: () => pos,
-      emissive: () => vertexColor().rgb.mul(em), // GLSL: totalEmissiveRadiance = vAnimEm * vColor.rgb
-      diffuse: tint ? () => { diffuseColor.rgb.assign(select(tinted.greaterThan(0.5), mix(diffuseColor.rgb, vec3(1, 0.15, 0.85), 0.5), diffuseColor.rgb)); } : undefined,
+      emissive: () => vertexColor().rgb.mul(em).add(flash.mul(0.55)), // GLSL: totalEmissiveRadiance = vAnimEm * vColor.rgb + flash * 0.55
+      // header .y below 0 = a white flash (animal-batch-shader.js animFlashHook, a._flash); above 0.5 = the debug tint
+      diffuse: () => {
+        if (tint) diffuseColor.rgb.assign(select(tinted.greaterThan(0.5), mix(diffuseColor.rgb, vec3(1, 0.15, 0.85), 0.5), diffuseColor.rgb));
+        diffuseColor.rgb.assign(mix(diffuseColor.rgb, vec3(1, 1, 1), flash));
+      },
     };
   };
 }

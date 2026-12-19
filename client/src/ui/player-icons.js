@@ -112,7 +112,7 @@ function blockReason(pl, kind) {
 
 /** The card's data for this player (the view draws it): the name, why nothing can start, the 9 kinds in game-data order. */
 const KIND_IDS = Object.keys(IX.kinds);
-const cardData = { name: '', friend: false, why: null, kinds: [], anchor: { x: 0, y: 0 }, avoid: null };
+const cardData = { name: '', who: null, friend: false, why: null, kinds: [], anchor: { x: 0, y: 0 }, avoid: null };
 let cardKey = '';
 function refreshCard(pl, at) {
   let why = null;
@@ -124,6 +124,7 @@ function refreshCard(pl, at) {
   const friend = Social.isFriendName(pl.name), name = shownName(pl.name);
   const key = name + '|' + friend + '|' + (why || '') + '|' + kinds.map(k => (k.off ? 1 : 0)).join('');
   if (key !== cardKey) { cardKey = key; Object.assign(cardData, { name, friend, why, kinds }); }
+  cardData.who = pl.remoteId; // (the agent the card is for: a plug-in's section of the card asks by it, ui/playtogether.js section)
   cardData.anchor.x = Math.round(at.x); cardData.anchor.y = Math.round(at.y);
   return cardData;
 }
