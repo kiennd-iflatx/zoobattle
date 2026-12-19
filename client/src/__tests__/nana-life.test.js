@@ -38,3 +38,17 @@ test('Nana has the six moods; each is built when first shown and only one face s
   m.rig(m, 1 / 60, 0);
   expect(['face-neutral', 'face-blink']).toContain(shown()[0]);
 });
+
+test('the acts that use a tool hold it while they play (tempItem) and give the hand back after; a real held thing stays', () => {
+  const { LIFE_ITEMS } = require('../game/life-items.js');
+  const { holdFor, release } = require('../game/life-acts.js');
+  for (const h of Object.values(LIFE_ITEMS)) if (h.item !== 'teacup') expect(Registry.items.has(h.item)).toBe(true);
+  const a = { arms: [{ rotation: { z: 1 } }, { rotation: { z: 1 } }], act: 'life_water', tempItem: null };
+  holdFor(a, 'life_water', 0);
+  expect(a.tempItem).toBe('watering_can');
+  a.act = 'life_sweep'; release(a);
+  expect(a.tempItem).toBe(null);
+  const b = { arms: a.arms, act: 'life_read', tempItem: 'camera' };
+  holdFor(b, 'life_read', 0);
+  expect(b.tempItem).toBe('camera'); // an action's own item is never taken
+});

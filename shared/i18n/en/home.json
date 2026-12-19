@@ -39,5 +39,11 @@
  "actWake": "Wake up",
  "actTea": "Drink tea",
  "actTeaStop": "Stand up",
- "itemTeacup": "teacup"
+ "itemTeacup": "teacup",
+ "itemWateringCan": "watering can",
+ "itemBroom": "broom",
+ "itemLadle": "ladle",
+ "itemBook": "book",
+ "itemDiaryPen": "diary and pen",
+ "itemFeedScoop": "feed scoop"
 }

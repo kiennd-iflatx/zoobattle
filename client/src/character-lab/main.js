@@ -25,6 +25,8 @@ import '../game/world-life-npc.js';
 import '../game/zone-props.js';
 import '../game/duo.js';
 import { LIFE_ACTS } from '../game/life-acts.js';
+import { LIFE_ITEMS } from '../game/life-items.js';
+import '../game/homestead/rest.js'; // the teacup (sitting on the porch holds it)
 import { setMount, placeRider, settleRider } from '../game/mounts.js';
 import { Registry } from '../engine/registry.js';
 import { LOOK } from '../game/ambience.js';
@@ -71,6 +73,8 @@ const ANIMS = {
   ride: { ride: 'horse' },
   // the everyday acts at home (game/life-acts.js); sitting on the porch is a posture as well
   ...Object.fromEntries(LIFE_ACTS.map(id => [id, id === 'life_sit_porch' ? { act: id, posture: id } : { act: id }])),
+  // each item of the everyday acts held alone (game/life-items.js); the acts above pick theirs up by themselves
+  ...Object.fromEntries([...new Set(Object.values(LIFE_ITEMS).map(h => h.item))].map(id => ['hold_' + id, { carry: id }])),
 };
 // the feeding acts live in modules that need the game's screen (animal-actions.js, feed-toss.js): the same arm angles here
 const lab = (id, fn) => { if (!Registry.armPoses.has(id)) Registry.defineArmPose(id, fn); };

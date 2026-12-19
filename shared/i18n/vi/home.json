@@ -39,5 +39,11 @@
  "actWake": "Thức dậy",
  "actTea": "Uống trà",
  "actTeaStop": "Đứng dậy",
- "itemTeacup": "tách trà"
+ "itemTeacup": "tách trà",
+ "itemWateringCan": "bình tưới",
+ "itemBroom": "chổi",
+ "itemLadle": "cái muôi",
+ "itemBook": "quyển sách",
+ "itemDiaryPen": "sổ và bút",
+ "itemFeedScoop": "gáo thóc"
 }

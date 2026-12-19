@@ -12,6 +12,7 @@
  */
 import { Registry } from '../engine/registry.js';
 import { onFrame } from './frame-hooks.js';
+import { LIFE_ITEMS } from './life-items.js';
 
 const ph = a => (a && a.ph) || 0;
 /** 0..1..0 bump that peaks once every `period` s for `width` s (a flick, a toss, a page turn). */
@@ -118,4 +119,39 @@ function startEase() {
     }
     if (!covering.size) { stopEase(); stopEase = null; }
   });
+}
+
+/*
+ * What the hand holds (NANA-LIVE-DEV §2; the items and their holds: life-items.js). Every arm pose of an act that has
+ * an item puts it in the hand (`tempItem`, only if the hand holds nothing of the moment: what an action gave, or the
+ * player's own carry / tool, stays) and keeps an upright one level; a frame hook takes it back once the act is over.
+ */
+const holding = new Set();
+let stopHold = null;
+const actOf = a => (a.overlay && a.overlay.act) || a.act;
+/** Hold the act's item now (called from its arm pose, every frame it plays). */
+export function holdFor(a, act, t) {
+  const spec = LIFE_ITEMS[act];
+  if (!spec || !a || !a.arms || !Registry.items.has(spec.item)) return;
+  if (!a.tempItem || a.tempItem === a._lifeItem) { a.tempItem = spec.item; a._lifeItem = spec.item; a._lifeAct = act; }
+  if (spec.upright && a.held && a.heldId === spec.item) a.held.rotation.z = -a.arms[0].rotation.z + (spec.tilt ? spec.tilt(t) : 0);
+  if (!holding.has(a)) {
+    holding.add(a);
+    if (!stopHold) stopHold = onFrame('lifeItems', () => {
+      for (const p of holding) if (actOf(p) !== p._lifeAct) release(p);
+      if (!holding.size) { stopHold(); stopHold = null; }
+    });
+  }
+}
+/** Give the hand back (the act is over or changed): only the item this file put there. */
+export function release(a) {
+  if (a.tempItem && a.tempItem === a._lifeItem) a.tempItem = null;
+  if (a.held && a.heldId === a._lifeItem) a.held.rotation.z = 0;
+  a._lifeItem = null; a._lifeAct = null;
+  holding.delete(a);
+}
+// wrap the arm pose of every act that has an item (the pose runs each frame the act plays, on every screen)
+for (const act of Object.keys(LIFE_ITEMS)) {
+  const pose = Registry.armPoses.get(act);
+  if (pose) Registry.defineArmPose(act, (t, a) => { holdFor(a, act, t); return pose(t, a); });
 }
