@@ -1,0 +1,2408 @@
+{
+  "creatures": {
+    "_about": "Thẻ loài: MỘT thẻ cho mọi sinh vật (thú sở thú, thú chỉ bán ở Chợ thú (nhà riêng), Thú Quý Sách Đỏ, Linh Thú, thú hoang hiếm). Mọi chế độ chơi đọc thẻ qua shared/creature-card (cardOf / statsOf / arenaStatsOf; Đua Mây đọc kit qua racerCard của shared/lane-race), không tự giữ bảng riêng. kinds: zoo (sống ở sở thú hoặc Chợ thú), precious (Thú Quý: speciesSets.precious hoặc raid.species), spirit (spirits.species), wild (wildlife.species). element: Linh Thú lấy hệ của mình; thú khác theo khu sống (_elementByZone) rồi một danh sách ngoại lệ theo bản chất (_elementByNature: sừng/vảy/móng sắc → Kim, lửa/ánh sáng/tính nóng → Hỏa, thân nặng giẫm đất/đào hang → Thổ). role: tank đỡ đòn, bruiser đấu sĩ, hunter thợ săn, skirmisher cơ động, control khống chế, support hỗ trợ, pack bầy đàn (sói, chó hoang); chọn theo thân hình và tập tính, 12 thú Đấu trường giữ vai cũ. body: len mét từ mũi tới đuôi (Linh Thú = spirits.species.len; thú khác đo trên mô hình cũ hoặc 2,7 × bán kính r), way = cách di chuyển (walk / fly / swim / dragon / serpent; Linh Thú = spirits.species.way). base: một thang cho mọi sinh vật = thang của Đấu trường (hp máu, atk sát thương đòn thường = arena dmg, arm phần sát thương được bớt, spd m/s, mass khối lượng, agi 0..1, rng tầm m, cd giây giữa hai đòn) + accel, grip là hệ số (1 = trung bình; accel theo cỡ len, grip theo way), hiện chưa chế độ nào đọc; 12 thú Đấu trường = đúng chỉ số thẻ đấu cũ; thú khác suy từ khuôn của vai × cỡ × bậc hiếm, tốc độ theo tốc chạy của mô hình. grow: nhân theo sao (lũy thừa sao − 1) và cộng theo cấp (phần mỗi cấp trên cấp 1); thẻ không ghi thì lấy creatureRules.grow[role]. kit: passive (danh mục nội tại của Đấu trường), skills (id chiêu trong Kho Chiêu), ult; thú chưa có chiêu để skills rỗng, skillTags = gợi ý chọn chiêu (hệ, vai, cách đi, đặc điểm thân). sfx = họ tiếng kêu (sound.js). arena = phần riêng của Đấu trường (attack hoạt cảnh đòn thường, r bán kính chạm rào, body thân đo trên mô hình, w giây vung, arc góc quạt, blurb, skill): game-data arena.species được dựng từ đây lúc nạp. Thêm sinh vật = thêm thẻ ở đây (máy chủ không khởi động nếu thiếu thẻ hay số ngoài khoảng creatureRules.ranges).",
+    "_elementByZone": {"savanna": "hoa", "wetland": "thuy", "forest": "moc", "temperate": "kim", "arctic": "thuy", "tropical": "moc", "aquarium": "thuy", "nocturnal": "tho", "farm": "tho"},
+    "_elementByNature": {"kim": ["rhino", "javan_rhino", "pangolin", "crab", "hedgehog", "philippine_eagle", "owl", "narwhal", "walrus"], "hoa": ["firefly", "tasmanian_devil", "red_panda", "peacock"], "tho": ["elephant", "baby", "pygmy_elephant", "bison", "meerkat", "warthog"]},
+    "zebra": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 135, "atk": 15, "arm": 0, "spd": 8.6, "accel": 1.19, "mass": 1.2, "grip": 1.12, "agi": 0.85, "rng": 2.15, "cd": 0.8},
+      "kit": {"passive": [{"when": "perfectDodge", "do": {"resetSkill": true}}], "skills": ["kick"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["hoa", "skirmisher", "walk", "kick"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.85,
+        "body": {"back": 0.16, "front": 1.83, "w": 0.35},
+        "w": 0.18,
+        "arc": 70,
+        "skill": {"id": "kick", "name": "Đá hậu", "sfx": "BỐP!", "desc": "Vừa chạy vừa đá hậu ra sau lưng: 32 sát thương, hất văng rất xa kẻ đuổi theo", "anim": "kick", "cd": 5, "w": 0.22, "shape": {"type": "sector", "r": 3, "arcRad": 2.4, "dir": "back"}, "foe": {"damage": 32, "knock": {"kb": 16, "dir": "aim"}}, "backstab": false}
+      }
+    },
+    "lion": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 2.4, "way": "walk"},
+      "base": {"hp": 166, "atk": 19, "arm": 0, "spd": 8.2, "accel": 1.17, "mass": 1.4, "grip": 1.12, "agi": 0.6, "rng": 2.75, "cd": 0.9},
+      "kit": {"passive": [{"when": "fromBehind", "do": {"dmgMult": 1.6}},{"when": "kill", "do": {"healPct": 0.04}}], "skills": ["roar"], "ult": null},
+      "sfx": "roar",
+      "skillTags": ["hoa", "hunter", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.9,
+        "body": {"back": 0.27, "front": 2.25, "w": 0.4},
+        "w": 0.2,
+        "arc": 80,
+        "blurb": "Thú săn",
+        "skill": {"id": "roar", "name": "Gầm uy hiếp", "sfx": "GÀOO!", "desc": "Gầm trong 8 m: không mất máu nhưng địch hoảng sợ, đánh yếu đi 30% và chậm lại trong 3,5 giây", "anim": "roar", "cd": 8, "w": 0.3, "shape": {"type": "circle", "r": 8}, "foe": {"weak": 3.5, "slow": 3.5}}
+      }
+    },
+    "bear": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 2.4, "way": "walk"},
+      "base": {"hp": 229, "atk": 22, "arm": 0, "spd": 6.6, "accel": 1.17, "mass": 2.2, "grip": 1.12, "agi": 0.3, "rng": 2.75, "cd": 1.1},
+      "kit": {"passive": [{"when": "unhurt", "sec": 3, "do": {"regen": 2}}], "skills": ["swipe"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["moc", "bruiser", "walk", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 1.1,
+        "body": {"back": 0.27, "front": 2.14, "w": 0.47},
+        "w": 0.24,
+        "arc": 100,
+        "skill": {"id": "swipe", "name": "Tát xoay", "sfx": "VỤT!", "desc": "Tát xoay quanh mình 3,6 m: 30 sát thương, choáng 1 giây", "anim": "swipe", "cd": 7, "w": 0.32, "shape": {"type": "circle", "r": 3.6}, "foe": {"damage": 30, "knock": 7, "stun": 1}, "backstab": false}
+      }
+    },
+    "tiger": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "hunter",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 163, "atk": 18, "arm": 0, "spd": 8, "accel": 1.12, "mass": 1.6, "grip": 1.12, "agi": 0.6, "rng": 2.4, "cd": 1},
+      "kit": {"passive": [{"when": "idle", "sec": 2.5, "do": {"dmgMult": 1.5}},{"when": "fromBehind", "do": {"dmgMult": 1.6}},{"when": "kill", "do": {"healPct": 0.12}}], "skills": ["pounce"], "ult": null},
+      "sfx": "roar",
+      "skillTags": ["moc", "hunter", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.95,
+        "body": {"back": 0.27, "front": 1.95, "w": 0.4},
+        "w": 0.2,
+        "arc": 80,
+        "blurb": "Phục kích",
+        "skill": {"id": "pounce", "name": "Vồ phục kích", "sfx": "VỒ!", "desc": "Vồ tới 9 m: con đầu tiên chạm phải mất 42 máu và choáng", "anim": "pounce", "cd": 6, "w": 0.28, "shape": {"type": "line", "len": 9, "wid": 1.8}, "foe": {"damage": 42, "knock": 8, "stun": 0.7}, "dash": {"v": 26, "sec": 0.36, "pad": 0.4, "hits": "first"}}
+      }
+    },
+    "antelope": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 141, "atk": 19, "arm": 0, "spd": 10.5, "accel": 1.22, "mass": 0.8, "grip": 1.12, "agi": 1, "rng": 1.75, "cd": 0.7},
+      "kit": {"passive": [{"when": "always", "do": {"staminaRegen": 2}}], "skills": ["leap"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["hoa", "skirmisher", "walk", "horn", "kick", "jump"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.75,
+        "body": {"back": 0.1, "front": 1.42, "w": 0.35},
+        "w": 0.14,
+        "arc": 60,
+        "skill": {"id": "leap", "name": "Nhảy vọt", "sfx": "VÚT!", "desc": "Nhảy vọt về phía ngắm, miễn sát thương lúc nhảy, chạy nhanh hơn 3 giây", "anim": "leap", "cd": 4.5, "w": 0, "shape": {"type": "self"}, "self": {"move": {"v": 30, "sec": 0.33}, "iframes": 0.42, "haste": 3}}
+      }
+    },
+    "wolf": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "pack",
+      "body": {"len": 2.5, "way": "walk"},
+      "base": {"hp": 121, "atk": 13, "arm": 0, "spd": 9.3, "accel": 1.16, "mass": 0.9, "grip": 1.12, "agi": 0.8, "rng": 1.9, "cd": 0.55},
+      "kit": {"passive": [{"when": "hit", "do": {"dot": {"dps": 2, "sec": 3}}},{"when": "fromBehind", "do": {"dmgMult": 1.6}},{"when": "kill", "do": {"healPct": 0.12}}], "skills": ["pack"], "ult": null},
+      "sfx": "howl",
+      "skillTags": ["kim", "pack", "walk", "bite"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.7,
+        "body": {"back": 0.11, "front": 1.66, "w": 0.35},
+        "w": 0.14,
+        "arc": 70,
+        "skill": {"id": "pack", "name": "Gọi bầy", "sfx": "HÚUU!", "desc": "Gọi 2 sói con đánh cùng trong 12 giây", "anim": "pack", "cd": 14, "w": 0, "shape": {"type": "self"}, "summon": {"count": 2, "spreadRad": 1.6, "distM": 1.6, "lifeSec": 12, "cdMult": 1.1, "unit": {"stats": {"hp": 35, "arm": 0, "dmg": 6, "cd": 0.6, "w": 0.16, "rng": 1.4, "arc": 70, "spd": 9.8, "agi": 0.8, "mass": 0.5}, "r": 0.45, "body": {"back": 0.3, "front": 0.59, "w": 0.2}, "attack": "bite", "scale": 0.5}}}
+      }
+    },
+    "polar_bear": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 2.5, "way": "walk"},
+      "base": {"hp": 230, "atk": 24, "arm": 0.12, "spd": 6.3, "accel": 1.16, "mass": 2.4, "grip": 1.12, "agi": 0.25, "rng": 2.6, "cd": 1.15},
+      "kit": {"passive": [], "skills": ["maul"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "tank", "walk", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 1.15,
+        "body": {"back": 0.46, "front": 2.01, "w": 0.51},
+        "w": 0.26,
+        "arc": 100,
+        "blurb": "Lớp mỡ dày",
+        "skill": {"id": "maul", "name": "Đập trời giáng", "sfx": "RẦM!", "desc": "Đập mạnh phía trước: 52 sát thương, hất văng xa", "anim": "maul", "cd": 7, "w": 0.36, "shape": {"type": "sector", "r": 3.4, "arcRad": 1.75, "dir": "front"}, "foe": {"damage": 52, "knock": 12}}
+      }
+    },
+    "hippo": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 3.8, "way": "walk"},
+      "base": {"hp": 238, "atk": 25, "arm": 0.2, "spd": 6.2, "accel": 1.05, "mass": 3.2, "grip": 1.12, "agi": 0.2, "rng": 2.85, "cd": 1.4},
+      "kit": {"passive": [], "skills": ["charge"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "tank", "walk", "tusk", "bite", "stomp", "charge", "splash"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.3,
+        "body": {"back": 0.9, "front": 2.39, "w": 0.65},
+        "w": 0.28,
+        "arc": 90,
+        "blurb": "Da dày",
+        "skill": {"id": "charge", "name": "Lao húc", "sfx": "ẦM ẦM!", "desc": "Lao húc 12 m: mọi con trên đường mất 26 máu, bị hất và choáng", "anim": "charge", "cd": 8, "w": 0.35, "shape": {"type": "line", "len": 12, "wid": 2.6}, "foe": {"damage": 26, "knock": {"kb": 14, "dir": "aim"}, "stun": 0.5}, "dash": {"v": 20, "sec": 0.6, "pad": 0.3, "hits": "all"}}
+      }
+    },
+    "panda": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 2.1, "way": "walk"},
+      "base": {"hp": 192, "atk": 23, "arm": 0, "spd": 6, "accel": 1.19, "mass": 1.7, "grip": 1.12, "agi": 0.3, "rng": 2.4, "cd": 0.95},
+      "kit": {"passive": [{"when": "unhurt", "sec": 3, "do": {"regen": 1.5}}], "skills": ["bamboo"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["moc", "bruiser", "walk", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 1,
+        "body": {"back": 0.15, "front": 1.9, "w": 0.5},
+        "w": 0.22,
+        "arc": 80,
+        "skill": {"id": "bamboo", "name": "Nhai tre", "sfx": "RÔM RỐP", "desc": "Nhai tre 3 giây: hồi 15 máu/giây, nhận ít hơn 30% sát thương, đi chậm", "anim": "bamboo", "cd": 10, "w": 0, "shape": {"type": "self"}, "self": {"heal": {"hps": 15, "sec": 3}, "guard": 3, "selfSlow": 3}}
+      }
+    },
+    "giraffe": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 2.7, "way": "walk"},
+      "base": {"hp": 214, "atk": 21, "arm": 0, "spd": 7.4, "accel": 1.14, "mass": 2.4, "grip": 1.12, "agi": 0.35, "rng": 3.6, "cd": 1.2},
+      "kit": {"passive": [{"when": "rangeEdge", "share": 0.6, "do": {"dmgMult": 1.35}}], "skills": ["neck"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["hoa", "control", "walk", "neck"],
+      "arena": {
+        "attack": "kickF",
+        "r": 1,
+        "body": {"back": 0.28, "front": 2.2, "w": 0.4},
+        "w": 0.26,
+        "arc": 60,
+        "skill": {"id": "neck", "name": "Quật cổ", "sfx": "VÙNG!", "desc": "Quật cổ quanh mình 4,6 m: 26 sát thương, hất văng xa", "anim": "neck", "cd": 7, "w": 0.38, "shape": {"type": "circle", "r": 4.6}, "foe": {"damage": 26, "knock": 13}, "backstab": false}
+      }
+    },
+    "elephant": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 4.4, "way": "walk"},
+      "base": {"hp": 228, "atk": 24, "arm": 0.15, "spd": 6, "accel": 1, "mass": 5, "grip": 1.12, "agi": 0.05, "rng": 3.6, "cd": 1.4},
+      "kit": {"passive": [{"when": "always", "do": {"tenacity": 0.6}}], "skills": ["stomp"], "ult": null},
+      "sfx": "trumpet",
+      "skillTags": ["tho", "tank", "walk", "tusk", "trunk", "stomp", "splash"],
+      "arena": {
+        "attack": "tusk",
+        "r": 1.6,
+        "body": {"back": 1.11, "front": 2.67, "w": 0.72},
+        "w": 0.3,
+        "arc": 95,
+        "skill": {"id": "stomp", "name": "Giẫm đất", "sfx": "ẦM!", "desc": "Giẫm đất quanh mình 4,5 m: 24 sát thương, choáng 1,5 giây", "anim": "stomp", "cd": 12, "w": 0.45, "shape": {"type": "circle", "r": 4.5}, "foe": {"damage": 24, "knock": 6, "stun": 1.5}}
+      }
+    },
+    "baby": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 4.4, "way": "walk"},
+      "base": {"hp": 238, "atk": 24, "arm": 0.1, "spd": 6.8, "accel": 1, "mass": 2.6, "grip": 1.12, "agi": 0.25, "rng": 2.35, "cd": 1.2},
+      "kit": {"passive": [{"when": "always", "do": {"tenacity": 0.75}}], "skills": ["stompSmall"], "ult": null},
+      "sfx": "trumpet",
+      "skillTags": ["tho", "tank", "walk", "tusk", "trunk", "stomp"],
+      "arena": {
+        "attack": "tusk",
+        "r": 1,
+        "body": {"back": 0.16, "front": 1.76, "w": 0.4},
+        "w": 0.26,
+        "arc": 100,
+        "skill": {"id": "stompSmall", "name": "Giẫm nhỏ", "sfx": "BỊCH!", "desc": "Giẫm quanh mình 3,5 m: 18 sát thương, choáng 0,8 giây", "anim": "stomp", "cd": 9, "w": 0.3, "shape": {"type": "circle", "r": 3.5}, "foe": {"damage": 18, "knock": 4, "stun": 0.8}}
+      }
+    },
+    "cub": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 3.2, "way": "walk"},
+      "base": {"hp": 135, "atk": 16, "arm": 0, "spd": 9.7, "accel": 1.1, "mass": 0.6, "grip": 1.12, "agi": 0.96, "rng": 1.78, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["fire_dash_burn_1", "fire_projectile_blast_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "skirmisher", "walk"]
+    },
+    "red_panda": {
+      "kinds": ["zoo", "precious"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 2, "way": "walk"},
+      "base": {"hp": 130, "atk": 15, "arm": 0, "spd": 7.3, "accel": 1.2, "mass": 0.5, "grip": 1.12, "agi": 0.97, "rng": 1.76, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["fire_dash_burn_2", "fire_projectile_blast_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "skirmisher", "walk", "climb"]
+    },
+    "koala": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 1.4, "way": "walk"},
+      "base": {"hp": 162, "atk": 13, "arm": 0.05, "spd": 5.6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2.04, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_1", "wood_self_heal_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "support", "walk", "climb"]
+    },
+    "penguin": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 1.2, "way": "walk"},
+      "base": {"hp": 155, "atk": 13, "arm": 0.05, "spd": 7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2.01, "cd": 1},
+      "kit": {"passive": [], "skills": ["ice_projectile_freeze_1", "ice_orbit_shield_1"], "ult": null},
+      "sfx": "honk",
+      "skillTags": ["thuy", "support", "walk"]
+    },
+    "arctic_fox": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 1.7, "way": "walk"},
+      "base": {"hp": 132, "atk": 16, "arm": 0, "spd": 9, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.98, "rng": 1.74, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["ice_sector_chill_1", "ice_projectile_freeze_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["thuy", "skirmisher", "walk", "bite"]
+    },
+    "flamingo": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 1.4, "way": "fly"},
+      "base": {"hp": 157, "atk": 13, "arm": 0.05, "spd": 7.2, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.54, "rng": 2.04, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_strike_toss_1", "water_self_heal_1"], "ult": null},
+      "sfx": "honk",
+      "skillTags": ["thuy", "support", "fly", "wings", "neck", "dazzle"]
+    },
+    "parrot": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 0.8, "way": "fly"},
+      "base": {"hp": 151, "atk": 13, "arm": 0.05, "spd": 8.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.56, "rng": 1.95, "cd": 1},
+      "kit": {"passive": [], "skills": ["wind_projectile_gust_1", "wind_self_boost_1"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["moc", "support", "fly", "wings"]
+    },
+    "monkey": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 124, "atk": 15, "arm": 0, "spd": 9, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.98, "rng": 1.74, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_1", "wood_projectile_thorn_1"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "skirmisher", "walk", "tail", "climb"]
+    },
+    "chameleon": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 1, "way": "walk"},
+      "base": {"hp": 187, "atk": 19, "arm": 0, "spd": 5.5, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.39, "rng": 3.02, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["wood_zone_root_1", "wood_circle_root_1"], "ult": null},
+      "sfx": "twinkle",
+      "skillTags": ["moc", "control", "walk", "camo"]
+    },
+    "butterfly": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 0.4, "way": "fly"},
+      "base": {"hp": 146, "atk": 12, "arm": 0.05, "spd": 7.6, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.57, "rng": 1.89, "cd": 1},
+      "kit": {"passive": [], "skills": ["wind_projectile_gust_1", "wind_self_boost_1"], "ult": null},
+      "sfx": "twinkle",
+      "skillTags": ["moc", "support", "fly", "wings", "dazzle"]
+    },
+    "dolphin": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 2.4, "way": "swim"},
+      "base": {"hp": 139, "atk": 16, "arm": 0, "spd": 9.7, "accel": 1.17, "mass": 1, "grip": 1.03, "agi": 0.93, "rng": 1.83, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "whistle",
+      "skillTags": ["thuy", "skirmisher", "swim", "tail", "sonar", "splash"]
+    },
+    "shark": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 2.4, "way": "swim"},
+      "base": {"hp": 170, "atk": 20, "arm": 0, "spd": 9, "accel": 1.17, "mass": 1.6, "grip": 1.03, "agi": 0.6, "rng": 2.5, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["water_sector_soak_1", "water_strike_toss_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "hunter", "swim", "bite"]
+    },
+    "sea_turtle": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 1.6, "way": "swim"},
+      "base": {"hp": 217, "atk": 23, "arm": 0.12, "spd": 6.1, "accel": 1.22, "mass": 0.7, "grip": 1.03, "agi": 0.21, "rng": 2.55, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["ice_circle_freeze_1", "ice_orbit_shield_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "tank", "swim", "shell"]
+    },
+    "jellyfish": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 0.9, "way": "swim"},
+      "base": {"hp": 184, "atk": 19, "arm": 0, "spd": 5.5, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.39, "rng": 3.05, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_zone_mire_1"], "ult": null},
+      "sfx": "twinkle",
+      "skillTags": ["thuy", "control", "swim", "sting", "glow"]
+    },
+    "manta_ray": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 2.7, "way": "swim"},
+      "base": {"hp": 215, "atk": 21, "arm": 0, "spd": 7.3, "accel": 1.14, "mass": 2, "grip": 1.03, "agi": 0.34, "rng": 3.46, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["water_sector_soak_1", "water_zone_mire_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "control", "swim", "tail"]
+    },
+    "octopus": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 1.4, "way": "swim"},
+      "base": {"hp": 190, "atk": 19, "arm": 0, "spd": 5.8, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.38, "rng": 3.14, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_zone_mire_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "control", "swim", "ink", "camo"]
+    },
+    "clownfish": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 0.6, "way": "swim"},
+      "base": {"hp": 146, "atk": 12, "arm": 0.05, "spd": 7.3, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.57, "rng": 1.89, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "support", "swim"]
+    },
+    "beluga": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 2.4, "way": "swim"},
+      "base": {"hp": 186, "atk": 15, "arm": 0.05, "spd": 7.7, "accel": 1.17, "mass": 1.6, "grip": 1.03, "agi": 0.5, "rng": 2.2, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "whistle",
+      "skillTags": ["thuy", "support", "swim", "tail", "sonar", "splash"]
+    },
+    "owl": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 0.9, "way": "fly"},
+      "base": {"hp": 148, "atk": 18, "arm": 0.05, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.66, "rng": 2.24, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["bolt_strike_zap_1", "bolt_dash_shock_1"], "ult": null},
+      "sfx": "hoot",
+      "skillTags": ["kim", "hunter", "fly", "claw", "wings"]
+    },
+    "bat": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "fly"},
+      "base": {"hp": 124, "atk": 15, "arm": 0, "spd": 10.3, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 1, "rng": 1.69, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_projectile_crush_1", "rock_self_guard_1"], "ult": null},
+      "sfx": "bat",
+      "skillTags": ["tho", "skirmisher", "fly", "wings", "sonar"]
+    },
+    "firefly": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "support",
+      "body": {"len": 0.3, "way": "fly"},
+      "base": {"hp": 144, "atk": 12, "arm": 0.05, "spd": 6.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.57, "rng": 1.87, "cd": 1},
+      "kit": {"passive": [], "skills": ["fire_strike_burn_1", "fire_self_boost_1"], "ult": null},
+      "sfx": "twinkle",
+      "skillTags": ["hoa", "support", "fly", "wings", "glow"]
+    },
+    "deer": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "skirmisher",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 127, "atk": 15, "arm": 0.05, "spd": 8.3, "accel": 1.22, "mass": 0.6, "grip": 1.12, "agi": 0.96, "rng": 1.78, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["metal_dash_crush_1", "metal_projectile_bleed_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "skirmisher", "walk", "horn", "jump"]
+    },
+    "fox": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 1.4, "way": "walk"},
+      "base": {"hp": 148, "atk": 18, "arm": 0.05, "spd": 8.7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.64, "rng": 2.31, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["metal_sector_bleed_1", "metal_strike_crush_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "hunter", "walk", "bite"]
+    },
+    "camel": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 2, "way": "walk"},
+      "base": {"hp": 197, "atk": 20, "arm": 0, "spd": 7.3, "accel": 1.2, "mass": 1, "grip": 1.12, "agi": 0.36, "rng": 3.27, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["fire_projectile_blast_1", "fire_zone_burn_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "control", "walk", "kick", "spit"]
+    },
+    "rhino": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "tank",
+      "body": {"len": 2.5, "way": "walk"},
+      "base": {"hp": 239, "atk": 25, "arm": 0.17, "spd": 6.6, "accel": 1.16, "mass": 1.8, "grip": 1.12, "agi": 0.2, "rng": 2.73, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["metal_dash_crush_1", "metal_orbit_shield_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "tank", "walk", "horn", "stomp", "charge"]
+    },
+    "leopard": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "hunter",
+      "body": {"len": 2.9, "way": "walk"},
+      "base": {"hp": 163, "atk": 19, "arm": 0, "spd": 9, "accel": 1.13, "mass": 1.4, "grip": 1.12, "agi": 0.61, "rng": 2.48, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["wood_sector_root_1", "wood_strike_root_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "hunter", "walk", "claw", "camo"]
+    },
+    "gorilla": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 212, "atk": 22, "arm": 0, "spd": 6.6, "accel": 1.22, "mass": 1.3, "grip": 1.12, "agi": 0.31, "rng": 2.55, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_sector_root_1", "wood_circle_root_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "bruiser", "walk", "roar"]
+    },
+    "kangaroo": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "bruiser",
+      "body": {"len": 1.5, "way": "walk"},
+      "base": {"hp": 198, "atk": 21, "arm": 0, "spd": 8.3, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.32, "rng": 2.45, "cd": 1},
+      "kit": {"passive": [], "skills": ["fire_dash_burn_1", "fire_circle_blast_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "bruiser", "walk", "kick", "tail", "jump"]
+    },
+    "sloth": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 1.1, "way": "walk"},
+      "base": {"hp": 165, "atk": 14, "arm": 0.05, "spd": 5.5, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2.01, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_1", "wood_self_heal_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "support", "walk", "climb"]
+    },
+    "raccoon": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "control",
+      "body": {"len": 1.2, "way": "walk"},
+      "base": {"hp": 182, "atk": 18, "arm": 0.05, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.38, "rng": 3.11, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["metal_circle_bleed_1", "metal_strike_crush_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "control", "walk", "climb"]
+    },
+    "rabbit": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 121, "atk": 14, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.69, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_projectile_crush_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho", "skirmisher", "walk", "jump", "burrow"]
+    },
+    "seal": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 1.9, "way": "walk"},
+      "base": {"hp": 164, "atk": 13, "arm": 0.05, "spd": 6.3, "accel": 1.21, "mass": 0.6, "grip": 1.12, "agi": 0.53, "rng": 2.06, "cd": 1},
+      "kit": {"passive": [], "skills": ["ice_projectile_freeze_1", "ice_orbit_shield_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["thuy", "support", "walk", "splash"]
+    },
+    "otter": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 1.1, "way": "swim"},
+      "base": {"hp": 127, "atk": 15, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.98, "rng": 1.72, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["water_dash_soak_1", "water_projectile_soak_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "skirmisher", "swim", "splash"]
+    },
+    "crab": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "bruiser",
+      "body": {"len": 0.9, "way": "swim"},
+      "base": {"hp": 183, "atk": 20, "arm": 0.05, "spd": 6, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.33, "rng": 2.33, "cd": 1},
+      "kit": {"passive": [], "skills": ["metal_sector_bleed_1", "metal_circle_bleed_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["kim", "bruiser", "swim", "claw", "shell"]
+    },
+    "eagle": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 1, "way": "fly"},
+      "base": {"hp": 149, "atk": 18, "arm": 0.05, "spd": 9.3, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.66, "rng": 2.27, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["bolt_strike_zap_1", "bolt_dash_shock_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "hunter", "fly", "claw", "wings"]
+    },
+    "swan": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "bruiser",
+      "body": {"len": 1, "way": "fly"},
+      "base": {"hp": 194, "atk": 21, "arm": 0, "spd": 6.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_strike_toss_1", "water_circle_toss_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["thuy", "bruiser", "fly", "wings", "neck"]
+    },
+    "bee": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 0.3, "way": "fly"},
+      "base": {"hp": 170, "atk": 18, "arm": 0, "spd": 7.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.4, "rng": 2.9, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["wind_projectile_toss_1", "wind_zone_toss_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "control", "fly", "sting", "wings"]
+    },
+    "bison": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 2.5, "way": "walk"},
+      "base": {"hp": 228, "atk": 24, "arm": 0.12, "spd": 7, "accel": 1.16, "mass": 1.4, "grip": 1.12, "agi": 0.2, "rng": 2.67, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_orbit_shield_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho", "tank", "walk", "horn", "stomp", "charge"]
+    },
+    "warthog": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 2, "way": "walk"},
+      "base": {"hp": 190, "atk": 20, "arm": 0, "spd": 7.7, "accel": 1.2, "mass": 0.6, "grip": 1.12, "agi": 0.32, "rng": 2.43, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_circle_crush_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho", "bruiser", "walk", "tusk", "charge"]
+    },
+    "cheetah": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 156, "atk": 19, "arm": 0, "spd": 10, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.63, "rng": 2.36, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["fire_sector_blast_1", "fire_strike_blast_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "hunter", "walk", "claw"]
+    },
+    "meerkat": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 151, "atk": 13, "arm": 0.05, "spd": 7.7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.56, "rng": 1.95, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_circle_quake_1", "rock_self_guard_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho", "support", "walk", "burrow"]
+    },
+    "crocodile": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 3.3, "way": "walk"},
+      "base": {"hp": 162, "atk": 19, "arm": 0, "spd": 6.3, "accel": 1.09, "mass": 1.3, "grip": 1.12, "agi": 0.61, "rng": 2.45, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["water_sector_soak_1", "water_strike_toss_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["thuy", "hunter", "walk", "bite", "tail"]
+    },
+    "squirrel": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "skirmisher",
+      "body": {"len": 0.7, "way": "walk"},
+      "base": {"hp": 120, "atk": 14, "arm": 0.05, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.68, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["metal_dash_crush_1", "metal_projectile_bleed_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "skirmisher", "walk", "jump", "climb"]
+    },
+    "hedgehog": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "control",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 176, "atk": 18, "arm": 0.05, "spd": 6.6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.39, "rng": 3.02, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["metal_circle_bleed_1", "metal_strike_crush_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "control", "walk", "spines", "burrow"]
+    },
+    "walrus": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "tank",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 226, "atk": 24, "arm": 0.17, "spd": 6, "accel": 1.19, "mass": 1.3, "grip": 1.12, "agi": 0.2, "rng": 2.65, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["metal_circle_bleed_1", "metal_orbit_shield_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "tank", "walk", "tusk"]
+    },
+    "seahorse": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 0.5, "way": "swim"},
+      "base": {"hp": 147, "atk": 12, "arm": 0.05, "spd": 5.6, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.57, "rng": 1.91, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "support", "swim"]
+    },
+    "pufferfish": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 0.9, "way": "swim"},
+      "base": {"hp": 178, "atk": 18, "arm": 0, "spd": 6.3, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.39, "rng": 3.05, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["water_zone_mire_1", "water_circle_toss_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "control", "swim", "spines"]
+    },
+    "starfish": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 0.8, "way": "swim"},
+      "base": {"hp": 151, "atk": 13, "arm": 0.05, "spd": 5.5, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.56, "rng": 1.95, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "support", "swim"]
+    },
+    "ostrich": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 130, "atk": 15, "arm": 0, "spd": 9, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.97, "rng": 1.76, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["fire_dash_burn_1", "fire_projectile_burn_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "skirmisher", "walk", "kick", "neck"]
+    },
+    "toucan": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "fly"},
+      "base": {"hp": 124, "atk": 15, "arm": 0, "spd": 8.6, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 1, "rng": 1.69, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wind_projectile_toss_1", "wind_self_boost_1"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["moc", "skirmisher", "fly", "wings"]
+    },
+    "peacock": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 1.1, "way": "walk"},
+      "base": {"hp": 186, "atk": 19, "arm": 0, "spd": 6.6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.38, "rng": 3.08, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["fire_strike_burn_1", "fire_zone_burn_1"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["hoa", "control", "walk", "wings", "dazzle"]
+    },
+    "saola": {
+      "kinds": ["zoo", "precious"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.5, "way": "walk"},
+      "base": {"hp": 139, "atk": 16, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.6, "grip": 1.12, "agi": 0.96, "rng": 1.78, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["moc", "skirmisher", "walk", "horn"]
+    },
+    "douc": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.2, "way": "walk"},
+      "base": {"hp": 132, "atk": 16, "arm": 0, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.98, "rng": 1.74, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_1", "wood_self_heal_1"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "skirmisher", "walk", "climb"]
+    },
+    "sun_bear": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 198, "atk": 21, "arm": 0, "spd": 7.3, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.32, "rng": 2.45, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_sector_root_1", "wood_circle_root_1"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["moc", "bruiser", "walk", "claw", "climb"]
+    },
+    "pangolin": {
+      "kinds": ["zoo", "precious"],
+      "element": "kim",
+      "role": "tank",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 206, "atk": 22, "arm": 0.17, "spd": 6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.22, "rng": 2.42, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["metal_circle_bleed_2", "metal_orbit_shield_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["kim", "tank", "walk", "claw", "shell", "burrow"]
+    },
+    "tam_dao_newt": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 0.5, "way": "swim"},
+      "base": {"hp": 152, "atk": 13, "arm": 0.05, "spd": 5.6, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.57, "rng": 1.91, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "support", "swim"]
+    },
+    "pheasant": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 126, "atk": 15, "arm": 0, "spd": 7.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.99, "rng": 1.7, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wind_projectile_toss_1", "wind_self_boost_1"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["moc", "skirmisher", "walk", "wings"]
+    },
+    "capybara": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 1.5, "way": "walk"},
+      "base": {"hp": 159, "atk": 13, "arm": 0.05, "spd": 6.6, "accel": 1.22, "mass": 0.6, "grip": 1.12, "agi": 0.53, "rng": 2.06, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_1", "wood_self_heal_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "support", "walk", "splash"]
+    },
+    "alpaca": {
+      "kinds": ["zoo"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 188, "atk": 19, "arm": 0, "spd": 7.7, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.37, "rng": 3.21, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["fire_projectile_burn_1", "fire_zone_burn_1"], "ult": null},
+      "sfx": "hum",
+      "skillTags": ["hoa", "control", "walk", "spit"]
+    },
+    "lemur": {
+      "kinds": ["zoo"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 126, "atk": 15, "arm": 0, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.99, "rng": 1.7, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_1", "wood_projectile_thorn_1"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "skirmisher", "walk", "tail", "jump"]
+    },
+    "snow_leopard": {
+      "kinds": ["zoo", "precious"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 162, "atk": 19, "arm": 0, "spd": 8.9, "accel": 1.19, "mass": 1.3, "grip": 1.12, "agi": 0.61, "rng": 2.45, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["ice_sector_chill_2", "ice_strike_freeze_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "hunter", "walk", "claw", "camo"]
+    },
+    "reindeer": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 167, "atk": 14, "arm": 0.05, "spd": 8, "accel": 1.22, "mass": 0.8, "grip": 1.12, "agi": 0.52, "rng": 2.1, "cd": 1},
+      "kit": {"passive": [], "skills": ["ice_sector_chill_1", "ice_orbit_shield_1"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "support", "walk", "horn"]
+    },
+    "narwhal": {
+      "kinds": ["zoo"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 2.4, "way": "swim"},
+      "base": {"hp": 170, "atk": 20, "arm": 0.05, "spd": 8, "accel": 1.17, "mass": 1.6, "grip": 1.03, "agi": 0.6, "rng": 2.5, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["metal_sector_bleed_1", "metal_strike_crush_1"], "ult": null},
+      "sfx": "whistle",
+      "skillTags": ["kim", "hunter", "swim", "horn"]
+    },
+    "axolotl": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 0.7, "way": "swim"},
+      "base": {"hp": 158, "atk": 13, "arm": 0.05, "spd": 5.8, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.56, "rng": 1.93, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_self_heal_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "support", "swim"]
+    },
+    "platypus": {
+      "kinds": ["zoo"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 0.9, "way": "swim"},
+      "base": {"hp": 184, "atk": 19, "arm": 0, "spd": 7.3, "accel": 1.22, "mass": 0.5, "grip": 1.03, "agi": 0.39, "rng": 3.05, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_1", "water_zone_mire_1"], "ult": null},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "control", "swim", "venom", "burrow"]
+    },
+    "kiwi": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 124, "atk": 15, "arm": 0, "spd": 7.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.69, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_circle_crush_1", "rock_projectile_crush_1"], "ult": null},
+      "sfx": "chirp",
+      "skillTags": ["tho", "skirmisher", "walk", "burrow"]
+    },
+    "cow": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 2.3, "way": "walk"},
+      "base": {"hp": 217, "atk": 23, "arm": 0.12, "spd": 6.8, "accel": 1.18, "mass": 1.1, "grip": 1.12, "agi": 0.21, "rng": 2.62, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_orbit_shield_1"], "ult": null},
+      "sfx": "moo",
+      "skillTags": ["tho", "tank", "walk", "horn", "stomp", "charge"]
+    },
+    "pig": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 1.5, "way": "walk"},
+      "base": {"hp": 188, "atk": 20, "arm": 0, "spd": 7.2, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_circle_quake_1", "rock_dash_quake_1"], "ult": null},
+      "sfx": "oink",
+      "skillTags": ["tho", "bruiser", "walk"]
+    },
+    "sheep": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 1.4, "way": "walk"},
+      "base": {"hp": 157, "atk": 13, "arm": 0.05, "spd": 7.2, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2.04, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_projectile_crush_1", "rock_self_guard_1"], "ult": null},
+      "sfx": "baa",
+      "skillTags": ["tho", "support", "walk"]
+    },
+    "goat": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 1.3, "way": "walk"},
+      "base": {"hp": 187, "atk": 20, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.33, "rng": 2.38, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_circle_crush_1"], "ult": null},
+      "sfx": "baa",
+      "skillTags": ["tho", "bruiser", "walk", "horn", "charge"]
+    },
+    "chicken": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.6, "way": "walk"},
+      "base": {"hp": 119, "atk": 14, "arm": 0, "spd": 7.7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.66, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1", "rock_projectile_crush_1"], "ult": null},
+      "sfx": "cluck",
+      "skillTags": ["tho", "skirmisher", "walk", "wings"]
+    },
+    "duck": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 0.7, "way": "fly"},
+      "base": {"hp": 149, "atk": 12, "arm": 0.05, "spd": 7.6, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.56, "rng": 1.94, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1", "rock_self_guard_1"], "ult": null},
+      "sfx": "quack",
+      "skillTags": ["tho", "support", "fly", "wings", "splash"]
+    },
+    "horse": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 2.4, "way": "walk"},
+      "base": {"hp": 135, "atk": 16, "arm": 0, "spd": 9.5, "accel": 1.17, "mass": 1, "grip": 1.12, "agi": 0.93, "rng": 1.83, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1", "rock_projectile_crush_1"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["tho", "skirmisher", "walk", "kick"]
+    },
+    "pygmy_hippo": {
+      "kinds": ["precious"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 1.5, "way": "walk"},
+      "base": {"hp": 215, "atk": 23, "arm": 0.12, "spd": 6.6, "accel": 1.22, "mass": 0.6, "grip": 1.12, "agi": 0.21, "rng": 2.52, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["water_circle_soak_2", "water_self_heal_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "tank", "walk", "tusk"]
+    },
+    "tasmanian_devil": {
+      "kinds": ["precious"],
+      "element": "hoa",
+      "role": "bruiser",
+      "body": {"len": 1.1, "way": "walk"},
+      "base": {"hp": 190, "atk": 21, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.33, "rng": 2.36, "cd": 1},
+      "kit": {"passive": [], "skills": ["fire_sector_burn_2", "fire_circle_blast_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["hoa", "bruiser", "walk", "bite"]
+    },
+    "komodo": {
+      "kinds": ["precious"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 2, "way": "walk"},
+      "base": {"hp": 156, "atk": 19, "arm": 0, "spd": 6.6, "accel": 1.2, "mass": 1.1, "grip": 1.12, "agi": 0.62, "rng": 2.43, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["fire_projectile_burn_2", "fire_strike_blast_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["hoa", "hunter", "walk", "bite", "venom", "tail"]
+    },
+    "golden_tamarin": {
+      "kinds": ["precious"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 124, "atk": 15, "arm": 0, "spd": 9, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.69, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "skirmisher", "walk", "jump", "climb"]
+    },
+    "wild_dog": {
+      "kinds": ["precious"],
+      "element": "hoa",
+      "role": "pack",
+      "body": {"len": 1.4, "way": "walk"},
+      "base": {"hp": 112, "atk": 12, "arm": 0, "spd": 9.4, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.86, "rng": 1.76, "cd": 0.55},
+      "kit": {"passive": [], "skills": ["fire_sector_burn_2", "fire_circle_blast_2"], "ult": null},
+      "sfx": "howl",
+      "skillTags": ["hoa", "pack", "walk", "bite"]
+    },
+    "pygmy_elephant": {
+      "kinds": ["precious"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 2.3, "way": "walk"},
+      "base": {"hp": 228, "atk": 24, "arm": 0.12, "spd": 6.6, "accel": 1.18, "mass": 1.4, "grip": 1.12, "agi": 0.2, "rng": 2.67, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["rock_circle_crush_2", "rock_orbit_shield_2"], "ult": null},
+      "sfx": "trumpet",
+      "skillTags": ["tho", "tank", "walk", "tusk", "trunk", "stomp"]
+    },
+    "proboscis_monkey": {
+      "kinds": ["precious"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 1.2, "way": "walk"},
+      "base": {"hp": 160, "atk": 13, "arm": 0.05, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2.01, "cd": 1},
+      "kit": {"passive": [], "skills": ["water_projectile_soak_2", "water_self_heal_2"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["thuy", "support", "walk", "climb"]
+    },
+    "orangutan": {
+      "kinds": ["precious"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 1.9, "way": "walk"},
+      "base": {"hp": 208, "atk": 22, "arm": 0, "spd": 6.6, "accel": 1.21, "mass": 1, "grip": 1.12, "agi": 0.31, "rng": 2.5, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_circle_root_2"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "bruiser", "walk", "climb"]
+    },
+    "aye_aye": {
+      "kinds": ["precious"],
+      "element": "tho",
+      "role": "control",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 189, "atk": 19, "arm": 0, "spd": 7.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.39, "rng": 3.05, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["rock_zone_mire_2", "rock_circle_crush_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho", "control", "walk", "climb"]
+    },
+    "gharial": {
+      "kinds": ["precious"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 162, "atk": 19, "arm": 0, "spd": 6.1, "accel": 1.19, "mass": 1.3, "grip": 1.12, "agi": 0.61, "rng": 2.45, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["water_sector_soak_2", "water_strike_toss_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["thuy", "hunter", "walk", "bite", "tail"]
+    },
+    "okapi": {
+      "kinds": ["precious"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 136, "atk": 16, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.95, "rng": 1.79, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["moc", "skirmisher", "walk", "horn"]
+    },
+    "whooping_crane": {
+      "kinds": ["precious"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 1.1, "way": "fly"},
+      "base": {"hp": 131, "atk": 15, "arm": 0, "spd": 7.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.98, "rng": 1.72, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["water_strike_toss_2", "water_projectile_soak_2"], "ult": null},
+      "sfx": "honk",
+      "skillTags": ["thuy", "skirmisher", "fly", "wings", "neck"]
+    },
+    "javan_rhino": {
+      "kinds": ["precious"],
+      "element": "kim",
+      "role": "tank",
+      "body": {"len": 2.6, "way": "walk"},
+      "base": {"hp": 246, "atk": 26, "arm": 0.17, "spd": 6.5, "accel": 1.15, "mass": 1.8, "grip": 1.12, "agi": 0.2, "rng": 2.73, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["metal_dash_crush_2", "metal_orbit_shield_2"], "ult": null},
+      "sfx": "grunt",
+      "skillTags": ["kim", "tank", "walk", "horn", "charge"]
+    },
+    "amur_leopard": {
+      "kinds": ["precious"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 166, "atk": 20, "arm": 0.05, "spd": 9, "accel": 1.19, "mass": 1.3, "grip": 1.12, "agi": 0.61, "rng": 2.45, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["metal_sector_bleed_2", "metal_strike_crush_2"], "ult": null},
+      "sfx": "roar",
+      "skillTags": ["kim", "hunter", "walk", "claw", "roar"]
+    },
+    "kakapo": {
+      "kinds": ["precious"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 166, "atk": 14, "arm": 0.05, "spd": 6.6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.55, "rng": 1.97, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_2", "rock_self_guard_2"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["tho", "support", "walk", "wings"]
+    },
+    "philippine_eagle": {
+      "kinds": ["precious"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 1.2, "way": "fly"},
+      "base": {"hp": 155, "atk": 19, "arm": 0.05, "spd": 7.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.65, "rng": 2.29, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["bolt_strike_shock_2", "bolt_dash_shock_2"], "ult": null},
+      "sfx": "squawk",
+      "skillTags": ["kim", "hunter", "fly", "claw", "wings"]
+    },
+    "bach_ho": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 178, "atk": 22, "arm": 0.05, "spd": 8.5, "accel": 1.12, "mass": 2.7, "grip": 1.12, "agi": 0.64, "rng": 2.34, "cd": 0.95},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_sector_bleed_2", "metal_strike_crush_2"], "ult": "kim_quang_kiem"},
+      "sfx": "roar",
+      "skillTags": ["kim", "hunter", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.95,
+        "body": {"back": 0.77, "front": 1.5, "w": 0.39},
+        "w": 0.2,
+        "arc": 80,
+        "skill": "kim_quang_kiem"
+      }
+    },
+    "bach_trach": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "support",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 256, "atk": 21, "arm": 0.1, "spd": 7.5, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.54, "rng": 2.03, "cd": 1},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_projectile_crush_2", "metal_self_guard_2"], "ult": "loi_than_chuong"},
+      "sfx": "grunt",
+      "skillTags": ["kim", "support", "walk"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.9,
+        "body": {"back": 0.63, "front": 1.48, "w": 0.4},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "loi_than_chuong"
+      }
+    },
+    "ga_chin_cua": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "skirmisher",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 161, "atk": 21, "arm": 0.05, "spd": 9.4, "accel": 1.22, "mass": 1, "grip": 1.12, "agi": 1, "rng": 1.62, "cd": 0.75},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_dash_crush_2", "metal_projectile_bleed_2"], "ult": "quang_minh_tram"},
+      "sfx": "cluck",
+      "skillTags": ["kim", "skirmisher", "walk"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.65,
+        "body": {"back": 0.35, "front": 1.23, "w": 0.41},
+        "w": 0.16,
+        "arc": 70,
+        "skill": "quang_minh_tram"
+      }
+    },
+    "cuu_long_vang": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "support",
+      "body": {"len": 2, "way": "fly"},
+      "base": {"hp": 203, "atk": 19, "arm": 0.1, "spd": 7.9, "accel": 1.2, "mass": 0.8, "grip": 0.97, "agi": 0.57, "rng": 1.9, "cd": 1},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_kim", "bolt_strike_zap_2", "bolt_self_boost_2"], "ult": "loi_dinh_van_quan"},
+      "sfx": "baa",
+      "skillTags": ["kim", "support", "fly", "wings"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.85,
+        "body": {"back": 0.81, "front": 1.19, "w": 0.57},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "loi_dinh_van_quan"
+      }
+    },
+    "bach_hac": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "skirmisher",
+      "body": {"len": 2.6, "way": "fly"},
+      "base": {"hp": 164, "atk": 19, "arm": 0.05, "spd": 9.7, "accel": 1.15, "mass": 1.4, "grip": 0.97, "agi": 0.98, "rng": 2.62, "cd": 0.75},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_kim", "bolt_strike_zap_2", "bolt_projectile_shock_2"], "ult": "vu_hac_phi_tien"},
+      "sfx": "honk",
+      "skillTags": ["kim", "skirmisher", "fly", "wings"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 1.73, "front": 2.27, "w": 0.35},
+        "w": 0.16,
+        "arc": 70,
+        "scale": 0.8,
+        "skill": "vu_hac_phi_tien"
+      }
+    },
+    "bach_loc": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "support",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 174, "atk": 17, "arm": 0.2, "spd": 7.2, "accel": 1.19, "mass": 1.4, "grip": 1.12, "agi": 0.56, "rng": 1.93, "cd": 0.85},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_dash_crush_2", "metal_self_guard_2"], "ult": "thai_duong_quang"},
+      "sfx": "whinny",
+      "skillTags": ["kim", "support", "walk", "horn", "kick"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.85,
+        "body": {"back": 0.6, "front": 1.41, "w": 0.35},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "thai_duong_quang"
+      }
+    },
+    "thanh_long": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 6, "way": "dragon"},
+      "base": {"hp": 231, "atk": 21, "arm": 0, "spd": 8, "accel": 0.86, "mass": 5, "grip": 0.96, "agi": 0.3, "rng": 3.91, "cd": 1.15},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_sector_root_2", "wood_zone_root_2"], "ult": "day_leo_troi"},
+      "sfx": "roar",
+      "skillTags": ["moc", "control", "dragon", "tail", "roar", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 2.68, "front": 1.3, "w": 0.35},
+        "w": 0.26,
+        "arc": 70,
+        "scale": 0.51,
+        "skill": "day_leo_troi"
+      }
+    },
+    "voi_chin_nga": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "tank",
+      "body": {"len": 3.4, "way": "walk"},
+      "base": {"hp": 285, "atk": 31, "arm": 0.12, "spd": 6.4, "accel": 1.08, "mass": 3.4, "grip": 1.12, "agi": 0.21, "rng": 2.6, "cd": 1.3},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_circle_root_2", "wood_orbit_shield_2"], "ult": "van_moc_trien"},
+      "sfx": "trumpet",
+      "skillTags": ["moc", "tank", "walk", "tusk", "trunk", "stomp"],
+      "arena": {
+        "attack": "tusk",
+        "r": 1.3,
+        "body": {"back": 1.15, "front": 1.9, "w": 0.67},
+        "w": 0.28,
+        "arc": 95,
+        "skill": "van_moc_trien"
+      }
+    },
+    "thunderbird": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 2.8, "way": "fly"},
+      "base": {"hp": 257, "atk": 26, "arm": 0, "spd": 8.1, "accel": 1.13, "mass": 1.6, "grip": 0.97, "agi": 0.38, "rng": 3.4, "cd": 1.2},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wind_projectile_toss_2", "wind_zone_toss_2"], "ult": "cuong_phong_loc_xoay"},
+      "sfx": "squawk",
+      "skillTags": ["moc", "control", "fly", "wings"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.95,
+        "body": {"back": 0.32, "front": 1.92, "w": 0.36},
+        "w": 0.26,
+        "arc": 70,
+        "skill": "cuong_phong_loc_xoay"
+      }
+    },
+    "thanh_su": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "bruiser",
+      "body": {"len": 2.6, "way": "walk"},
+      "base": {"hp": 262, "atk": 27, "arm": 0, "spd": 6.8, "accel": 1.15, "mass": 2, "grip": 1.12, "agi": 0.33, "rng": 2.36, "cd": 1},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_sector_root_2", "wood_circle_root_2"], "ult": "luc_su_xung"},
+      "sfx": "roar",
+      "skillTags": ["moc", "bruiser", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.9,
+        "body": {"back": 0.36, "front": 1.7, "w": 0.54},
+        "w": 0.22,
+        "arc": 100,
+        "skill": "luc_su_xung"
+      }
+    },
+    "thanh_dieu": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.8, "way": "fly"},
+      "base": {"hp": 156, "atk": 20, "arm": 0, "spd": 9.7, "accel": 1.22, "mass": 0.7, "grip": 0.97, "agi": 1, "rng": 1.96, "cd": 0.75},
+      "race": {"speed": 10},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wind_projectile_toss_2", "wind_self_boost_2"], "ult": "phong_than_cuoc"},
+      "sfx": "squawk",
+      "skillTags": ["moc", "skirmisher", "fly", "wings"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.8,
+        "body": {"back": 0.23, "front": 1.61, "w": 0.35},
+        "w": 0.16,
+        "arc": 70,
+        "skill": "phong_than_cuoc"
+      }
+    },
+    "quetzalcoatl": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 5, "way": "serpent"},
+      "base": {"hp": 269, "atk": 25, "arm": 0, "spd": 8, "accel": 0.95, "mass": 5, "grip": 0.94, "agi": 0.32, "rng": 3.67, "cd": 1.2},
+      "race": {"speed": 3},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wind_sector_gust_2", "wind_zone_toss_2"], "ult": "xa_vu_quan"},
+      "sfx": "hiss",
+      "skillTags": ["moc", "control", "serpent", "wings", "tail", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 2.29, "front": 1.69, "w": 0.35},
+        "w": 0.26,
+        "arc": 70,
+        "scale": 0.68,
+        "skill": "xa_vu_quan"
+      }
+    },
+    "chim_lac": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "support",
+      "body": {"len": 3, "way": "fly"},
+      "base": {"hp": 207, "atk": 19, "arm": 0.15, "spd": 8, "accel": 1.12, "mass": 1.9, "grip": 0.97, "agi": 0.53, "rng": 2.96, "cd": 0.8},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_strike_toss_2", "water_self_heal_2"], "ult": "mua_lac_hong"},
+      "sfx": "honk",
+      "skillTags": ["thuy", "support", "fly", "wings"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 1.53, "front": 2.46, "w": 0.35},
+        "w": 0.22,
+        "arc": 70,
+        "scale": 0.9,
+        "skill": "mua_lac_hong"
+      }
+    },
+    "huyen_vu": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 286, "atk": 32, "arm": 0.12, "spd": 6.6, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.22, "rng": 2.49, "cd": 1.3},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "ice_circle_freeze_2", "ice_orbit_shield_2"], "ult": "bang_long_pha"},
+      "sfx": "hiss",
+      "skillTags": ["thuy", "tank", "walk", "shell"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.2,
+        "body": {"back": 1.22, "front": 1.58, "w": 0.75},
+        "w": 0.28,
+        "arc": 70,
+        "skill": "bang_long_pha"
+      }
+    },
+    "kim_quy": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 2.6, "way": "walk"},
+      "base": {"hp": 284, "atk": 30, "arm": 0.12, "spd": 6.4, "accel": 1.15, "mass": 2, "grip": 1.12, "agi": 0.22, "rng": 2.45, "cd": 1.3},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_circle_toss_2", "water_self_heal_2"], "ult": "kim_quy_tran_thuy"},
+      "sfx": "hiss",
+      "skillTags": ["thuy", "tank", "walk", "shell"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.1,
+        "body": {"back": 1.05, "front": 1.55, "w": 0.68},
+        "w": 0.28,
+        "arc": 70,
+        "skill": "kim_quy_tran_thuy"
+      }
+    },
+    "ca_chep_hoa_rong": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 2.6, "way": "swim"},
+      "base": {"hp": 204, "atk": 24, "arm": 0, "spd": 9.4, "accel": 1.15, "mass": 2, "grip": 1.03, "agi": 0.98, "rng": 3.1, "cd": 0.75},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_dash_soak_2", "water_projectile_soak_2"], "ult": "song_than"},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "skirmisher", "swim"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.25,
+        "body": {"back": 0.22, "front": 2.75, "w": 0.35},
+        "w": 0.16,
+        "arc": 70,
+        "skill": "song_than"
+      }
+    },
+    "ca_ong": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 5.5, "way": "swim"},
+      "base": {"hp": 233, "atk": 23, "arm": 0.12, "spd": 6.3, "accel": 0.9, "mass": 5, "grip": 1.03, "agi": 0.18, "rng": 3.01, "cd": 1.3},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_sector_soak_2", "water_self_heal_2"], "ult": "hai_khieu"},
+      "sfx": "whistle",
+      "skillTags": ["thuy", "tank", "swim", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 2.73, "front": 1.24, "w": 0.75},
+        "w": 0.28,
+        "arc": 70,
+        "scale": 0.93,
+        "skill": "hai_khieu"
+      }
+    },
+    "hippocampus": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 2.8, "way": "swim"},
+      "base": {"hp": 179, "atk": 22, "arm": 0, "spd": 9.2, "accel": 1.13, "mass": 2.3, "grip": 1.03, "agi": 0.97, "rng": 1.86, "cd": 0.75},
+      "race": {"speed": 9},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_dash_soak_2", "water_projectile_soak_2"], "ult": "thuy_ma_bot"},
+      "sfx": "whinny",
+      "skillTags": ["thuy", "skirmisher", "swim"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.7,
+        "body": {"back": 0.1, "front": 1.51, "w": 0.35},
+        "w": 0.16,
+        "arc": 70,
+        "skill": "thuy_ma_bot"
+      }
+    },
+    "phuong_hoang": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "support",
+      "body": {"len": 4, "way": "fly"},
+      "base": {"hp": 212, "atk": 17, "arm": 0.05, "spd": 8, "accel": 1.03, "mass": 3.3, "grip": 0.97, "agi": 0.5, "rng": 2.22, "cd": 1},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_strike_burn_2", "fire_self_boost_2"], "ult": "phuong_hoang_lua"},
+      "sfx": "squawk",
+      "skillTags": ["hoa", "support", "fly", "wings", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.75,
+        "body": {"back": 0.61, "front": 1.12, "w": 0.35},
+        "w": 0.22,
+        "arc": 70,
+        "skill": "phuong_hoang_lua"
+      }
+    },
+    "chu_tuoc": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 2.3, "way": "fly"},
+      "base": {"hp": 194, "atk": 24, "arm": 0, "spd": 9, "accel": 1.18, "mass": 1.1, "grip": 0.97, "agi": 0.67, "rng": 2.21, "cd": 0.95},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_strike_burn_2", "fire_dash_burn_2"], "ult": "chu_tuoc_hoa_vu"},
+      "sfx": "squawk",
+      "skillTags": ["hoa", "hunter", "fly", "wings", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.95,
+        "body": {"back": 0.67, "front": 1.6, "w": 0.35},
+        "w": 0.2,
+        "arc": 70,
+        "skill": "chu_tuoc_hoa_vu"
+      }
+    },
+    "ngua_giong": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "bruiser",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 282, "atk": 29, "arm": 0, "spd": 6.9, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "race": {"speed": 4},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_sector_burn_2", "fire_circle_blast_2"], "ult": "long_hoa"},
+      "sfx": "whinny",
+      "skillTags": ["hoa", "bruiser", "walk", "kick", "breath"],
+      "arena": {
+        "attack": "kickF",
+        "r": 1,
+        "body": {"back": 0.6, "front": 1.75, "w": 0.41},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "long_hoa"
+      }
+    },
+    "kim_o": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 1.8, "way": "fly"},
+      "base": {"hp": 162, "atk": 20, "arm": 0, "spd": 8.7, "accel": 1.22, "mass": 0.7, "grip": 0.97, "agi": 0.69, "rng": 2.13, "cd": 0.95},
+      "race": {"speed": 9},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_strike_burn_2", "fire_dash_burn_2"], "ult": "kim_o_ha_nhat"},
+      "sfx": "squawk",
+      "skillTags": ["hoa", "hunter", "fly", "wings", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.05,
+        "body": {"back": 1.04, "front": 1.46, "w": 0.75},
+        "w": 0.2,
+        "arc": 70,
+        "skill": "kim_o_ha_nhat"
+      }
+    },
+    "ngua_chin_hong_mao": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 2.5, "way": "walk"},
+      "base": {"hp": 192, "atk": 21, "arm": 0, "spd": 9.4, "accel": 1.16, "mass": 1.8, "grip": 1.12, "agi": 0.99, "rng": 2.06, "cd": 0.75},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_dash_burn_2", "fire_projectile_blast_2"], "ult": "hoa_long_quyen"},
+      "sfx": "whinny",
+      "skillTags": ["hoa", "skirmisher", "walk", "kick"],
+      "arena": {
+        "attack": "kickF",
+        "r": 0.8,
+        "body": {"back": 0.23, "front": 1.71, "w": 0.35},
+        "w": 0.16,
+        "arc": 60,
+        "skill": "hoa_long_quyen"
+      }
+    },
+    "salamander": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 3.2, "way": "walk"},
+      "base": {"hp": 269, "atk": 27, "arm": 0, "spd": 7.4, "accel": 1.1, "mass": 3, "grip": 1.12, "agi": 0.37, "rng": 3.4, "cd": 1.2},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_sector_burn_2", "fire_zone_burn_2"], "ult": "hoa_than_tuon"},
+      "sfx": "hiss",
+      "skillTags": ["hoa", "control", "walk", "tail", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.1,
+        "body": {"back": 0.31, "front": 2.33, "w": 0.49},
+        "w": 0.26,
+        "arc": 70,
+        "skill": "hoa_than_tuon"
+      }
+    },
+    "ky_lan": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 251, "atk": 23, "arm": 0.05, "spd": 7.5, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.54, "rng": 2.17, "cd": 1},
+      "race": {"speed": 3},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_strike_crush_2", "rock_self_guard_2"], "ult": "ky_lan_giam_vang"},
+      "sfx": "whinny",
+      "skillTags": ["tho", "support", "walk", "horn"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.9,
+        "body": {"back": 0.44, "front": 1.67, "w": 0.35},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "ky_lan_giam_vang"
+      }
+    },
+    "hoang_long": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 6, "way": "dragon"},
+      "base": {"hp": 223, "atk": 24, "arm": 0.12, "spd": 6.9, "accel": 0.86, "mass": 5, "grip": 0.96, "agi": 0.17, "rng": 3.11, "cd": 1.15},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_projectile_crush_2", "rock_orbit_shield_2"], "ult": "dia_chan"},
+      "sfx": "roar",
+      "skillTags": ["tho", "tank", "dragon", "stomp", "tail", "roar", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.7,
+        "body": {"back": 2.68, "front": 1.3, "w": 0.35},
+        "w": 0.28,
+        "arc": 70,
+        "scale": 0.51,
+        "skill": "dia_chan"
+      }
+    },
+    "nghe": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "hunter",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 180, "atk": 22, "arm": 0, "spd": 8.4, "accel": 1.19, "mass": 1.4, "grip": 1.12, "agi": 0.67, "rng": 2.2, "cd": 0.95},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_strike_crush_2", "rock_dash_quake_2"], "ult": "nghe_nghien_da"},
+      "sfx": "bark",
+      "skillTags": ["tho", "hunter", "walk", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.75,
+        "body": {"back": 0.28, "front": 1.54, "w": 0.38},
+        "w": 0.2,
+        "arc": 80,
+        "skill": "nghe_nghien_da"
+      }
+    },
+    "kim_nguu": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 304, "atk": 32, "arm": 0.12, "spd": 6.4, "accel": 1.12, "mass": 2.7, "grip": 1.12, "agi": 0.21, "rng": 2.53, "cd": 1.3},
+      "race": {"speed": 4},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_dash_quake_2", "rock_orbit_shield_2"], "ult": "son_bang"},
+      "sfx": "moo",
+      "skillTags": ["tho", "tank", "walk", "horn", "stomp", "charge"],
+      "arena": {
+        "attack": "horn",
+        "r": 1.15,
+        "body": {"back": 0.7, "front": 1.98, "w": 0.75},
+        "w": 0.28,
+        "arc": 60,
+        "skill": "son_bang"
+      }
+    },
+    "giai_trai": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "control",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 219, "atk": 22, "arm": 0, "spd": 7.4, "accel": 1.19, "mass": 1.4, "grip": 1.12, "agi": 0.39, "rng": 3.4, "cd": 1.2},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_dash_quake_2", "rock_zone_mire_2"], "ult": "giai_trai_phan_xu"},
+      "sfx": "baa",
+      "skillTags": ["tho", "control", "walk", "horn", "charge"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.7,
+        "body": {"back": 0.37, "front": 1.29, "w": 0.35},
+        "w": 0.26,
+        "arc": 60,
+        "skill": "giai_trai_phan_xu"
+      }
+    },
+    "nhan_su": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 238, "atk": 24, "arm": 0, "spd": 6.8, "accel": 1.12, "mass": 2.7, "grip": 1.12, "agi": 0.32, "rng": 2.43, "cd": 1},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_strike_crush_2", "rock_circle_quake_2"], "ult": "nhan_su_nem_da"},
+      "sfx": "roar",
+      "skillTags": ["tho", "bruiser", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.95,
+        "body": {"back": 0.82, "front": 1.38, "w": 0.51},
+        "w": 0.22,
+        "arc": 100,
+        "skill": "nhan_su_nem_da"
+      }
+    },
+    "cheo_cheo": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 131, "atk": 16, "arm": 0, "spd": 7.7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.68, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "skirmisher", "walk", "jump"]
+    },
+    "cao_vit_gibbon": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 1.1, "way": "walk"},
+      "base": {"hp": 134, "atk": 16, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.98, "rng": 1.72, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "howl",
+      "skillTags": ["moc", "skirmisher", "walk", "jump"]
+    },
+    "snub_nosed_monkey": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 1.1, "way": "walk"},
+      "base": {"hp": 164, "atk": 14, "arm": 0.05, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.54, "rng": 2, "cd": 1},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_2", "wood_self_heal_2"], "ult": null},
+      "sfx": "monkey",
+      "skillTags": ["moc", "support", "walk", "climb"]
+    },
+    "swinhoe_turtle": {
+      "kinds": ["wild"],
+      "element": "thuy",
+      "role": "tank",
+      "body": {"len": 2.2, "way": "swim"},
+      "base": {"hp": 239, "atk": 25, "arm": 0.12, "spd": 5.6, "accel": 1.19, "mass": 1.3, "grip": 1.03, "agi": 0.2, "rng": 2.65, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["ice_circle_freeze_2", "ice_orbit_shield_2"], "ult": null},
+      "sfx": "hiss",
+      "skillTags": ["thuy", "tank", "swim", "shell"]
+    },
+    "sarus_crane": {
+      "kinds": ["wild"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 1.2, "way": "fly"},
+      "base": {"hp": 128, "atk": 15, "arm": 0, "spd": 7.9, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.98, "rng": 1.74, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["water_strike_toss_2", "water_projectile_soak_2"], "ult": null},
+      "sfx": "honk",
+      "skillTags": ["thuy", "skirmisher", "fly", "wings", "neck"]
+    },
+    "owston_civet": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "hunter",
+      "body": {"len": 1, "way": "walk"},
+      "base": {"hp": 149, "atk": 18, "arm": 0, "spd": 7.7, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.66, "rng": 2.26, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_strike_root_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "hunter", "walk", "bite"]
+    },
+    "malayan_tapir": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "tank",
+      "body": {"len": 1.6, "way": "walk"},
+      "base": {"hp": 217, "atk": 23, "arm": 0.12, "spd": 7.7, "accel": 1.22, "mass": 0.7, "grip": 1.12, "agi": 0.21, "rng": 2.55, "cd": 1.3},
+      "kit": {"passive": [], "skills": ["wood_circle_root_2", "wood_orbit_shield_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "tank", "walk", "trunk"]
+    },
+    "shoebill": {
+      "kinds": ["wild"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 1.4, "way": "fly"},
+      "base": {"hp": 148, "atk": 18, "arm": 0, "spd": 7.2, "accel": 1.22, "mass": 0.5, "grip": 0.97, "agi": 0.64, "rng": 2.31, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["water_strike_toss_2", "water_dash_soak_2"], "ult": null},
+      "sfx": "clatter",
+      "skillTags": ["thuy", "hunter", "fly", "wings"]
+    },
+    "hirola": {
+      "kinds": ["wild"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 1.4, "way": "walk"},
+      "base": {"hp": 130, "atk": 15, "arm": 0, "spd": 9, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.97, "rng": 1.76, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["fire_dash_burn_2", "fire_projectile_blast_2"], "ult": null},
+      "sfx": "whinny",
+      "skillTags": ["hoa", "skirmisher", "walk", "horn", "kick"]
+    },
+    "sifaka": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 126, "atk": 15, "arm": 0, "spd": 8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.99, "rng": 1.7, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["wood_sector_root_2", "wood_projectile_thorn_2"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["moc", "skirmisher", "walk", "jump"]
+    },
+    "black_footed_ferret": {
+      "kinds": ["wild"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 146, "atk": 18, "arm": 0.05, "spd": 8.3, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.67, "rng": 2.22, "cd": 0.95},
+      "kit": {"passive": [], "skills": ["metal_circle_bleed_2", "metal_strike_crush_2"], "ult": null},
+      "sfx": "dook",
+      "skillTags": ["kim", "hunter", "walk", "bite", "burrow"]
+    },
+    "pygmy_loris": {
+      "kinds": ["wild"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 0.7, "way": "walk"},
+      "base": {"hp": 185, "atk": 19, "arm": 0, "spd": 6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.39, "rng": 2.99, "cd": 1.2},
+      "kit": {"passive": [], "skills": ["wood_projectile_thorn_2", "wood_zone_root_2"], "ult": null},
+      "sfx": "hiss",
+      "skillTags": ["moc", "control", "walk", "venom"]
+    },
+    "griffin": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "hunter",
+      "body": {"len": 3.2, "way": "walk"},
+      "base": {"hp": 196, "atk": 23, "arm": 0.05, "spd": 8.8, "accel": 1.1, "mass": 3.05, "grip": 1.12, "agi": 0.67, "rng": 2.2, "cd": 0.95},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_strike_crush_2", "metal_dash_crush_2"], "ult": "thien_vuong_trao"},
+      "sfx": "squawk",
+      "skillTags": ["kim", "hunter", "walk", "wings", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 1.09,
+        "body": {"back": 0.96, "front": 1.6, "w": 0.4},
+        "w": 0.2,
+        "arc": 80,
+        "skill": "thien_vuong_trao"
+      }
+    },
+    "pegasus": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "skirmisher",
+      "body": {"len": 3, "way": "fly"},
+      "base": {"hp": 190, "atk": 22, "arm": 0, "spd": 9.5, "accel": 1.12, "mass": 2.7, "grip": 0.97, "agi": 0.98, "rng": 2.0, "cd": 0.75},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_kim", "bolt_dash_shock_2", "bolt_strike_shock_2"], "ult": "thien_ma_lac_loi"},
+      "sfx": "whinny",
+      "skillTags": ["kim", "skirmisher", "fly", "wings", "kick"],
+      "arena": {
+        "attack": "kickF",
+        "r": 1.02,
+        "body": {"back": 0.9, "front": 1.5, "w": 0.4},
+        "w": 0.16,
+        "arc": 60,
+        "skill": "thien_ma_lac_loi"
+      }
+    },
+    "nemean": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "tank",
+      "body": {"len": 2.9, "way": "walk"},
+      "base": {"hp": 261, "atk": 23, "arm": 0.2, "spd": 6.5, "accel": 1.12, "mass": 2.5, "grip": 1.12, "agi": 0.21, "rng": 2.5, "cd": 1.3},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_orbit_shield_2", "metal_circle_bleed_2"], "ult": "kim_giap_hong"},
+      "sfx": "roar",
+      "skillTags": ["kim", "tank", "walk", "claw", "roar"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.99,
+        "body": {"back": 0.87, "front": 1.45, "w": 0.7},
+        "w": 0.28,
+        "arc": 80,
+        "skill": "kim_giap_hong"
+      }
+    },
+    "ty_huu": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "support",
+      "body": {"len": 2.6, "way": "walk"},
+      "base": {"hp": 182, "atk": 18, "arm": 0.15, "spd": 7.5, "accel": 1.15, "mass": 1.97, "grip": 1.12, "agi": 0.55, "rng": 2.05, "cd": 1},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_kim", "flash_sector_blind_2", "metal_self_guard_2"], "ult": "chieu_tai_than_quang"},
+      "sfx": "grunt",
+      "skillTags": ["kim", "support", "walk", "horn", "glow"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.88,
+        "body": {"back": 0.78, "front": 1.3, "w": 0.4},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "chieu_tai_than_quang"
+      }
+    },
+    "kiem_lang": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "pack",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 177, "atk": 20, "arm": 0, "spd": 9.3, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.78, "rng": 2.1, "cd": 0.75},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_kim", "metal_dash_crush_2", "metal_sector_bleed_2"], "ult": "van_kiem_quy_tong"},
+      "sfx": "howl",
+      "skillTags": ["kim", "pack", "walk", "claw"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.95,
+        "body": {"back": 0.84, "front": 1.4, "w": 0.4},
+        "w": 0.14,
+        "arc": 80,
+        "skill": "van_kiem_quy_tong"
+      }
+    },
+    "co_quan_long": {
+      "kinds": ["spirit"],
+      "element": "kim",
+      "role": "bruiser",
+      "body": {"len": 4, "way": "walk"},
+      "base": {"hp": 308, "atk": 30, "arm": 0, "spd": 6.8, "accel": 1.03, "mass": 4.0, "grip": 1.12, "agi": 0.32, "rng": 2.55, "cd": 1},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_kim", "bolt_sector_shock_2", "metal_circle_bleed_2"], "ult": "co_quan_lien_chau"},
+      "sfx": "clatter",
+      "skillTags": ["kim", "bruiser", "walk", "wings", "breath", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.22,
+        "arc": 70,
+        "skill": "co_quan_lien_chau"
+      }
+    },
+    "unicorn": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 2.7, "way": "walk"},
+      "base": {"hp": 206, "atk": 20, "arm": 0.1, "spd": 7.5, "accel": 1.14, "mass": 2.13, "grip": 1.12, "agi": 0.55, "rng": 2.05, "cd": 1},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_self_heal_2", "wood_projectile_thorn_2"], "ult": "sung_thanh_tay"},
+      "sfx": "whinny",
+      "skillTags": ["moc", "support", "walk", "horn", "charge", "kick"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.92,
+        "body": {"back": 0.81, "front": 1.35, "w": 0.4},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "sung_thanh_tay"
+      }
+    },
+    "cuu_sac_loc": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "skirmisher",
+      "body": {"len": 2.6, "way": "walk"},
+      "base": {"hp": 190, "atk": 22, "arm": 0, "spd": 9.5, "accel": 1.15, "mass": 1.97, "grip": 1.12, "agi": 0.98, "rng": 2.0, "cd": 0.75},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wind_dash_gust_2", "wind_projectile_gust_2"], "ult": "cuu_sac_than_quang"},
+      "sfx": "whinny",
+      "skillTags": ["moc", "skirmisher", "walk", "horn", "glow"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.88,
+        "body": {"back": 0.78, "front": 1.3, "w": 0.4},
+        "w": 0.16,
+        "arc": 60,
+        "skill": "cuu_sac_than_quang"
+      }
+    },
+    "ho_diep_tien": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "control",
+      "body": {"len": 1.8, "way": "fly"},
+      "base": {"hp": 249, "atk": 26, "arm": 0, "spd": 8.0, "accel": 1.22, "mass": 1.0, "grip": 0.97, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_zone_thorn_2", "wind_circle_toss_2"], "ult": "ho_diep_mong"},
+      "sfx": "hum",
+      "skillTags": ["moc", "control", "fly", "wings", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.26,
+        "arc": 70,
+        "skill": "ho_diep_mong"
+      }
+    },
+    "co_moc_hung": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "tank",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 288, "atk": 32, "arm": 0.12, "spd": 6.5, "accel": 1.12, "mass": 2.7, "grip": 1.12, "agi": 0.21, "rng": 2.5, "cd": 1.3},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_circle_root_2", "wood_self_heal_2"], "ult": "co_thu_giang_the"},
+      "sfx": "roar",
+      "skillTags": ["moc", "tank", "walk", "claw", "roar", "stomp"],
+      "arena": {
+        "attack": "paw",
+        "r": 1.02,
+        "body": {"back": 0.9, "front": 1.5, "w": 0.7},
+        "w": 0.28,
+        "arc": 80,
+        "skill": "co_thu_giang_the"
+      }
+    },
+    "cu_athena": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "hunter",
+      "body": {"len": 2, "way": "fly"},
+      "base": {"hp": 157, "atk": 21, "arm": 0.0, "spd": 8.8, "accel": 1.2, "mass": 1.2, "grip": 0.97, "agi": 0.67, "rng": 2.5, "cd": 0.95},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wind_projectile_gust_2", "wind_dash_gust_2"], "ult": "mat_than_athena"},
+      "sfx": "squawk",
+      "skillTags": ["moc", "hunter", "fly", "wings", "claw"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.2,
+        "arc": 70,
+        "scale": 0.95,
+        "skill": "mat_than_athena"
+      }
+    },
+    "ngoc_tho": {
+      "kinds": ["spirit"],
+      "element": "moc",
+      "role": "support",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 175, "atk": 18, "arm": 0.15, "spd": 7.7, "accel": 1.19, "mass": 1.4, "grip": 1.12, "agi": 0.55, "rng": 2.05, "cd": 1},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_moc", "wood_self_heal_2", "wood_strike_root_2"], "ult": "chay_ngoc_nguyet_quang"},
+      "sfx": "squeak",
+      "skillTags": ["moc", "support", "walk", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.4},
+        "w": 0.22,
+        "arc": 70,
+        "skill": "chay_ngoc_nguyet_quang"
+      }
+    },
+    "kraken": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 3.4, "way": "swim"},
+      "base": {"hp": 278, "atk": 24, "arm": 0, "spd": 7.4, "accel": 1.08, "mass": 3.4, "grip": 1.03, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 3},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_circle_toss_2", "water_zone_mire_2"], "ult": "vuc_tham_xuc_tu"},
+      "sfx": "bubbles",
+      "skillTags": ["thuy", "control", "swim", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.26,
+        "arc": 70,
+        "scale": 0.91,
+        "skill": "vuc_tham_xuc_tu"
+      }
+    },
+    "leviathan": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "bruiser",
+      "body": {"len": 4.8, "way": "swim"},
+      "base": {"hp": 305, "atk": 31, "arm": 0, "spd": 6.9, "accel": 0.97, "mass": 4.8, "grip": 1.03, "agi": 0.32, "rng": 2.55, "cd": 1},
+      "race": {"speed": 2},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_sector_soak_2", "water_circle_soak_2"], "ult": "long_quyen_hai_vuong"},
+      "sfx": "roar",
+      "skillTags": ["thuy", "bruiser", "swim", "wings", "tail", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.22,
+        "arc": 70,
+        "scale": 0.71,
+        "skill": "long_quyen_hai_vuong"
+      }
+    },
+    "thuong_luong": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "control",
+      "body": {"len": 4.6, "way": "serpent"},
+      "base": {"hp": 238, "atk": 24, "arm": 0, "spd": 7.8, "accel": 0.98, "mass": 4.6, "grip": 0.94, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_strike_toss_2", "water_zone_mire_2"], "ult": "giao_long_dang_nuoc"},
+      "sfx": "hiss",
+      "skillTags": ["thuy", "control", "serpent", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.26,
+        "arc": 70,
+        "scale": 0.69,
+        "skill": "giao_long_dang_nuoc"
+      }
+    },
+    "con_bang": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "skirmisher",
+      "body": {"len": 4.4, "way": "fly"},
+      "base": {"hp": 200, "atk": 21, "arm": 0, "spd": 9.5, "accel": 1.0, "mass": 4.4, "grip": 0.97, "agi": 0.98, "rng": 2.35, "cd": 0.75},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "water_dash_soak_2", "water_strike_toss_2"], "ult": "van_ly_con_bang"},
+      "sfx": "whistle",
+      "skillTags": ["thuy", "skirmisher", "fly", "wings", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.16,
+        "arc": 70,
+        "scale": 0.74,
+        "skill": "van_ly_con_bang"
+      }
+    },
+    "yeti": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "bruiser",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 256, "atk": 25, "arm": 0, "spd": 6.9, "accel": 1.22, "mass": 1.0, "grip": 1.12, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "ice_sector_chill_2", "ice_circle_freeze_2"], "ult": "tuyet_lo_himalaya"},
+      "sfx": "roar",
+      "skillTags": ["thuy", "bruiser", "walk", "claw", "roar", "stomp"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.7},
+        "w": 0.22,
+        "arc": 80,
+        "skill": "tuyet_lo_himalaya"
+      }
+    },
+    "bang_phuong": {
+      "kinds": ["spirit"],
+      "element": "thuy",
+      "role": "hunter",
+      "body": {"len": 3.2, "way": "fly"},
+      "base": {"hp": 178, "atk": 22, "arm": 0.0, "spd": 8.8, "accel": 1.1, "mass": 3.05, "grip": 0.97, "agi": 0.67, "rng": 2.5, "cd": 0.95},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_thuy", "ice_projectile_freeze_2", "ice_dash_freeze_2"], "ult": "bang_vu_thien_ha"},
+      "sfx": "squawk",
+      "skillTags": ["thuy", "hunter", "fly", "wings", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.2,
+        "arc": 70,
+        "scale": 0.87,
+        "skill": "bang_vu_thien_ha"
+      }
+    },
+    "hoa_long": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "hunter",
+      "body": {"len": 4.2, "way": "fly"},
+      "base": {"hp": 188, "atk": 24, "arm": 0.05, "spd": 8.6, "accel": 1.01, "mass": 4.2, "grip": 0.97, "agi": 0.67, "rng": 2.5, "cd": 0.95},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_sector_blast_2", "fire_strike_blast_2"], "ult": "long_viem_diet_the"},
+      "sfx": "roar",
+      "skillTags": ["hoa", "hunter", "fly", "wings", "breath", "tail"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.36,
+        "body": {"back": 1.2, "front": 2.0, "w": 0.4},
+        "w": 0.2,
+        "arc": 70,
+        "scale": 0.74,
+        "skill": "long_viem_diet_the"
+      }
+    },
+    "cuu_vi_ho": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 262, "atk": 25, "arm": 0, "spd": 7.8, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 4},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_projectile_burn_2", "fire_zone_burn_2"], "ult": "cuu_vi_ho_hoa"},
+      "sfx": "squeak",
+      "skillTags": ["hoa", "control", "walk", "tail", "glow"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.95,
+        "body": {"back": 0.84, "front": 1.4, "w": 0.4},
+        "w": 0.26,
+        "arc": 70,
+        "skill": "cuu_vi_ho_hoa"
+      }
+    },
+    "cerberus": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "bruiser",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 274, "atk": 30, "arm": 0, "spd": 7.0, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "race": {"speed": 4},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_sector_blast_2", "fire_circle_blast_2"], "ult": "tam_dau_nguc_hoa"},
+      "sfx": "bark",
+      "skillTags": ["hoa", "bruiser", "walk", "claw", "breath"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.95,
+        "body": {"back": 0.84, "front": 1.4, "w": 0.4},
+        "w": 0.22,
+        "arc": 70,
+        "skill": "tam_dau_nguc_hoa"
+      }
+    },
+    "nien_thu": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "tank",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 246, "atk": 24, "arm": 0.12, "spd": 6.5, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.21, "rng": 2.5, "cd": 1.3},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_circle_blast_2", "fire_self_boost_2"], "ult": "phao_no_dau_xuan"},
+      "sfx": "roar",
+      "skillTags": ["hoa", "tank", "walk", "horn", "stomp", "roar"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.95,
+        "body": {"back": 0.84, "front": 1.4, "w": 0.7},
+        "w": 0.28,
+        "arc": 60,
+        "skill": "phao_no_dau_xuan"
+      }
+    },
+    "chimera": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "control",
+      "body": {"len": 3, "way": "walk"},
+      "base": {"hp": 238, "atk": 24, "arm": 0, "spd": 7.8, "accel": 1.12, "mass": 2.7, "grip": 1.12, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_sector_burn_2", "fire_projectile_blast_2"], "ult": "tam_thu_lien_kich"},
+      "sfx": "roar",
+      "skillTags": ["hoa", "control", "walk", "claw", "horn", "breath"],
+      "arena": {
+        "attack": "paw",
+        "r": 1.02,
+        "body": {"back": 0.9, "front": 1.5, "w": 0.4},
+        "w": 0.26,
+        "arc": 80,
+        "skill": "tam_thu_lien_kich"
+      }
+    },
+    "hoa_hau": {
+      "kinds": ["spirit"],
+      "element": "hoa",
+      "role": "skirmisher",
+      "body": {"len": 1.9, "way": "walk"},
+      "base": {"hp": 184, "atk": 23, "arm": 0, "spd": 9.7, "accel": 1.21, "mass": 1.1, "grip": 1.12, "agi": 0.98, "rng": 2.0, "cd": 0.75},
+      "race": {"speed": 8},
+      "kit": {"passive": [], "skills": ["spirit_hoa", "fire_dash_burn_2", "fire_strike_blast_2"], "ult": "can_dau_van_hoa"},
+      "sfx": "monkey",
+      "skillTags": ["hoa", "skirmisher", "walk", "glow", "tail"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.4},
+        "w": 0.16,
+        "arc": 80,
+        "skill": "can_dau_van_hoa"
+      }
+    },
+    "minotaur": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 280, "atk": 29, "arm": 0, "spd": 6.9, "accel": 1.22, "mass": 1.0, "grip": 1.12, "agi": 0.32, "rng": 2.4, "cd": 1},
+      "race": {"speed": 5},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_dash_quake_2", "rock_circle_crush_2"], "ult": "me_cung_cuong_nguu"},
+      "sfx": "moo",
+      "skillTags": ["tho", "bruiser", "walk", "horn", "charge", "stomp"],
+      "arena": {
+        "attack": "horn",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.7},
+        "w": 0.22,
+        "arc": 60,
+        "skill": "me_cung_cuong_nguu"
+      }
+    },
+    "golem": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 1.8, "way": "walk"},
+      "base": {"hp": 271, "atk": 23, "arm": 0.12, "spd": 6.2, "accel": 1.22, "mass": 1.0, "grip": 1.12, "agi": 0.21, "rng": 2.5, "cd": 1.3},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_orbit_shield_2", "rock_circle_quake_2"], "ult": "thien_thach_quyen"},
+      "sfx": "clatter",
+      "skillTags": ["tho", "tank", "walk", "stomp"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.7},
+        "w": 0.28,
+        "arc": 80,
+        "skill": "thien_thach_quyen"
+      }
+    },
+    "coc_tia": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 2.2, "way": "walk"},
+      "base": {"hp": 191, "atk": 17, "arm": 0.15, "spd": 7.2, "accel": 1.19, "mass": 1.4, "grip": 1.12, "agi": 0.55, "rng": 2.05, "cd": 1},
+      "race": {"speed": 7},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_self_guard_2", "rock_projectile_crush_2"], "ult": "coc_kien_troi"},
+      "sfx": "hum",
+      "skillTags": ["tho", "support", "walk", "stomp"],
+      "arena": {
+        "attack": "bite",
+        "r": 1.02,
+        "body": {"back": 0.9, "front": 1.5, "w": 0.7},
+        "w": 0.22,
+        "arc": 70,
+        "skill": "coc_kien_troi"
+      }
+    },
+    "behemoth": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "tank",
+      "body": {"len": 3.8, "way": "walk"},
+      "base": {"hp": 311, "atk": 32, "arm": 0.12, "spd": 6.2, "accel": 1.05, "mass": 3.8, "grip": 1.12, "agi": 0.21, "rng": 2.5, "cd": 1.3},
+      "race": {"speed": 1},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_circle_crush_2", "rock_dash_quake_2"], "ult": "cu_thu_dia_liet"},
+      "sfx": "roar",
+      "skillTags": ["tho", "tank", "walk", "horn", "stomp", "charge"],
+      "arena": {
+        "attack": "horn",
+        "r": 1.29,
+        "body": {"back": 1.14, "front": 1.9, "w": 0.7},
+        "w": 0.28,
+        "arc": 60,
+        "skill": "cu_thu_dia_liet"
+      }
+    },
+    "thao_thiet": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "hunter",
+      "body": {"len": 2.8, "way": "walk"},
+      "base": {"hp": 193, "atk": 22, "arm": 0.0, "spd": 8.4, "accel": 1.13, "mass": 2.3, "grip": 1.12, "agi": 0.67, "rng": 2.2, "cd": 0.95},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_strike_crush_2", "rock_dash_quake_2"], "ult": "thao_thiet_nuot_troi"},
+      "sfx": "grunt",
+      "skillTags": ["tho", "hunter", "walk", "claw", "horn"],
+      "arena": {
+        "attack": "bite",
+        "r": 0.95,
+        "body": {"back": 0.84, "front": 1.4, "w": 0.4},
+        "w": 0.2,
+        "arc": 70,
+        "skill": "thao_thiet_nuot_troi"
+      }
+    },
+    "anubis": {
+      "kinds": ["spirit"],
+      "element": "tho",
+      "role": "control",
+      "body": {"len": 2.4, "way": "walk"},
+      "base": {"hp": 254, "atk": 26, "arm": 0, "spd": 7.8, "accel": 1.22, "mass": 0.8, "grip": 1.12, "agi": 0.36, "rng": 3.5, "cd": 1.2},
+      "race": {"speed": 6},
+      "kit": {"passive": [], "skills": ["spirit_tho", "rock_zone_mire_2", "rock_projectile_crush_2"], "ult": "phan_quyet_linh_hon"},
+      "sfx": "bark",
+      "skillTags": ["tho", "control", "walk", "glow"],
+      "arena": {
+        "attack": "paw",
+        "r": 0.65,
+        "body": {"back": 0.5, "front": 0.9, "w": 0.4},
+        "w": 0.26,
+        "arc": 80,
+        "skill": "phan_quyet_linh_hon"
+      }
+    }
+  },
+  "creatureRules": {
+    "_about": "Luật chung của thẻ loài: roles và ways hợp lệ, ranges = khoảng cho phép của từng chỉ số base (ngoài khoảng thì máy chủ không khởi động), grow[role] = tăng theo sao (star: hệ số nhân mỗi sao trên 1 sao) và theo cấp (level: phần cộng thêm mỗi cấp trên cấp 1); chỉ số không ghi thì không tăng. maxStars, maxLevel: trần sao và cấp.",
+    "roles": ["tank", "bruiser", "hunter", "skirmisher", "control", "support", "pack"],
+    "ways": ["walk", "fly", "swim", "dragon", "serpent"],
+    "kinds": ["zoo", "precious", "spirit", "wild"],
+    "maxStars": 5,
+    "maxLevel": 100,
+    "ranges": {"hp": [50,400], "atk": [5,50], "arm": [0,0.5], "spd": [3,15], "accel": [0.5,1.5], "mass": [0.2,8], "grip": [0.5,1.5], "agi": [0,1], "rng": [1,6], "cd": [0.3,3]},
+    "grow": {
+      "tank": {"star": {"hp": 1.1, "atk": 1.05, "arm": 1.04}, "level": {"hp": 0.012, "atk": 0.008}},
+      "bruiser": {"star": {"hp": 1.09, "atk": 1.09}, "level": {"hp": 0.01, "atk": 0.01}},
+      "hunter": {"star": {"hp": 1.07, "atk": 1.1, "spd": 1.01}, "level": {"hp": 0.008, "atk": 0.012}},
+      "skirmisher": {"star": {"hp": 1.07, "atk": 1.07, "spd": 1.02, "agi": 1.02}, "level": {"hp": 0.008, "atk": 0.008, "spd": 0.002}},
+      "control": {"star": {"hp": 1.08, "atk": 1.08, "rng": 1.02}, "level": {"hp": 0.01, "atk": 0.01}},
+      "support": {"star": {"hp": 1.09, "atk": 1.06, "cd": 0.98}, "level": {"hp": 0.012, "atk": 0.006}},
+      "pack": {"star": {"hp": 1.07, "atk": 1.08, "cd": 0.98}, "level": {"hp": 0.008, "atk": 0.01}}
+    }
+  }
+}

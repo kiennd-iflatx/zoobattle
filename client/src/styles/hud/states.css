@@ -1,0 +1,37 @@
+/*
+ * The zones while the game is in a special state (loaded last, so these win):
+ *   body.game-playing  a booth game round (app.js); compact game mode on touch screens and narrow windows
+ *   body.game-joined   in a booth game's lobby or round (app.js): no event banner (hud/event.css)
+ *                      (ui/game-hud.js): the screen is the game's
+ *   body.zoo-building  the build sheet holds the bottom edge (each zone's file moves its part above it)
+ *   body.hub-open      the Hub fills a phone's screen (cards.css)
+ *   body.fpv-on        chase (third-person) view (app.js setFpv)
+ *   body.fpv-aside     a race round has its own view: the chase view's way in (Settings row) is hidden meanwhile
+ */
+
+/* A booth game on a touch screen or a narrow window: the place card steps aside (nothing in it is any use
+   mid-game), the cluster keeps only Chat on its arc and the game's round button takes the main button's place */
+html:not(.scr-desk) body.game-playing .dayHud { display: none; }
+/* Tablets dock the map open: mid-round it only covers the field (and its hint) */
+
+/* Building on phones: the dial and the place's other buttons fold away (the sheet's ✓ ends building) */
+
+/* During a game round (arena, race, hide and seek…): name tags show the name only — no title line,
+   no buff/belly chip (×1,2 xu, 🤝) — so the field stays readable. Hide-and-seek role labels (.role) stay. */
+
+/* First-person view on a touch screen or a narrow window: the view is the point, so the place card and its
+   other buttons (Về nhà, Xây) fold away, "Thoát" alone takes the top left corner, and the cluster keeps only
+   its main paw button */
+html:not(.scr-desk) body.fpv-on .placeCard, html:not(.scr-desk) body.fpv-on .dayRow > :not(.fpvExit) { display: none !important; }
+html.z1-stack:not(.scr-desk) body.fpv-on .dayRow { top: 0; }
+.fpvExit[hidden] { display: none !important; }
+/* In the bare home (no #dayHud) the exit floats at the bottom middle (the top has the level chip, the bar and the coin banner) */
+.fpvExit.free { position: fixed; z-index: var(--ui-z-panel); left: 50%; transform: translateX(-50%); bottom: calc(24px + var(--ui-safe-bottom)); display: inline-flex; align-items: center; gap: var(--ui-space-2);
+  min-height: 44px; padding: 0 var(--ui-space-2h); background: var(--paper); color: var(--ink); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge); font: var(--ty-fw-heavy) var(--ty-label-fs) var(--font); cursor: pointer; }
+.fpvExit.free:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 0 0 var(--edge); }
+.fpvExit:not(.free) .fpvExit-lbl { display: none; }
+/* The floating exit never sits on an open card or panel (one rule for all of them): it gives way while one is open, the card's own ✕ closes it first */
+/* (a dock inside a hidden parent, the wardrobe in its hidden section or the start card in the hidden #setup, is not an open card) */
+body.fpv-on:has([data-ui="play-card"]:not([hidden]), [data-ui="play-invite"]:not([hidden]), .gamePanel:not([hidden]), .ui-dock:not([hidden]):not([hidden] *):not(.hidden *), .sysPanel:not([hidden]), #layersTop > :is(.inviteCard, .duel-invite-host):not([hidden])) .fpvExit.free { display: none; }
+
+body.fpv-aside .settingsPanel .st-fpv { display: none; }

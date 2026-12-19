@@ -1,0 +1,20 @@
+/*
+ * The travel cover (ui/travel-cover.js): a cream sheet over the game from the moment a trip is asked until the new
+ * world's first frame is drawn. It rises at once (no fade in: the old frame must not show a half-torn world) and
+ * lifts with a quick fade. One block card in the middle: the place's icon, "Đang tới Sở thú…", three steps walking.
+ */
+.travelCover { position: fixed; inset: 0; z-index: var(--ui-z-top); display: grid; place-items: center; background: var(--paper);
+  pointer-events: auto; touch-action: none; opacity: 1; transition: opacity var(--ui-dur-l) ease-out; }
+.travelCover[hidden] { display: none; }
+.travelCover.out { opacity: 0; pointer-events: none; }
+.tc-card { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-2); box-sizing: border-box; min-width: 200px; max-width: calc(var(--vw, 100vw) - 32px);
+  padding: var(--ui-space-3) var(--ui-space-4) var(--ui-space-3); background: var(--ui-white); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge), 0 8px 12px color-mix(in srgb, var(--ui-on-sun) 14%, transparent); }
+.tc-icon .pix { width: 36px; height: 36px; animation: tcHop var(--ui-dur-2xl) steps(2, jump-none) infinite alternate; }
+.tc-text { font: var(--ty-fw-heavy) var(--fs-title) var(--font); color: var(--ink); text-align: center; }
+.tc-steps { display: flex; gap: var(--ui-space-2); height: 8px; }
+.tc-steps i { width: 8px; height: 8px; background: var(--edge); border-radius: var(--ui-radius-2xs); opacity: .25; animation: tcStep var(--ui-dur-slower) steps(1) infinite; }
+.tc-steps i:nth-child(2) { animation-delay: var(--ui-dur-xl); }
+.tc-steps i:nth-child(3) { animation-delay: var(--ui-dur-slow); }
+@keyframes tcHop { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes tcStep { 0% { opacity: 1; } 33.4% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .tc-icon .pix, .tc-steps i { animation: none; } }

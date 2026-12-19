@@ -1,0 +1,524 @@
+{
+  "race": {
+    "_doc": "Đua thú (dashSec = giây một cú Nhảy xa kéo dài (thật), startPad = m người cưỡi đứng lùi vào trong vòng xuất phát; máy chủ và máy khách đọc cùng số) (server/src/race.js, client game/race.js, plan 7.5). Thời gian bằng giây thật. Mỗi cuộc đua một chặng sinh ngẫu nhiên lúc bắt đầu đếm ngược (server/src/race-route.js): stopsPerRace điểm đến lấy từ stopPool theo thứ tự ngẫu nhiên, chạy qua lần lượt rồi về vòng đích (start), đường đi tự do, chướng ngại của bản đồ là một phần đường đi; trong sảnh chờ chưa ai biết các điểm. stopPool[i].at = ô lưới (.5 = giữa ô), r = bán kính vòng riêng (mặc định stopRadiusM). Về đích rồi thì chỉ được đi trong finishLeashM m quanh tâm vòng đích tới khi cuộc đua kết thúc (server trả về vị trí cũ nếu ra ngoài). start = tâm vòng đích, cũng là nơi xuất phát: nửa bắc quảng trường, cạnh quầy trò chơi. Ô xuất phát: maxRacers chỗ chia đều trên vòng tròn grid.radiusM quanh cột cờ, trong vòng đích, mỗi người quay mặt ra ngoài; chỗ 0 quay theo start.dir. Bắt đầu đếm ngược thì server đưa mỗi người đua vào chỗ của mình, rồi tới hiệu lệnh họ đi lại tự do trong vòng đích (finishRadiusM, cũng là vòng xuất phát, đủ rộng cho 8 thú to). Một chặng hợp lệ khi: mỗi đoạn minLegM–maxLegM m đường đi thật, các điểm (cả vạch) cách nhau ≥ minGapM m đường chim bay, tổng courseLengthM (900–1100 m: một vòng ~2 phút), 6–7 điểm trải khắp bản đồ: stopPool[i].zone là vùng của điểm, hai điểm liền nhau khác vùng và chặng chạm ≥ minZones vùng (server/src/race/route.js); bản đồ có hàng triệu cách thì chỉ bốc tối đa maxRoutes chặng bằng các lượt đi ngẫu nhiên routeWalkSteps bước; bot: repathSec = bao lâu tính lại đường, đứng yên stuckRepathSec giây thì tính lại, stuckWarpSec giây thì được đặt tiến thêm warpHopM m dọc đường đo; cuộc đua tối đa maxRaceSec giây, người đầu về thì còn afterFirstSec giây; server tính trên bản đồ của phòng. race-course.test.js kiểm trên cả 3 nhóm phòng: mọi điểm trong kho trống, mọi cặp điểm tới được bằng thú to nhất, và đủ nhiều chặng hợp lệ. mounts: thú ở cỡ thật trong chuồng; mọi loài trên cạn cưỡi được trừ loài quá nhỏ (lưng dưới khoảng 0,95 m ở cỡ trong chuồng, hoặc chim thân nhẹ như hồng hạc, công); thú con cưỡi đúng cỡ nhỏ của nó (editor.scale), cách thêm: skill add-race-mount. mounts.<id>.speed = hệ số × tốc độ đi bộ (1,7 m/s) khi cưỡi, bằng tốc độ chạy của loài đó trong chuồng chậm đi vì chở người theo sức chở của loài (load: thú nhỏ-vừa chạy nhanh chở yếu, thú to gần như không chậm): speed của loài (species.js/content.js) × 2,6 (RUN_PACE trong client game/ai.js) × load ÷ 1,7, làm tròn 2 số; race-course.test.js kiểm, và kiểm load không cho thú nào nhanh hơn quá 10% so với sức chở chung 0,82 trước đây. Đổi tốc độ loài thì đổi số này theo. Cân bằng giữa các thú nằm ở kỹ năng và nội tại (traits); npm run race-balance mô phỏng thời gian chạy mọi chặng của mỗi thú. bodyR = bán kính va chạm khi cưỡi (bề ngang thân đo từ model): thú to không lọt khe hẹp. Server dùng speed để kiểm di chuyển. Kỹ năng chạy ở M5b; số giây là giây thật.",
+    "maxRacers": 8,
+    "minRacers": 2,
+    "inviteSec": 45,
+    "countdownSec": 15,
+    "minCountdownSec": 5,
+    "lockSec": 5,
+    "board": {
+      "_doc": "Bảng đua tuần (race-board.js): +1 điểm cho mỗi người thật vượt được, tính dailyRaces cuộc mỗi ngày; top người trong bảng tuần, records người mỗi bảng tốc độ",
+      "dailyRaces": 10,
+      "top": 50,
+      "records": 5
+    },
+    "maxRaceSec": 300,
+    "afterFirstSec": 90,
+    "resultSec": 8,
+    "grid": {
+      "radiusM": 2.2
+    },
+    "start": {
+      "at": [66.5, 75.5],
+      "dir": [0, -1]
+    },
+    "stopRadiusM": 3,
+    "finishRadiusM": 4,
+    "minLegM": 60,
+    "maxLegM": 220,
+    "minZones": 3,
+    "maxRoutes": 600,
+    "routeChunk": 40,
+    "routeWalkSteps": 400,
+    "bot": {
+      "repathSec": 1.5,
+      "stuckRepathSec": 3,
+      "stuckWarpSec": 6,
+      "warpHopM": 8
+    },
+    "minGapM": 18,
+    "courseLengthM": [
+      900,
+      1100
+    ],
+    "stopsPerRace": [
+      6,
+      7
+    ],
+    "finishLeashM": 8,
+    "dashSec": 0.3,
+    "startPad": 0.4,
+    "stopPool": [
+      { "at": [66.5, 116], "name": "Cổng chính", "zone": "gate" },
+      { "at": [39, 94.5], "name": "Chuồng Heo", "zone": "gate" },
+      { "at": [11.5, 107], "name": "Chuồng Bò sữa", "zone": "gate" },
+      { "at": [20.5, 108.5], "name": "Chuồng Gà vịt", "zone": "gate" },
+      { "at": [11, 93], "name": "Chuồng Tê giác", "zone": "west" },
+      { "at": [25.5, 79.5], "name": "Chuồng Báo săn", "zone": "west" },
+      { "at": [20, 63], "name": "Chuồng Voi", "zone": "west" },
+      { "at": [27.5, 63], "name": "Chuồng Sư tử", "zone": "west" },
+      { "at": [9, 48], "name": "Chuồng Hươu", "zone": "west" },
+      { "at": [25, 48], "name": "Chuồng Sóc", "zone": "west" },
+      { "at": [16, 29], "name": "Chuồng Sói", "zone": "nw" },
+      { "at": [25.5, 35], "name": "Chuồng Bò rừng", "zone": "nw" },
+      { "at": [36, 11], "name": "Nhà thú đêm", "zone": "nw" },
+      { "at": [54.5, 15], "name": "Chuồng Cáo tuyết", "zone": "north" },
+      { "at": [74, 15], "name": "Chuồng Gấu trắng", "zone": "north" },
+      { "at": [56, 30], "name": "Chuồng Cánh cụt", "zone": "north" },
+      { "at": [110.5, 9.5], "name": "Bể Cá heo", "zone": "ne" },
+      { "at": [96, 22], "name": "Bể Cá mập", "zone": "north" },
+      { "at": [106, 30], "name": "Chuồng Hồng hạc", "zone": "ne" },
+      { "at": [116.5, 24.5], "name": "Chuồng Cá sấu", "zone": "ne" },
+      { "at": [107.5, 41], "name": "Chuồng Hà mã", "zone": "east" },
+      { "at": [103, 59], "name": "Chuồng Khỉ", "zone": "east" },
+      { "at": [96.5, 66.5], "name": "Chuồng Vẹt", "zone": "east" },
+      { "at": [110, 90], "name": "Vườn Bướm", "zone": "east" },
+      { "at": [117, 99], "name": "Chuồng Báo", "zone": "east" },
+      { "at": [109.5, 106.5], "name": "Chuồng Gấu trúc", "zone": "east" },
+      { "at": [95.5, 106.5], "name": "Chuồng Gấu nâu", "zone": "east" }
+    ],
+    "sfx": {
+      "_doc": "Chữ tượng thanh kiểu truyện tranh (client ui/sfx-text.js) cho những lúc không phải kỹ năng; chữ của kỹ năng ở mounts.<id>.skill.sfx",
+      "splash": "ÙM!",
+      "roared": "Á!",
+      "land": "PHỊCH!",
+      "finish": "VỀ RỒI!",
+      "noBamboo": "HẾT TRE!",
+      "tired": "HỘC HỘC…",
+      "chase": "HỰ!"
+    },
+    "traits": {
+      "_doc": "Nội tại của thú cưỡi (plan 7.5 B, M5b; server chưa đọc, scripts/race-balance.js đọc). roarSlow: bị Gầm thì chậm chừng này thay cho skill.slow của Gầm; roarImmune: không bị Gầm; tired: chạy liên tục afterSec giây thì chậm slow tới khi dừng restSec giây; wade: lội qua sông, hồ (M5b bước 2); noPush: chạm tay đua khác không bị dạt; backHalfBoost: nhanh thêm chừng này khi ở nửa sau bảng xếp hạng",
+      "timid": {
+        "name": "Nhát",
+        "desc": "Bị Gầm thì chậm 50%",
+        "roarSlow": 0.5
+      },
+      "tired": {
+        "name": "Hụt hơi",
+        "desc": "Chạy liên tục 8 giây thì chậm 15% tới khi dừng nửa giây",
+        "afterSec": 8,
+        "slow": 0.15,
+        "restSec": 0.5
+      },
+      "stamina": {
+        "name": "Bền sức",
+        "desc": "Không bao giờ hụt hơi"
+      },
+      "wade": {
+        "name": "Lội sông",
+        "desc": "Lội qua sông, hồ",
+        "wade": true
+      },
+      "swim": {
+        "name": "Bơi giỏi",
+        "desc": "Bơi qua sông, hồ",
+        "wade": true
+      },
+      "compact": {
+        "name": "Nhỏ gọn",
+        "desc": "Chạm tay đua khác không bị dạt",
+        "noPush": true
+      },
+      "tall": {
+        "name": "Cao cổ",
+        "desc": "Không bị Gầm",
+        "roarImmune": true
+      },
+      "thick": {
+        "name": "Da dày",
+        "desc": "Không bị Gầm",
+        "roarImmune": true
+      },
+      "chaser": {
+        "name": "Bám đuổi",
+        "desc": "+15% tốc độ khi ở nửa sau bảng",
+        "backHalfBoost": 0.15
+      }
+    },
+    "spiritMount": {
+      "_doc": "Linh Thú của người chơi cưỡi trong Đua Thú (miễn phí, chỉ con mình có): tốc độ chạy từ speed[0] tới speed[1] theo creatures.<id>.race.speed (khoảng cloudRace.spirits.speed.range, như Đua Mây), thấp hơn thú sở thú miễn phí nhanh nhất; bodyR = base + perLen × độ dài thú (kẹp min..max, không to hơn voi); chiêu chung của mọi Linh Thú.",
+      "speed": [1.15, 1.35],
+      "load": 0.8,
+      "bodyR": { "base": 0.3, "perLen": 0.08, "min": 0.4, "max": 0.85 },
+      "skill": { "name": "Phóng nhanh", "sfx": "VÈO!", "desc": "+40% tốc độ trong 1 giây", "boost": 0.4, "sec": 1, "cdSec": 4 }
+    },
+    "mounts": {
+      "zebra": {
+        "free": true,
+        "load": 0.78,
+        "speed": 1.31,
+        "bodyR": 0.4,
+        "skill": {
+          "name": "Phi nước đại",
+          "sfx": "LỘC CỘC!",
+          "desc": "+40% tốc độ trong 1 giây",
+          "boost": 0.4,
+          "sec": 1,
+          "cdSec": 4
+        }
+      },
+      "lion": {
+        "free": true,
+        "load": 0.78,
+        "speed": 1.43,
+        "bodyR": 0.45,
+        "traits": [
+          "tired"
+        ],
+        "skill": {
+          "name": "Gầm",
+          "sfx": "GÀOO!",
+          "desc": "Tay đua trong 6 m phía trước chậm 30% trong 1 giây; sư tử +20% tốc độ trong 1 giây",
+          "rangeM": 6,
+          "coneDeg": 60,
+          "slow": 0.3,
+          "selfBoost": 0.2,
+          "sec": 1,
+          "cdSec": 5
+        }
+      },
+      "bear": {
+        "free": true,
+        "load": 0.85,
+        "speed": 1.17,
+        "bodyR": 0.55,
+        "skill": {
+          "name": "Lao húc",
+          "sfx": "HÙ!",
+          "desc": "+60% tốc độ trong 1 giây",
+          "boost": 0.6,
+          "sec": 1,
+          "cdSec": 4
+        }
+      },
+      "tiger": {
+        "rent": 25000,
+        "load": 0.78,
+        "speed": 1.43,
+        "bodyR": 0.45,
+        "traits": [
+          "tired"
+        ],
+        "skill": {
+          "name": "Vồ mồi",
+          "sfx": "PHỐC!",
+          "desc": "+50% tốc độ trong 1 giây",
+          "boost": 0.5,
+          "sec": 1,
+          "cdSec": 5
+        }
+      },
+      "antelope": {
+        "rent": 15000,
+        "load": 0.68,
+        "speed": 1.35,
+        "bodyR": 0.4,
+        "traits": [
+          "timid"
+        ],
+        "skill": {
+          "name": "Nhảy xa",
+          "sfx": "VÚT!",
+          "desc": "Nhảy vọt 3 m về phía trước",
+          "dashM": 3,
+          "cdSec": 3
+        }
+      },
+      "wolf": {
+        "rent": 15000,
+        "load": 0.72,
+        "speed": 1.27,
+        "bodyR": 0.4,
+        "traits": [
+          "stamina"
+        ],
+        "skill": {
+          "name": "Săn đuổi",
+          "sfx": "HÚUU!",
+          "desc": "+40% tốc độ trong 1 giây nếu có tay đua trong 10 m phía trước, không thì +20%",
+          "boost": 0.4,
+          "aloneBoost": 0.2,
+          "huntM": 10,
+          "coneDeg": 60,
+          "sec": 1,
+          "cdSec": 4
+        }
+      },
+      "polar_bear": {
+        "rent": 15000,
+        "load": 0.85,
+        "speed": 1.1,
+        "bodyR": 0.55,
+        "traits": [
+          "swim"
+        ],
+        "skill": {
+          "name": "Phi trên băng",
+          "sfx": "XOẸT!",
+          "desc": "+80% tốc độ trong 1 giây",
+          "boost": 0.8,
+          "sec": 1,
+          "cdSec": 4
+        }
+      },
+      "hippo": {
+        "rent": 15000,
+        "load": 0.9,
+        "speed": 0.76,
+        "bodyR": 0.8,
+        "traits": [
+          "wade",
+          "chaser"
+        ],
+        "skill": {
+          "name": "Ủi đường",
+          "sfx": "ẦM!",
+          "desc": "+140% tốc độ trong 4 giây",
+          "boost": 1.4,
+          "sec": 4,
+          "cdSec": 8
+        }
+      },
+      "panda": {
+        "rent": 15000,
+        "load": 0.85,
+        "speed": 0.65,
+        "bodyR": 0.55,
+        "skill": {
+          "name": "Ăn tre",
+          "sfx": "RỘP RỘP!",
+          "desc": "Ăn 1 khúc Tre trong túi đồ: +120% tốc độ trong 4 giây, không hồi chiêu",
+          "item": "bamboo",
+          "boost": 1.2,
+          "sec": 4,
+          "cdSec": 0
+        }
+      },
+      "giraffe": {
+        "rent": 20000,
+        "load": 0.85,
+        "speed": 1.23,
+        "bodyR": 0.45,
+        "traits": [
+          "wade",
+          "tall"
+        ],
+        "skill": {
+          "name": "Sải chân dài",
+          "sfx": "VÙ VÙ!",
+          "desc": "+50% tốc độ trong 1 giây",
+          "boost": 0.5,
+          "sec": 1,
+          "cdSec": 4
+        }
+      },
+      "elephant": {
+        "rent": 20000,
+        "load": 0.9,
+        "speed": 0.96,
+        "bodyR": 0.85,
+        "traits": [
+          "wade",
+          "thick"
+        ],
+        "skill": {
+          "name": "Xung phong",
+          "sfx": "RẦM RẦM!",
+          "desc": "+80% tốc độ trong 4 giây",
+          "boost": 0.8,
+          "sec": 4,
+          "cdSec": 8
+        }
+      },
+      "baby": {
+        "rent": 15000,
+        "load": 0.85,
+        "speed": 1.23,
+        "bodyR": 0.45,
+        "traits": [
+          "wade",
+          "compact"
+        ],
+        "skill": {
+          "name": "Lon ton",
+          "sfx": "TÚT TÚT!",
+          "desc": "+50% tốc độ trong 1 giây",
+          "boost": 0.5,
+          "sec": 1,
+          "cdSec": 4
+        }
+      }
+    }
+  },
+  
+  
+  "arena": {
+    "recap": {
+      "_about": "Dòng hài dưới mỗi thú trên thẻ kết quả đấu trường (server/src/arena/recap.js): chỉ chữ và số liệu, không đụng tiền. Luật xét từ trên xuống, luật đầu tiên đủ `min` thì thắng; stat: miss = số đòn đánh trượt, zero = không gây sát thương, bag = số cú trúng nhận được (khi chịu gấp đôi gây), còn lại là bộ đếm của trận (pd né hoàn hảo, back đánh lén, combo, hurt cú trúng nhận, hits cú trúng tung ra, dmg, taken). {name} = tên loài, {n} = con số. alive: true/false = còn trụ / gục.",
+      "rules": [
+        { "stat": "hurt", "min": 10, "alive": true, "lines": ["{name} ăn {n} cú đánh vẫn đứng như chưa có gì", "{name} bị đánh {n} lần mà còn ngáp, đúng là da trâu"] },
+        { "stat": "miss", "min": 7, "lines": ["{name} húc trượt {n} lần, chắc mắt hơi kém", "{name} đánh vào không khí {n} lần, không khí đau lắm"] },
+        { "stat": "pd", "min": 3, "lines": ["{name} né hoàn hảo {n} lần, trơn như bôi mỡ", "{name} né {n} lần, kẻ địch chỉ đánh được cái bóng"] },
+        { "stat": "back", "min": 2, "lines": ["{name} đánh lén {n} lần, chẳng ai dạy chơi đẹp", "{name} toàn đi vòng ra sau lưng, {n} lần luôn"] },
+        { "stat": "combo", "min": 2, "lines": ["{name} tung {n} chuỗi combo, tay nhanh hơn não", "{name} đấm liền tù tì {n} chuỗi combo"] },
+        { "stat": "bag", "min": 5, "alive": false, "lines": ["{name} làm bao cát {n} lần, ai cũng muốn thử một cú", "{name} bị đánh {n} lần mới chịu gục, cũng can đảm"] },
+        { "stat": "zero", "min": 1, "lines": ["{name} đi dạo cả trận, không đụng ai cũng không ai đụng", "{name} tới đấu trường để ngắm cảnh"] },
+        { "stat": "dmg", "min": 150, "alive": true, "lines": ["{name} gây {n} sát thương, hôm nay ai cũng sợ", "{name} đánh {n} sát thương và còn chưa đổ mồ hôi"] }
+      ],
+      "fallback": ["{name} chơi cho vui, thắng thua tính sau", "{name} đã cố hết sức, nhìn là biết"]
+    },
+    "_doc": "Đấu trường thú (hỗn chiến trên Sân Khấu Bất Ổn): cưỡi thú đánh nhau, một mạng, con cuối cùng còn sống thắng. Thời gian là giây thật, khoảng cách là mét, góc arc là độ. species.<mount> = thẻ chỉ số chuẩn, dựng lúc nạp từ thẻ loài creatures.<id> (creatures.json: role, base → stats (atk = dmg), kit.passive → passives, khối arena = attack, r, body, w, arc, blurb, skill): role vai (roles), blurb vài chữ trước câu nội tại, attack tên hoạt cảnh đòn thường, stats 10 chỉ số lõi (hp máu, arm phần sát thương được bớt, dmg sát thương đòn thường, cd giây giữa hai đòn, w giây vung đòn, rng tầm, arc góc quạt, spd tốc độ m/s thật, agi nhanh nhẹn 0..1, mass khối lượng), r bán kính thân khi chạm hàng rào và bão, body thân để tính trúng đòn (đo từ chỗ người cưỡi: back tới đuôi, front tới mũi, w nửa bề rộng; đổi mô hình thì đo lại); skill kỹ năng ghép mảnh: id, name, sfx chữ tượng thanh, desc mô tả, anim tên hoạt cảnh và âm thanh, cd hồi chiêu, w vung, shape vùng (self | sector r arcRad dir front/back | circle r | line len wid), foe hiệu ứng lên mỗi địch trong vùng (damage, knock số hoặc { kb, dir: aim }, stun giây, weak giây, slow giây), dash lướt sau khi vung (v, sec, pad, hits first/all), self hiệu ứng cho mình (move { v, sec }, iframes, haste, heal { hps, sec }, guard, selfSlow giây), summon gọi đồng đội (count, spreadRad, distM, lifeSec, cdMult, unit = thẻ nhỏ), backstab false = không tính đánh lén; passives nội tại theo danh mục { when, tham số, do: { hiệu ứng: độ lớn } } (fromBehind→dmgMult, kill→healPct, unhurt sec→regen, idle sec→dmgMult, hit→dot, rangeEdge share→dmgMult, always→tenacity / staminaRegen, perfectDodge→resetSkill). Câu nội tại hiện cho người chơi tự viết từ thẻ. Thẻ sai (vai, hình, hiệu ứng, nội tại lạ, thiếu chỉ số) thì máy chủ không khởi động; lệch ngân sách (statRange, roles, power) chỉ ghi cảnh báo; npm run arena-balance -- --cards in bảng ĐSM. finishSec: còn đứng trong sân sau cú hạ cuối; dodge.holdMs: đòn trúng được áp sau chừng này ms để lượt né bấm lúc thấy vùng báo đầy kịp tới server (cũng là mức lùi tối đa của cửa sổ né); dodge.lagMaxMs: cú bấm tới sớm hơn hết hồi chừng này vẫn nhận",
+    "maxPlayers": 8,
+    "modes": {
+      "_doc": "Hai cách mở trận ở 🎮 (kiểm lúc máy chủ khởi động, arena/index.js checkModes). bots = Đấu tự do (tên khóa giữ nguyên): ai trong phòng sở thú cũng vào được, bấm là vào sân ngay, chờ waitSec giây cho người khác vào cùng (ai cũng bấm Sẵn sàng ✓ là vào trận luôn), hết giờ thì thú máy 🤖 lấp cho đủ fighters con (người thật luôn được ưu tiên chỗ). Cần arena.bots.fill bật. friends = Đấu với bạn bè: phòng riêng, chỉ bạn bè của người mở phòng vào được (bạn ở nơi khác được báo kèm nút Đến ngay), không có thú máy, phòng chờ waitSec giây; đủ minPlayers người thì mọi người vào sân và chủ phòng bấm Bắt đầu (người khác không bấm được); hết giờ mà đủ minPlayers người thì tự bắt đầu, thiếu thì phòng đóng. Người vào lúc gần hết giờ vẫn có ít nhất minRingSec giây trong sân trước khi tự bắt đầu. Cả hai: tối đa maxPlayers người thật.",
+      "bots": { "waitSec": 15, "fighters": 8 },
+      "friends": { "waitSec": 45, "minPlayers": 2, "minRingSec": 10 }
+    },
+    "teams": {
+      "_doc": "Chia đội (kiểm lúc máy chủ khởi động, arena/teams.js check). Số người đấu lúc vào trận quyết định: chẵn và từ minPlayers trở lên = hai đội Đỏ/Xanh (2v2, 3v3, 4v4), đội cuối cùng còn người thắng; 2 người = tay đôi; lẻ = hỗn chiến. Đấu tự do luôn đủ arena.modes.bots.fighters con nên là 4v4. Chia: người thật chung một đội đấu thú máy (quá nửa số chỗ thì số còn lại sang đội kia), rồi bạn bè (danh sách bạn) chung đội nếu được, rồi tổng sức mạnh thú cưỡi (arena.mountPower) hai đội gần nhau nhất; thú máy lấp phần còn lại. Không đánh trúng đồng đội. bots = thú máy trong trận chia đội: focusLow = mét bớt khỏi điểm chọn mục tiêu theo phần máu đối thủ đã mất (dồn con yếu), help = mét bớt cho đối thủ đang đứng trong helpM mét quanh một đồng đội (cứu bạn). level = số ghi đè lên cấp thú máy của máy chủ (arena.bots.level) chỉ trong trận chia đội (đo bằng npm run arena-balance, khối Chia đội).",
+      "minPlayers": 4,
+      "bots": { "focusLow": 4, "help": 3, "helpM": 5 },
+      "level": { "dmgVsHuman": 0.48, "fromHuman": 0.46 }
+    },
+    "ffa": {
+      "_doc": "Hỗn chiến (lẻ người, hoặc tay đôi): chống trốn. Ai không gây sát thương hideSec giây liền (tính từ lúc bắt đầu đấu) bị gắn mũi tên đỏ trên đầu, mọi người đều thấy, và thú máy ưu tiên đánh (hideTargetM = mét bớt khỏi điểm chọn mục tiêu); đánh trúng ai là hết. Xếp hạng: còn một con trụ thì con đó nhất; còn lại theo điểm = survive × số người gục trước mình + ko × số lần hạ gục + sát thương gây ra ÷ dmgPer (hết giờ, những người còn trụ cũng tính như vậy). Thưởng theo hạng như cũ (rewards.arena).",
+      "hideSec": 20,
+      "hideTargetM": 6,
+      "score": { "survive": 1, "ko": 2, "dmgPer": 100 }
+    },
+    "readySec": 3,
+    "maxFightSec": 150,
+    "finishSec": 3,
+    "resultSec": 12,
+    "deathMoveSec": 2.5,
+    "startR": 9.8,
+    "spotInsetM": 1.5,
+    "move": { "sprintMult": 1.45, "windMult": 0.35 },
+    "status": { "_doc": "Độ mạnh của mỗi trạng thái, một số cho cả trò (kỹ năng chỉ nói bao nhiêu giây): weak = sát thương gây ra ×, slow / haste / selfSlow = tốc độ ×, guard = sát thương nhận vào ×, blind = tầm đòn thường × (bị chói mắt)", "weak": 0.7, "slow": 0.6, "haste": 1.35, "guard": 0.7, "selfSlow": 0.5, "blind": 0.5 },
+    "stamina": { "max": 100, "sprintPerSec": 32, "regenPerSec": 18 },
+    "dodge": { "dist": 2.6, "distAgi": 4, "iframes": 0.14, "iframesAgi": 0.22, "cost": 34, "costAgi": 16, "sec": 0.22, "cdSec": 0.45, "lagMaxMs": 150, "holdMs": 100 },
+    "perfect": { "empowerSec": 2, "mult": 1.5, "stamina": 20 },
+    "attack": { "closePad": 0.6, "closeArc": 1.75, "lockPad": 0.18, "strikeSec": 0.22, "kb": 4 },
+    "combo": { "hits": 3, "mult": 1.5, "kb": 9, "windowPad": 0.6 },
+    "backstab": { "arc": 1.0, "mult": 1.3 },
+    "knockback": { "k": 3, "massExp": 0.85, "decay": 6 },
+    "storm": { "_doc": "Bão cát: sau startSec giây vòng an toàn khép từ fromR về toR mét trong overSec giây; thân ra ngoài quá pad × bán kính là bị bão cắn. ramp = các bậc [giây ở ngoài liên tục, máu mất mỗi giây]: càng ở ngoài lâu càng đau (đứng ngoài ~6–8,5 giây là gục, mọi loài, có hồi máu hay không). Vào lại vòng thì số giây ở ngoài rút coolPerSec lần nhanh hơn (chạm mép hay ra vào liên tục không làm lại từ đầu). healOut = phần hồi máu còn lại khi đang ở ngoài (0: ngoài vòng không hồi máu, để hồi máu không thành cách câu giờ ngoài bão).", "startSec": 60, "overSec": 40, "fromR": 12.5, "toR": 3, "ramp": [[0, 9], [2, 18], [4, 30], [6, 50]], "coolPerSec": 2, "healOut": 0, "pad": 0.3 },
+    "sfx": { "perfect": "NÉ HOÀN HẢO!", "back": "ĐÁNH LÉN", "combo": "COMBO", "empower": "PHẢN ĐÒN", "ambush": "PHỤC KÍCH", "sweet": "ĐẦU MÓNG", "miss": "HỤT", "stun": "CHOÁNG!", "dead": "GỤC!", "hit": "BỐP!", "hitBig": "ẦM!" },
+    "bots": {
+      "_doc": "Thú máy 🤖: chiến binh của máy chủ lấp chỗ trống. fill = có chế độ Đấu tự do (thú máy lấp cho đủ arena.modes.bots.fighters con, người thật luôn được ưu tiên: ai vào sảnh thì một thú máy nhường chỗ), một người cũng mở sảnh và đấu được ngay; tắt fill thì chỉ còn Đấu với bạn bè. level = độ khó của thú máy trên máy chủ (levels.<tên>); normal, beginner, idle chỉ để đo (npm run arena-balance: bot đo, người mới, người đứng yên, đấu với đủ số thú máy như trận thật). react giây phản xạ, dodge xác suất né, skillPerSec số lần mỗi giây cân nhắc kỹ năng, retarget giây đổi mục tiêu, graceSec giây đầu trận không đánh người thật, spread mét cộng cho mỗi thú máy khác đang nhắm cùng mục tiêu và mỗi lúc chỉ một thú máy nhắm một người thật, mercyHp người thật dưới tỉ lệ máu này được tha khi còn thú máy khác để đánh, dmgVsBot / dmgVsHuman phần sát thương thú máy gây cho thú máy khác / người thật, fromHuman phần sát thương người thật gây cho thú máy, vsMount nhân thêm sát thương lên người thật theo thú người đó cưỡi (đo với 7 thú máy: mỗi thú người mới cưỡi thắng gần như nhau, ~10–20%), goof thỉnh thoảng đứng khoe (không đi, không đánh) sec giây mỗi everySec giây, lively = đánh như người thật (xem lively). Tên = tên loài + một biệt danh + 🤖; không mặc Phong cách.",
+      "fill": true,
+      "spiritShare": 0.25,
+      "level": "easy",
+      "levels": {
+        "normal": { "react": 0.3, "dodge": 0.35, "skillPerSec": 3, "retarget": [0.7, 1.6] },
+        "easy": { "react": 0.5, "dodge": 0.15, "skillPerSec": 1.5, "retarget": [1, 2.2], "graceSec": 10, "spread": 4, "mercyHp": 0.35, "dmgVsBot": 0.45, "dmgVsHuman": 0.5, "fromHuman": 0.35,
+          "vsMount": { "lion": 0.8, "tiger": 1.02, "antelope": 0.52, "zebra": 0.68, "polar_bear": 0.9, "panda": 1.12, "wolf": 1.23, "bear": 0.92, "hippo": 0.8, "giraffe": 0.85, "elephant": 0.92, "baby": 0.9 },
+          "goof": { "everySec": [5, 9], "sec": [1, 2] }, "lively": true },
+        "beginner":{ "react": 0.8, "dodge": 0.05, "skillPerSec": 0.5, "retarget": [1, 2.2] },
+        "idle": { "idle": true, "react": 99, "dodge": 0, "skillPerSec": 0, "retarget": [1, 2] }
+      },
+      "lively": {
+        "_doc": "Thú máy đánh như người thật (level có lively: true; bot đo normal giữ lối cũ để số cân bằng loài không đổi). turnRate rad/giây thân quay, strikeTurn rad/giây khi quay vào đánh, accel độ bám tốc (1/giây: càng lớn càng đổi hướng gắt), hold [min,max] giây giữ một kiểu di chuyển trước khi tính lại, engage [vào, ra] lần khoảng cách muốn đứng để bắt đầu / thôi vờn (trễ hai ngưỡng nên không giật qua lại), strikeArc rad lệch tối đa giữa mặt và đích mới vung đòn (lệch hơn thì quay mặt trước), stepIn phần tầm đánh bước vào khi đòn đã sẵn, orbitFlip [min,max] giây đổi chiều vờn, wobble phần khoảng cách muốn đứng trôi lên xuống theo wobbleSec giây, faceTarget độ nghiêng mặt về đối thủ khi vờn (0 = nhìn đường chạy), hitReact [min,max] giây khựng khi trúng đòn với tốc flinchPace, jitter ± phần lệch riêng từng con (quay, bám tốc, khoảng cách, phản xạ), curve độ cong khi áp sát, lead giây đoán trước chỗ đối thủ sắp tới khi áp sát, aimLead phần thời gian vung đòn đoán trước chỗ đối thủ di chuyển tới, whiffGap mét ngoài tầm vẫn có thể vung hụt, skillWaitSec giây kỹ năng vùng chờ gom đủ 2 đối thủ, agileKeep nhân khoảng cách cho thú nhanh nhẹn (thả diều), backSec [min,max] giây lùi khi bị đánh. personas = tính cách bốc ngẫu nhiên, các con trong một trận không trùng khi còn đủ tính cách (8 tính cách, trận thú máy có 7 con): keep khoảng cách muốn đứng (× tầm đánh), orbit độ vờn ngang, pace phần tốc khi vờn, react / dodge / skill nhân phản xạ / xác suất né / số lần cân nhắc kỹ năng, burst [min,max] đòn một loạt rồi nghỉ breather [min,max] giây, press / feint / pause tỉ lệ chọn lao vào / nhử / đứng nhìn khi vờn, whiff lần vung hụt mỗi giây, hitBack / hitFlee xác suất quay sang đánh kẻ vừa đánh mình / lùi ra, lowHp dưới tỉ lệ máu này thì lùi hồi sức, weak nhân điểm máu khi chọn mục tiêu (lớn = săn con yếu), behind độ thích vòng ra sau lưng, crowd kỹ năng vùng chờ đông người, goof nhân số lần đứng khoe, turn nhân tốc quay.",
+        "turnRate": 6.5, "strikeTurn": 11, "accel": 7, "hold": [0.5, 1.2], "engage": [1.35, 1.9], "strikeArc": 1.0, "stepIn": 0.6,
+        "orbitFlip": [1.8, 4.5], "wobble": 0.18, "wobbleSec": [2.5, 5], "faceTarget": 0.8, "hitReact": [0.15, 0.3], "flinchPace": 0.35,
+        "jitter": 0.15, "curve": 0.45, "lead": 0.5, "aimLead": 0.8, "whiffGap": 1.2, "skillWaitSec": 2.5, "agileKeep": 1.05, "backSec": [0.3, 0.6],
+        "personas": {
+          "hothead": { "keep": 0.65, "orbit": 0.35, "pace": 1, "react": 0.85, "dodge": 0.7, "skill": 1.2, "burst": [2, 4], "breather": [0.2,  0.5], "press": 0.35, "feint": 0.05, "pause": 0.05, "whiff": 0.25, "hitBack": 0.8, "hitFlee": 0.05, "lowHp": 0, "weak": 0.8, "behind": 0, "crowd": false, "goof": 0.7, "turn": 1.1 },
+          "careful": { "keep": 0.9, "orbit": 0.7, "pace": 0.85, "react": 1, "dodge": 1.3, "skill": 0.9, "burst": [1, 3], "breather": [0.5,  0.9], "press": 0.15, "feint": 0.1, "pause": 0.2, "whiff": 0.05, "hitBack": 0.3, "hitFlee": 0.25, "lowHp": 0.2, "weak": 1, "behind": 0.2, "crowd": true, "goof": 1, "turn": 0.9 },
+          "sneaky": { "keep": 0.8, "orbit": 0.9, "pace": 0.95, "react": 0.95, "dodge": 1.1, "skill": 1, "burst": [2, 3], "breather": [0.3,  0.7], "press": 0.25, "feint": 0.3, "pause": 0.1, "whiff": 0.08, "hitBack": 0.4, "hitFlee": 0.15, "lowHp": 0.12, "weak": 2, "behind": 0.8, "crowd": true, "goof": 0.8, "turn": 1.1 },
+          "showoff": { "keep": 0.8, "orbit": 0.8, "pace": 0.95, "react": 1.15, "dodge": 0.9, "skill": 1.1, "burst": [2, 3], "breather": [0.4,  0.8], "press": 0.25, "feint": 0.2, "pause": 0.25, "whiff": 0.2, "hitBack": 0.6, "hitFlee": 0.15, "lowHp": 0, "weak": 0.6, "behind": 0.1, "crowd": false, "goof": 1.6, "turn": 1 },
+          "lazy": { "keep": 0.95, "orbit": 0.5, "pace": 0.8, "react": 1.25, "dodge": 0.7, "skill": 0.8, "burst": [1, 2], "breather": [0.6, 1.2], "press": 0.1, "feint": 0.05, "pause": 0.35, "whiff": 0.1, "hitBack": 0.55, "hitFlee": 0.2, "lowHp": 0.15, "weak": 1, "behind": 0, "crowd": false, "goof": 2.2, "turn": 0.8 },
+          "scavenger": { "keep": 1, "orbit": 1, "pace": 0.9, "react": 0.95, "dodge": 1.1, "skill": 1, "burst": [1, 3], "breather": [0.4, 0.8], "press": 0.3, "feint": 0.15, "pause": 0.15, "whiff": 0.05, "hitBack": 0.3, "hitFlee": 0.3, "lowHp": 0.25, "weak": 3, "behind": 0.4, "crowd": true, "goof": 0.9, "turn": 1 },
+          "dancer": { "keep": 0.9, "orbit": 1.15, "pace": 1, "react": 1, "dodge": 1.25, "skill": 1, "burst": [1, 3], "breather": [0.3, 0.7], "press": 0.15, "feint": 0.35, "pause": 0.05, "whiff": 0.15, "hitBack": 0.4, "hitFlee": 0.25, "lowHp": 0.1, "weak": 0.9, "behind": 0.3, "crowd": false, "goof": 0.9, "turn": 1.25 },
+          "stubborn": { "keep": 0.6, "orbit": 0.2, "pace": 0.9, "react": 0.95, "dodge": 0.5, "skill": 1.1, "burst": [3, 5], "breather": [0.3, 0.6], "press": 0.4, "feint": 0, "pause": 0.1, "whiff": 0.1, "hitBack": 0.95, "hitFlee": 0, "lowHp": 0, "weak": 0.7, "behind": 0, "crowd": false, "goof": 0.6, "turn": 0.85 }
+        }
+      },
+      "nicknames": ["Ham Ngủ", "Lạc Bầy", "Hay Quên", "Mê Chuối", "Vụng Về", "Hay Hắt Xì", "Lười Biếng", "Mơ Màng", "Nhút Nhát", "Ăn Vặt", "Hay Cười", "Mít Ướt"]
+    },
+    "statRange": { "_doc": "Khoảng cho phép của 10 chỉ số lõi; ngoài khoảng thì máy chủ ghi cảnh báo lúc khởi động", "hp": [100, 260], "arm": [0, 0.25], "dmg": [10, 30], "cd": [0.5, 1.5], "w": [0.12, 0.4], "rng": [1.5, 4], "arc": [50, 110], "spd": [5.5, 11], "agi": [0, 1], "mass": [0.5, 5] },
+    "roles": {
+      "_doc": "Vai của mỗi thú: name hiện cho người chơi, power dải ĐSM của vai, stats khoảng chỉ số của vai ([thấp nhất, cao nhất], null = không giới hạn) gồm cả điểm yếu bắt buộc; ngoài dải thì máy chủ ghi cảnh báo",
+      "tank": { "name": "Đỡ đòn", "power": [92, 108], "stats": { "hp": [220, 240], "arm": [0.1, 0.2], "mass": [2.4, null], "spd": [null, 6.8], "agi": [null, 0.25], "w": [0.26, null] } },
+      "bruiser": { "name": "Đấu sĩ", "power": [92, 108], "stats": { "hp": [190, 230], "spd": [6, 7] } },
+      "hunter": { "name": "Thợ săn", "power": [92, 108], "stats": { "hp": [150, 170], "spd": [8, 8.5] } },
+      "skirmisher": { "name": "Cơ động", "power": [92, 108], "stats": { "hp": [135, 145], "spd": [8.6, null], "agi": [0.85, null] } },
+      "control": { "name": "Khống chế", "power": [92, 108], "stats": { "hp": [200, 220], "rng": [3.4, null] } },
+      "pack": { "name": "Bầy đàn", "power": [92, 108], "stats": { "hp": [null, 130] } },
+      "support": { "name": "Hỗ trợ", "power": [92, 108], "stats": { "hp": [160, 200], "spd": [null, 8] } }
+    },
+    "warn": {
+      "_doc": "Báo đòn trên sân: mọi chiêu có hình (đường, vòng, quạt, điểm đánh) hiện vùng báo trước khi trúng; chiêu cấp bigTier trở lên (chiêu lớn) báo big giây, chiêu nhỏ báo small giây (người phản ứng ~0,25 s + mạng ~0,1 s, 0,3 s là vô dụng). Thời gian chờ này là thời gian vung đòn của chiêu (w) nên sát thương chỉ rơi sau khi báo xong, máy chủ và máy khách cùng đợi; w riêng của chiêu dài hơn thì giữ. Màu vùng báo theo hành.",
+      "big": 0.6, "small": 0.4, "bigTier": 3
+    },
+    "spiritFit": {
+      "_doc": "Linh Thú cưỡi vào Đấu trường: con dài quá maxLen mét (thân bị đánh trúng, từ đuôi tới mũi, đo ở cỡ khi cưỡi) thu nhỏ lại cho vừa sân (creatures.<id>.arena.scale, không bao giờ phóng to); thân (body) đo trên đúng mô hình ở cỡ đó bằng scripts/arena-bodies.js, nửa bề ngang thân trong khoảng minW–maxW (con mảnh vẫn trúng được, cánh và vây không tính).",
+      "maxLen": 4, "minW": 0.35, "maxW": 0.75
+    },
+    "power": {
+      "_doc": "Điểm sức mạnh ĐSM: 100 × √(sống / tham chiếu) × √(đánh / tham chiếu) × né, ref = điểm thô trung bình của 12 con đầu tiên (giữ cố định để thú mới so với cùng một mốc). cost giá mỗi hiệu ứng (điểm sát thương quy đổi), shape hệ số số địch trúng và khả năng trúng theo hình, passive trọng số nội tại, enemyDps sát thương mỗi giây của một địch trung bình, caps trần đòn so với máu con yếu nhất (blow đòn thường mọi hệ số chồng, skillBlow một kỹ năng), stunSec choáng một lần, skillShare phần sức đánh của kỹ năng. Chỉ để cảnh báo và gợi ý; trọng tài là npm run arena-balance",
+      "ref": 72.33,
+      "enemyDps": 24, "agiFloor": 0.15, "agiExp": 0.15,
+      "cost": { "damage": 1, "stun": 30, "knock": 0.8, "slow": 4, "heal": 1, "selfSlow": -4, "iframes": 50, "move": 1, "haste": 3, "summonDps": 0.4, "summonHp": 0.6, "bleed": 1, "freeze": 34, "toss": 30, "shock": 12, "burn": 1, "shield": 0.8 },
+      "shape": { "telegraph": 0.5, "sectorFreeRad": 1.5, "sectorPerRad": 0.3, "sectorHit": 0.7, "circleFreeM": 3, "circlePerM": 0.25, "circleMaxN": 2.2, "circleHit": 0.8, "circleHitSoft": 0.95, "lineFirst": { "n": 1, "hit": 0.55 }, "lineAll": { "n": 1.3, "hit": 0.6 }, "dashApproach": 0.5, "assistHit": 0.85 },
+      "passive": { "backstabShare": 0.15, "killHeal": 0.8, "regenSec": 6, "ambushEverySec": 6, "bleedHitShare": 0.175, "sweetShare": 0.5, "tenacity": 0.06, "staminaRegen": 0.05, "resetShare": 0.15 },
+      "caps": { "blow": 0.6, "skillBlow": 0.55, "stunSec": 1.5, "skillShare": [0.15, 0.3], "assist": 2 },
+      "assistFightSec": 70
+    },
+    "assist": {
+      "_doc": "Trợ thủ: bạn đồng hành của người chơi vào trận giúp một tay. Mỗi trận dùng được uses lần, cách nhau cd giây (người chơi không có bạn đồng hành thì không có nút; thú máy không có). Bấm: nó chạy runV m/s (tối đa maxRunSec giây) tới con địch gần nhất trong reach m (kéo để ngắm: con gần hướng ngắm trong aimArc rad; không có ai thì chạy reach m theo hướng đó), tới nơi làm MỘT việc theo họ của nó. Mỗi họ (families) ghép từ đúng các mảnh của kỹ năng thú cưỡi: shape self (lên người chủ) hoặc circle r (quanh chỗ nó tới), foe (damage, knock, stun, weak, slow, bleed {dps, sec}) hoặc self (guard, heal {hps, sec}, haste); species = loài thuộc họ, loài không có trong họ nào theo fallback; icon = hình trên nút. species.<id> đổi tên / tiếng riêng của loài đó. Sức mạnh tính trong ĐSM (power.shape.assistHit, power.assistFightSec, cảnh báo khi một họ thêm quá power.caps.assist điểm). Giữ NHỎ: một khoảnh khắc vui, không phải nút thắng",
+      "uses": 2, "cd": 12, "reach": 9, "aimArc": 0.6, "runV": 16, "maxRunSec": 0.8, "fallback": "nibbler",
+      "families": {
+        "nibbler": { "name": "Cắn gót", "sfx": "NGOẠM!", "desc": "Chạy tới cắn gót, địch chậm đi 3 giây", "icon": "rabbit", "shape": { "type": "circle", "r": 0.6 }, "foe": { "slow": 3 },
+          "species": ["rabbit", "squirrel", "meerkat", "raccoon", "red_panda", "capybara", "koala", "tasmanian_devil", "aye_aye"] },
+        "trickster": { "name": "Vỏ chuối", "sfx": "TRƯỢT!", "desc": "Ném vỏ chuối dưới chân địch: trượt choáng nửa giây", "icon": "banana", "shape": { "type": "circle", "r": 0.6 }, "foe": { "stun": 0.5 },
+          "species": ["monkey", "gorilla", "lemur", "douc", "sloth", "chameleon", "orangutan", "golden_tamarin", "proboscis_monkey"] },
+        "screecher": { "name": "Kêu inh tai", "sfx": "QUÁC!", "desc": "Kêu inh tai quanh địch: con nào gần đánh yếu đi 2 giây", "icon": "megaphone", "shape": { "type": "circle", "r": 2.2 }, "foe": { "weak": 2 },
+          "species": ["parrot", "owl", "eagle", "flamingo", "penguin", "swan", "toucan", "peacock", "pheasant", "ostrich", "kiwi", "chicken", "duck", "bat", "whooping_crane", "kakapo", "philippine_eagle"] },
+        "shell": { "name": "Mai che", "sfx": "CỘP!", "desc": "Nhảy lên che cho chủ: đỡ bớt đòn 2 giây", "icon": "shield", "shape": { "type": "self" }, "self": { "guard": 2 },
+          "species": ["sea_turtle", "crocodile", "pangolin", "hedgehog", "crab", "komodo", "gharial"] },
+        "bumper": { "name": "Húc nhẹ", "sfx": "HỰ!", "desc": "Húc nhẹ một cái: địch bị đẩy lùi", "icon": "elephant", "shape": { "type": "circle", "r": 0.6 }, "foe": { "damage": 6, "knock": 6 },
+          "species": ["elephant", "baby", "hippo", "rhino", "giraffe", "zebra", "camel", "bison", "cow", "horse", "alpaca", "reindeer", "deer", "antelope", "saola", "kangaroo", "goat", "sheep", "pig", "warthog", "pygmy_hippo", "pygmy_elephant", "javan_rhino", "okapi"] },
+        "scratcher": { "name": "Cào xước", "sfx": "XOẸT!", "desc": "Cào một nhát: địch chảy máu thêm 3 giây", "icon": "skill_swipe", "shape": { "type": "circle", "r": 0.6 }, "foe": { "damage": 5, "bleed": { "dps": 2, "sec": 3 } },
+          "species": ["lion", "cub", "tiger", "leopard", "cheetah", "snow_leopard", "wolf", "fox", "arctic_fox", "bear", "polar_bear", "sun_bear", "panda", "amur_leopard", "wild_dog"] },
+        "splasher": { "name": "Té nước", "sfx": "ÀO!", "desc": "Té nước quanh địch: con nào gần chậm đi 2,5 giây", "icon": "drop", "shape": { "type": "circle", "r": 2.5 }, "foe": { "slow": 2.5 },
+          "species": ["dolphin", "shark", "beluga", "narwhal", "seal", "walrus", "otter", "manta_ray", "octopus", "jellyfish", "clownfish", "seahorse", "pufferfish", "starfish", "tam_dao_newt", "axolotl", "platypus"] },
+        "buzzer": { "name": "Mật ong", "sfx": "VO VE!", "desc": "Mang mật ong cho chủ: hồi 10 máu", "icon": "heart", "shape": { "type": "self" }, "self": { "heal": { "hps": 5, "sec": 2 } },
+          "species": ["butterfly", "bee", "firefly"] }
+      },
+      "species": {
+        "monkey": { "name": "Ném vỏ chuối" },
+        "parrot": { "name": "Vẹt nhại", "sfx": "CHÀO CHÀO!" },
+        "chicken": { "name": "Gáy sáng", "sfx": "Ò Ó O!" },
+        "octopus": { "name": "Phun mực", "sfx": "PHỤT!" },
+        "elephant": { "name": "Quật vòi", "sfx": "HUỴCH!" },
+        "rabbit": { "sfx": "BỊCH!" },
+        "panda": { "name": "Vả tre", "sfx": "BỐP!" }
+      }
+    },
+    "cardText": { "_doc": "Câu nội tại tự viết từ thẻ: agi từ agiTop trở lên thêm 'lướt xa nhất', mass từ massTop trở lên thêm 'gần như không bị đẩy'", "agiTop": 1, "massTop": 4 },
+    "mountPower": {
+      "_doc": "Sức mạnh thú cưỡi (khác ĐSM ở power): 100% = thú sở thú chưa nuôi gì; mỗi lớp cộng tối đa max điểm %, cả thảy tối đa maxPct (shared/arena-power, kiểm lúc máy chủ khởi động). Bậc [cần, %]: đạt mức cần thì được % đó (lấy bậc cao nhất đã đạt). base = Linh Thú của mình (bậc rarity: Hiếm / Sử thi / Huyền thoại; thú sở thú luôn 0): bậc đã nằm sẵn trong chỉ số thẻ của con đó (ĐSM thẻ ≈ 100 + base), nên lớp này chỉ xếp người cưỡi (hạng bảng tuần, sức mạnh thú máy trong sảnh), không nâng máu / sát thương thêm lần nữa; thú máy cưỡi Linh Thú đánh theo sức mạnh của sảnh (mạnh hơn sảnh thì bị hạ máu / sát thương cho bằng). care = thân thiết với loài đó (friendship, giảm 1 mỗi ngày không chăm) + chuỗi ngày liền có cho ăn hoặc vuốt ve loài đó ở sở thú (streak). know = số câu Đố vui cạnh chuồng về loài đó đã trả lời đúng. cards = số sao Thẻ Thú của loài đó (Hộp Quà). gear = đồ thú cưỡi (yên, giáp, vuốt, chuông; chưa bán: món nào có items.<id>.arenaGear { slot, pct } mới tính, mỗi ô một món). raise = % sức mạnh trên mức của chính thẻ (100, Linh Thú 100 + base) nâng chỉ số nào: hp và dmg mỗi thứ × (1 + % × hệ số), nên ĐSM tăng đúng bấy nhiêu % (√máu × √sát thương); tốc độ, né, tầm, nhịp đòn giữ nguyên để điều khiển vẫn như nhau. Đấu tự do: thú máy lấy sức mạnh trung bình của người thật trong sảnh; phòng bạn bè: sức mạnh thật. Khách luôn 100%.",
+      "maxPct": 50,
+      "raise": { "hp": 1, "dmg": 1 },
+      "layers": {
+        "base": { "name": "Gốc", "how": "Linh Thú của mình: bậc càng cao càng mạnh (đã có sẵn trong chỉ số của thẻ)", "max": 25, "rarity": { "rare": 10, "epic": 18, "legendary": 25 }, "rarityName": { "rare": "Hiếm", "epic": "Sử thi", "legendary": "Huyền thoại" } },
+        "care": { "name": "Chăm kỹ", "how": "Cho ăn, vuốt ve loài này ở sở thú mỗi ngày", "max": 10, "friendship": [[20, 1], [40, 3], [60, 5], [80, 6], [100, 7]], "streak": [[2, 1], [4, 2], [7, 3]] },
+        "know": { "name": "Hiểu thú", "how": "Trả lời đúng Đố vui cạnh chuồng của loài này", "max": 5, "learned": [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]] },
+        "cards": { "name": "Dấu ấn", "how": "Mở Hộp Quà, Dấu ấn trùng loài này thêm sao", "max": 5, "stars": [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]] },
+        "gear": { "name": "Đồ", "how": "Yên, giáp, vuốt, chuông cho thú (sắp có)", "max": 5, "slots": ["saddle", "armor", "claws", "bell"] }
+      }
+    },
+    "board": {
+      "_doc": "Bảng đấu trường tuần (arena-board.js, chỉ tài khoản): mỗi trận +1 điểm cho mỗi con xếp sau mình (cả thú máy, vì thú máy mạnh theo mình), tính dailyMatches trận mỗi ngày; bằng điểm xét số trận nhất. Chia hạng theo sức mạnh thú cưỡi cao nhất đã dùng trong tuần: brackets từ mức from % trở lên. top người mỗi hạng. Chốt mỗi thứ Hai.",
+      "dailyMatches": 10,
+      "top": 20,
+      "brackets": [
+        { "id": "bronze", "name": "Đồng", "from": 100 },
+        { "id": "silver", "name": "Bạc", "from": 115 },
+        { "id": "gold", "name": "Vàng", "from": 130 }
+      ]
+    }
+  }
+}

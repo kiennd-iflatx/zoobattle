@@ -1,0 +1,104 @@
+/* Main menu: the picture, the game title, one card, and the login dialog. Uses the tokens of the
+ * Blocky theme in main.css. The map editor (the same #setup element) stays in main.css. */
+
+/* The zoo diorama on its own pale sky colour, so the picture never ends in an edge. Wide screens: it
+ * fills the screen around the card. Tall screens: it sits at the bottom, behind the card */
+#setup.welcome { align-items: center; text-align: center; overflow: hidden auto; box-sizing: border-box;
+  padding: max(var(--ui-space-3), var(--ui-safe-top)) max(var(--ui-space-2h), var(--ui-safe-right)) max(var(--ui-space-3), var(--ui-safe-bottom)) max(var(--ui-space-2h), var(--ui-safe-left));
+  background: var(--ui-sky); }
+#setup.welcome::before { content: ''; position: fixed; inset: 0; z-index: var(--ui-z-under); pointer-events: none;
+  background: url('/duel/vs-ngang.webp') center / cover no-repeat; transition: opacity var(--ui-dur-slower) ease; }
+/* the painted duel ground of the VS screen: wide on landscape screens, tall on portrait ones (preloaded in index.html) */
+@media (max-aspect-ratio: 1/1) { #setup.welcome::before { background-image: url('/duel/vs-doc.webp'); } }
+/* The live island (game/menu-scene.js) is drawn on the game canvas behind the menu: once its first
+ * frame is on screen the menu turns see-through and the picture fades out */
+
+/* Meanwhile (the game's code still loading, then /auth/me): a block loading bar where the card will stand, never a frozen picture */
+.menu-loading { display: none; }
+#setup.auth-pending .menu-loading { position: fixed; left: 50%; bottom: max(48px, 9vh); translate: -50% 0; z-index: var(--ui-z-1); display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-2);
+  padding: var(--ui-space-2h) var(--ui-space-3) var(--ui-space-2); background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge); font: var(--ty-fw-heavy) var(--ty-label-fs) var(--font); color: var(--ink); }
+.menu-loading .ml-bar { position: relative; width: 150px; height: 12px; overflow: hidden; border: 2px solid var(--edge); border-radius: var(--ui-radius-xs); background: var(--paper-2, var(--ui-paper-low)); }
+.menu-loading .ml-bar i { position: absolute; top: 0; bottom: 0; width: 40%; background: repeating-linear-gradient(90deg, var(--sun) 0 10px, var(--sun-d, var(--ui-rk-legendary)) 10px 12px); animation: menuLoad var(--ui-dur-slower) steps(10) infinite; }
+/* A bar with a value (load-bar.js sets --p, 0..1, and the percent): the block fills from the left, in steps */
+.menu-loading.det .ml-bar { width: 220px; }
+.menu-loading.det .ml-bar i { left: 0; width: calc(var(--p, 0) * 100%); animation: none; transition: width var(--ui-dur-l) steps(8); }
+.menu-loading .ml-pct { margin-left: .4em; font-variant-numeric: tabular-nums; }
+/* A lost network (public/load-bar.js): a quiet line while the socket is awaited; "Mạng có vấn đề" + one button when a file of the page never came */
+.menu-loading .ml-wait { font-weight: var(--ty-fw-heavy); }
+.menu-loading .ml-net { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-2); text-align: center; }
+.menu-loading .ml-net[hidden], .menu-loading .ml-wait[hidden] { display: none; }
+.menu-loading .ml-retry { font: var(--ty-fw-heavy) var(--ty-num-fs) var(--font); color: var(--ink); min-height: 44px; min-width: 120px; padding: var(--ui-space-2) var(--ui-space-4); cursor: pointer; background: var(--sun); border: 3px solid var(--edge); border-radius: var(--ui-radius-s); box-shadow: 0 3px 0 var(--edge); }
+.menu-loading .ml-retry:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
+.menu-loading.bad .ml-bar, .menu-loading.bad > small:not(.ml-wait) { display: none; }
+@keyframes menuLoad { from { left: -40%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .menu-loading .ml-bar i { animation-duration: var(--ui-dur-epic); } }
+/* Buttons of the login dialog: a block that sinks when pressed */
+.la-btn, .google-btn { min-height: 40px; padding: var(--ui-space-2) var(--ui-space-3); font: var(--ty-fw-heavy) var(--ty-body-fs) var(--font); color: var(--ink); background: var(--ui-white); border: 2px solid var(--edge); border-radius: var(--ui-radius-s);
+  box-shadow: 0 3px 0 var(--edge); cursor: pointer; touch-action: manipulation; transition: transform var(--ui-dur-xs), box-shadow var(--ui-dur-xs), background var(--ui-dur-s); }
+.la-btn:hover, .google-btn:hover { background: var(--ui-white); }
+.la-btn:active, .google-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+/* Dark leaf: white text this small is not readable enough on --leaf */
+.la-btn.la-primary { background: var(--leaf-d); color: var(--ui-white); }
+.la-btn.la-primary:hover { background: var(--ui-leaf-d); }
+body.colorblind .la-btn.la-primary { background: var(--ui-rk-rare); }
+.google-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2h); }
+.google-btn svg { flex: none; }
+.btn-link { border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; }
+.btn-link:hover { color: var(--ink); }
+.local-auth button:focus-visible { outline: 3px solid var(--leaf-d); outline-offset: 2px; }
+
+/* ── Login / register dialog ─────────────────────────────────────── */
+.local-auth { box-sizing: border-box; width: min(400px, calc(var(--vw, 100vw) - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: var(--ui-space-3) var(--ui-space-3) var(--ui-space-3);
+  flex-direction: column; gap: var(--ui-space-2h); color: var(--ink); background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m);
+  box-shadow: 0 5px 0 var(--edge), 0 12px 18px color-mix(in srgb, var(--ui-on-sun) 20%, transparent); }
+.local-auth[open] { display: flex; }
+/* Older Safari (no <dialog> API, old iPads): the box is a plain element, opened by the [open] attribute
+   (mp-integration.js openDialog): hidden while closed, centred over the menu while open */
+.local-auth:not([open]) { display: none; }
+.local-auth[open]:not(:modal) { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: var(--ui-z-veil); box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--ui-on-sun) 50%, transparent); }
+.local-auth::backdrop { background: color-mix(in srgb, var(--ui-on-sun) 50%, transparent); }
+.local-auth > * { flex: none; }
+.la-head { display: flex; align-items: center; justify-content: space-between; }
+.la-head b { font: var(--ty-fw-heavy) var(--ty-row-fs) var(--font); }
+.la-close { width: 40px; padding: 0; }
+.la-fields { display: grid; gap: var(--ui-space-2h); }
+.la-field { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; text-align: left; }
+.la-field > span:first-child, .la-field > label { font: var(--ty-fw-heavy) var(--ty-caption-fs) var(--font); color: var(--muted); padding-left: var(--ui-space-0); }
+.la-tip { font: var(--ty-fw-bold) var(--ty-badge-fs) var(--font); color: var(--muted); padding-left: var(--ui-space-0); }
+.la-in { box-sizing: border-box; width: 100%; min-width: 0; padding: var(--ui-space-2) var(--ui-space-2h); font: var(--ty-fw-bold) var(--ty-num-fs) var(--font); color: var(--ink); background: var(--ui-white);
+  border: 3px solid var(--edge); border-radius: var(--ui-radius-s); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ui-edge) 10%, transparent); }
+.la-in:focus { outline: none; border-color: var(--leaf-d); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ui-edge) 10%, transparent), 0 0 0 3px color-mix(in srgb, var(--ui-rk-uncommon) 30%, transparent); }
+.la-in::placeholder { color: var(--muted); opacity: .8; }
+.la-pass { display: flex; gap: var(--ui-space-2); }
+.la-pass .la-btn { flex: none; width: 62px; padding: 0; }
+.la-switch { align-self: center; min-height: var(--touch, 38px); padding: var(--ui-space-1) var(--ui-space-2h); font: var(--ty-fw-bold) var(--ty-label-fs) var(--font); }
+.la-msg { font: var(--ty-fw-bold) var(--ty-caption-fs) var(--font); text-align: center; color: var(--ui-roof-d); }
+.la-msg.ok { color: var(--leaf-d); }
+.la-msg:empty { display: none; }
+body.colorblind .la-msg { color: var(--ui-trick-trap); }
+body.colorblind .la-msg.ok { color: var(--ink); }
+.la-or { display: flex; align-items: center; gap: var(--ui-space-2); color: var(--muted); font: var(--ty-fw-bold) var(--ty-badge-fs) var(--font); }
+.la-or::before, .la-or::after { content: ''; flex: 1; height: 2px; background: var(--depth); }
+/* Register captcha row: the sum on a little sign, the answer beside it */
+.la-captcha { display: flex; align-items: center; gap: var(--ui-space-2); }
+.la-captcha-q { flex: none; font: var(--ty-fw-heavy) var(--ty-num-fs) var(--font); background: var(--sun); border: 2px solid var(--edge); border-radius: var(--ui-radius-s);
+  box-shadow: 0 3px 0 var(--edge); padding: var(--ui-space-2) var(--ui-space-2h); margin-bottom: var(--ui-space-1); white-space: nowrap; }
+/* A phone on its side: the fields stand two by two */
+@media (min-width: 560px) and (max-height: 560px) {
+  .local-auth { width: min(640px, calc(var(--vw, 100vw) - 24px)); padding: var(--ui-space-2) var(--ui-space-3) var(--ui-space-2h); gap: var(--ui-space-2); }
+  .la-fields { grid-template-columns: 1fr 1fr; gap: var(--ui-space-2) var(--ui-space-3); }
+  .la-tip { display: none; }
+  #laUser + .la-tip:not([hidden]) { display: block; } /* the username rule is the one people get wrong: it stays */
+  .la-or { display: none; }
+  .la-in { padding-block: var(--ui-space-2); }
+}
+
+/* Cloudflare Turnstile in the register form (mp-integration.js showProofRow): room for the widget */
+.la-human { min-height: 65px; }
+.la-human #laTurnstile { width: 100%; }
+
+/* The sleeping dragon's snore in the live sky behind the menu (game/menu-sky.js): a soft, small comic word */
+.sfxText.sfx-snore { color: var(--paper, var(--ui-on-leaf)); font-size: var(--ty-button-fs); }
+
+/* The start card's look is ui-packs/v1/features/startcard.css; a refused name shakes its box once */
+[data-ui="startcard-name"].invalid { animation: shake var(--ui-dur-xl); }

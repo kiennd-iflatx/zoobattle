@@ -1,0 +1,30 @@
+/*
+ * The HUD frame: 8 zones, each pinned to an edge or a corner of the visible screen (safe areas included),
+ * nothing floating in the middle. ui/hud-frame.js measures where the zones end and publishes it (--z5-top…);
+ * the sizes are tokens (tokens.css), per screen class (.scr-desk / -tab / -phone / -low) and input (.hud-touch
+ * / .hud-mouse).
+ *
+ *   ┌ 1 Nơi chốn ─────┐ ┌ 2 Sự kiện ───────────────┐ ┌ 3 Tôi & hệ thống ┐
+ *   └─────────────────┘ └──────────────────────────┘ └──────────────────┘
+ *                         ┌ 5 Thẻ tạm ─────┐              ( 4 Bản đồ )
+ *   ┌ 6 chat / stick ┐   ┌ 7 làn nhắc việc ┐   ┌ 8 hành động ─────────────┐
+ *
+ * Rules every zone keeps, so changing content never moves anything:
+ *   - fixed or bounded boxes: one line ending in "…" (two at most, clamped), never a box that grows sideways;
+ *   - numbers in tabular figures, badges capped at "9+";
+ *   - transient things (toasts, cards) stack inside their own zone with a maximum count, never pushing another.
+ */
+
+/* The three stacks of ui/layers.js: zone 2 (#layersHeader), zone 5 (#layersTop), zone 7 (#layersBottom) */
+.layers { position: fixed; display: flex; flex-direction: column; align-items: center; gap: var(--gap); pointer-events: none; }
+.layers > * { pointer-events: auto; position: static !important; box-sizing: border-box; max-width: 100%; }
+.layers > [hidden] { display: none !important; }
+
+/* The shared look of a zone's card: cream paper, the wooden edge, a hard shadow like a block's side */
+.placeCard, .dayRow > .mapBtn {
+  background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m);
+  box-shadow: 0 4px 0 var(--edge), 0 10px 16px color-mix(in srgb, var(--ui-on-sun) 16%, transparent);
+}
+
+/* Outside the game, and in the map editor, none of the HUD shows */
+body:not(.ingame) :is(.dayHud, #layersHeader), body > #mapBtn { display: none; }

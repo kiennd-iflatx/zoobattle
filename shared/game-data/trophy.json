@@ -1,0 +1,17 @@
+{
+  "trophy": {
+    "_about": "Đồ trang trí thành tích của sân nhà (server/src/trophy, client/src/game/trophy): cúp Trùm vùng, cúp Thú Hoang, cúp Khắc tinh, cúp Bầy Ba Mươi, cúp Đủ Bầy Sáu Mươi. Nhận từ thành tích (achievements.<id>.gift.trophy) hoặc quà cấp / sưu tập (rewards.levelGift.<cấp>.trophy, rewards.collect), mỗi loại một món, chỉ để khoe, không bán. items.<id>.tap = trò khi chạm: roar (Trùm mini gầm), horn (kèn chiến thắng), ouch (mặt kẻ trộm 'ui da'), cheer (hoan hô), crown (vương miện lấp lánh). Chỉ để khoe: không cho xu, không đổi chỉ số, không mở khoá gì. Quản lý trong Túi (tab Cúp). Đặt: chủ nhà bấm Đặt, món đứng ở chỗ họ đứng (mét so với gốc sân) nếu trong area, cách mọi vật cản keepOut mét và cách đồ khác apart mét; tối đa maxPlaced món. slippers: dép đuổi trộm treo hàng trên rào đông (at = chiếc đầu, step = bước cách nhau), mỗi lần một người săn thua ở nhà mình thêm một chiếc; hiện tối đa shown chiếc, số thật hiện trên bảng.",
+    "items": {
+      "cup_boss": { "name": "Cúp Hạ Trùm", "desc": "Cúp vàng của người hạ được Trùm vùng. Chạm vào: Trùm mini gầm!", "tap": "roar" },
+      "cup_wild": { "name": "Cúp Thú Hoang", "desc": "Cúp của người đánh hay nhất một trận Thú Hoang. Chạm vào: kèn chiến thắng!", "tap": "horn" },
+      "cup_nemesis": { "name": "Cúp Khắc Tinh", "desc": "Cúp của người thành Khắc tinh của một người bạn. Chạm vào: mặt kẻ trộm kêu ui da!", "tap": "ouch" },
+      "cup_herd30": { "name": "Cúp Bầy Ba Mươi", "desc": "Cúp của người nuôi đủ 30 Linh Thú. Chạm vào: cả sân hoan hô!", "tap": "cheer" },
+      "cup_herd60": { "name": "Cúp Đủ Bầy Sáu Mươi", "desc": "Cúp vàng của người có đủ 60 Linh Thú. Chạm vào: vương miện lấp lánh!", "tap": "crown" }
+    },
+    "maxPlaced": 8,
+    "apart": 1.6,
+    "keepOut": 0.9,
+    "area": [-19, -16, 12, 16],
+    "slippers": { "at": [33.1, -3.4], "step": [0, -0.8], "shown": 12 }
+  }
+}

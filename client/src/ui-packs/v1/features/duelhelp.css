@@ -1,0 +1,109 @@
+@layer ui-features {
+  /* How to play (26): layout only, the kit gives the looks. Portrait: chips 2x2; landscape: one row. */
+  .dh-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(6 * var(--ui-u));
+    min-width: 0;
+  }
+  .dh-sec { padding: calc(6 * var(--ui-u)) calc(8 * var(--ui-u)); }
+
+  /* the turn */
+  .dh-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: calc(4 * var(--ui-u)) calc(4 * var(--ui-u));
+  }
+  .dh-step { display: grid; gap: calc(3 * var(--ui-u)); justify-items: center; min-width: 0; }
+  .dh-step1 { grid-area: 1 / 1; }
+  .dh-arw1 { grid-area: 1 / 2; }
+  .dh-step2 { grid-area: 1 / 3; }
+  .dh-step3 { grid-area: 2 / 1; }
+  .dh-arw2 { display: none; }
+  .dh-arw3 { grid-area: 2 / 2; }
+  .dh-step4 { grid-area: 2 / 3; }
+  .dh-arw, .dh-join { align-self: center; color: var(--ui-wood-dark); font-weight: var(--ty-fw-black); }
+  .dh-steps > .dh-arw { align-self: start; line-height: calc(40 * var(--ui-u)); }
+  .dh-chip { display: inline-flex; align-items: center; gap: calc(6 * var(--ui-u)); max-width: 100%; padding: calc(4 * var(--ui-u)) calc(10 * var(--ui-u)); border: calc(2 * var(--ui-u)) solid var(--ui-wood-trim); font: var(--ty-fw-black) var(--ty-label-fs)/1.1 var(--ui-font); }
+  .dh-chipico { display: grid; flex: none; place-items: center; width: calc(28 * var(--ui-u)); height: calc(28 * var(--ui-u)); }
+  .dh-chipico > * { width: 100%; height: 100%; object-fit: contain; }
+  .dh-chipword { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .dh-cap { margin: 0; text-align: center; overflow-wrap: anywhere; font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font); color: var(--ui-ink-2); }
+
+  /* pictures from the game: the node fills its box */
+  .dh-mini { display: block; flex: none; width: calc(40 * var(--ui-u)); }
+  .dh-burst { display: grid; flex: none; place-items: center; width: calc(49 * var(--ui-u)); height: calc(49 * var(--ui-u)); }
+  .dh-burst > * { width: 100%; height: 100%; }
+  .dh-combo { justify-content: space-between; gap: calc(6 * var(--ui-u)); }
+  .dh-combotext { display: grid; gap: calc(4 * var(--ui-u)); min-width: 0; flex: 1 1 calc(150 * var(--ui-u)); }
+  .dh-combopics { display: flex; align-items: center; gap: calc(3 * var(--ui-u)); }
+  .dh-comboline, .dh-beats, .dh-goalline { margin: 0; color: var(--ui-ink); font: var(--ty-fw-bold) var(--ty-body-fs)/1.25 var(--ui-font); }
+  .dh-see { flex: none; }
+
+  /* the ring */
+  .dh-ringbox { display: grid; justify-items: center; gap: calc(6 * var(--ui-u)); }
+  .dh-ring { position: relative; width: calc(180 * var(--ui-u)); aspect-ratio: 1; margin: calc(18 * var(--ui-u)) calc(56 * var(--ui-u)) calc(4 * var(--ui-u)); }
+  .dh-arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dh-arc { stroke: var(--ui-wood-dark); }
+  .dh-head { fill: var(--ui-wood-dark); }
+  .dh-gem {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: calc(40 * var(--ui-u));
+    height: calc(40 * var(--ui-u));
+    padding: calc(4 * var(--ui-u));
+    transform: translate(-50%, -50%);
+  }
+  .dh-at0 { left: 50%; top: 12%; }
+  .dh-at1 { left: 86.1%; top: 38.3%; }
+  .dh-at2 { left: 72.3%; top: 80.7%; }
+  .dh-at3 { left: 27.7%; top: 80.7%; }
+  .dh-at4 { left: 13.9%; top: 38.3%; }
+  .dh-gempic { display: grid; width: 100%; height: 100%; place-items: center; }
+  .dh-gempic > * { width: 100%; height: 100%; }
+  .dh-gemname { position: absolute; top: 50%; white-space: nowrap; font: var(--ty-caption); color: var(--ui-ink); transform: translateY(-50%); }
+  .dh-at1 .dh-gemname, .dh-at2 .dh-gemname { left: calc(100% + 4 * var(--ui-u)); }
+  .dh-at3 .dh-gemname, .dh-at4 .dh-gemname { right: calc(100% + 4 * var(--ui-u)); }
+  .dh-at0 .dh-gemname { top: auto; bottom: calc(100% + 1 * var(--ui-u)); left: 50%; transform: translateX(-50%); }
+  .dh-beats { color: var(--ui-ink-2); font-size: var(--ty-caption-fs); text-align: center; }
+
+  /* the goal */
+  .dh-goalbox { display: flex; align-items: center; gap: calc(8 * var(--ui-u)); padding: calc(6 * var(--ui-u)); }
+  .dh-goalpics { display: flex; flex: none; align-items: center; gap: calc(6 * var(--ui-u)); padding: calc(4 * var(--ui-u)) calc(6 * var(--ui-u)); }
+  .dh-goalpics > .dh-card { flex: none; width: calc(40 * var(--ui-u)); }
+  .dh-goalpics > :not(.dh-card) { flex: none; width: calc(30 * var(--ui-u)); height: calc(30 * var(--ui-u)); object-fit: contain; }
+  .dh-goalpics > .dh-go { display: grid; place-items: center; color: var(--ui-wood-dark); font-weight: var(--ty-fw-black); }
+  .dh-goaltext { display: grid; gap: calc(5 * var(--ui-u)); min-width: 0; }
+  .dh-goalline { font-weight: var(--ty-fw-black); }
+  .dh-cells { display: flex; flex-wrap: wrap; gap: calc(4 * var(--ui-u)); }
+  .dh-cell { width: calc(20 * var(--ui-u)); height: calc(20 * var(--ui-u)); }
+
+  @media (orientation: landscape) {
+    .dh-body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: 'turn turn' 'ring goal' 'ring combo';
+      gap: calc(5 * var(--ui-u));
+    }
+    .dh-sec-turn { grid-area: turn; }
+    .dh-sec-ring { grid-area: ring; }
+    .dh-sec-goal { grid-area: goal; }
+    .dh-sec-combo { grid-area: combo; }
+    .dh-steps { grid-template-columns: repeat(3, minmax(0, 1fr) auto) minmax(0, 1fr); }
+    .dh-steps > .dh-arw { line-height: calc(32 * var(--ui-u)); }
+    .dh-step1, .dh-step2, .dh-step3, .dh-step4, .dh-arw1, .dh-arw2, .dh-arw3 { grid-area: auto; }
+    .dh-arw2 { display: block; }
+    .dh-sec { padding: calc(4 * var(--ui-u)) calc(6 * var(--ui-u)); }
+    .dh-ring { width: calc(104 * var(--ui-u)); margin: calc(12 * var(--ui-u)) calc(44 * var(--ui-u)) 0; }
+    .dh-ringbox { gap: calc(2 * var(--ui-u)); }
+    .dh-chip { padding: calc(2 * var(--ui-u)) calc(8 * var(--ui-u)); }
+    .dh-chipico { width: calc(24 * var(--ui-u)); height: calc(24 * var(--ui-u)); }
+    .dh-goalpics > .dh-card, .dh-mini { width: calc(32 * var(--ui-u)); }
+    .dh-burst { width: calc(39 * var(--ui-u)); height: calc(39 * var(--ui-u)); }
+    .dh-goalbox { padding: calc(3 * var(--ui-u)) calc(6 * var(--ui-u)); }
+    .dh-sec-ring, .dh-sec-goal, .dh-sec-combo { padding: calc(2 * var(--ui-u)) calc(6 * var(--ui-u)); }
+    .dh-ringbox { gap: calc(12 * var(--ui-u)); }
+    .dh-gem { width: calc(28 * var(--ui-u)); height: calc(28 * var(--ui-u)); padding: calc(2 * var(--ui-u)); }
+  }
+}

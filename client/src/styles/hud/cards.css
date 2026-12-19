@@ -1,0 +1,33 @@
+/*
+ * Zone 5 — Thẻ tạm (#layersTop): invitations, lobbies, a booth game's bar, results. Only there while needed,
+ * centred under the header (and under the event's own row), clear of the docked map, never lower than the
+ * bottom zones: a tall card scrolls inside.
+ */
+/* Over the event banner (same layer, one up): its opened description may hang down onto this column for a
+   moment, and a card's buttons (an invitation, a lobby) matter more than the description under them */
+#layersTop { z-index: calc(var(--z-cards) + 1); top: var(--z5-top, 80px);
+  left: calc(var(--m) + var(--ui-safe-left)); right: calc(var(--m) + var(--ui-safe-right));
+  max-height: calc(100vh - var(--z5-top, 80px) - var(--dock-up, 120px) - var(--gap)); max-height: calc(100dvh - var(--z5-top, 80px) - var(--dock-up, 120px) - var(--gap)); }
+#layersTop > * { box-sizing: border-box; }
+.scr-phone #layersTop { align-items: stretch; }
+.scr-phone body.layer-open #layersTop { visibility: hidden; }
+@media (orientation: portrait) {
+.scr-tab body.layer-open #layersTop { visibility: hidden; }
+}
+body.layer-open #layersNews { visibility: hidden; }
+#layersTop > .inviteCard.raceLobby,
+#layersTop > .inviteCard.hideLobby { flex: 0 1 auto; min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--depth) transparent;
+  /* each its own cap too: old Safari (iPad 16.x) does not shrink a flex column's children under the column's max-height */
+  max-height: calc(100vh - var(--z5-top, 80px) - var(--dock-up, 120px) - var(--gap)); max-height: calc(100dvh - var(--z5-top, 80px) - var(--dock-up, 120px) - var(--gap)); }
+.scr-phone body.hub-open #layersTop,
+.scr-low body.hub-open #layersTop { top: auto; bottom: calc(var(--m) + var(--ui-safe-bottom)); max-height: none; }
+html:not(.scr-desk) body.game-playing #layersTop { align-items: center; }
+html:not(.scr-desk) body.game-playing #layersTop > :is(.inviteCard, .hideBar) { width: min(520px, 100%); max-width: 100%; }
+.net-card { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-1); align-self: center;
+  padding: var(--ui-space-2) var(--ui-space-3); background: var(--paper); color: var(--ink); border: 3px solid var(--edge); border-radius: var(--ui-radius-m);
+  box-shadow: 0 4px 0 var(--edge); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--font); text-align: center; pointer-events: auto; }
+.net-card[hidden],
+body:not(.ingame) .net-card { display: none; }
+.net-card span { font-weight: var(--ty-fw-bold); font-size: var(--ty-badge-fs); color: var(--muted); }
+.net-card .gp-btn { margin-top: var(--ui-space-1); min-height: 40px; padding: 0 var(--ui-space-3); }

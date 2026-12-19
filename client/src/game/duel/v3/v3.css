@@ -1,0 +1,63 @@
+/* Card rules v3 on the table (game/duel/v3): the act's warm vignette and ribbon, the chain's multiplier, small chips by the plates, the preview panels. Nothing here stays over the middle of the screen. */
+.v3-vig { position: absolute; inset: 0; z-index: var(--ui-z-1); pointer-events: none; opacity: 0; transition: opacity var(--ui-dur-2xl) ease; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--ui-rk-legendary) 0%, transparent) 52%, color-mix(in srgb, var(--ui-roof-d) 62%, transparent) 100%); }
+.v3-vig.beat::after { content: ''; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--ui-el-hoa) 0%, transparent) 45%, color-mix(in srgb, var(--ui-roof) 55%, transparent) 100%); animation: v3-beat var(--ui-dur-slower) ease-in-out infinite; } /* (the pulse is an opacity of its own layer: nothing is painted again) */
+@keyframes v3-beat { 0%, 100% { opacity: 0; } 12% { opacity: 1; } 24% { opacity: 0; } 36% { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .v3-vig.beat::after { animation: none; } }
+
+/* The act's ribbon: near the top, about a second. */
+.v3-act { position: absolute; z-index: calc(var(--ui-z-joy) + 2); left: 50%; top: clamp(120px, 22%, 170px); transform: translate(-50%, 0); padding: .28em .9em .34em; border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: linear-gradient(var(--ui-x-ffe487) 0 50%, var(--ui-sun) 50%); color: var(--ui-on-leaf); font: var(--ty-display-s); letter-spacing: .02em; text-shadow: 0 2px 0 var(--ui-line-divider); box-shadow: 0 4px 0 var(--edge); white-space: nowrap; pointer-events: none; }
+.v3-act.a2 { background: linear-gradient(var(--ui-el-hoa) 0 50%, var(--ui-rk-legendary) 50%); text-shadow: 0 2px 0 var(--ui-line-divider); }
+.v3-act.a3 { background: linear-gradient(var(--ui-wood) 0 50%, var(--ui-roof) 50%); text-shadow: 0 2px 0 var(--ui-wood-bevel); }
+
+/* The chain's multiplier: over the foe's row, the digits catch fire from ×2. */
+.v3-mult { position: absolute; left: 0; top: 0; z-index: var(--ui-z-joy); font: var(--ty-display-m); color: var(--ui-white); text-shadow: 4.50px 0.00px 0 var(--edge), 4.35px 1.16px 0 var(--edge), 3.90px 2.25px 0 var(--edge), 3.18px 3.18px 0 var(--edge), 2.25px 3.90px 0 var(--edge), 1.16px 4.35px 0 var(--edge), 0.00px 4.50px 0 var(--edge), -1.16px 4.35px 0 var(--edge), -2.25px 3.90px 0 var(--edge), -3.18px 3.18px 0 var(--edge), -3.90px 2.25px 0 var(--edge), -4.35px 1.16px 0 var(--edge), -4.50px 0.00px 0 var(--edge), -4.35px -1.16px 0 var(--edge), -3.90px -2.25px 0 var(--edge), -3.18px -3.18px 0 var(--edge), -2.25px -3.90px 0 var(--edge), -1.16px -4.35px 0 var(--edge), -0.00px -4.50px 0 var(--edge), 1.16px -4.35px 0 var(--edge), 2.25px -3.90px 0 var(--edge), 3.18px -3.18px 0 var(--edge), 3.90px -2.25px 0 var(--edge), 4.35px -1.16px 0 var(--edge); white-space: nowrap; pointer-events: none; transform-origin: 50% 60%; }
+.v3-mult.f1 { color: var(--ui-st-3); font-size: var(--ty-display-m-fs); animation: v3-fire var(--ui-dur-l) ease-in-out infinite alternate; }
+.v3-mult.f2 { color: var(--ui-rk-legendary); font-size: var(--ty-display-m-fs); animation: v3-fire var(--ui-dur-m) ease-in-out infinite alternate; }
+.v3-mult.still { animation: none; }
+.v3-mult.f1::after, .v3-mult.f2::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 62%; height: .62em; z-index: var(--ui-z-under); background: radial-gradient(ellipse at 50% 100%, var(--ui-x-ffe487) 0 16%, var(--ui-x-ff8a2a) 40%, color-mix(in srgb, var(--ui-roof) 60%, transparent) 58%, transparent 74%); filter: blur(1px); animation: v3-flame var(--ui-dur-m) ease-in-out infinite alternate; }
+.v3-mult.f2::after { height: .9em; background: radial-gradient(ellipse at 50% 100%, var(--ui-sun-soft) 0 14%, var(--ui-rk-legendary) 36%, var(--ui-x-e8402c) 56%, transparent 74%); }
+.v3-mult.still::after { animation: none; }
+@keyframes v3-fire { to { filter: drop-shadow(0 0 8px var(--ui-x-ff8a2a)) brightness(1.15); } }
+@keyframes v3-flame { from { transform: scale(1, .8) skewX(-6deg); } to { transform: scale(1.08, 1.12) skewX(6deg); } }
+
+/* Small words by a plate. */
+.v3-chip { position: absolute; left: 0; top: 0; z-index: var(--ui-z-joy); padding: .22em .7em .28em; border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); color: var(--ink); font: var(--ty-fw-black) var(--ty-body-fs)/1.1 var(--font); box-shadow: 0 3px 0 var(--edge); white-space: nowrap; pointer-events: none; }
+.v3-chip.one { background: var(--ui-x-ffe487); color: var(--ui-roof-d); font-size: var(--ty-section-fs); }
+.v3-chip.mult { background: var(--ui-bubble-mine); color: var(--ui-wood-dark); }
+.v3-one { animation: v3-one var(--ui-dur-slow) ease-in-out infinite alternate; }
+@keyframes v3-one { from { filter: none; } to { filter: drop-shadow(0 0 7px var(--ui-sun)) brightness(1.1); } }
+@media (prefers-reduced-motion: reduce) { .v3-one { animation: none; filter: drop-shadow(0 0 5px var(--ui-sun)); } }
+
+/* Overtime: the clock turns red. */
+.duel.v3-ot .du-pips { border-color: var(--ui-roof-d); }
+.duel.v3-ot .du-pips i { background: var(--ui-wood); }
+.duel.v3-ot .du-pips i.done { background: var(--ui-slider-rest); }
+.duel.v3-ot .du-pips i.on { background: var(--ui-on-leaf); box-shadow: 0 0 0 2px var(--ui-x-e8402c); }
+.duel.v3-ot .du-ring rect { stroke: var(--ui-x-e8402c); }
+
+/* The duel to the finish: both names, big, in a band across the middle for a moment (the beasts stand above and below), over a darker room. */
+.v3-clinch { position: absolute; left: 0; top: 0; z-index: var(--ui-z-joy); width: 96%; max-width: 640px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .3em .5em; text-align: center; font: italic var(--ty-fw-black) var(--ty-display-m-fs)/1 var(--font); pointer-events: none; }
+.v3-clinch b { color: var(--ui-x-ffe487); text-shadow: ring(0.1em, var(--ui-tip-bg)); text-wrap: balance; }
+.v3-clinch b.s1 { color: var(--ui-el-hoa); }
+.v3-clinch i { font-size: .62em; color: var(--ui-on-leaf); text-shadow: ring(0.15em, var(--ui-tip-bg)); }
+.v3-clinch small { grid-column: 1 / -1; font: var(--ty-fw-heavy) .32em/1 var(--font); color: var(--ui-on-leaf); text-shadow: ring(0.25em, var(--ui-tip-bg)); letter-spacing: .06em; text-transform: uppercase; }
+.v3-vig.spot { background: radial-gradient(ellipse at 50% 52%, color-mix(in srgb, var(--ui-black) 0%, transparent) 22%, color-mix(in srgb, var(--ui-black) 80%, transparent) 100%); }
+
+/* The match is level. */
+.du-word.draw { color: var(--ui-st-2); }
+.duel.fin .du-word.stay.draw { background: linear-gradient(var(--ui-sky) 0 50%, var(--ui-el-thuy) 50%); color: var(--ui-on-leaf); text-shadow: 0 .06em 0 var(--ui-mood-draw-d); }
+
+/* The preview panels by the foe's cards. */
+.v3-pvs { position: absolute; inset: 0; pointer-events: none; z-index: var(--ui-z-2); }
+.v3-pv { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--ui-space-0); align-items: center; padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.12 var(--font); text-align: center; box-shadow: 0 3px 0 var(--edge); text-wrap: balance; }
+.v3-pv b { font-weight: var(--ty-fw-black); font-size: 1.12em; }
+.v3-pv i { font-style: normal; color: var(--ui-wood-dark); }
+.v3-pv.win b { color: var(--ui-leaf-d); } .v3-pv.lose b { color: var(--ui-roof-d); } .v3-pv.close b { color: var(--ui-sun-d); } .v3-pv.hid b { color: var(--muted); font-size: 1.4em; }
+.v3-pv.hot { transform-origin: 50% 100%; filter: brightness(1.06) drop-shadow(0 0 6px var(--ui-sun)); }
+.du-pips i[data-act="2"] { background: var(--ui-gold-bot); } .du-pips i[data-act="2"].done { opacity: .38; }
+
+/* Rush hatch: a small two-line button over my plate. */
+.dp-hatch { position: absolute; z-index: var(--ui-z-label); display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-0); padding: var(--ui-space-1) var(--ui-space-2h) var(--ui-space-1); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-x-ffe487); color: var(--ink); font: var(--ty-fw-black) var(--ty-label-fs)/1 var(--font); box-shadow: 0 3px 0 var(--edge); text-align: left; }
+.dp-hatch i { font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.1 var(--font); font-style: normal; color: var(--ui-wood-dark); }
+.dp-hatch:active { transform: translateY(3px); box-shadow: none; }
+.dp-hatch[hidden] { display: none; }

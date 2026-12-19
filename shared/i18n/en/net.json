@@ -1,0 +1,18 @@
+{
+  "reconnecting": "Reconnecting...",
+  "matchEnded_duel": "The duel stopped when the page reloaded. Nothing lost.",
+  "matchEnded_race": "The race stopped when the page reloaded.",
+  "lostServer": "Lost the connection to the server...",
+  "reconnected": "Reconnected",
+  "reconnectedMoved": "Reconnected, your character was put back at its saved spot",
+  "failedReload": "Could not reconnect to the server, please reload the page",
+  "error": "Connection error",
+  "kicked": "You were kicked: {reason}",
+  "cardTitle": "Connection lost · reconnecting…",
+  "cardNote": "Nothing you do right now is being saved.",
+  "cardStillTitle": "Still not reconnected",
+  "cardStillNote": "Check your connection, then press Reload page.",
+  "reload": "Reload page",
+  "newVersion": "A new version is ready — reload",
+  "reloadNow": "Reload"
+}

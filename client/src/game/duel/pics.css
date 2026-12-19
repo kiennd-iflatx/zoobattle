@@ -1,0 +1,29 @@
+/* The cards as page elements (game/duel/pics.js). */
+.dq-egg, .dq-claw { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.12em; }
+.el-hoa { --el: var(--ui-el-hoa); } .el-thuy { --el: var(--ui-el-thuy); } .el-moc { --el: var(--ui-el-moc); } .el-kim { --el: var(--ui-el-tho-soft); } .el-tho { --el: var(--ui-el-tho); }
+.dh .trick, .duel .trick, .dk .trick { --el: var(--ui-bubble-mine); } .dh .trap, .duel .trap, .dk .trap { --el: var(--ui-st-2); }
+.dh-stars { display: inline-flex; } .dh-stars .pix { width: 14px; height: 14px; }
+/* how rare: the frame (wood is the plain one) */
+.rk { --rk: var(--ui-wood-crease); } /* (a small card shows its rarity by the gem alone; the big card's picture has a border too) */ .rk-uncommon { --rk: var(--ui-wood); } .rk-rare { --rk: var(--ui-x-7fb6e0); } .rk-epic { --rk: var(--ui-x-a565ea); } .rk-legendary { --rk: var(--ui-x-ffc21f); }
+.di-box.rk .di-pic { box-shadow: inset 0 0 0 6px var(--rk); } .di-box.rk .di-pic::after { content: ''; position: absolute; inset: 0; border: 6px solid var(--rk); pointer-events: none; }
+.di-box.rk-legendary .di-pic::after { border-color: var(--ui-x-ffc21f) var(--ui-bubble-mine) var(--ui-rk-legendary) var(--ui-gold-top); background: linear-gradient(115deg, color-mix(in srgb, var(--ui-white) 0%, transparent) 40%, color-mix(in srgb, var(--ui-seg-top) 45%, transparent) 48%, color-mix(in srgb, var(--ui-white) 0%, transparent) 56%); }
+/* A beast's stars (copies caught again: duel.stars) round its small card: ★2 silver, ★3 gold, ★4 gold glowing, ★5 a rainbow */
+@keyframes st5-glow { to { filter: brightness(1.12) saturate(1.2); } }
+/* ── One look for every small card face (pics.js faceMarks / tone / rankOf): the element in the frame's colour and in a round badge in the corner,
+   the rarity as a small gem (no second border), a Linh Thú with a gold corner and badge ring, a trap and a spell with a square badge and their own frame colour ── */
+.el-hoa { --eld: var(--ui-roof); } .el-thuy { --eld: var(--ui-mood-draw-d); } .el-moc { --eld: var(--ui-leaf-d); } .el-kim { --eld: var(--ui-thumb-edge); } .el-tho { --eld: var(--ui-wood-crease); }
+.trick.trap { --eld: var(--ui-card-locked); } .trick.bait { --eld: var(--ui-wood-crease); }
+.dh-mini[class*="el-"]::before, .dh-mini.trick::before { border-color: var(--eld, var(--edge)); }
+/* a Linh Thú: the same single frame, a small gold corner behind the badge (no second rim) */
+.dh-mini.sp::after { content: ''; position: absolute; z-index: var(--ui-z-1); right: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 0 calc(var(--b) + 8px) calc(var(--b) + 8px) 0; border-color: transparent var(--ui-rk-legendary) transparent transparent; pointer-events: none; }
+.dh-mini.sp::after { right: 2px; top: 2px; border-radius: 0 var(--ui-radius-xs) 0 0; }
+.cf-badge { position: absolute; right: var(--bx, 1px); top: var(--by, 1px); z-index: var(--ui-z-1); display: grid; place-items: center; width: var(--b); height: var(--b); box-sizing: border-box; border: 1.5px solid var(--eld, var(--edge)); border-radius: 50%; background: var(--ui-seg-top); pointer-events: none; }
+.cf-badge .pix { width: 84%; height: 84%; }
+.trick .cf-badge { border-radius: var(--ui-radius-2xs); background: var(--ui-seg-top); }
+.sp .cf-badge { border-color: var(--ui-rk-legendary); box-shadow: 0 0 0 1px var(--ui-wood-bevel); }
+/* the rarity's gem sits in the top edge of the frame, between the cost and the badge, never on the art */
+.cf-gem { position: absolute; z-index: var(--ui-z-1); left: calc(50% - var(--gs, 3px)); top: 3px; width: calc(var(--gs, 3px) * 2); height: calc(var(--gs, 3px) * 2); box-sizing: border-box; border: 1px solid var(--ui-tip-bg); background: var(--ui-wood); transform: rotate(45deg); pointer-events: none; }
+.cf-gem.rare { background: var(--ui-x-7fb6e0); } .cf-gem.epic { background: var(--ui-x-a565ea); } .cf-gem.legendary { background: var(--ui-x-ffc21f); box-shadow: 0 0 3px 1px var(--ui-bubble-mine); }
+.dh-mini { --b: 10px; --bx: 3px; --by: 3px; --gs: 2.5px; }
+.di-pic { --b: 30px; --bx: 10px; --by: 10px; --gs: 6px; }
+.dh-mini .cf-gem { top: 4px; } .di-pic .cf-gem { top: 8px; }

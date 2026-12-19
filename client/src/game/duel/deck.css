@@ -1,0 +1,2 @@
+/* Thú của tôi (game/duel/deck.js): the dim area round the screen (the screen itself is ui/mybeasts-view.js). */
+.dk { position: fixed; inset: 0; z-index: var(--ui-z-modal); font-family: var(--font); color: var(--ink); background: color-mix(in srgb, var(--ui-ink) 60%, transparent); user-select: none; -webkit-user-select: none; touch-action: manipulation; }

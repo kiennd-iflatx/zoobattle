@@ -1,0 +1,288 @@
+/* Panel: header, the one scrolling body, foot. Height is the parent's leftover row (1fr),
+   never a viewport minus a fixed header. 100dvh is only the page shell (gallery.css). */
+@layer ui-components {
+  .ui-panel {
+    contain: layout paint;
+    position: relative;
+    z-index: var(--ui-z-panel);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: min(var(--ui-panel-w), 100%);
+    max-width: min(var(--ui-panel-max), 100%);
+    height: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  .ui-panel[data-kind='side'],
+  .ui-panel[data-kind='full'] { width: min(var(--ui-panel-max), 100%); }
+  .ui-panel[data-kind='full'] { margin-inline: auto; }
+  .ui-panel[data-kind='side'] { width: 100%; max-width: min(100%, var(--ui-panel-side-max)); }
+  .ui-dock > .ui-panel[data-kind='side'] { justify-self: end; }
+  .ui-dock[data-edge='left'] > .ui-panel[data-kind='side'] { justify-self: start; }
+
+  .ui-dock {
+    position: fixed;
+    z-index: var(--ui-z-panel);
+    display: grid;
+    align-items: stretch;
+    justify-items: center;
+    pointer-events: none;
+    top: calc(var(--ui-margin) + var(--ui-safe-top));
+    right: calc(var(--ui-margin) + var(--ui-safe-right));
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+    left: calc(var(--ui-margin) + var(--ui-safe-left));
+  }
+  .ui-dock[data-kind='side'] {
+    top: calc(var(--ui-hud-row-h) + var(--ui-margin) + var(--ui-space-2) + var(--ui-safe-top));
+    justify-items: stretch;
+  }
+  .ui-dock > .ui-panel { pointer-events: auto; height: 100%; max-height: 100%; }
+  /* under='line': hangs under the HUD quest line (left column: player card, quest line, panel) */
+  .ui-dock[data-kind='side'][data-under='line'] {
+    top: calc(var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1) + var(--ui-margin) + var(--ui-safe-top));
+  }
+  /* portrait: never above the bottom of the whole top-left HUD stack (player card + quest line of 1-2 lines),
+     measured by hud-stack.js; both docks above are only the one-line minimum */
+  @media (orientation: portrait) {
+    .ui-dock[data-kind='side'] { top: max(calc(var(--ui-hud-row-h) + var(--ui-margin) + var(--ui-space-2) + var(--ui-safe-top)), calc(var(--ui-hud-stack-b, 0px) + var(--ui-gap-1))); }
+    .ui-dock[data-kind='side'][data-under='line'] { top: max(calc(var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1) + var(--ui-margin) + var(--ui-safe-top)), calc(var(--ui-hud-stack-b, 0px) + var(--ui-gap-1))); }
+  }
+  /* under='line': in every orientation never over the measured HUD stack (card + the quest line, 1-2 lines) */
+  .ui-dock[data-kind='side'][data-under='line'] { top: max(calc(var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1) + var(--ui-margin) + var(--ui-safe-top)), calc(var(--ui-hud-stack-b, 0px) + var(--ui-gap-1))); }
+  /* phones (upright or on the side): that panel takes the whole screen height (the HUD may lie under it) */
+  /* (a phone upright keeps the HUD stack clear: the quest arrow that opened the panel must stay reachable to close it) */
+  .scr-low .ui-dock[data-kind='side'][data-under='line'] { top: calc(var(--ui-margin) + var(--ui-safe-top)); }
+  :is(.scr-phone, .scr-low) .ui-dock[data-under='line'] > .ui-panel[data-kind][data-fit='dock'] { height: 100%; max-height: 100%; }
+  /* fit true (data-fit="dock"): as tall as the content, never taller than the dock or --ui-panel-fit-h;
+     width --ui-panel-fit-w (the whole dock on phones in portrait), on the side of the button that opens it */
+  .ui-dock > .ui-panel[data-kind][data-fit='dock'] {
+    align-self: start;
+    width: min(100%, var(--ui-panel-fit-w));
+    height: auto;
+    max-height: min(100%, var(--ui-panel-fit-h));
+    justify-self: end;
+  }
+  .ui-dock[data-edge='left'] > .ui-panel[data-kind][data-fit='dock'] { justify-self: start; }
+  /* fit on a full panel: a short modal as tall as its content, centred in the dock (Hunt) */
+  .ui-dock > .ui-panel[data-kind='full'][data-fit='dock'] {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, var(--ui-panel-full-w));
+    max-height: 100%;
+  }
+  /* above: a pill stacked over the panel (target 23): the dock is a centred column, the panel gives way to it */
+  .ui-dock[data-above] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ui-gap-1); }
+  .ui-dock[data-above] > .ui-panel { flex: 0 1 auto; min-height: 0; }
+  .ui-dock[data-above] > :not(.ui-panel) { flex: none; }
+  /* narrow: a small centred modal (start card, target 29) */
+  .ui-dock > .ui-panel[data-kind='full'][data-fit='dock'][data-narrow] { width: min(100%, var(--ui-panel-narrow-w)); }
+  /* fit 'content': portrait side panel hangs from the top, as tall as its content, never taller than the
+     dock or --ui-panel-content-h. Landscape side columns stay the full slot. */
+  @media (orientation: portrait) {
+    .ui-dock > .ui-panel[data-kind='side'][data-fit='content'] {
+      align-self: start;
+      height: auto;
+      max-height: min(100%, var(--ui-panel-content-h));
+    }
+  }
+  /* phone portrait: a content-fit side panel is as tall as its content up to the controls row (the dock ends just above the joystick / Space ring) */
+  .scr-phone { --ui-panel-content-h: 100%; }
+  .scr-phone .ui-dock:has(> .ui-panel[data-kind='side'][data-fit='content']) {
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom) + var(--ui-controls-h) + var(--ui-gap-1));
+  }
+  /* fit 'content' on a full panel: centred, as tall as its content, capped by the dock (plaza map, race result).
+     Beats the portrait side cap above. */
+  .ui-dock > .ui-panel[data-kind='full'][data-fit='content'] {
+    align-self: center;
+    justify-self: center;
+    height: auto;
+    max-height: 100%;
+  }
+  .ui-dock > .ui-panel[data-kind='full'] { width: min(var(--ui-panel-max), 100%); }
+  /* flat: a screen over the whole viewport (targets 27/28): no margin around it, no width cap; the body is
+     the whole screen (no padding: the feature keeps the margin and the safe area for its own content) */
+  .ui-dock[data-flat] { inset: 0; }
+  .ui-dock > .ui-panel[data-flat],
+  .ui-panel[data-flat] { width: 100%; max-width: 100%; }
+  .ui-dock[data-flat] > .ui-panel[data-flat] { height: 100%; max-height: 100%; align-self: stretch; }
+  .ui-panel[data-flat] > .ui-panel-body { padding: 0; }
+  /* hole: the feature's own content fills the body edge to edge and paints the paper itself (target 30) */
+  .ui-panel[data-hole] > .ui-panel-body { padding: 0; overflow: hidden; }
+
+  /* rows are fixed so a panel without a header (head: false) keeps its body in the 1fr row */
+  .ui-panel-head { grid-row: 1; }
+  .ui-panel-body { grid-row: 2; }
+  .ui-panel-foot { grid-row: 3; }
+  .ui-panel-head[hidden] { display: none; }
+  .ui-panel-head {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    min-height: var(--ui-header-h);
+    /* the close mark sits centred in the band, a little in from the paper's right edge (target 07) */
+    padding: 0 calc(var(--ui-space-1) * 2.5) 0 var(--ui-pad-x);
+  }
+  .ui-panel-head > .ui-back,
+  .ui-panel-head > .ui-x,
+  .ui-panel-head > .ui-panel-icon { flex: none; }
+  /* A row header with actions: tighter gaps so the title keeps the room. The close mark
+     keeps an 8px gap (space-1 from the row, plus space-1) from the action beside it. */
+  .ui-panel-head:has(> .ui-panel-tools > *) { gap: var(--ui-space-1); }
+  .ui-panel-head:has(> .ui-panel-tools > *) > .ui-x { margin-left: var(--ui-space-1); }
+  /* a page with ‹ (Invite, Chat): ‹ sits as far in from the paper's left edge as ✕ from the right (target 11) */
+  .ui-panel-head:has(> .ui-back) { padding-left: calc(var(--ui-space-1) * 2.5); }
+  /* One header rule for every panel: ‹ and the title icon, then the title at the LEFT, then the actions and ✕ at the right. */
+  .ui-panel-icon {
+    flex: none;
+    width: var(--ui-title-icon);
+    height: var(--ui-title-icon);
+  }
+  .ui-panel-icon img { width: 100%; height: 100%; object-fit: contain; }
+  .ui-panel-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* heading (word tabs in place of the title, target 25): fills the title's place, its tabs stand on the
+     header's bottom rule */
+  .ui-panel-heading {
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    align-items: flex-end;
+    min-width: 0;
+    margin-bottom: calc(var(--ui-line-w) * -1);
+  }
+  .ui-panel-heading > * { flex: 1 1 auto; min-width: 0; }
+  /* Header actions stay at their compact size (at most the close mark). The title takes the leftover
+     and is the one that ellipsizes, so an action cannot push the close mark out of the band. */
+  .ui-panel-tools > .ui-btn,
+  .ui-panel-tools > .ui-chip {
+    flex: none;
+    height: var(--ui-x);
+    max-height: var(--ui-x);
+    min-height: 0;
+    min-width: 0;
+  }
+  .ui-panel-tools > .ui-btn > .ui-btn-in,
+  .ui-panel-tools > .ui-chip > .ui-btn-in {
+    min-height: 0;
+    height: 100%;
+    min-width: 0;
+    padding: 0 calc(var(--ui-space-1) / 2);
+    white-space: nowrap;
+  }
+  .ui-panel-tools > .ui-chip > .ui-btn-in {
+    display: block;
+    line-height: calc(var(--ui-x) - var(--ui-line-w) - var(--ui-line-3d));
+    text-align: center;
+  }
+  .ui-panel-tools > .ui-btn.ui-btn-icon {
+    --ui-btn-fs: var(--ui-fs-control);
+    flex: none;
+    width: var(--ui-x);
+    min-width: var(--ui-x);
+    padding: 0;
+    overflow: visible;
+  }
+  .ui-panel-tools > .ui-btn.ui-btn-icon > .ui-btn-in { padding: 0; }
+  .ui-panel-tools .ui-btn-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Phone portrait side panel: an action that has an icon shows the icon only. The words stay on aria-label/title. */
+  .scr-phone .ui-panel[data-kind='side'] .ui-panel-tools > .has-ico {
+    width: var(--ui-x);
+    min-width: var(--ui-x);
+    max-width: var(--ui-x);
+    padding: 0;
+  }
+  .scr-phone .ui-panel[data-kind='side'] .ui-panel-tools > .has-ico > .ui-btn-in { padding: 0; }
+  .scr-phone .ui-panel[data-kind='side'] .ui-panel-tools > .has-ico .ui-btn-label { display: none; }
+  .scr-phone .ui-panel[data-kind='side'] .ui-panel-tools > .has-ico .ui-btn-ico {
+    width: var(--ui-x-glyph);
+    height: var(--ui-x-glyph);
+  }
+  .ui-panel-tools {
+    --ui-btn-fs: var(--ty-caption-fs);
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ui-panel-body {
+    --ui-cue-b: var(--ui-pad-y);
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--ui-space-2) calc(var(--ui-pad-x) - var(--ui-space-1) / 2) var(--ui-pad-y);
+    overflow: auto;
+  }
+  .ui-scrollcue {
+    position: sticky;
+    flex: none;
+    /* sticky measures from the padding-free edge of the scroller: pull it down by the body's bottom padding so it lies on the box's real bottom edge */
+    bottom: calc(-1 * var(--ui-cue-b, 0px));
+    z-index: var(--ui-z-1);
+    height: var(--ui-fade);
+    margin-top: calc(var(--ui-fade) * -1);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .is-more > .ui-scrollcue { opacity: 1; }
+  .ui-panel-body.is-split { display: flex; flex-direction: column; overflow: auto; }
+
+  .ui-split {
+    display: grid;
+    flex: none;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: var(--ui-group-gap) var(--ui-gap-4);
+  }
+  .ui-main, .ui-side {
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    padding: var(--ui-space-1);
+  }
+  .scr-low .ui-main, .scr-low .ui-side { padding-top: 0; }
+  .ui-main { grid-column: 1; grid-row: 1; }
+  .ui-side { grid-column: 1; grid-row: 2; }
+
+  .ui-panel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-2h);
+    min-width: 0;
+    padding: var(--ui-space-2) var(--ui-pad-x) var(--ui-pad-y);
+  }
+  .ui-panel-foot .ui-btn-primary { flex: 1 1 auto; }
+  .ui-panel-foot > .ui-stack { flex: 1 1 100%; } /* a stacked foot (invite + hint + switch) fills the row, its buttons and switches reach the panel edges */
+  .ui-panel-foot[hidden] { display: none; }
+
+  .ui-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-group-gap);
+    min-width: 0;
+  }
+  .ui-stack > * { flex: none; min-width: 0; }
+}

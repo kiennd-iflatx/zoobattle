@@ -1,0 +1,17 @@
+/* The end of a hunt (result.js, prize.js): the result screens themselves are the duel-end / duel-lose views (ui-packs/v1/features); this is what the game adds around them. */
+.duel.rs-on .du-plate, .duel.rs-on .sk-fan, .duel.rs-on .dp, .duel.rs-on .dp-end, .duel.rs-on .dp-faces, .duel.rs-on .dp-hatch { display: none; } /* (no turn control, no hand, no speed: the match is over) */
+.duel.rs-on .du-keys, .duel.rs-on .du-over { display: none; } /* (the view has its own ✕ and buttons; the HUD's stay as the state they mirror) */
+
+/* the view hangs in a host over the table, under the cards that lie on the ending (gifts, the friend's card) */
+.rs-host { position: absolute; inset: 0; z-index: var(--ui-z-1); pointer-events: none; }
+/* a friend's card (home-friends/duel-end.js) lies over the foot of the screen: room is kept, on a low landscape it stands at the right */
+.rs-host { contain: layout; }
+.rs-host.fr { bottom: var(--rs-room, 0px); }
+@media (orientation: landscape) and (max-height: 620px) { .rs-host.fr { bottom: 0; right: calc(min(var(--ui-panel-fit-w), 44vw) + var(--ui-space-4)); } }
+
+/* the portraits are canvases: crisp pixels, smooth once the real photo has landed */
+canvas.rs-face { image-rendering: pixelated; }
+canvas.rs-face.snap { image-rendering: auto; }
+
+/* the "Bộ mới" card of a first combo lies in the bottom-left corner while the result screen is up, never over the middle */
+.rs-on > .cb-gift { left: calc(var(--left) + 12px); top: auto; bottom: calc(var(--bottom) + 12px); transform: scale(calc(var(--u) * .85)); transform-origin: 0 100%; }

@@ -1,0 +1,49 @@
+/*
+ * Zone 2 — Sự kiện (top centre, ui/chaos-panel.js in #layersHeader).
+ * Folded it is exactly one header row high whatever it says: icon · name ▾ over the room's progress bar and
+ * "2/6", the timer in a dark plate on the right. Where the header row has no room for it (phones, upright
+ * tablets: ui/hud-frame.js .ev-inrow) it takes a full-width row of its own under the header. A tap (and the
+ * first seconds of an event, and its results) opens it downward: description, live line, top 3, over what
+ * is below for that moment, so nothing else ever moves.
+ */
+/* Under every panel or sheet the player opens (Hub .gamePanel 40, Làng sheets .zoo-shop 17…): what was just opened
+   is on top with its ✕, the banner shows again when it closes (a phone's panel starts right under the header row) */
+#layersHeader { z-index: calc(var(--ui-z-dock) + 1); top: calc(var(--m) + var(--safe-top)); align-items: stretch; }
+/* In the header row: the gap between zones 1 and 3, the banner centred there (never wider than 600 px) */
+.ev-inrow #layersHeader { left: calc(var(--z1-r, 300px) + var(--gap)); right: calc(var(--vw, 100vw) - var(--z3-l, 900px) + var(--gap)); align-items: center; }
+/* A row of its own under the header, the full width */
+html:not(.ev-inrow) #layersHeader { top: calc(var(--m) + var(--safe-top) + var(--row) + var(--gap));
+  left: calc(var(--m) + var(--ui-safe-left)); right: calc(var(--m) + var(--ui-safe-right)); }
+/* Tablets and wider: a row of its own holds a card centred under the header, no wider than in the header row
+   (a 1024 px iPad drew a strip across the whole screen, mostly empty orange) */
+html:not(.ev-inrow):not(.scr-phone) #layersHeader { align-items: center; }
+/* The round map (phones) is a window over everything: the banner steps back while it is open */
+/* An ended event stays fully readable: a cream card instead of a faded one */
+/* overflow: hidden clips at the padding box: 2px of padding (taken back by the margin) leaves room for stacked
+   Vietnamese marks (Ộ, ẫ) above and below a tight line */
+/* The room's progress: a bar and "2/6" (or the live line's first words when it has no count) */
+/* Marks on the bar (a view's marks(): the concert's fireworks), lit sun yellow once passed */
+/* The timer: a dark plate as wide for "59s" as for "1:32" */
+/* Opened: what it is, the room's live line, the top 3 */
+/* The event's one action, under the line while it can be used */
+.chaos-act-btn { grid-area: btn; justify-self: stretch; margin: var(--ui-space-1) 0 var(--ui-space-0); padding: var(--ui-space-2) var(--ui-space-3); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: var(--ty-fw-heavy) var(--fs-body) var(--font); color: var(--ink); background: var(--ui-white); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); box-shadow: 0 3px 0 var(--edge);
+  transition: transform var(--ui-dur-xs), box-shadow var(--ui-dur-xs), background var(--ui-dur-s); }
+.chaos-act-btn:hover { background: var(--sun); }
+.chaos-act-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+
+/* Phones: a slimmer row */
+/* A phone on its side: one line in the short header row — icon, name, bar, 2/6, timer */
+
+/* In a booth game's lobby or round (body.game-joined, app.js): the banner steps aside so the lobby card and the
+   game have the room; it comes back when the game ends or the player leaves the lobby (the event goes on, 🔔 has it) */
+/* Opened, the info line says the same "done/goal": the folded one's short copy steps back (one number, once) */
+
+/* The event's name, once, in the middle of the view for 1.45 s (ui/chaos-panel.js). Same comic stroke as
+   the sound words. Under the banner (z-cards), never a button. */
+/* Giảm chuyển động cuts every animation to .01 ms (a11y.css), which would land on the invisible last frame.
+   Keep the word up for the same 1.45 s the script shows it. */
+
+/* Off-screen event: a sun arrow flush with the screen edge, pointing out, plus the event's icon. Not a button.
+   The wrapper is a point; chaos-panel.js parks it on the edge and turns it. The icon stays upright. */
+/* Feeding race: a small cream plate over whoever is leading (projected each frame). Not a button. */

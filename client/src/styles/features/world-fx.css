@@ -1,0 +1,85 @@
+/* ── 💤 over sleeping animals ──────────────────────────────── */
+.sleepBubbles { position: fixed; inset: 0; pointer-events: none; z-index: calc(var(--ui-z-joy) + 1); overflow: hidden; }
+.sleepBubbles span { position: absolute; left: 0; top: 0; margin: calc(var(--ui-space-3) * -1) 0 0 calc(var(--ui-space-2) * -1); will-change: transform; }
+.sleepBubbles i { display: block; font-style: normal; font-size: var(--ty-row-fs); filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--ui-black) 35%, transparent)); animation: zz-float var(--ui-dur-epic) ease-in-out infinite; }
+.sleepBubbles.still i { animation: none; }
+@keyframes zz-float { 0% { transform: translate(0, 4px) scale(.85); opacity: .5; } 50% { transform: translate(4px, -6px) scale(1); opacity: 1; } 100% { transform: translate(0, 4px) scale(.85); opacity: .5; } }
+
+/* ── Comic sound-effect words over the world (ui/sfx-text.js): "VÚT!", "ẦM!", "ÙM!" ──
+ * A bold word with the dark wooden outline and a hard drop, tilted a little; it pops, rises and
+ * fades in about 0.8 s. Colour by kind: sun = speed, roof = a hit or a roar, water = a splash,
+ * leaf = the panda. Under the panels (z-index), never clickable. */
+.sfxLayer { position: fixed; inset: 0; z-index: var(--ui-z-card); pointer-events: none; overflow: hidden; }
+.sfxText {
+  position: absolute; transform: translate(-50%, -100%) rotate(var(--tilt, 0deg));
+  font: var(--ty-number-big); letter-spacing: .02em; white-space: nowrap;
+  color: var(--sun, var(--ui-sun)); 
+  text-shadow: ring(1.5px, var(--edge, var(--ui-edge))), 0 3px 0 var(--edge, var(--ui-edge));
+  animation: sfxPop var(--ui-dur-slower) ease-out forwards;
+}
+.sfxText.sfx-roof { color: var(--ui-wood); }
+.sfxText.sfx-water { color: var(--ui-tear); }
+.sfxText.sfx-leaf { color: var(--ui-el-moc); }
+/* A Linh Thú rider's move (game/spirit-ride.js): a small word low behind the mount, never over the middle of the screen */
+.sfxText.sfx-ride, .sfxText.sfx-wet { font-size: var(--ty-button-fs); }
+.sfxText.sfx-wet { color: var(--ui-tear); }
+@keyframes sfxPop {
+  0% { scale: .6; translate: 0 0; opacity: 1; }
+  18% { scale: 1.15; }
+  32% { scale: 1; }
+  70% { opacity: 1; }
+  100% { scale: 1; translate: 0 -26px; opacity: 0; }
+}
+.scr-phone .sfxText { font-size: var(--ty-section-fs); }
+.scr-phone .sfxText.sfx-ride, .scr-phone .sfxText.sfx-wet { font-size: var(--ty-body-fs); }
+/* A reward ("+25 🪙 +15 XP", and why under it) over the player (ui/sfx-text.js): it springs out, floats up
+   all the way and fades out over its last third. The rise is `translate` (the stack offset is `top`, eased by
+   the script), so a newer pop pushing it up never makes it jump. --life = how long it stays (1.3 s, 2.2 s with words). */
+.rewardPop {
+  position: absolute; transform: translate(-50%, -100%); transform-origin: 50% 100%;
+  font: var(--ty-fw-black) var(--ty-row-fs)/1 var(--font); white-space: nowrap;
+  color: var(--sun, var(--ui-sun)); 
+  text-shadow: ring(1.5px, var(--edge, var(--ui-edge))), 0 2px 0 var(--edge, var(--ui-edge));
+  animation: rewardRise var(--life, 1.3s) linear forwards; pointer-events: none; will-change: translate, opacity;
+  display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-1); text-align: center;
+}
+.rewardPop .pix { width: 1.2em; height: 1.2em; vertical-align: -0.2em; }
+/* Why, in small words under the amount: cream with the same wooden outline, wraps on a narrow screen; it
+   comes a beat after the amount */
+.rewardPop small { font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.15 var(--font); color: var(--paper, var(--ui-on-leaf)); text-shadow: ring(1.25px, var(--edge, var(--ui-edge))), 0 1px 0 var(--edge, var(--ui-edge)); white-space: normal; max-width: min(220px, 60vw);
+  animation: rewardWhy var(--life, 1.3s) linear forwards; }
+.rewardPop small[hidden] { display: none; }
+.rewardPop small .pix { width: 1.1em; height: 1.1em; }
+/* Springs out, then flies a short way in one straight line, slanted at random (--dx/--dy, set per pop by
+   sfx-text.js: 25 px, up to 30° off straight up), and fades out over its last part. No sway, no tilt */
+@keyframes rewardRise {
+  0% { opacity: 0; scale: .5; translate: 0 10px; animation-timing-function: cubic-bezier(.3, 1.6, .6, 1); }
+  12% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: cubic-bezier(.25, .6, .45, 1); }
+  68% { opacity: 1; }
+  100% { opacity: 0; scale: .92; translate: var(--dx, 0) var(--dy, -25px); }
+}
+@keyframes rewardWhy {
+  0%, 8% { opacity: 0; translate: 0 -4px; }
+  18% { opacity: 1; translate: 0 0; }
+  100% { opacity: 1; }
+}
+@keyframes rewardFade { 0% { opacity: 0; } 10%, 62% { opacity: 1; } 100% { opacity: 0; } }
+/* Calm mode is the game's own "Giảm chuyển động" (Cài đặt), not the system's reduced-motion wish: a Windows with
+   its animation effects off says "reduce" to every page, and the reward would never rise for its player. That
+   setting cuts every animation short (a11y.css), which would end a pop at its last, invisible frame at once:
+   here the pop keeps its full time and only fades in and out where it is */
+body.reduce-motion .rewardPop { animation: rewardFade var(--life, 1.8s) linear forwards !important; }
+
+/* Feeling bubbles (ui/feeling-bubbles.js): a sticker over a head, one atlas image, a spring in and out */
+.feelings { position: fixed; inset: 0; pointer-events: none; z-index: calc(var(--ui-z-joy) + 2); overflow: hidden; }
+.feelings .feel { position: absolute; left: 0; top: 0; will-change: transform; }
+.feelings .feel i { display: block; width: var(--size, 78px); height: var(--size, 78px); margin: calc(var(--size, 78px) * -1) 0 0 calc(var(--size, 78px) * -0.5);
+  background: var(--feel-atlas) 0 0 no-repeat; background-size: calc(var(--size, 78px) * var(--feel-cols)) calc(var(--size, 78px) * var(--feel-rows));
+  background-position: calc(var(--size, 78px) * var(--col, 0) * -1) calc(var(--size, 78px) * var(--row, 0) * -1);
+  transform-origin: 50% 100%; filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--ui-tip-bg) 35%, transparent)); }
+.feelings .feel.in i { animation: feel-in var(--ui-dur-2xl) cubic-bezier(.3, 1.4, .5, 1) both; }
+.feelings .feel.out i { animation: feel-out var(--ui-dur-l) ease-in both; }
+.feelings.still .feel.in i, .feelings.still .feel.out i { animation: none; }
+.feelings.still .feel.out i { opacity: 0; }
+@keyframes feel-in { 0% { transform: scale(0) rotate(-12deg); } 55% { transform: scale(1.22) rotate(5deg); } 78% { transform: scale(.94) rotate(-2deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes feel-out { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.1); } 100% { transform: scale(0) translateY(-8px); opacity: 0; } }

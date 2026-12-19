@@ -1,0 +1,7 @@
+/*
+ * Home-only start: every player lands in their own home and the screen shows only what is useful there (moving, the
+ * one action button, the bag, the wardrobe, settings, the level and coins chip). <html class="home-only"> is static in index.html (no flash
+ * before the first frame); ui/hud.js takes it off when a feature is switched on (shared/config HOME_PLAIN). What each hidden part would do is switched off at its root (shared/config FEATURES); this
+ * only keeps its empty shell, or what a flag cannot reach (static markup), off the screen.
+ */
+html.home-only #dayHud { display: none !important; }

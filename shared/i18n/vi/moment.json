@@ -1,0 +1,16 @@
+{
+  "line_penguin": "Đi theo đoàn cánh cụt tới cuối đường · {clock}",
+  "line_banana": "Nhặt một vỏ chuối khỉ rải · {clock}",
+  "line_elephant": "Đứng gần hàng rào voi cho nước phun trúng · {clock}",
+  "line_fireflies": "Bước vào một đốm đom đóm sáng · {clock}",
+  "prog": "{n}/{need} giây",
+  "joined": "Đã tham gia!",
+  "full": "Hôm nay hết lượt thưởng đủ, lần này nhận {pct}%",
+  "name_penguin": "Cánh cụt diễu hành",
+  "name_banana": "Khỉ vỏ chuối",
+  "name_elephant": "Voi phun nước",
+  "name_fireflies": "Đom đóm",
+  "joined_in": "Đã tham gia: {name}",
+  "again": "Bạn đã dự khoảnh khắc này rồi",
+  "over": "Khoảnh khắc đã hết, hẹn lần sau"
+}

@@ -1,0 +1,74 @@
+/* Sở Thú's trip (game/plaza/portal.js coverUp / coverDown): the swirl of the gate grows from the middle into a soft disc with a
+   sparkly gold rim, rests on a calm turning swirl with the name of the place while the world is built, and the new place opens
+   from the middle as an iris. Only transform and opacity move (compositor): the build in the middle cannot stall it.
+   data-q: high = leaves and sparkles flying past, medium = none, low (and reduced motion) = a soft fade with the name.
+   Above the HUD and the travel card's place; a touch while it is on goes nowhere. */
+.pz-swirl { position: fixed; inset: 0; z-index: calc(var(--ui-z-top) + 1); pointer-events: none; overflow: hidden; display: none; contain: strict; }
+.pz-swirl.on, .pz-swirl.off { display: block; }
+.pz-swirl.on { pointer-events: auto; }
+/* the disc: cream in the middle, a few soft leaf-green and gold arms (the two ::before/::after layers turn, slowly, against each other) */
+.pz-disc, .pz-hole { will-change: transform, opacity; position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; }
+.pz-disc { border-radius: 50%; }
+.pz-disc { opacity: 0; transform: scale(0);
+  background: radial-gradient(circle closest-side, var(--ui-seg-top) 0, var(--ui-bubble-mine) 22%, var(--ui-btn-top) 42%, var(--ui-btn-hover-top) 62%, var(--ui-btn-hover-top) 86%, var(--ui-sun) 90.5%, color-mix(in srgb, var(--ui-sun) 0%, transparent) 100%); }
+.pz-disc::before, .pz-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.pz-disc::before { will-change: transform;
+  background: radial-gradient(circle 5.0vmax at 53.0% 50.0%, color-mix(in srgb, var(--ui-el-moc) 55%, transparent), transparent),
+    radial-gradient(circle 5.8vmax at 54.0% 55.6%, color-mix(in srgb, var(--ui-sun) 50%, transparent), transparent),
+    radial-gradient(circle 6.5vmax at 46.5% 60.2%, color-mix(in srgb, var(--ui-on-leaf) 70%, transparent), transparent),
+    radial-gradient(circle 7.2vmax at 35.9% 54.2%, color-mix(in srgb, var(--ui-switch-on-d) 42%, transparent), transparent),
+    radial-gradient(circle 8.0vmax at 35.3% 38.6%, color-mix(in srgb, var(--ui-el-moc) 55%, transparent), transparent),
+    radial-gradient(circle 8.8vmax at 50.8% 27.5%, color-mix(in srgb, var(--ui-sun) 50%, transparent), transparent),
+    radial-gradient(circle 9.5vmax at 72.0% 35.5%, color-mix(in srgb, var(--ui-on-leaf) 70%, transparent), transparent),
+    radial-gradient(circle 10.2vmax at 78.3% 60.9%, color-mix(in srgb, var(--ui-switch-on-d) 42%, transparent), transparent),
+    radial-gradient(circle 11.0vmax at 58.6% 83.1%, color-mix(in srgb, var(--ui-el-moc) 55%, transparent), transparent),
+    radial-gradient(circle 11.8vmax at 25.6% 79.2%, color-mix(in srgb, var(--ui-sun) 50%, transparent), transparent),
+    radial-gradient(circle 12.5vmax at 8.1% 46.8%, color-mix(in srgb, var(--ui-on-leaf) 70%, transparent), transparent),
+    radial-gradient(circle 13.2vmax at 26.2% 10.8%, color-mix(in srgb, var(--ui-switch-on-d) 42%, transparent), transparent),
+    radial-gradient(circle 14.0vmax at 69.6% 4.2%, color-mix(in srgb, var(--ui-el-moc) 55%, transparent), transparent),
+    radial-gradient(circle 14.8vmax at 102.4% 38.5%, color-mix(in srgb, var(--ui-sun) 50%, transparent), transparent),
+    radial-gradient(circle 15.5vmax at 92.8% 88.6%, color-mix(in srgb, var(--ui-on-leaf) 70%, transparent), transparent),
+    radial-gradient(circle 16.2vmax at 43.1% 111.1%, color-mix(in srgb, var(--ui-switch-on-d) 42%, transparent), transparent);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0, var(--ui-black) 8%, var(--ui-black) 80%, transparent 90%); mask-image: radial-gradient(circle closest-side, transparent 0, var(--ui-black) 8%, var(--ui-black) 80%, transparent 90%); }
+.pz-disc::after { will-change: transform; /* the sparkly rim: gold dashes round the edge */
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--ui-white) 95%, transparent) 0 1.4deg, color-mix(in srgb, var(--ui-white) 0%, transparent) 1.4deg 7deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 80%, var(--ui-black) 86%, var(--ui-black) 91%, transparent 96%); mask-image: radial-gradient(circle closest-side, transparent 80%, var(--ui-black) 86%, var(--ui-black) 91%, transparent 96%); }
+.pz-swirl.on .pz-disc { opacity: 1; transform: scale(1); animation: pz-grow var(--ui-dur-2xl) cubic-bezier(.3, .75, .35, 1) both; }
+.pz-swirl.on .pz-disc::before { animation: pz-turn calc(var(--ui-dur-epic) * 3) linear infinite; }
+.pz-swirl.on .pz-disc::after { animation: pz-turn calc(var(--ui-dur-epic) * 4.67) linear infinite reverse; }
+.pz-swirl.off .pz-disc { opacity: 0; transform: scale(1); transition: opacity var(--ui-dur-m) var(--ui-dur-s); }
+@keyframes pz-grow { from { transform: scale(0) rotate(-80deg); opacity: .4; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+@keyframes pz-turn { to { transform: rotate(360deg); } }
+/* the iris: a cream sheet with a hole (the swirl's gold rim round it) that grows (about 20 times) until it is past the screen's corners; the sheet is only a little wider than the screen, so it is scaled, not drawn big */
+.pz-hole { border-radius: 0; opacity: 0; transform: scale(.8);
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--ui-seg-top) 0%, transparent) 0, color-mix(in srgb, var(--ui-seg-top) 0%, transparent) 4.3%, var(--ui-bubble-mine) 4.9%, var(--ui-gold-top) 5.3%, var(--ui-btn-hover-top) 6.2%, var(--ui-btn-hover-top) 100%); }
+.pz-hole::after { content: ''; position: absolute; inset: 0; /* sparkles on the rim */
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--ui-white) 80%, transparent) 0 1.2deg, color-mix(in srgb, var(--ui-white) 0%, transparent) 1.2deg 9deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 4.1%, var(--ui-black) 4.7%, var(--ui-black) 5.3%, transparent 6%); mask-image: radial-gradient(circle closest-side, transparent 4.1%, var(--ui-black) 4.7%, var(--ui-black) 5.3%, transparent 6%); }
+.pz-swirl.off .pz-hole { animation: pz-iris var(--ui-dur-slow) cubic-bezier(.45, 0, .25, 1) both; }
+@keyframes pz-iris { 0% { opacity: 1; transform: scale(.8) rotate(0deg); } 100% { opacity: 1; transform: scale(19) rotate(70deg); } }
+/* the name, in the cream-and-wood style, and (after a moment) a line of words */
+.pz-box { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-2h); transform: translate(-50%, -50%); opacity: 0; will-change: opacity; }
+.pz-swirl.on .pz-box { opacity: 1; transition: opacity var(--ui-dur-xl) var(--ui-dur-xl); }
+.pz-swirl.off .pz-box { opacity: 0; transition: opacity var(--ui-dur-m); }
+.pz-name { padding: var(--ui-space-2) var(--ui-space-4); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: 0 5px 0 var(--edge), 0 12px 18px color-mix(in srgb, var(--ui-on-sun) 20%, transparent);
+  color: var(--ink); font: var(--ty-fw-black) var(--ty-title-fs)/1.2 var(--font); letter-spacing: .06em; white-space: nowrap; }
+.pz-say { color: var(--edge); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.3 var(--font); text-shadow: 0 1px 0 color-mix(in srgb, var(--ui-on-leaf) 90%, transparent); white-space: nowrap; }
+.pz-say:empty, .pz-name:empty { display: none; }
+/* leaves and sparkles that fly outward past the camera (High) */
+.pz-bits { position: absolute; left: 50%; top: 50%; width: 0; height: 0; display: none; }
+.pz-swirl[data-q="high"].on .pz-bits { display: block; }
+.pz-bits i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; opacity: 0; will-change: transform, opacity; animation: pz-fly var(--ui-dur-slow) cubic-bezier(.4, .1, .6, 1) var(--d) both; }
+.pz-leaf { background: var(--ui-switch-on-d); border: 2px solid var(--ui-leaf-d); border-radius: var(--ui-radius-2xs) var(--ui-radius-m) var(--ui-radius-2xs) var(--ui-radius-m); box-sizing: border-box; }
+.pz-leaf:nth-child(3n) { background: var(--ui-el-moc); }
+.pz-spark { width: 10px !important; height: 10px !important; left: -5px !important; top: -5px !important; background: var(--ui-thumb-white); box-shadow: 0 0 0 2px var(--ui-sun); transform: rotate(45deg); }
+@keyframes pz-fly { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.4); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(2.2); } }
+/* Low and reduced motion: no growing disc, no iris; a soft cream fade with the name */
+.pz-swirl[data-q="low"] .pz-disc, .pz-swirl[data-q="low"] .pz-hole { animation: none !important; transform: scale(1); transition: opacity var(--ui-dur-xl); }
+.pz-swirl[data-q="low"].on .pz-disc { opacity: 1; }
+.pz-swirl[data-q="low"] .pz-disc::before, .pz-swirl[data-q="low"] .pz-disc::after { animation: none !important; }
+.pz-swirl[data-q="low"] .pz-hole { display: none; }
+.pz-swirl[data-q="low"].off .pz-disc { opacity: 0; transition: opacity var(--ui-dur-xl); }
+.pz-swirl[data-q="low"] .pz-disc { background: radial-gradient(circle closest-side, var(--ui-tip-ink) 0, var(--ui-btn-hover-top) 60%, var(--ui-btn-hover-top) 100%); }
+.pz-swirl[data-q="low"] .pz-disc::before, .pz-swirl[data-q="low"] .pz-disc::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .pz-swirl .pz-disc::before, .pz-swirl .pz-disc::after, .pz-bits i { animation: none !important; } }

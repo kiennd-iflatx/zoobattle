@@ -1,0 +1,14 @@
+{
+  "dash": "Phóng",
+  "soar": "Vút",
+  "splash": "Té nước",
+  "dashTitle": "Phóng: lao nhanh hơn trong một giây (phím {key})",
+  "soarTitle": "Vút: bay vút lên cao rồi lượn xuống (phím {key})",
+  "splashTitle": "Té nước: hất nước ướt người đứng gần (phím {key})",
+  "dashWord": "VÈO!",
+  "soarWord": "VÚT!",
+  "splashWord": "ÙM!",
+  "wetWord": "ƯỚT!",
+  "mountNamed": "Cưỡi {name}",
+  "off": "Xuống"
+}

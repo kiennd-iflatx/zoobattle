@@ -1,0 +1,158 @@
+/* ── Hub: the profile panel, every account panel a tab ─────────── */
+.hub { width: min(560px, calc(var(--vw, 100vw) - 32px)); max-height: min(680px, calc(100dvh - 32px)); }
+html:not(.scr-phone):not(.scr-low) .gamePanel.hub:not(.sysPanel) { width: min(740px, calc(var(--vw, 100vw) - 32px)); }
+html:not(.scr-phone):not(.scr-low) { --band-top: var(--z5-top, 80px); --band-bot: calc(var(--dock-up, 90px) + 8px);
+  --band-h: calc(100vh - var(--band-top) - var(--band-bot)); }
+@supports (height: 100dvh) {
+html:not(.scr-phone):not(.scr-low) { --band-h: calc(100dvh - var(--band-top) - var(--band-bot)); }
+}
+html:not(.scr-phone):not(.scr-low) .gamePanel { top: calc(var(--band-top) + var(--band-h) / 2); max-height: min(560px, var(--band-h)); }
+html:not(.scr-phone):not(.scr-low) .gamePanel.hub { height: min(640px, var(--band-h)); max-height: var(--band-h); }
+html.touch:not(.scr-phone):not(.scr-low) .gamePanel.hub:not(.sysPanel) { top: var(--band-top); transform: translateX(-50%); max-height: none;
+  height: calc(100vh - var(--band-top) - 10px - var(--ui-safe-bottom)); }
+@supports (height: 100dvh) {
+html.touch:not(.scr-phone):not(.scr-low) .gamePanel.hub:not(.sysPanel) { height: calc(100dvh - var(--band-top) - 10px - var(--ui-safe-bottom)); }
+}
+html.touch:not(.scr-phone):not(.scr-low) .gamePanel.sysPanel { top: var(--band-top); transform: translateX(-50%); max-height: none;
+  height: min(640px, calc(100vh - var(--band-top) - 10px - var(--ui-safe-bottom))); }
+@supports (height: 100dvh) {
+html.touch:not(.scr-phone):not(.scr-low) .gamePanel.sysPanel { height: min(640px, calc(100dvh - var(--band-top) - 10px - var(--ui-safe-bottom))); }
+}
+.hub-head { display: flex; align-items: center; gap: var(--ui-space-2h); padding: var(--ui-space-2h) var(--ui-space-3); }
+.hub-tabs { display: flex; gap: var(--ui-space-1); padding: var(--ui-space-2) var(--ui-space-2h); scroll-padding-inline: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex: none;
+  border-bottom: 3px solid var(--edge); background: var(--paper-2); }
+.hub-tabs::-webkit-scrollbar { display: none; }
+.hub-tab { position: relative; flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: var(--ui-space-1); border: 2px solid transparent; border-radius: var(--ui-radius-s);
+  background: transparent; padding: var(--ui-space-1) var(--ui-space-2); font: var(--ty-fw-bold) var(--ty-caption-fs) var(--font); color: var(--ink); cursor: pointer; }
+.hub-tab[hidden] { display: none; }
+.hub-tab:hover { background: var(--ui-white); }
+.hub-tab.active { background: var(--ui-white); border-color: var(--edge); box-shadow: 0 2px 0 var(--edge); }
+.hub-tab-ico { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; font-size: var(--ty-num-fs); line-height: 1; }
+.hub-tab-ico .pix { width: 1.3em; height: 1.3em; }
+.hub-tab .quest-badge { top: -7px; right: -7px; }
+.hub-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hub-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hub-pane[hidden] { display: none; }
+.hub-pane-title { padding: var(--ui-space-2h) var(--ui-space-3) 0; font: var(--ty-fw-bold) var(--ty-body-fs) var(--font); }
+.hub-pane-title[hidden] { display: none; }
+.hub-pane .gp-body { flex: 1; min-height: 0; }
+.sysPanel { width: min(440px, calc(var(--vw, 100vw) - 32px)); }
+.hub-title { flex: 1; min-width: 0; font: var(--ty-fw-heavy) var(--ty-button-fs) var(--font); }
+.hub-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ui-space-2); padding: var(--ui-space-2h) var(--ui-space-3);
+  border-top: 3px solid var(--edge); background: var(--paper-2); border-radius: 0 0 var(--ui-radius-s) var(--ui-radius-s); }
+.hub-foot .gp-btn { display: inline-flex; align-items: center; gap: var(--ui-space-1); }
+.hub-foot .gp-btn[hidden] { display: none; }
+.hub-foot .gp-btn .pix { width: 1.3em; height: 1.3em; }
+.gp-btn.ghost { background: var(--ui-white); color: var(--ink); }
+.gp-btn.ghost.on { background: var(--ui-el-moc-soft); }
+.gp-btn.ghost.armed { background: var(--sun); color: var(--ink); }
+.helpBody p { margin: 0; line-height: 1.5; }
+.gamePanel.hub:not(.sysPanel) > .hub-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ui-space-2); padding: var(--ui-space-1); overflow: visible; scroll-snap-type: none; }
+.gamePanel.hub:not(.sysPanel) > .hub-tabs .hub-tab { flex-direction: column; justify-content: center; gap: var(--ui-space-0); min-width: 0; min-height: 44px; padding: var(--ui-space-1) var(--ui-space-0);
+  font-size: var(--ty-badge-fs); line-height: 1.1; text-align: center; }
+.gamePanel.hub:not(.sysPanel) > .hub-tabs .hub-tab .hub-tab-lbl { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scr-phone .gamePanel.hub { top: calc(var(--topbar-bottom, 60px) + 8px); left: 8px; right: 8px; bottom: calc(8px + var(--ui-safe-bottom));
+  width: auto; max-height: none; transform: none; }
+.scr-phone .hub-head { padding: var(--ui-space-2) var(--ui-space-2h); gap: var(--ui-space-2h); }
+.scr-phone .hub-head { padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-2h); gap: var(--ui-space-2); min-height: 44px; }
+.scr-phone .gamePanel.hub:not(.sysPanel) > .hub-tabs .hub-tab { font-size: var(--ty-badge-fs); }
+.scr-low .gamePanel.hub { top: calc(6px + var(--ui-safe-top)); bottom: calc(6px + var(--ui-safe-bottom)); transform: translateX(-50%);
+  width: min(780px, calc(var(--vw, 100vw) - 16px - var(--ui-safe-left) - var(--ui-safe-right))); max-height: none;
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head" "nav sub" "nav body" "foot foot"; }
+.scr-low .gamePanel.hub > .hub-head { grid-area: head; padding: var(--ui-space-1) var(--ui-space-2h); gap: var(--ui-space-2); }
+.scr-low .gamePanel.hub > .hub-tabs { grid-area: nav; flex-direction: column; flex-wrap: nowrap; gap: var(--ui-space-1); padding: var(--ui-space-2); overflow-x: hidden; overflow-y: auto;
+  scroll-snap-type: none; border-bottom: 0; border-right: 3px solid var(--edge); border-radius: 0 0 0 var(--ui-radius-s); }
+.scr-low .gamePanel.hub > .hub-body { grid-area: body; min-width: 0; }
+.scr-low .gamePanel.hub > .hub-foot { grid-area: foot; padding: var(--ui-space-2) var(--ui-space-2h); }
+.scr-low .hub-tab { justify-content: flex-start; padding: var(--ui-space-0) var(--ui-space-2); min-height: 31px; font-size: var(--ty-badge-fs); }
+.scr-low .gamePanel.hub:not(.sysPanel) > .hub-tabs { grid-auto-flow: row; grid-auto-rows: minmax(44px, auto); grid-auto-columns: auto; align-content: start; gap: var(--ui-space-2); }
+.scr-low .gamePanel.hub:not(.sysPanel) > .hub-tabs .hub-tab { flex-direction: row; justify-content: flex-start; gap: var(--ui-space-1); padding: var(--ui-space-0) var(--ui-space-2h); min-height: 44px; font-size: var(--ty-badge-fs); }
+.scr-phone body.hub-open #layersHeader,
+.scr-low body.hub-open #layersHeader { visibility: hidden; }
+.hub-fold { display: none; }
+.scr-phone .gamePanel.hub.folded > .hub-head,
+.scr-phone .gamePanel.hub.folded > .hub-tabs { display: none; }
+.scr-phone .gamePanel.hub.folded > .hub-fold { display: flex; align-items: center; gap: var(--ui-space-2); flex: none; padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-2);
+  border-bottom: 3px solid var(--edge); background: var(--paper-2); border-radius: var(--ui-radius-s) var(--ui-radius-s) 0 0; }
+.hub-unfold { flex: none; box-sizing: border-box; height: 36px; min-height: 36px; padding: 0 var(--ui-space-2h); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-white); box-shadow: 0 2px 0 var(--edge);
+  font: var(--ty-fw-heavy) var(--ty-caption-fs) var(--font); color: var(--ink); cursor: pointer; }
+html.touch .hub-unfold { height: 40px; min-height: 40px; }
+.hub-unfold:active { transform: translateY(2px); box-shadow: 0 0 0 var(--edge); }
+.hub-fold-title { flex: 1; min-width: 0; font: var(--ty-fw-heavy) var(--ty-body-fs) var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-fold .ph-coins { flex: none; font: var(--ty-fw-heavy) var(--ty-label-fs) var(--font); }
+.hub-subtabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--ui-space-2); padding: var(--ui-space-1) var(--ui-space-2); flex: none;
+  border-bottom: 3px solid var(--edge); background: var(--paper-2); }
+.hub-subtabs::-webkit-scrollbar { display: none; }
+.hub-subtabs[hidden] { display: none; }
+.hub-subtab { position: relative; flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-1); min-height: 36px; padding: var(--ui-space-1) var(--ui-space-2h);
+  border: 2px solid transparent; border-radius: var(--ui-radius-s); background: transparent; font: var(--ty-fw-heavy) var(--ty-caption-fs) var(--font); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.hub-subtab[hidden] { display: none; }
+.hub-subtab:hover { background: var(--ui-white); }
+.hub-subtab.active { background: var(--ui-white); color: var(--ink); border-color: var(--edge); box-shadow: 0 2px 0 var(--edge); }
+.hub-subtab .quest-badge { top: -6px; right: -4px; }
+.hub-tab-note { font: var(--ty-fw-heavy) var(--ty-badge-fs) var(--font); color: var(--roof-d); white-space: nowrap; }
+.hub-tab-note[hidden] { display: none; }
+.hub-tab-note .pix { width: 14px; height: 14px; vertical-align: -2px; }
+.scr-phone .gamePanel.hub.folded > .hub-subtabs { display: none; }
+.scr-phone .hub-subtab { padding: var(--ui-space-0) var(--ui-space-2); font-size: var(--ty-badge-fs); }
+html.touch .hub-subtab,
+html.touch .gamePanel.hub > .hub-tabs .hub-tab { min-height: 44px; }
+html.touch .gamePanel.sysPanel > .hub-tabs .hub-tab { min-height: 44px; }
+.scr-low .gamePanel.hub > .hub-subtabs { grid-area: sub; }
+/* Short screens: every child of the frame has a cell. The system panel's account button and build tag are extra children of the
+   root; left to auto-placement they fell into the empty nav / sub cells and pushed the body down and to the right. They sit in
+   the last row (button under the tab column, tag beside it), the body keeps the full cell from the top. */
+.scr-low .gamePanel.sysPanel > .sys-build { grid-row: 4; grid-column: 1 / -1; justify-self: end; align-self: center; padding: 0 var(--ui-space-2h); text-align: right; }
+.scr-phone .gamePanel.sysPanel > .hub-head { min-height: 52px; box-sizing: border-box; padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-2h); }
+.scr-phone .gamePanel.sysPanel > .hub-head .hub-title { visibility: hidden; }
+.scr-phone .gamePanel.sysPanel > .hub-tabs { position: absolute; top: 0; left: 0; right: 56px; height: 52px; box-sizing: border-box; z-index: var(--ui-z-1);
+  display: flex; align-items: center; gap: var(--ui-space-2); padding: 0 var(--ui-space-2); border: 0; background: none; }
+.scr-phone .gamePanel.sysPanel > .hub-tabs .hub-tab { flex: 0 1 auto; flex-direction: row; gap: var(--ui-space-1); height: 44px; min-height: 44px; padding: var(--ui-space-1) var(--ui-space-2h);
+  font-size: var(--ty-caption-fs); white-space: nowrap; }
+.scr-phone .gamePanel.sysPanel > .hub-body { border-top: 3px solid var(--edge); }
+.scr-phone .gamePanel.sysPanel > .hub-tabs .hub-tab:only-child { border: 0; background: none; box-shadow: none; pointer-events: none; font-weight: var(--ty-fw-heavy); } /* (one tab only: it reads as the title, not a button) */
+.scr-phone .gamePanel.sysPanel > .hub-foot { flex-wrap: nowrap; gap: var(--ui-space-2); padding: var(--ui-space-2); }
+.scr-phone .gamePanel.sysPanel > .hub-foot .gp-btn { flex: 1 1 0; min-width: 0; height: 36px; min-height: 36px; justify-content: center; gap: var(--ui-space-1); padding: 0 var(--ui-space-2);
+  font-size: var(--ty-badge-fs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scr-phone .gamePanel.sysPanel > .hub-foot .gp-btn .pix { width: 1.1em; height: 1.1em; flex: none; }
+.gamePanel.sysPanel > .hub-foot .gp-btn {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.gamePanel.sysPanel > .hub-foot .gp-btn:not(.armed) {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--ui-space-2h);
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 2px solid var(--depth);
+  box-shadow: 0 2px 0 var(--depth);
+  font-size: var(--ty-badge-fs);
+}
+html.touch .gamePanel.sysPanel > .hub-foot .gp-btn:not(.armed) {
+  height: 36px;
+  min-height: 36px;
+}
+.gamePanel.hub .hub-pane .gp-btn.ghost.on { background: var(--sun); color: var(--ink); border-color: var(--edge); box-shadow: 0 2px 0 var(--sun-d); }
+html.touch .gamePanel.hub .hub-unfold,
+html.touch .gamePanel.sysPanel > .hub-foot .gp-btn {
+  position: relative;
+}
+html.touch .gamePanel.hub .hub-unfold,
+html.touch .gamePanel.sysPanel > .hub-foot .gp-btn {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+html.touch .gamePanel.hub .hub-unfold::after,
+html.touch .gamePanel.sysPanel > .hub-foot .gp-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+html.touch .gamePanel.hub .hub-unfold::after {
+  inset: -2px;
+}
+/* a panel with one tab (Cài đặt): the tab is its title, not a button */
+.hub-tabs > .hub-tab:only-child { background: none; border-color: transparent; box-shadow: none; pointer-events: none; font-size: var(--ty-button-fs); }
+html:not(.scr-phone) .hub-tabs:has(> .hub-tab:only-child) { display: none; } /* (the title above says it already) */

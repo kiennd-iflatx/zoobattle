@@ -1,0 +1,48 @@
+/* The newcomer's scenario (game/intro): the dimmed screen with its one lit thing, the hand, the words, "Bỏ qua", the gift.
+   What of the HUD is asleep meanwhile: homequest.css. */
+.in-light { position: fixed; inset: 0; z-index: var(--ui-z-veil); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.in-light.over { z-index: calc(var(--ui-z-modal) + 4); pointer-events: none; visibility: visible !important; } /* (over the match: only a hint) */
+.in-dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--ui-dur-xl) ease; pointer-events: none; }
+.in-light.on .in-dim { opacity: 1; }
+.in-hand, .in-words { position: absolute; left: 0; top: 0; pointer-events: none; visibility: hidden; will-change: transform; }
+.in-light.on :is(.in-hand, .in-words) { visibility: visible; }
+.in-words[hidden] { display: none; }
+.in-light.pass { pointer-events: none; }
+.in-light:is(.pass, .say) .in-dim, .in-light.say .in-hand { display: none; }
+.in-hand { width: 0; height: 0; }
+.in-hand::before { content: ''; position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; box-sizing: border-box; border: 5px solid color-mix(in srgb, var(--ui-bubble-mine) 95%, transparent); border-radius: 50%; animation: in-ping var(--ui-dur-slower) ease-out infinite; }
+.in-hand svg { position: absolute; left: -20px; top: -8px; width: 62px; height: 72px; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ui-gold-top) 95%, transparent)) drop-shadow(0 3px 0 color-mix(in srgb, var(--ui-ink) 50%, transparent)); animation: in-tap var(--ui-dur-slower) ease-in-out infinite; transform-origin: 30% 0; }
+.in-hand.left svg { left: -42px; scale: -1 1; }
+.in-hand.above svg { top: -66px; scale: 1 -1; }
+.in-hand.above.left svg { scale: -1 -1; }
+.in-hand.hop svg { animation: in-hop var(--ui-dur-2xl) ease-out, in-tap var(--ui-dur-slower) var(--ui-dur-2xl) ease-in-out infinite; }
+@keyframes in-ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes in-tap { 0%, 100% { transform: translate(8px, 12px); } 45%, 60% { transform: none; } }
+@keyframes in-hop { 30% { transform: translateY(-26px) rotate(-10deg); } 60% { transform: none; } 80% { transform: translateY(-8px); } }
+.in-words { width: max-content; max-width: calc(100% - 20px); box-sizing: border-box; padding: var(--ui-space-2) var(--ui-space-3); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: 0 4px 0 var(--edge); color: var(--ink); font: var(--ty-fw-black) var(--ty-section-fs)/1.2 var(--font); text-align: center; }
+.in-skip { position: fixed; z-index: calc(var(--ui-z-modal) + 6); top: calc(var(--m) + var(--safe-top) + 2px); right: calc(var(--m) + var(--ui-safe-right)); height: 40px; margin: 0; padding: 0 var(--ui-space-3); border: 2px solid var(--ui-wood-crease); border-radius: var(--ui-radius-s); background: color-mix(in srgb, var(--ui-tip-bg) 72%, transparent); color: var(--ui-seg-top); font: var(--ty-fw-heavy) var(--ty-body-fs)/1 var(--font); cursor: pointer; }
+.in-skip::after { content: ''; position: absolute; inset: -6px; }
+body.duel-on > .in-skip { visibility: visible !important; top: calc(100px + var(--ui-safe-top)); right: calc(10px + var(--ui-safe-right)); } /* (under the match's own buttons) */
+body.duel-on:has(.duel.ended) > .in-skip { display: none !important; } /* (the prize is the step's own tap) */
+body.duel-on:has(.duel.fighting) > .in-skip { opacity: 0; pointer-events: none; } /* (as the lesson's) */
+.in-skip[hidden], body.intro-on .ls-skip { display: none; } /* (one way out: this one) */
+body.intro-on [data-ui="hud-tl"] { z-index: calc(var(--ui-z-veil) + 1); pointer-events: none; }
+
+.in-gift { position: fixed; z-index: calc(var(--ui-z-veil) + 2); left: 50%; top: 27%; width: 0; height: 0; pointer-events: none; transition: opacity var(--ui-dur-xl); }
+.in-gift.gone { opacity: 0; }
+.in-gift::before { content: ''; position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(color-mix(in srgb, var(--ui-bubble-mine) 95%, transparent), color-mix(in srgb, var(--ui-gold-top) 0%, transparent) 68%); opacity: 0; transform: scale(.3); transition: transform var(--ui-dur-xl) ease-out, opacity var(--ui-dur-xl); }
+.in-gift.open::before { opacity: 1; transform: none; }
+.in-gift-box { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; animation: in-drop var(--ui-dur-2xl) cubic-bezier(.5, 0, .8, .6) both, in-shake var(--ui-dur-xl) var(--ui-dur-2xl) linear; filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--ui-on-sun) 35%, transparent)); }
+.in-gift-box .pix { width: 100%; height: 100%; }
+.in-gift.open .in-gift-box { animation: in-open var(--ui-dur-xl) ease-out forwards; }
+.in-gift-item { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; animation: in-pop var(--ui-dur-2xl) cubic-bezier(.3, 1.8, .5, 1) both; }
+.in-gift-item .pix { width: 100%; height: 100%; }
+.in-gift-coins { position: absolute; left: -100px; top: 46px; width: 200px; text-align: center; white-space: nowrap; color: var(--ui-tip-ink); font: var(--ty-fw-black) var(--ty-title-fs)/1 var(--font); text-shadow: 0 3px 0 var(--edge), 0 0 4px var(--edge), 0 0 4px var(--edge); animation: in-pop var(--ui-dur-2xl) var(--ui-dur-s) cubic-bezier(.3, 1.8, .5, 1) both; }
+.in-gift-coins .pix { width: 26px; height: 26px; margin-right: var(--ui-space-2); vertical-align: -4px; }
+@keyframes in-drop { from { transform: translateY(-70vh); } 80% { transform: none; } 90% { transform: scale(1.15, .8); } }
+@keyframes in-shake { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+@keyframes in-open { 40% { transform: scale(1.35); opacity: 1; } to { transform: scale(.2); opacity: 0; } }
+@media (min-width: 700px) and (min-height: 600px) { .in-words { font-size: var(--ty-title-fs); padding: var(--ui-space-2h) var(--ui-space-4); } .in-hand svg { width: 80px; height: 92px; left: -26px; top: -11px; } .in-hand.above svg { top: -84px; } .in-hand.left svg { left: -54px; } }
+@media (max-height: 500px) { .in-words { font-size: var(--ty-button-fs); padding: var(--ui-space-2) var(--ui-space-2h); } }
+@media (prefers-reduced-motion: reduce) { .in-hand::before { animation: none; opacity: .6; } }
+

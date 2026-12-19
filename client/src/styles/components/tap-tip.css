@@ -1,0 +1,8 @@
+/* Tap-to-explain bubble (ui/tap-tip.js): the title of a small icon a finger tapped, over it for a few seconds */
+.tapTip { position: fixed; z-index: var(--ui-z-system); max-width: min(280px, calc(var(--vw, 100vw) - 16px)); box-sizing: border-box;
+  padding: var(--ui-space-2) var(--ui-space-2h); background: var(--paper); color: var(--ink); border: 3px solid var(--edge); border-radius: var(--ui-radius-s);
+  box-shadow: 0 3px 0 var(--edge); font: var(--ty-caption); text-align: center; pointer-events: none;
+  animation: tapTipIn var(--ui-dur-s) ease-out; }
+.tapTip[hidden] { display: none; }
+@keyframes tapTipIn { from { transform: translateY(4px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tapTip { animation: none; } }

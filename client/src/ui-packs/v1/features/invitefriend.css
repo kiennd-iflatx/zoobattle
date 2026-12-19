@@ -1,0 +1,4 @@
+@layer ui-features {
+  /* the invited-count bar: a visible track, so 0 invited still reads as a bar */
+  .iv-bar { box-sizing: border-box; height: calc(var(--ui-bar-h) + var(--ui-space-1)); background: color-mix(in srgb, var(--ui-paper-low) 80%, var(--ui-wood) 20%); border: var(--ui-border-thin) solid var(--ui-wood); box-shadow: inset 0 var(--ui-border-thin) 0 var(--ui-inset-dark); }
+}

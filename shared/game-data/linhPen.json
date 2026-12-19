@@ -1,0 +1,65 @@
+{
+  "linhPen": {
+    "_doc": "Chuồng Linh Thú ở nhà (FEATURES.linhPen; server/src/linh-pen, client/src/game/linh-pen; luật: docs/nana/luat-choi.md \"Chuồng Linh Thú\"). Là Chuồng Quý cũ dựng trên khoảnh đất trống của nhà (homestead piece `plot`): Đền Linh Thú (raid.pen.levels[shrineLevel - 1]) ở giữa, Ổ ấp trứng trên bệ trước đền, Hũ Xu ở góc. slots = số Linh Thú thả rông cùng lúc (đẻ xu: rewards.linhPen). shrine = chỗ giữa chuồng (mét của nhà; face = độ, hướng mặt đền: 0 = nhìn về phía máy quay để thấy trứng trên bệ; gate = chỗ hở của dây thừng khoảnh đất (mét của nhà) nơi cổng chuồng đứng, chuồng không có hàng rào riêng; scale = cỡ ngôi đền so với cỡ thật của cấp đó), yard = khoảnh sân tính bằng ô 1,2 m (dọc, ngang trước khi xoay). rideStars = sao để cưỡi được (để sau, chưa làm). Trứng: hatchHours theo độ hiếm ở spirits.rarities; thường nở ra THÊM MỘT BẢN của một Linh Thú mình ĐÃ CÓ (đúng độ hiếm nếu có, không thì độ hiếm gần nhất; con càng gần sao kế càng dễ ra: trọng số 1 / số bản còn thiếu, con ★5 không ra), lên sao như đi săn; eggs.fresh[độ hiếm] = tỉ lệ nở ra một Linh Thú CHƯA CÓ, chỉ trong những con có nhà trên bản đồ săn mà người chơi đã đánh được (không bao giờ vượt tiến độ bản đồ; không còn con nào như vậy thì ra bản như thường). Trứng giữ trong chuồng (linh_pen), Linh Thú chỉ có một kho: bộ sưu tập của Đấu Linh Thú. eggs.regions = độ hiếm trứng của từng vùng bản đồ săn (theo thứ tự duelMap.regions); eggs.boss = thắng Trùm vùng lần đầu được một trứng; eggs.chests[k] = rương thứ k+1 của vùng có thêm một trứng. Nguồn trứng sau này (Thú Hoang, Đua Mây) gọi feature hook pen.egg. Cho ăn (op feed): món trong túi nhà (feed.items = điểm thân thiết mỗi món; món ngon cho nhiều hơn) → Linh Thú no thêm 1 bữa (tối đa feed.mealCap bữa; đấu: hook linh.useMeal tiêu 1 bữa để gắng gượng 1 máu), thân thiết đầy (feed.bondMax) → tim vàng + điệu mừng. Không cho ăn không mất gì, không trả xu. produce = món ngon thú nhà cho (op produce): mỗi loại chờ sec giây. nest.base = số trứng ổ ấp giữ cùng lúc (Thổ thêm). straw = rơm lót ổ từ đồ nhặt (op straw): mỗi nắm rút cut × thời gian ấp của trứng, tối đa perEgg nắm một trứng. perks = phép hệ theo Linh Thú đang ở chuồng (mỗi con tính một, tối đa max con mỗi hệ): kim thêm coins × số con vào xu đẻ, moc bớt hatch × số con thời gian ấp trứng mới, tho thêm nest ổ ấp, thuy có dup khả năng trứng cho thêm một bản, hoa có star khả năng trứng nở lên ★2.",
+    "slots": 5,
+    "shrine": { "x": -3.6, "z": -11.8, "face": 90, "scale": 1.5, "gate": [-3.6, -6.0] },
+    "yard": [9.4, 10.6],
+    "rideStars": 3,
+    "cue": { "_doc": "Nhắc nhìn thấy (game/linh-pen, dòng nhiệm vụ game/homequest): eggSoonMin = trứng còn chừng ấy phút là nở thì dòng nhiệm vụ nhắc và một Linh Thú đội trứng đi cạnh chủ", "eggSoonMin": 120 },
+    "nest": { "base": 6 },
+    "feed": {
+      "mealCap": 3,
+      "bondMax": 20,
+      "items": { "carrot": 1, "cabbage": 1, "pumpkin": 1, "beet": 1, "apple": 1, "orange": 1, "lemon": 1, "corn": 1, "wheat": 1, "sunflower": 1, "grain": 1, "hen_egg": 3, "cow_milk": 3, "linh_cake": 4, "linh_jelly": 5 }
+    },
+    "straw": { "cut": 0.08, "perEgg": 3 },
+    "produce": { "egg": { "item": "hen_egg", "sec": 90 }, "milk": { "item": "cow_milk", "sec": 150 } },
+    "perks": {
+      "kim": { "coins": 0.06, "max": 3 },
+      "moc": { "hatch": 0.04, "max": 4 },
+      "tho": { "nest": 1, "max": 3 },
+      "thuy": { "dup": 0.08, "max": 3 },
+      "hoa": { "star": 0.06, "max": 3 }
+    },
+    "upgrades": [
+      { "price": 500000, "slots": 6, "jarHours": 8, "dailyCap": 110000, "hatch": 0.92, "form": "straw", "step": 1, "look": 2, "name": "Ổ Rơm Đèn Lồng" },
+      { "price": 1000000, "slots": 6, "jarHours": 9, "dailyCap": 120000, "hatch": 0.88, "form": "straw", "step": 2, "look": 3, "name": "Ổ Rơm Hoa Dại" },
+      { "price": 1700000, "slots": 7, "jarHours": 10, "dailyCap": 135000, "hatch": 0.84, "form": "straw", "step": 3, "look": 4, "name": "Ổ Rơm Chuông Gió" },
+      { "price": 3000000, "slots": 7, "jarHours": 12, "dailyCap": 150000, "hatch": 0.8, "form": "bamboo", "step": 0, "look": 5, "name": "Tổ Tre" },
+      { "price": 3800000, "slots": 8, "jarHours": 14, "dailyCap": 165000, "hatch": 0.76, "form": "bamboo", "step": 1, "look": 6, "name": "Tổ Tre Đèn Giấy" },
+      { "price": 4600000, "slots": 8, "jarHours": 16, "dailyCap": 180000, "hatch": 0.72, "form": "bamboo", "step": 2, "look": 7, "name": "Tổ Tre Cờ Bay" },
+      { "price": 5400000, "slots": 9, "jarHours": 18, "dailyCap": 195000, "hatch": 0.68, "form": "bamboo", "step": 3, "look": 8, "name": "Tổ Tre Chuông Gió" },
+      { "price": 5900000, "slots": 9, "jarHours": 20, "dailyCap": 210000, "hatch": 0.64, "form": "stone", "step": 0, "look": 9, "name": "Miếu Đá" },
+      { "price": 6600000, "slots": 10, "jarHours": 22, "dailyCap": 225000, "hatch": 0.6, "form": "stone", "step": 1, "look": 10, "name": "Miếu Đá Đèn Đá" },
+      { "price": 7300000, "slots": 10, "jarHours": 24, "dailyCap": 240000, "hatch": 0.57, "form": "stone", "step": 2, "look": 11, "name": "Miếu Đá Rêu Phong" },
+      { "price": 8000000, "slots": 10, "jarHours": 26, "dailyCap": 255000, "hatch": 0.54, "form": "stone", "step": 3, "look": 12, "name": "Miếu Đá Ngọc Sáng" },
+      { "price": 8800000, "slots": 11, "jarHours": 28, "dailyCap": 270000, "hatch": 0.51, "form": "jade", "step": 0, "look": 13, "name": "Cung Ngọc" },
+      { "price": 9600000, "slots": 11, "jarHours": 30, "dailyCap": 285000, "hatch": 0.48, "form": "jade", "step": 1, "look": 14, "name": "Cung Ngọc Đèn Ngọc" },
+      { "price": 10600000, "slots": 11, "jarHours": 32, "dailyCap": 300000, "hatch": 0.45, "form": "jade", "step": 2, "look": 15, "name": "Cung Ngọc Cờ Vàng" },
+      { "price": 11600000, "slots": 11, "jarHours": 34, "dailyCap": 315000, "hatch": 0.42, "form": "jade", "step": 3, "look": 16, "name": "Cung Ngọc Chuông Vàng" },
+      { "price": 13000000, "slots": 12, "jarHours": 36, "dailyCap": 330000, "hatch": 0.39, "form": "cloud", "step": 0, "look": 17, "name": "Đảo Mây" },
+      { "price": 14300000, "slots": 12, "jarHours": 38, "dailyCap": 345000, "hatch": 0.36, "form": "cloud", "step": 1, "look": 18, "name": "Đảo Mây Thác Nước" },
+      { "price": 15600000, "slots": 12, "jarHours": 40, "dailyCap": 360000, "hatch": 0.33, "form": "cloud", "step": 2, "look": 19, "name": "Đảo Mây Cầu Vồng" },
+      { "price": 17000000, "slots": 12, "jarHours": 42, "dailyCap": 375000, "hatch": 0.3, "form": "cloud", "step": 3, "look": 20, "name": "Đảo Mây Thiên Cung" },
+      { "price": 19500000, "slots": 12, "jarHours": 44, "dailyCap": 390000, "hatch": 0.28, "form": "crystal", "step": 0, "look": 21, "name": "Đền Pha Lê" }
+    ],
+    "shop": {
+      "_doc": "Chợ Trứng ở Chuồng (op buyEgg): mua trứng bằng xu, giá của quả thứ n trong ngày = price[độ hiếm] × step[n] (đắt dần, về giá đầu lúc sang ngày mới), tối đa perDay quả một ngày (một cửa duy nhất: hết quả thì ghi 'mai mua tiếp', không mất gì). Trứng mua nở như trứng thường (hatchHours của độ hiếm) ra THÊM MỘT BẢN của Linh Thú đã có; chỉ fresh × eggs.fresh cơ hội ra con chưa có, để mua trứng không chạy trước đường bản đồ. Không bán lại, không hoàn.",
+      "perDay": 3,
+      "step": [1, 2, 4],
+      "fresh": 0.15,
+      "price": { "rare": 150000, "epic": 300000, "legendary": 700000 }
+    },
+    "speed": {
+      "_doc": "Ấp nhanh (op speed): trả perHour xu cho mỗi giờ còn lại của trứng (làm tròn lên nghìn), trứng nở ngay; còn ≤ freeMinutes phút thì miễn phí. Ấp tự nhiên vẫn miễn phí; không hoàn.",
+      "perHour": 30000,
+      "freeMinutes": 15
+    },
+    "eggs": {
+      "boss": true,
+      "chests": [false, true, false],
+      "regions": ["rare", "rare", "rare", "epic", "epic", "epic", "epic", "legendary", "legendary", "legendary", "legendary"],
+      "fresh": { "rare": 0.08, "epic": 0.1, "legendary": 0.12 }
+    }
+  }
+}

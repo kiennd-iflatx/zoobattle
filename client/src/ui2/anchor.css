@@ -1,0 +1,51 @@
+/* Screen corners. Fixed to the viewport; the gallery pins them inside its demo band. */
+@layer ui-components {
+  .ui-anchor {
+    position: fixed;
+    z-index: var(--ui-z-anchor);
+    display: flex;
+    gap: var(--ui-space-2);
+    max-width: calc(100% - 2 * var(--ui-margin));
+    min-width: 0;
+    pointer-events: none;
+  }
+  .ui-anchor > * { pointer-events: auto; min-width: 0; max-width: 100%; }
+  .ui-cluster { display: flex; flex: none; gap: var(--ui-space-2); }
+
+  .ui-anchor-tl, .ui-anchor-bl { align-items: flex-start; }
+  .ui-anchor-tr, .ui-anchor-br { align-items: flex-end; }
+  .ui-anchor-tc, .ui-anchor-bc { align-items: center; }
+
+  .ui-anchor-tl {
+    top: calc(var(--ui-margin) + var(--ui-safe-top));
+    left: calc(var(--ui-margin) + var(--ui-safe-left));
+    flex-direction: column;
+  }
+  .ui-anchor-tr {
+    top: calc(var(--ui-margin) + var(--ui-safe-top));
+    right: calc(var(--ui-margin) + var(--ui-safe-right));
+    flex-direction: column;
+  }
+  .ui-anchor-bl {
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+    left: calc(var(--ui-margin) + var(--ui-safe-left));
+    flex-direction: column-reverse;
+  }
+  .ui-anchor-br {
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+    right: calc(var(--ui-margin) + var(--ui-safe-right));
+    flex-direction: column-reverse;
+  }
+  .ui-anchor-tc {
+    top: calc(var(--ui-margin) + var(--ui-safe-top));
+    left: 50%;
+    flex-direction: column;
+    transform: translateX(-50%);
+  }
+  .ui-anchor-bc {
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+    left: 50%;
+    flex-direction: column-reverse;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,108 @@
+{
+ "achievements": {
+  "boss_1": {
+   "name": "First Boss Down",
+   "desc": "Hunting map: beat the boss of one region"
+  },
+  "boss_5": {
+   "name": "Five Bosses Down",
+   "desc": "Hunting map: beat the boss of 5 regions"
+  },
+  "boss_all": {
+   "name": "Champion Of All 11 Regions",
+   "desc": "Hunting map: beat the boss of all 11 regions"
+  },
+  "wild_top": {
+   "name": "Wild Beast Top Fighter",
+   "desc": "Wild Beast: be the best fighter of a crowded round"
+  },
+  "nemesis_first": {
+   "name": "Someone's Nemesis",
+   "desc": "Beat one friend often enough in a row to be their Nemesis"
+  },
+  "great_collector": {
+   "name": "Great Collector",
+   "desc": "Pick up every collectible in every zone"
+  },
+  "zoo_train": {
+   "name": "Zoo Train",
+   "desc": "Ride a train of 6 players"
+  },
+  "speed_king": {
+   "name": "Speed King",
+   "desc": "Animal Race: come first in 10 races with at least 2 players"
+  },
+  "sumo_king": {
+   "name": "Arena King",
+   "desc": "Wild Beast: win 10 fights with at least 2 real players in them"
+  },
+  "world_tourist": {
+   "name": "Junior Tourist",
+   "desc": "Visit 5 different homes"
+  },
+  "world_explorer": {
+   "name": "Explorer",
+   "desc": "Visit 20 different homes"
+  },
+  "world_globetrotter": {
+   "name": "Globetrotter",
+   "desc": "Visit 50 different homes"
+  },
+  "animal_home": {
+   "name": "Home for Animals",
+   "desc": "Bring 10 Spirit Beasts you won home"
+  },
+  "warm_heart": {
+   "name": "Warm Heart",
+   "desc": "Pet your friends' beasts 10 times"
+  },
+  "inviter_3": {
+   "name": "Recruiter",
+   "desc": "Invite 3 new friends who really play (3 days each)"
+  },
+  "inviter_10": {
+   "name": "Zoo Ambassador",
+   "desc": "Invite 10 new friends who really play (3 days each)"
+  },
+  "spirit_first": {
+   "name": "Spirit Caller",
+   "desc": "Spirit Beasts: hatch your first Spirit Beast"
+  },
+  "spirit_legend": {
+   "name": "Master of Legends",
+   "desc": "Spirit Beasts: hatch a Legendary Spirit Beast"
+  },
+  "spirit_elements": {
+   "name": "All Five Elements",
+   "desc": "Spirit Beasts: own Spirit Beasts of all 5 elements: Metal, Wood, Water, Fire, Earth"
+  },
+  "cloud_ace": {
+   "name": "Cloud Race Star",
+   "desc": "Win 10 Cloud Races"
+  },
+  "friend_chest_50": {
+   "name": "Open House",
+   "desc": "Open 50 Friends Chests at friends' homes"
+  },
+  "quest_week": {
+   "name": "A Steady Week",
+   "desc": "Finish every daily quest on 7 days (not in a row)"
+  },
+  "quest_month": {
+   "name": "Diligent Month",
+   "desc": "Finish every daily quest on 30 days (not in a row)"
+  },
+  "cloud_champ": {
+   "name": "Cloud Race Champion",
+   "desc": "Win 50 Cloud Races (opens Shooting Stars)"
+  },
+  "wild_hero": {
+   "name": "Wild Beast Hero",
+   "desc": "Wild Beast: be the best fighter of a crowded fight, 5 times"
+  },
+  "quest_100": {
+   "name": "A Hundred Diligent Days",
+   "desc": "Finish every daily quest on 100 days (not in a row)"
+  }
+ }
+}

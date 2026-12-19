@@ -1,0 +1,16 @@
+{
+  "prof_btnFind": "Đi tìm",
+  "prof_btnPen": "Đi tới chuồng",
+  "prof_btnBoxes": "Mở Hộp quà",
+  "prof_btnMarket": "Mở Chợ thú",
+  "prof_btnAdopt": "Về nhà nhận nuôi",
+  "prof_btnRaid": "Mở Chuồng Quý",
+  "prof_inWorld.one": "Ở thế giới: {n} con",
+  "prof_inWorld.other": "Ở thế giới: {n} con",
+  "prof_inPen": "Chuồng Quý: {list}",
+  "prof_stampEnough": "Dấu ấn ★{n}: đủ để nhận nuôi {name}",
+  "prof_stampNeed": "Dấu ấn ★{need} mở quyền nhận nuôi {name} (đang {have})",
+  "prof_stampNone": "chưa có",
+  "prof_lockMain": "Kết thân {have}/{need}",
+  "prof_lockAlt": "hoặc Dấu ấn ★{n}"
+}

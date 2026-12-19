@@ -1,0 +1,152 @@
+/* Đấu Linh Thú (game/duel): its screen over the table. Loaded with the package, not in the game's cascade. */
+.duel { position: fixed; inset: 0; z-index: calc(var(--ui-z-modal) + 2); overflow: hidden; color: var(--ink); font-family: var(--font); user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  --pad: 10px; --top: calc(var(--pad) + var(--ui-safe-top)); --bottom: calc(var(--pad) + var(--ui-safe-bottom)); --left: calc(var(--pad) + var(--ui-safe-left)); --right: calc(var(--pad) + var(--ui-safe-right)); --u: 1; }
+body.duel-on > :not(#stage):not(.duel):not(.dh):not(.net-card):not(.prt-wrap) { visibility: hidden; }
+.du-area, .du-floor, .du-flash, .du-veil { position: absolute; inset: 0; }
+.du-area { box-shadow: inset 0 0 70px 6px color-mix(in srgb, var(--ui-ink) 42%, transparent); }
+.du-floor, .du-flash { pointer-events: none; }
+.du-flash { opacity: 0; }
+.du-rim { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 46px 20px var(--rim, var(--ui-roof)), inset 0 0 0 5px var(--rim, var(--ui-roof)); }
+.du-coin { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; }
+.du-plate.teary .du-photo::before { content: ''; position: absolute; z-index: var(--ui-z-2); left: 18px; top: 34px; width: 30px; height: 18px; background: linear-gradient(var(--ui-tear), var(--ui-el-thuy-soft)) 0 0 / 6px 100% no-repeat, linear-gradient(var(--ui-tear), var(--ui-el-thuy-soft)) 100% 0 / 6px 100% no-repeat; border-radius: var(--ui-radius-xs); animation: du-tears var(--ui-dur-xl) linear infinite; }
+@keyframes du-tears { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+/* The two players: a framed picture, the name on a ribbon, a wooden board with the eggs and the animals carried */
+.du-plate { position: absolute; left: var(--left); display: flex; align-items: center; transform: scale(var(--u)); }
+.du-foe { top: var(--top); transform-origin: left top; }
+.du-me { bottom: var(--bottom); transform-origin: left bottom; }
+.du-me { --side: var(--ui-rk-uncommon); --side-dark: var(--ui-leaf-d); }
+.du-foe { --side: var(--ui-roof); --side-dark: var(--ui-roof-d); }
+.du-photo { position: relative; z-index: var(--ui-z-2); flex: none; width: 64px; height: 64px; box-sizing: border-box; display: grid; place-items: center; border: 4px solid var(--side); border-radius: var(--ui-radius); background: var(--ui-seg-top); box-shadow: 0 0 0 2px var(--ui-ink-2), 0 3px 0 2px color-mix(in srgb, var(--ui-ink) 55%, transparent), inset 0 0 0 2px var(--ui-tip-ink); }
+.du-face { width: 52px; height: 52px; border-radius: var(--ui-radius-s); object-fit: none; object-position: 50% 8%; background: var(--ui-st-2); }
+.du-foe .du-face { background: var(--ui-panel-band); }
+.du-face.snap { object-fit: cover; object-position: 50% 12%; image-rendering: auto; }
+.du-side { position: relative; z-index: var(--ui-z-1); width: 146px; margin-left: calc(var(--ui-space-2h) * -1); padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-3); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--ui-space-1); background: linear-gradient(var(--ui-tip-ink), var(--ui-panel-band)); border: 2px solid var(--ui-wood-crease); border-radius: 0 var(--ui-radius-m) var(--ui-radius-m) 0; box-shadow: 0 3px 0 color-mix(in srgb, var(--ui-ink) 60%, transparent), inset 0 0 0 1px var(--ui-on-leaf); }
+.du-name { display: block; height: 18px; padding: 0 var(--ui-space-2); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-fw-black) var(--ty-badge-fs)/16px var(--font); color: var(--ui-tip-ink); text-shadow: 0 1px 0 color-mix(in srgb, var(--ui-black) 50%, transparent); background: linear-gradient(var(--side), var(--side-dark)); border: 1px solid var(--side-dark); border-radius: var(--ui-radius-xs); }
+.du-row { display: flex; flex-direction: row; align-items: center; gap: var(--ui-space-2); }
+.du-plate.turn .du-side { border-color: var(--sun); box-shadow: 0 3px 0 color-mix(in srgb, var(--ui-ink) 60%, transparent), 0 0 10px 1px color-mix(in srgb, var(--ui-sun) 70%, transparent); }
+.du-plate.turn .du-photo { filter: drop-shadow(0 0 5px var(--ui-sun)) drop-shadow(0 0 2px var(--ui-sun)); }
+.du-eggs { display: inline-flex; align-items: center; gap: var(--ui-space-1); flex: none; padding: 0 var(--ui-space-2) 0 var(--ui-space-1); border: 2px solid var(--ui-wood); border-radius: var(--ui-radius-s); background: var(--ui-on-leaf); font: var(--ty-fw-black) var(--ty-label-fs)/16px var(--font); color: var(--ui-ink-2); }
+.du-egg { display: inline-block; width: 11px; height: 14px; box-sizing: border-box; border: 2px solid var(--edge); border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%; background: var(--ui-on-leaf); box-shadow: inset -2px -2px 0 var(--ui-panel-band); }
+.du-egg.fly { position: absolute; left: -8px; top: -10px; width: 15px; height: 19px; }
+.du-carried { display: inline-flex; gap: var(--ui-space-0); }
+.du-cage { flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--ui-wood); border-radius: var(--ui-radius-xs); background: var(--ui-on-leaf); overflow: hidden; }
+.du-cage.on { border-color: var(--ui-rk-legendary); background: var(--sun); }
+.du-cage canvas { display: block; width: 100%; height: 100%; }
+
+.du-keys { position: absolute; right: var(--right); top: var(--top); display: flex; gap: var(--ui-space-2); transform: scale(var(--u)); transform-origin: right top; }
+.du-key { min-width: 44px; height: 44px; padding: 0 var(--ui-space-2); border: 3px solid var(--ui-ink-2); border-radius: var(--ui-radius-s); background: linear-gradient(var(--ui-wood) 0 8%, var(--ui-slider-edge) 8% 54%, var(--ui-wood-crease) 54%); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ui-dusk-bot) 25%, transparent), 0 4px 0 var(--ui-on-sun); color: var(--ui-seg-top); text-shadow: 0 2px 0 color-mix(in srgb, var(--ui-tip-bg) 75%, transparent); font: var(--ty-fw-black) var(--ty-num-fs)/1 var(--font); cursor: pointer; }
+.du-key:active { transform: translateY(4px); box-shadow: none; }
+.du-pips { position: absolute; right: var(--right); top: calc(var(--top) + 56px * var(--u)); display: flex; gap: var(--ui-space-1); padding: var(--ui-space-1) var(--ui-space-2); border: 2px solid var(--ui-wood-crease); border-radius: var(--ui-radius-s); background: color-mix(in srgb, var(--ui-tip-bg) 90%, transparent); transform: scale(var(--u)); transform-origin: right top; }
+.du-pips i { width: 8px; height: 8px; border-radius: var(--ui-radius-2xs); background: var(--ui-slider-rest); }
+.du-pips i.late { background: var(--ui-wood); }
+.du-pips i.done { opacity: .38; }
+.du-pips i.on { background: var(--sun); box-shadow: 0 0 0 2px var(--ui-on-leaf); opacity: 1; }
+/* The turn's time: a line round the portrait frame (ring.js) */
+.du-ring { position: absolute; z-index: var(--ui-z-3); inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--ui-tip-ink) 90%, transparent)); }
+.du-ring.on { display: block; }
+.du-ring rect { fill: none; stroke: var(--ui-leaf); stroke-width: 4; }
+.du-plate.hurry .du-ring { animation: du-blink var(--ui-dur-2xl) steps(2, jump-none) infinite; }
+@keyframes du-blink { 50% { opacity: .35; } }
+.du-cry { position: absolute; z-index: var(--ui-z-2); left: 64px; top: 24px; padding: var(--ui-space-2) var(--ui-space-2h); border: 2px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); color: var(--ink); font: var(--ty-fw-black) var(--ty-label-fs)/1.15 var(--font); width: max-content; max-width: calc(100vw / var(--u) - 240px); box-sizing: border-box; text-align: center; text-wrap: balance; transform-origin: 0 50%; animation: du-cry var(--ui-dur-xl) var(--ui-dur-2xl) cubic-bezier(.3, 1.8, .5, 1) both; }
+.du-cry::before { content: ''; position: absolute; left: -7px; top: 50%; width: 10px; height: 10px; margin-top: calc(var(--ui-space-2) * -1); background: inherit; border: solid var(--edge); border-width: 0 0 2px 2px; transform: rotate(45deg); }
+@keyframes du-cry { from { transform: scale(0); } }
+.du-plate, .du-pips { transition: opacity var(--ui-dur-l) ease; }
+.duel.fighting .du-plate, .duel.fighting .du-pips { opacity: 0; pointer-events: none; }
+
+/* The fighters' health */
+.du-hp { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-0); }
+.du-hp[hidden] { display: none; }
+.du-hpname { padding: var(--ui-space-0) var(--ui-space-2); border-radius: var(--ui-radius-s); background: var(--el, var(--ui-wood-crease)); border: 2px solid var(--edge); color: var(--ui-white); font: var(--ty-fw-black) var(--ty-caption-fs)/1.25 var(--font); text-shadow: 0 1px 0 color-mix(in srgb, var(--ui-black) 55%, transparent); white-space: nowrap; }
+.du-hprow { display: flex; align-items: center; gap: var(--ui-space-1); padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-1); border: 3px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); }
+.du-hprow .pix { width: 22px; height: 22px; }
+.du-hpn { min-width: 22px; text-align: center; font: var(--ty-fw-black) var(--ty-section-fs)/1 var(--font); font-variant-numeric: tabular-nums; }
+.du-track { width: 62px; height: 12px; border: 2px solid var(--edge); border-radius: var(--ui-radius-xs); background: var(--ui-muted); overflow: hidden; }
+.du-track i { display: block; height: 100%; background: var(--ui-rk-uncommon); transition: width var(--ui-dur-l) ease-out; }
+.du-track i.low { background: var(--ui-roof); }
+
+/* Numbers and words */
+.du-num { position: absolute; left: 0; top: 0; font: var(--ty-display-s); color: var(--ui-white); text-shadow: ring(4px, var(--edge)); white-space: nowrap; }
+.du-num.skill { color: var(--sun); font-size: var(--ty-display-m-fs); }
+.du-num.counter { color: var(--ui-x-ff8a4a); font-size: var(--ty-display-m-fs); }
+.du-num.heal { color: var(--ui-el-moc); }
+.du-word.low { top: 58%; font-size: var(--ty-display-l-fs); }
+.du-shout { position: absolute; left: 0; top: 0; padding: .06em .2em; font: italic var(--ty-fw-black) var(--ty-display-l-fs)/1 var(--font); color: var(--sun); text-shadow: 0.14em 0.00em 0 var(--ui-tip-bg), 0.13em 0.03em 0 var(--ui-tip-bg), 0.12em 0.07em 0 var(--ui-tip-bg), 0.10em 0.10em 0 var(--ui-tip-bg), 0.07em 0.12em 0 var(--ui-tip-bg), 0.03em 0.13em 0 var(--ui-tip-bg), 0.00em 0.14em 0 var(--ui-tip-bg), -0.03em 0.13em 0 var(--ui-tip-bg), -0.07em 0.12em 0 var(--ui-tip-bg), -0.10em 0.10em 0 var(--ui-tip-bg), -0.12em 0.07em 0 var(--ui-tip-bg), -0.13em 0.03em 0 var(--ui-tip-bg), -0.14em 0.00em 0 var(--ui-tip-bg), -0.13em -0.03em 0 var(--ui-tip-bg), -0.12em -0.07em 0 var(--ui-tip-bg), -0.10em -0.10em 0 var(--ui-tip-bg), -0.07em -0.12em 0 var(--ui-tip-bg), -0.03em -0.13em 0 var(--ui-tip-bg), -0.00em -0.14em 0 var(--ui-tip-bg), 0.03em -0.13em 0 var(--ui-tip-bg), 0.07em -0.12em 0 var(--ui-tip-bg), 0.10em -0.10em 0 var(--ui-tip-bg), 0.12em -0.07em 0 var(--ui-tip-bg), 0.13em -0.03em 0 var(--ui-tip-bg); white-space: pre; text-align: center; text-transform: uppercase; pointer-events: none; will-change: transform; }
+.du-shout[hidden] { display: none; }
+.du-shout.hoa { color: var(--ui-gold-bot); } .du-shout.thuy { color: var(--ui-tear); } .du-shout.moc { color: var(--ui-el-moc); } .du-shout.kim { color: var(--ui-seg-top); } .du-shout.tho { color: var(--ui-gold-top); }
+.du-shout.ribbon::before { content: ''; position: absolute; z-index: var(--ui-z-under); inset: -.1em -.5em; border: .1em solid var(--ui-ink-2); border-radius: .3em; background: linear-gradient(var(--ui-wood-end) 0 10%, var(--ui-wood-crease) 10% 60%, var(--ui-wood-crease) 60%); box-shadow: inset 0 0 0 .05em color-mix(in srgb, var(--ui-dusk-bot) 25%, transparent), 0 .12em 0 color-mix(in srgb, var(--ui-ink) 70%, transparent); }
+.du-num.huge { color: var(--ui-x-ffe487); } /* (a big blow's number is also scaled by hud.pop) */
+.du-num.counter.mini { color: var(--ui-el-hoa); }
+.du-num.mini { font-size: var(--ty-title-fs); text-shadow: ring(3px, var(--edge)); }
+/* The edge is a ring of shadows, not a text stroke: Safari paints that stroke over the fill (Vietnamese accents and overlapping contours eat the colour: two tones) */
+.du-word { position: absolute; left: 50%; top: 40%; opacity: 0; transform: translate(-50%, -50%); font: var(--ty-display-l); color: var(--sun); text-shadow: 0.055em 0.000em 0 var(--edge), 0.051em 0.021em 0 var(--edge), 0.039em 0.039em 0 var(--edge), 0.021em 0.051em 0 var(--edge), 0.000em 0.055em 0 var(--edge), -0.021em 0.051em 0 var(--edge), -0.039em 0.039em 0 var(--edge), -0.051em 0.021em 0 var(--edge), -0.055em 0.000em 0 var(--edge), -0.051em -0.021em 0 var(--edge), -0.039em -0.039em 0 var(--edge), -0.021em -0.051em 0 var(--edge), -0.000em -0.055em 0 var(--edge), 0.021em -0.051em 0 var(--edge), 0.039em -0.039em 0 var(--edge), 0.051em -0.021em 0 var(--edge); white-space: nowrap; pointer-events: none; filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--ui-tip-bg) 80%, transparent)); }
+.du-word.trap { color: var(--ui-st-2); } .du-word.fire { color: var(--ui-x-ff8a4a); } .du-word.lose { color: var(--ui-st-2); } .du-word.hoa { color: var(--ui-x-ff8a4a); } .du-word.thuy { color: var(--ui-tear); } .du-word.moc { color: var(--ui-switch-on); } .du-word.kim { color: var(--ui-el-tho-soft); } .du-word.tho { color: var(--ui-pill-active); }
+.du-word.stay { opacity: 1; top: 16%; transform: translate(-50%, -50%) rotate(-4deg); animation: du-hop var(--ui-dur-slower) ease-in-out infinite alternate; }
+@keyframes du-hop { from { transform: translate(-50%, -50%) rotate(-4deg) scale(1); } to { transform: translate(-50%, -54%) rotate(-3deg) scale(1.05); } }
+
+/* The first and last screens */
+.du-veil { display: grid; place-items: center; background: var(--ui-on-sun); opacity: 0; pointer-events: none; transition: opacity var(--ui-dur-l) ease; }
+.du-veil.on { opacity: 1; pointer-events: auto; transition: none; }
+.du-veil.vs { background: var(--ui-btn-bot) url('/duel/vs-ngang.webp') center / cover no-repeat; }
+@media (orientation: portrait) { .du-veil.vs { background-image: url('/duel/vs-doc.webp'); } }
+.du-veil.vs .du-vs { position: relative; padding: var(--ui-space-4) var(--ui-space-5); isolation: isolate; }
+.du-veil.vs .du-vs::before { content: ''; position: absolute; inset: -6% -10%; z-index: var(--ui-z-under); background: radial-gradient(closest-side, color-mix(in srgb, var(--ui-ink) 50%, transparent), color-mix(in srgb, var(--ui-ink) 0%, transparent)); pointer-events: none; }
+.du-veil.vs .du-vsword { animation: du-punch var(--ui-dur-2xl) var(--ui-dur-xl) cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes du-punch { from { transform: scale(3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.du-wait { color: var(--ui-btn-top); font: var(--ty-fw-heavy) var(--ty-button-fs)/1.3 var(--font); }
+/* the wait for a match (hud.js waiting): the painted table, card backs dealt onto it by CSS alone (transform / opacity), a small caption under them.
+   Two classes: this file loads with the duel, not in a fixed place of the cascade. */
+.du-veil.dealing { grid-auto-flow: row; align-content: center; justify-items: center; gap: var(--ui-space-3); background: var(--ui-on-sun) url('/duel/ui/table-wide-s.webp') center / cover no-repeat; }
+@media (orientation: portrait) { .du-veil.dealing { background-image: url('/duel/ui/table-tall-s.webp'); } }
+.du-veil.dealing .du-deal { position: relative; width: min(60vw, 260px); height: min(34vw, 150px); }
+.du-veil.dealing .du-deal i { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 5 / 7; margin: -16% 0 0 -11%; border-radius: var(--ui-radius-xs); background: var(--ui-wood-bevel) url('/duel/ui/card-back.webp') center / cover no-repeat; box-shadow: 0 3px 0 color-mix(in srgb, var(--ui-ink) 55%, transparent); opacity: 0; animation: du-deal var(--ui-dur-long) cubic-bezier(.2, .8, .3, 1) infinite; }
+.du-veil.dealing .du-deal i:nth-child(1) { --x: -190%; --r: -8deg; animation-delay: 0s; }
+.du-veil.dealing .du-deal i:nth-child(2) { --x: -95%; --r: -3deg; animation-delay: var(--ui-dur-m); }
+.du-veil.dealing .du-deal i:nth-child(3) { --x: 0%; --r: 2deg; animation-delay: var(--ui-dur-xl); }
+.du-veil.dealing .du-deal i:nth-child(4) { --x: 95%; --r: 5deg; animation-delay: var(--ui-dur-2xl); }
+.du-veil.dealing .du-deal i:nth-child(5) { --x: 190%; --r: 9deg; animation-delay: var(--ui-dur-slow); }
+.du-veil.dealing .du-dealcap { font-size: var(--ty-caption-fs); padding: var(--ui-space-1) var(--ui-space-2h); border-radius: var(--ui-radius-s); background: color-mix(in srgb, var(--ui-on-sun) 75%, transparent); }
+@keyframes du-deal { 0% { opacity: 0; transform: translate(-60vw, -40vh) rotate(-40deg); } 20% { opacity: 1; } 45%, 82% { opacity: 1; transform: translate(var(--x), 0) rotate(var(--r)); } 100% { opacity: 0; transform: translate(var(--x), 0) rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .du-veil.dealing .du-deal i { animation: none; opacity: 1; transform: translate(var(--x), 0) rotate(var(--r)); } }
+.du-veil.inv { grid-auto-flow: row; align-content: center; justify-items: center; gap: var(--ui-space-3); }
+.du-veil.inv .du-vs { gap: var(--ui-space-2h); }
+.du-veil.inv .du-vsside { min-width: 0; max-width: 78vw; animation: none; }
+.du-veil.inv .du-vsword { font-size: var(--ty-display-m-fs); animation: none; }
+.du-veil.vs .du-invwait, .du-invwait { color: var(--ui-on-leaf); font-size: var(--ty-section-fs); text-align: center; padding: var(--ui-space-2) var(--ui-space-3); border-radius: var(--ui-radius-m); background: color-mix(in srgb, var(--ui-ink) 72%, transparent); text-shadow: 0 2px 0 var(--ui-ink), 0 0 6px var(--ui-ink); }
+.du-invring { --ms: 15s; position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--sun, var(--ui-st-3)) 0 100%, color-mix(in srgb, var(--ui-ink) 55%, transparent) 0); -webkit-mask: none; animation: du-ring var(--ms) linear forwards; }
+.du-invring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--paper, var(--ui-btn-hover-bot)); }
+.du-invring b { position: relative; font: var(--ty-fw-black) var(--ty-title-side-fs)/1 var(--font); color: var(--ui-on-sun); }
+@property --du-p { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+.du-invring { background: conic-gradient(var(--sun, var(--ui-st-3)) var(--du-p), color-mix(in srgb, var(--ui-ink) 55%, transparent) 0); }
+@keyframes du-ring { from { --du-p: 100%; } to { --du-p: 0%; } }
+.du-veil .du-skip { min-height: 52px; padding: 0 var(--ui-space-1); border: 18px solid transparent; border-width: 16px 22px; border-image: url('/duel/ui/button-green.webp') 46 54 fill; border-radius: 0; background: none; box-shadow: none; color: var(--ui-on-leaf); font: var(--ty-fw-black) var(--ty-num-fs)/20px var(--font); text-shadow: 0 2px 0 color-mix(in srgb, var(--ui-ink) 75%, transparent); cursor: pointer; }
+.du-veil .du-skip:active { transform: translateY(3px); }
+.du-vs { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-3); }
+.du-vsside { display: flex; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-2h) var(--ui-space-4) var(--ui-space-2h) var(--ui-space-2h); min-width: 230px; border: 4px solid var(--edge); border-radius: var(--ui-radius); background: var(--paper); box-shadow: 0 6px 0 var(--ui-ink); }
+
+.du-vsside canvas { width: 78px; height: 92px; object-fit: cover; object-position: 50% 0; border-radius: var(--ui-radius-s); background: var(--ui-st-2); image-rendering: pixelated; }
+.du-vsside canvas.snap { image-rendering: auto; width: 82px; } /* (the snapshot is 128 x 144: the box has its shape, nothing is cropped) */
+.du-vsside.s1 { animation: du-left var(--ui-dur-2xl) cubic-bezier(.3, 1.4, .5, 1) both; } .du-vsside.s0 { animation: du-right var(--ui-dur-2xl) cubic-bezier(.3, 1.4, .5, 1) both; }
+.du-vsside.s1 canvas { background: var(--ui-panel-band); }
+.du-vsside b { font: var(--ty-fw-black) var(--ty-section-fs)/1.2 var(--font); }
+.du-vsword { font: var(--ty-display-m); color: var(--sun); text-shadow: 5.00px 0.00px 0 var(--ui-ink), 4.83px 1.29px 0 var(--ui-ink), 4.33px 2.50px 0 var(--ui-ink), 3.54px 3.54px 0 var(--ui-ink), 2.50px 4.33px 0 var(--ui-ink), 1.29px 4.83px 0 var(--ui-ink), 0.00px 5.00px 0 var(--ui-ink), -1.29px 4.83px 0 var(--ui-ink), -2.50px 4.33px 0 var(--ui-ink), -3.54px 3.54px 0 var(--ui-ink), -4.33px 2.50px 0 var(--ui-ink), -4.83px 1.29px 0 var(--ui-ink), -5.00px 0.00px 0 var(--ui-ink), -4.83px -1.29px 0 var(--ui-ink), -4.33px -2.50px 0 var(--ui-ink), -3.54px -3.54px 0 var(--ui-ink), -2.50px -4.33px 0 var(--ui-ink), -1.29px -4.83px 0 var(--ui-ink), -0.00px -5.00px 0 var(--ui-ink), 1.29px -4.83px 0 var(--ui-ink), 2.50px -4.33px 0 var(--ui-ink), 3.54px -3.54px 0 var(--ui-ink), 4.33px -2.50px 0 var(--ui-ink), 4.83px -1.29px 0 var(--ui-ink); }
+@keyframes du-left { from { transform: translateX(-120vw) rotate(-8deg); } to { transform: none; } }
+@keyframes du-right { from { transform: translateX(120vw) rotate(8deg); } to { transform: none; } }
+@media (orientation: landscape) { .du-vs { flex-direction: row; } }
+.du-over { position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) + 8px); display: flex; justify-content: center; gap: var(--ui-space-2h); }
+.du-over[hidden] { display: none; }
+.du-over .gp-btn { min-height: 58px; min-width: 150px; padding: 0 var(--ui-space-1); border: 18px solid transparent; border-width: 18px 22px; border-image: url('/duel/ui/button-green.webp') 46 54 fill; border-radius: 0; background: none; box-shadow: none; color: var(--ui-on-leaf); font: var(--ty-fw-black) var(--ty-button-fs)/22px var(--font); text-shadow: 0 2px 0 color-mix(in srgb, var(--ui-ink) 75%, transparent), 0 0 3px color-mix(in srgb, var(--ui-ink) 60%, transparent); white-space: nowrap; cursor: pointer; }
+.du-over .gp-btn:active { transform: translateY(3px); }
+.du-over .du-main { border-image-source: url('/duel/ui/button-orange.webp'); text-shadow: 0 2px 0 color-mix(in srgb, var(--ui-ink-2) 80%, transparent), 0 0 3px color-mix(in srgb, var(--ui-ink-2) 60%, transparent); }
+.duel.ended .du-me, .duel.ended .du-pips { display: none; }
+@media (orientation: landscape) { .du-word.low { top: 34%; } }
+@media (max-height: 500px) { .du-word.stay { top: 24%; } }
+
+/* The size follows the screen (--u, set by the show; 1 on a 390x844 phone or an 844x390 one) */
+.du-num { font-size: calc(var(--ty-display-s-fs) * var(--u)); text-shadow: ring(calc(4px * var(--u)), var(--edge)); }
+.du-num.skill { font-size: calc(var(--ty-display-m-fs) * var(--u)); } .du-num.counter { font-size: calc(var(--ty-display-m-fs) * var(--u)); }
+.du-num.mini { font-size: calc(var(--ty-title-fs) * var(--u)); text-shadow: ring(calc(3px * var(--u)), var(--edge)); }
+.du-over { transform: scale(var(--u)); transform-origin: 50% 100%; }
+/* A label never wider than its box in any language ("Play again", "×1"): the box grows to the text */
+.du-over .gp-btn { box-sizing: border-box; width: max-content; padding: 0 var(--ui-space-2h); }
+.du-key { box-sizing: border-box; width: max-content; padding: 0 var(--ui-space-2h); white-space: nowrap; }

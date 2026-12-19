@@ -1,0 +1,111 @@
+/*
+ * Design tokens — colours, type scale, HUD metrics. Every other stylesheet reads these; nothing else
+ * declares a colour or a HUD size of its own.
+ *
+ * Screen classes (one place: ui/screen.js sets exactly one on <html>, the JS reads the same queries):
+ *   .scr-desk   ≥ 1180 px wide with a mouse (or no pointer), taller than 500 px
+ *   .scr-tab    everything between: touch tablets either way up, narrow desktop windows
+ *   .scr-phone  ≤ 560 px wide (a phone held upright)
+ *   .scr-low    ≤ 500 px high (a phone on its side, a very short window) — wins over the others
+ * and the input style of the HUD (also ui/screen.js):
+ *   .hud-touch  thumb cluster bottom right, joystick bottom left, chat behind the cluster's Chat button
+ *   .hud-mouse  action bar bottom right, one-line chat bar bottom left, keys on the buttons
+ * Before ui/screen.js runs (the menu) no class is set and the defaults below (tablet) apply.
+ */
+:root {
+  /* the top HUD's inset: the notch */
+  --safe-top: var(--ui-safe-top, env(safe-area-inset-top, 0px));
+  /* ── Colours: the blocky theme (cream paper, dark wooden edge) ── */
+  --sky: var(--ui-sky);
+  --paper: var(--ui-paper-lit);
+  --paper-2: var(--ui-paper-2);
+  --edge: var(--ui-edge);
+  --depth: var(--ui-depth);
+  --ink: var(--ui-on-sun);
+  --muted: var(--ui-muted);
+  --leaf: var(--ui-leaf);
+  --leaf-d: var(--ui-leaf-d);
+  --sun: var(--ui-sun);
+  --sun-d: var(--ui-sun-d);
+  --roof: var(--ui-roof);
+  --roof-d: var(--ui-roof-d);
+  /* One family for the whole UI, Vietnamese included; titles and buttons differ by weight only */
+  --font: var(--ui-font);
+  color-scheme: light;
+
+  /* ── Type scale (px, so the HUD never grows with an odd browser font setting) ──
+     Floors from the platform guides: 11 pt is the smallest text Apple's HIG allows (caption 2), Material's
+     caption is 12 sp and its label-small 11 sp. A game HUD keeps the world in view, so the HUD stays at the
+     small end: captions 11, labels 11–12, body 13–14, titles 14–16; only badges (bold, on red) go to 10. */
+  --fs-body: var(--ty-body-fs);      /* toasts, chat, my own hint line */
+  --fs-title: var(--ty-body-fs);     /* place name, event name, the Space action */
+
+  /* ── HUD metrics ── */
+  --m: 16px;                 /* margin to the screen edge (safe areas are added where it is used) */
+  --gap: 10px;               /* between two zones */
+  --row: 56px;               /* the header row: place card, event banner, system bar */
+  --place-w: 268px;          /* the place card (fixed: a longer name ends in "…", nothing moves) */
+  --chat-w: 320px;           /* the chat bar / window (hud-mouse) */
+  --bar-h: 64px;             /* the action bar and the chat bar (hud-mouse) */
+  --joy: 132px;              /* the joystick (hud-touch) */
+  --pri: 88px;               /* the main round button (hud-touch) */
+  --cl-w: 205px;             /* the whole cluster, for what sits beside it */
+  --cl-h: 217px;
+
+  /* ── Layers (z-index) ── */
+  --z-tags: var(--ui-z-5);               /* name tags, bubbles */
+  --z-dock: var(--ui-z-dock);
+  --z-lane: calc(var(--ui-z-dock) + 1);
+  --z-zone: var(--ui-z-anchor);              /* the header row */
+  --z-cards: var(--ui-z-cards);
+}
+
+/* Desktop: a little more room for words, the same frame */
+.scr-desk {
+  --place-w: 280px;
+  --chat-w: 340px;
+  --bar-h: 70px;
+}
+
+/* Phone held upright: the smallest frame that still reads at arm's length */
+.scr-phone {
+  --m: 10px;
+  --gap: 8px;
+  --row: 40px;             /* one height for the whole header row: place card, Về nhà square, profile chip, map, bell, gear */
+  --place-w: 166px;
+  --joy: 116px;
+  --pri: 72px;
+  --cl-w: 148px;
+  --cl-h: 159px;
+}
+
+/* Panel tokens. UNSET = each panel keeps its own number (the fallback in its var(--x, 44px)), so portrait, tablet and desktop never move;
+   html.scr-low sets them once and every panel that reads them follows. A new panel reads the same tokens, it needs no short-screen rule. */
+html.scr-low {
+  --x: 34px;            /* the ✕ box of a panel header (portrait's look: small, inside the frame) */
+  --x-gap: 0px;         /* the shared ✕ rule's bottom margin */
+  --x-mr: 0px;          /* the shared ✕ rule's right margin (the header's padding-right carries the space) */
+  --x-inset: 8px;       /* a panel header's right padding: the ✕ keeps this much from the panel's edge */
+  --touch: 40px;        /* a tappable control's height */
+  --head-min: 0px;      /* a panel header's min-height */
+  --head-pad-y: 5px;    /* a panel header's top / bottom padding */
+  --body-pad: 6px 8px;  /* the body padding of a hung panel */
+}
+
+/* Phone on its side (or any very short window): the header row is one thin line */
+.scr-low {
+  --m: 10px;
+  --gap: 8px;
+  --row: 46px;
+  --place-w: 188px;
+  --chat-w: 280px;
+  --bar-h: 58px;
+  --joy: 104px;
+  --pri: 72px;
+  --cl-w: 148px;
+  --cl-h: 159px;
+}
+
+/* Touch tablets (and a touch desktop): the system bar's squares are a finger wide; phones keep 36 px (no room,
+   their ::after hit area reaches the row's edges) */
+

@@ -1,0 +1,28 @@
+/* ── Game panels (the XP bar and coins are shared by the profile chip and the Hub header) ── */
+.gamePanel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: var(--ui-z-panel); width: min(380px, calc(var(--vw, 100vw) - 32px)); max-height: min(560px, calc(100dvh - 32px)); display: flex; flex-direction: column; background: var(--ui-white); border-radius: var(--ui-radius); box-shadow: 0 8px 32px color-mix(in srgb, var(--ui-on-sun) 30%, transparent); color: var(--ui-on-sun); }
+.gamePanel[hidden] { display: none; }
+.gamePanel header:not(.ui-panel-head) { display: flex; justify-content: space-between; align-items: center; padding: var(--ui-space-2h) var(--ui-space-3); border-bottom: 1px solid var(--ui-bubble-their); font: var(--ty-fw-bold) var(--ty-button-fs) var(--font); }
+.gp-close:not(.ui-x) { border: 0; background: none; font-size: var(--ty-num-fs); cursor: pointer; padding: var(--ui-space-1) var(--ui-space-2); color: inherit; }
+.gp-body { padding: var(--ui-space-2h) var(--ui-space-3) var(--ui-space-3); overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-space-2); font-size: var(--ty-body-fs);
+  align-content: start; grid-auto-rows: max-content; }
+.gp-body p { margin: 0; }
+.gp-meta { color: var(--muted); }
+.gp-btn { font: var(--ty-fw-bold) var(--ty-label-fs) var(--font); border: 0; border-radius: var(--ui-radius-s); padding: var(--ui-space-2) var(--ui-space-2h); background: var(--ui-leaf); color: var(--ui-white); cursor: pointer; }
+.gp-btn:disabled { background: var(--ui-star-silver); cursor: default; }
+.gp-btn.danger { background: var(--ui-roof); }
+.gp-btn.armed { background: var(--sun); color: var(--ink); }
+.scr-phone .gamePanel { top: calc(128px + var(--ui-safe-top)); transform: translateX(-50%); max-height: calc(100dvh - 330px - var(--ui-safe-top) - var(--ui-safe-bottom)); }
+
+/* ── Every game panel's scrollbar: thin, cream track and a wood thumb (never the browser's own grey). Firefox and new Chrome read the two
+ * standard properties; Safari 16 and older Chrome read the ::-webkit-scrollbar rules. (:where keeps it weaker than a panel's own rule, e.g. the hidden tab bars). The body reserves the gutter, so the content never shifts when it appears. ── */
+:where(.gamePanel, .gamePanel *) { scrollbar-width: thin; scrollbar-color: var(--ui-wood-end) var(--paper-2); }
+:where(.gamePanel) .gp-body { scrollbar-gutter: stable; }
+:where(.gamePanel) ::-webkit-scrollbar { width: 12px; height: 12px; }
+:where(.gamePanel) ::-webkit-scrollbar-track { background: var(--paper-2); border-left: 2px solid var(--depth); }
+:where(.gamePanel) ::-webkit-scrollbar-thumb { background: var(--ui-wood-end); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ui-white) 25%, transparent); }
+:where(.gamePanel) ::-webkit-scrollbar-thumb:hover { background: var(--ui-wood); }
+:where(.gamePanel) ::-webkit-scrollbar-button { display: none; }
+:where(.gamePanel) ::-webkit-scrollbar-corner { background: var(--paper-2); }
+/* "A new version is ready — reload" (chunk-guard.ts): a slim strip at the top, above the game */
+.build-notice { position: fixed; z-index: calc(var(--ui-z-max) + 300); left: 50%; top: calc(var(--ui-safe-top) + 8px); transform: translateX(-50%); display: flex; align-items: center; gap: var(--ui-space-2h); max-width: calc(100vw - 16px); padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-2) var(--ui-space-3); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-label-fs) var(--font); box-shadow: 0 3px 0 var(--edge); }
+.build-notice-btn { min-height: 40px; white-space: nowrap; }

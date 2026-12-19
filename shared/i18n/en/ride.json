@@ -1,0 +1,14 @@
+{
+  "dash": "Dash",
+  "soar": "Soar",
+  "splash": "Splash",
+  "dashTitle": "Dash: a burst of speed for one second (key {key})",
+  "soarTitle": "Soar: shoot up high, then glide down (key {key})",
+  "splashTitle": "Splash: soak anyone standing close (key {key})",
+  "dashWord": "ZOOM!",
+  "soarWord": "WHOOSH!",
+  "splashWord": "SPLOSH!",
+  "wetWord": "SOAKED!",
+  "mountNamed": "Ride {name}",
+  "off": "Dismount"
+}

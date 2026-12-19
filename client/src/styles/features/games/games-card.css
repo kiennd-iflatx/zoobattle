@@ -1,0 +1,13 @@
+/* ── The 🎮 games card: only the look of a game's own block (UI v2) ──
+   The card itself (header, picker, "Cách chơi" sheet) is drawn by ui/gamebooth-view.js with ui-packs/v1/features/gamebooth.css.
+   `.gb-host` is a game screen's body in the view; it carries `hideLobby` so the games' blocks keep their old look (hide-seek.css),
+   without that rule's own max-height scroll (the panel body scrolls). */
+.gb-host.hideLobby { max-height: none; overflow: visible; }
+.gb-host.hideLobby > .gl-game { padding: 0; border: 0; background: none; gap: var(--ui-space-2h); }
+.gb-host.hideLobby .hl-desc,
+.gb-host.hideLobby .gl-why { font-size: var(--ty-label-fs); line-height: 1.4; }
+.gb-host.hideLobby .gl-game > .gp-btn { justify-self: stretch; min-height: 48px; font: var(--ty-fw-heavy) var(--ty-num-fs) var(--font); }
+.gb-host.hideLobby .gl-game > .gp-btn:last-child:not(.ghost) { position: sticky; bottom: 0; z-index: var(--ui-z-2);
+  box-shadow: 0 3px 0 var(--leaf-d), 0 3px 0 1px var(--edge), 0 -10px 12px -2px var(--paper); }
+.gb-host.hideLobby .gl-game > .gp-btn:last-child:not(.ghost):disabled { box-shadow: 0 3px 0 var(--ui-poor-d), 0 -10px 12px -2px var(--paper); }
+.gb-host.hideLobby .gl-game > .gp-btn:last-child:not(.ghost):active { box-shadow: 0 0 0 var(--edge), 0 -10px 12px -2px var(--paper); }

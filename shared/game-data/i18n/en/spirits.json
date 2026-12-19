@@ -1,0 +1,692 @@
+{
+ "spirits": {
+  "species": {
+   "bach_ho": {
+    "name": "White Tiger",
+    "home": "East Asian legend (Four Symbols)",
+    "word": "ROAAR!",
+    "lore": "One of the Four Symbols of the ancient sky, ruling the west and autumn. The white tiger stands for might and protection, and is carved on temples, city gates and weapons.",
+    "facts": {
+     "0": "By the Five Elements, the west and autumn belong to Metal, so White Tiger is a Metal beast.",
+     "1": "The other three Symbols are the Azure Dragon, the Vermilion Bird and the Black Tortoise.",
+     "2": "White Tiger is also the name of a group of seven constellations in the western sky."
+    }
+   },
+   "bach_trach": {
+    "name": "Bai Ze",
+    "home": "Chinese legend",
+    "word": "ZEE ZEE!",
+    "lore": "A white-furred beast that speaks human tongues and knows every spirit and demon. They say the Yellow Emperor met Bai Ze on the eastern shore, and it told him of over ten thousand kinds of spirits and how to drive them off.",
+    "facts": {
+     "0": "Bach Trach can talk like a person and understands everything under the sun.",
+     "1": "Its picture was once hung in homes to keep evil spirits away.",
+     "2": "Its white fur matches the white of the Metal element."
+    }
+   },
+   "ga_chin_cua": {
+    "name": "Nine-Spur Rooster",
+    "home": "Vietnamese legend (Son Tinh – Thuy Tinh)",
+    "word": "COCK-A-DOO!",
+    "lore": "One of the three bride-gifts the Hung King demanded for his daughter My Nuong: a nine-tusked elephant, a nine-spurred rooster and a nine-maned horse. Son Tinh brought them first, so he won her hand.",
+    "facts": {
+     "0": "A spur is the sharp claw at the back of a rooster's leg; this rooster has nine.",
+     "1": "Nine-tusked elephant, nine-spurred rooster and nine-maned horse were the three gifts the king asked for.",
+     "2": "The rooster belongs to the Rooster year, and the Rooster belongs to Metal."
+    }
+   },
+   "cuu_long_vang": {
+    "name": "Golden Ram",
+    "home": "Greek mythology",
+    "word": "GOLDEN BAAA!",
+    "lore": "A winged ram with a fleece of pure gold, sent down by Hermes to save the siblings Phrixus and Helle. Its fleece was then hung in a sacred grove in Colchis, the goal of the hero Jason and the crew of the Argo; the ram itself was set in the sky as the constellation Aries.",
+    "facts": {
+     "0": "The heroes who went after the Golden Fleece are called the Argonauts, after their ship, the Argo.",
+     "1": "The fleece was guarded by a dragon that never sleeps.",
+     "2": "The constellation Aries, the ram, is said to be this golden ram."
+    }
+   },
+   "bach_hac": {
+    "name": "White Crane",
+    "home": "Vietnamese and East Asian legend",
+    "word": "CRANE CRANE!",
+    "lore": "The white crane stands for long life and grace. In Vietnamese temples and communal houses, a pair of cranes standing on a turtle's back is a familiar sight; the crane is also seen as the mount that carries immortals up to heaven.",
+    "facts": {
+     "0": "A pair of cranes on a turtle's back stands for heaven and earth in harmony.",
+     "1": "The crane is thought to live a very long time, so it is a symbol of longevity.",
+     "2": "Old tales say the immortals ride cranes up into the sky."
+    }
+   },
+   "bach_loc": {
+    "name": "White Stag",
+    "home": "East Asian legend",
+    "word": "STAG STAG!",
+    "lore": "The white deer is the mount of the Star of Longevity, one of the trio Fortune, Prosperity and Longevity. The deer is often painted holding a lingzhi mushroom, and its name, loc, also means good fortune.",
+    "facts": {
+     "0": "Phuc, Loc and Tho are three star gods of luck, wealth and long life.",
+     "1": "The word for deer, \"loc\", sounds just like \"loc\" meaning prosperity, so the deer is a lucky animal.",
+     "2": "White deer are rare, so people of old took one as a good omen."
+    }
+   },
+   "thanh_long": {
+    "name": "Azure Dragon",
+    "home": "East Asian legend (Four Symbols)",
+    "word": "GRROOO!",
+    "lore": "The Azure Dragon of the Four Symbols, ruling the east and spring, a sign of new growth. In feng shui it pairs with White Tiger: the dragon on the left, the tiger on the right.",
+    "facts": {
+     "0": "The east and spring belong to Wood, so Azure Dragon is a Wood beast.",
+     "1": "Azure Dragon is also the name of a group of seven constellations in the eastern sky.",
+     "2": "Asian dragons have no wings, yet they still soar among the clouds."
+    }
+   },
+   "voi_chin_nga": {
+    "name": "Nine-Tusk Elephant",
+    "home": "Vietnamese legend (Son Tinh – Thuy Tinh)",
+    "word": "TOOT TOOT!",
+    "lore": "One of the three bride-gifts the Hung King demanded for My Nuong: a nine-tusked elephant, a nine-spurred rooster and a nine-maned horse. Son Tinh, god of Mount Tan Vien, brought every gift first and won her hand; Thuy Tinh arrived late, and in his rage sent floods against Son Tinh.",
+    "facts": {
+     "0": "Elephants usually have only two tusks, so a nine-tusked elephant was the rarest of the three gifts.",
+     "1": "Son Tinh is the god of Mount Tan Vien (Ba Vi), a mountain region that was once full of elephants.",
+     "2": "Elephants live in deep forest, and forest belongs to the Wood element."
+    }
+   },
+   "thunderbird": {
+    "name": "Thunderbird",
+    "home": "Native North American legend",
+    "word": "BOOM BOOM!",
+    "lore": "A giant spirit bird of many Native North American peoples: each wingbeat is a thunderclap and its eyes flash lightning. The Thunderbird often sits at the top of a totem pole.",
+    "facts": {
+     "0": "Many Native North American peoples say the Thunderbird is so huge it can darken the whole sky.",
+     "1": "The Thunderbird is often carved at the very top of totem poles.",
+     "2": "Thunder matches Zhen, a trigram of the Bagua, which belongs to Wood."
+    }
+   },
+   "thanh_su": {
+    "name": "Azure Lion",
+    "home": "Buddhist legend",
+    "word": "GREEN ROAR!",
+    "lore": "The azure lion is the mount of the bodhisattva Manjushri, standing for fierce wisdom. In Journey to the West, the azure lion once slipped down to earth in the kingdom of Wuji before Manjushri took it back.",
+    "facts": {
+     "0": "Manjushri is the bodhisattva of wisdom and usually rides an azure lion.",
+     "1": "In Journey to the West, the lion turned itself into the king of Wuji.",
+     "2": "In temples, Manjushri on his lion often sits beside Samantabhadra on a white elephant."
+    }
+   },
+   "thanh_dieu": {
+    "name": "Azure Bird",
+    "home": "Chinese legend",
+    "lore": "The blue bird, messenger of the Queen Mother of the West. In poetry, the \"blue bird\" came to mean a bearer of letters and news.",
+    "facts": {
+     "0": "Thanh Dieu is the Queen Mother of the West's messenger bird.",
+     "1": "When the blue bird flies in, a guest of honor or good news is on its way.",
+     "2": "In old poems, \"blue bird\" is a way of saying a mail carrier."
+    }
+   },
+   "quetzalcoatl": {
+    "name": "Feathered Serpent",
+    "home": "Aztec and Maya mythology",
+    "word": "SSSS!",
+    "lore": "The feathered serpent, a creator god worshipped by the Aztecs and the Maya. Quetzalcoatl is tied to wind, light and knowledge; they say he gave humans maize and the calendar.",
+    "facts": {
+     "0": "The name joins quetzal (a green-feathered bird) and coatl (snake).",
+     "1": "At Teotihuacan in Mexico, a temple of the Feathered Serpent is lined with stone snake heads.",
+     "2": "The Maya called this god Kukulkan."
+    }
+   },
+   "chim_lac": {
+    "name": "Lac Bird",
+    "home": "Dong Son culture, Vietnam",
+    "word": "LAC LAC!",
+    "lore": "A long-billed, long-necked bird with a crest of long feathers, flying round the sun on Dong Son bronze drums. The Lac bird is seen as the totem of the Lac Viet people and one of the best-known symbols of Dong Son culture.",
+    "facts": {
+     "0": "On the Ngoc Lu drum, flocks of Lac birds circle the star at the middle.",
+     "1": "The Lac bird has a long bill, long neck and long legs, like a heron or a crane.",
+     "2": "Its picture now appears on the logos of many Vietnamese institutions and awards."
+    }
+   },
+   "huyen_vu": {
+    "name": "Black Tortoise",
+    "home": "East Asian legend (Four Symbols)",
+    "word": "BLACK TORTOISE!",
+    "lore": "The northern guardian of the Four Symbols, a turtle with a snake coiled around it, ruling winter and water. It stands for long life and steadiness.",
+    "facts": {
+     "0": "Black Tortoise is a turtle and a snake wound together, two creatures in one body.",
+     "1": "The north and winter belong to Water, and its color is black.",
+     "2": "Black Tortoise is also the name of the seven constellations of the northern sky."
+    }
+   },
+   "kim_quy": {
+    "name": "Golden Turtle",
+    "home": "Vietnamese legend",
+    "lore": "The divine turtle who helped King An Duong build the Co Loa citadel and gave him one of its claws for the trigger of a magic crossbow. In King Le Loi's time, the turtle of Ta Vong lake rose to take back the magic sword, and the lake became Hoan Kiem, the Lake of the Returned Sword.",
+    "facts": {
+     "0": "Co Loa's walls kept collapsing until the Golden Turtle appeared to help finish them.",
+     "1": "The turtle pulled off one claw for the king to use as the trigger of a magic crossbow that could slay a hundred soldiers with one shot.",
+     "2": "The legend of Sword Lake says the Golden Turtle rose to claim the sword King Le Loi had borrowed to fight the invaders."
+    }
+   },
+   "ca_chep_hoa_rong": {
+    "name": "Dragon Carp",
+    "home": "East Asian and Vietnamese legend",
+    "word": "SPLASH SPLASH!",
+    "lore": "A carp swims upstream and leaps the Dragon Gate falls; any carp that makes it turns into a dragon. It stands for passing exams and beating hard times. Vietnamese families release carp on the 23rd of the twelfth lunar month to send the Kitchen God up to heaven.",
+    "facts": {
+     "0": "The Dragon Gate is a tall waterfall, and any carp that leaps it becomes a dragon.",
+     "1": "Vietnamese families release carp on the 23rd of the twelfth lunar month so the fish carry the Kitchen God to heaven.",
+     "2": "\"A carp turns into a dragon\" is what people say to wish someone success in their exams."
+    }
+   },
+   "ca_ong": {
+    "name": "Whale God",
+    "home": "Vietnamese sea folk belief",
+    "word": "WHOOOSH!",
+    "lore": "Fishermen along the central and southern coast honor the whale as \"Ong\" (Sir) and believe he rescues people in trouble at sea. A whale washed ashore is given a funeral and enshrined in the Ong Nam Hai shrines.",
+    "facts": {
+     "0": "Fishermen in central Vietnam call the whale \"Ong\" and never just \"whale\".",
+     "1": "Many seaside villages keep the bones of a departed whale in a shrine.",
+     "2": "The yearly Cau Ngu festival thanks the whale and prays for calm seas."
+    }
+   },
+   "hippocampus": {
+    "name": "Hippocampus",
+    "home": "Greek mythology",
+    "word": "NEIGH SPLASH!",
+    "lore": "A creature half horse, half fish, pulling the chariot of the sea god Poseidon over the waves. Its name was later given to the seahorse.",
+    "facts": {
+     "0": "The Hippocampus has a horse's front and a fish's tail.",
+     "1": "In Greek, \"hippos\" means horse and \"kampos\" means sea monster.",
+     "2": "A small part of the human brain is also called the hippocampus because it curves like a seahorse."
+    }
+   },
+   "phuong_hoang": {
+    "name": "Phoenix",
+    "home": "East Asian legend",
+    "word": "PHOENIX PHOENIX!",
+    "lore": "King of birds and one of the Four Sacred Beasts (dragon, qilin, tortoise, phoenix), it only appears when the land is at peace. The West has its own fire bird, the Phoenix, which burns itself and is reborn from its ashes.",
+    "facts": {
+     "0": "Phuong is the male and Hoang the female: together they make Phuong Hoang.",
+     "1": "The Phoenix is one of the Vietnamese Four Sacred Beasts, called Phung.",
+     "2": "Phoenixes are often carved on communal-house roofs, palaces and an empress's robes."
+    }
+   },
+   "chu_tuoc": {
+    "name": "Vermilion Bird",
+    "home": "East Asian legend (Four Symbols)",
+    "word": "VERMILION VERMILION!",
+    "lore": "The red bird of the south in the Four Symbols, ruling summer and fire. Vermilion Bird is often painted on the south gate of old citadels and tombs.",
+    "facts": {
+     "0": "The south and summer belong to Fire, and its color is red.",
+     "1": "\"Chu\" means crimson and \"Tuoc\" means bird.",
+     "2": "Vermilion Bird is also the name of the seven constellations of the southern sky."
+    }
+   },
+   "ngua_giong": {
+    "name": "Giong's Iron Horse",
+    "home": "Vietnamese legend",
+    "word": "NEIGH BLAZE!",
+    "lore": "In the time of the sixth Hung King, a boy from Phu Dong village shot up in size, rode an iron horse that breathed fire, crushed the An invaders and then flew to heaven from Mount Soc. Folk tales say the ponds around there are the horse's hoofprints, and the bamboo turned yellow from its fiery breath.",
+    "facts": {
+     "0": "Giong could not speak until he was three; when the enemy came, he asked the king for an iron horse and an iron rod.",
+     "1": "The iron horse's fire scorched a whole bamboo grove, which is why bamboo in that village is golden yellow.",
+     "2": "The string of ponds in that region are said to be Thanh Giong's horse's hoofprints."
+    }
+   },
+   "kim_o": {
+    "name": "Golden Crow",
+    "home": "Chinese mythology",
+    "word": "CAW CAW!",
+    "lore": "A golden three-legged crow that lives in the sun. Legend says ten Golden Crows once rose together as ten suns and scorched the earth, until Hou Yi shot down nine and left only one.",
+    "facts": {
+     "0": "Kim O is a golden crow with three legs that lives in the sun.",
+     "1": "Hou Yi shot down nine suns and left one so all living things could survive.",
+     "2": "Japan has a three-legged crow too, Yatagarasu, who guides travelers."
+    }
+   },
+   "ngua_chin_hong_mao": {
+    "name": "Nine-Mane Horse",
+    "home": "Vietnamese legend (Son Tinh – Thuy Tinh)",
+    "word": "NEIGH NEIGH!",
+    "lore": "The third gift in the tale of Son Tinh and Thuy Tinh: a horse with nine red manes. Together with the nine-tusked elephant and the nine-spurred rooster, these were the rarest gifts of all.",
+    "facts": {
+     "0": "\"Hong mao\" means red mane: this horse has nine red manes.",
+     "1": "Son Tinh brought the nine-tusked elephant, nine-spurred rooster and nine-maned horse first, so he won My Nuong.",
+     "2": "The horse belongs to the Horse year, and the Horse belongs to Fire."
+    }
+   },
+   "salamander": {
+    "name": "Fire Salamander",
+    "home": "European alchemy",
+    "word": "SIZZLE SIZZLE!",
+    "lore": "In European alchemy, Paracelsus counted the salamander as the spirit of fire, able to live in flames without burning.",
+    "facts": {
+     "0": "People in Europe once believed salamanders could live in fire without being burned.",
+     "1": "Paracelsus described four elemental spirits: fire (salamander), water, air and earth.",
+     "2": "Real salamanders are amphibians that love damp places and often hide in logs."
+    }
+   },
+   "ky_lan": {
+    "name": "Qilin",
+    "home": "East Asian legend",
+    "word": "KIRIN KIRIN!",
+    "lore": "One of the Four Sacred Beasts, with a deer's body, an ox's tail and a horn, so gentle it will not step on young grass. The Qilin's arrival signals the birth of a sage; they say it appeared before Confucius was born. The Mid-Autumn lion dance grew out of this image.",
+    "facts": {
+     "0": "The Qilin walks so lightly it will not crush a blade of grass or a worm.",
+     "1": "The Qilin is one of the Four Sacred Beasts: dragon, qilin, tortoise and phoenix.",
+     "2": "The lion dance at Mid-Autumn is a way of inviting the Qilin to bring good luck."
+    }
+   },
+   "hoang_long": {
+    "name": "Yellow Dragon",
+    "home": "Chinese legend (Five Directions)",
+    "word": "GOLDEN ROAR!",
+    "lore": "The Yellow Dragon guards the center of the Five Directions, standing among the Azure Dragon, White Tiger, Vermilion Bird and Black Tortoise. Yellow is the emperor's color, so the Yellow Dragon is a sign of sovereigns.",
+    "facts": {
+     "0": "The Five Directions are east, west, south, north and the center.",
+     "1": "The Yellow Dragon guards the center, among the four Symbol beasts.",
+     "2": "Yellow and the Earth element match the center, where the king sits."
+    }
+   },
+   "nghe": {
+    "name": "Nghe Lion-Dog",
+    "home": "Vietnamese legend",
+    "word": "WOOF NGHE!",
+    "lore": "A purely Vietnamese guardian beast, shaped like a dog or a lion, with a big head, bulging eyes and a curly mane. Nghe is often placed at the gates of communal houses, temples and tombs to stand guard and ward off evil.",
+    "facts": {
+     "0": "The Nghe is a beast only Vietnamese people have, often seen guarding communal-house gates.",
+     "1": "A Nghe has a dog-like body, a curly mane, bulging eyes and a tail like a flame.",
+     "2": "The dog belongs to the Dog year, and the Dog belongs to Earth."
+    }
+   },
+   "kim_nguu": {
+    "name": "Golden Buffalo",
+    "home": "Vietnamese legend",
+    "word": "MOO-OO!",
+    "lore": "Legend says the giant Khong Lo cast a huge bell whose sound carried so far that the golden buffalo of the north mistook it for its mother's call and ran toward it. Where its hooves sank into the ground, West Lake formed, so the lake is also called Kim Nguu, the Golden Buffalo Lake.",
+    "facts": {
+     "0": "West Lake in Hanoi used to be called Kim Nguu, the Golden Buffalo Lake.",
+     "1": "The story goes that the Golden Buffalo ran home when it heard the giant's bell.",
+     "2": "The buffalo belongs to the Ox year, and the Ox belongs to Earth."
+    }
+   },
+   "giai_trai": {
+    "name": "Xiezhi",
+    "home": "Chinese legend",
+    "word": "BUTT BUTT!",
+    "lore": "A justice beast shaped like a one-horned goat, able to tell right from wrong and to butt the guilty. Giai Trai was once the emblem on the hats and robes of judges.",
+    "facts": {
+     "0": "Giai Trai has just one horn, which it uses to butt liars.",
+     "1": "Judges of old wore hats with Giai Trai on them to show they were fair.",
+     "2": "The goat belongs to the Goat year, and the Goat belongs to Earth."
+    }
+   },
+   "nhan_su": {
+    "name": "Sphinx",
+    "home": "Egyptian mythology",
+    "word": "STONE GRRR!",
+    "lore": "A lion's body lying down with the head of a man in the pharaoh's nemes headdress, guarding tombs and temples. The great Sphinx of Giza was carved from natural limestone in front of the pyramids and stands for the king's strength and wisdom.",
+    "facts": {
+     "0": "The Great Sphinx of Giza is about 73 meters long.",
+     "1": "The Sphinx keeps watch near the three biggest pyramids of Egypt.",
+     "2": "The nose of the Great Sphinx was lost a very long time ago."
+    }
+   },
+   "griffin": {
+    "name": "Griffin",
+    "home": "Greek and Persian myth",
+    "word": "SKREE-ROAR!",
+    "lore": "A lion's body with the head and wings of an eagle: the king of beasts joined with the king of the sky. Old tales say griffins nest on high mountains and guard mines of gold, and greedy visitors meet their claws.",
+    "facts": {
+     "0": "The ancient Greeks said griffins guarded gold in the far north and fought the one-eyed Arimaspians over it.",
+     "1": "Strong as a lion and sharp-eyed as an eagle, the griffin is a favourite on European coats of arms.",
+     "2": "Guarding gold is its life's work, so Griffin belongs to Metal."
+    }
+   },
+   "pegasus": {
+    "name": "Pegasus",
+    "home": "Greek mythology",
+    "word": "NEIGH-WHOOSH!",
+    "lore": "The winged white horse born when the hero Perseus defeated Medusa. With Bellerophon on its back it flew against the Chimera, then went to Olympus to carry the thunderbolts of Zeus.",
+    "facts": {
+     "0": "Pegasus stamped on Mount Helicon and the Hippocrene spring burst out: whoever drank from it became a fine poet.",
+     "1": "The night sky has a constellation named Pegasus, with four stars in a great square.",
+     "2": "It carries the thunderbolts of Zeus, and lightning belongs to Metal."
+    }
+   },
+   "nemean": {
+    "name": "Golden Nemean Lion",
+    "home": "Greek mythology",
+    "word": "GOLDEN ROAR!",
+    "lore": "The lion of Nemea wore a golden hide that no sword or spear could pierce. Beating it was the first of the twelve labours of Hercules.",
+    "facts": {
+     "0": "Arrows bounced off it, so Hercules threw down his weapons and wrestled it instead.",
+     "1": "No knife could cut its hide: in the end Hercules had to use the lion's own claws.",
+     "2": "In the sky it became the constellation Leo."
+    }
+   },
+   "ty_huu": {
+    "name": "Pixiu",
+    "home": "East Asian legend",
+    "word": "CLINK CLINK ROAR!",
+    "lore": "A beast with a lion's body and a dragon's head that eats nothing but gold, silver and jewels. It is said to swallow treasure and never let it out, so people keep its statue at home to guard their wealth.",
+    "facts": {
+     "0": "Folk tales say Pixiu has a mouth but no way out, so every coin it eats stays in forever.",
+     "1": "Shopkeepers place Pixiu facing the door to welcome good fortune in.",
+     "2": "It grows up on gold and silver, so it belongs to Metal."
+    }
+   },
+   "kiem_lang": {
+    "name": "Swordback Wolf",
+    "home": "Norse mythology",
+    "word": "AWOOO-SHING!",
+    "lore": "A silver wolf with a forest of swords on its back, of the line of the giant wolf Fenrir. The gods once propped Fenrir's jaws open with a sword; ever since, the pack wears its enemies' blades as a mane.",
+    "facts": {
+     "0": "Fenrir was so strong that the gods had the dwarves forge the ribbon Gleipnir to bind him.",
+     "1": "Gleipnir was made of things that do not exist, like the sound of a cat's footsteps and a woman's beard.",
+     "2": "Swords are forged of steel, so Swordback Wolf belongs to Metal."
+    }
+   },
+   "co_quan_long": {
+    "name": "Clockwork Dragon",
+    "home": "Craftsmen's legends, East and West",
+    "word": "HISS-CLANK-ROAR!",
+    "lore": "A bronze dragon that runs on cogwheels and steam. The East tells of Lu Ban's wooden bird that flew three days without landing, the Greeks of the smith god Hephaestus and his walking bronze beasts: the Clockwork Dragon is the dream every maker shares.",
+    "facts": {
+     "0": "The book Mozi says Lu Ban carved a bird of bamboo that flew for three days.",
+     "1": "Hephaestus cast gold and silver dogs to guard a palace, and the bronze giant Talos to guard Crete.",
+     "2": "Zhuge Liang moved his army's grain with wooden oxen and gliding horses."
+    }
+   },
+   "unicorn": {
+    "name": "Unicorn",
+    "home": "European legend",
+    "word": "NEIGH-TING!",
+    "lore": "A white one-horned horse of the deep old woods, with flowers in its mane. A touch of its horn makes poisoned water clear, and only the pure of heart may come near.",
+    "facts": {
+     "0": "The unicorn is the national animal of Scotland.",
+     "1": "Long ago people paid fortunes for \"unicorn horns\", which were really narwhal tusks.",
+     "2": "It lives in the woods and makes everything green, so it belongs to Wood."
+    }
+   },
+   "cuu_sac_loc": {
+    "name": "Nine-Colored Deer",
+    "home": "Buddhist tale, Dunhuang caves",
+    "word": "TING-A-LING!",
+    "lore": "A holy deer with a coat of nine colours saved a drowning man and asked only that he keep its home a secret. Greedy for a reward, he led the king to it; the deer told its story, and the king was so moved he ordered that no deer be harmed again.",
+    "facts": {
+     "0": "The tale was painted on the wall of Cave 257 at Dunhuang over fifteen hundred years ago.",
+     "1": "The deer in the story is the Buddha in one of his past lives.",
+     "2": "The man who betrayed it was punished with sores all over."
+    }
+   },
+   "ho_diep_tien": {
+    "name": "Fairy Butterfly",
+    "home": "Zhuangzi's dream",
+    "word": "SPARKLE!",
+    "lore": "The jade butterfly of a dream: Zhuangzi dreamt he was a butterfly, and waking could not tell if he had dreamt of it or it was now dreaming of him. Look at its wings too long and you grow sleepy.",
+    "facts": {
+     "0": "The butterfly dream was written down in the book Zhuangzi over two thousand years ago.",
+     "1": "In the tale of Liang Shanbo and Zhu Yingtai, the two friends turn into a pair of butterflies.",
+     "2": "Butterflies live on flowers, so it belongs to Wood."
+    }
+   },
+   "co_moc_hung": {
+    "name": "Elderwood Bear",
+    "home": "Northern forest legend",
+    "word": "GRRR-CRACK!",
+    "lore": "A bear so old and so long asleep that an ancient tree grew on its back and a whole forest around it. Many northern peoples hold the bear to be the spirit of the woods: spring comes only when it wakes.",
+    "facts": {
+     "0": "The Ainu of Japan call the bear Kim-un-kamuy, god of the mountains.",
+     "1": "The Celts worshipped the bear goddess Artio, whose name means bear.",
+     "2": "With an ancient tree on its back, it belongs to Wood."
+    }
+   },
+   "cu_athena": {
+    "name": "Owl of Athena",
+    "home": "Greek mythology",
+    "word": "HOO-HOOO!",
+    "lore": "The golden owl on the shoulder of Athena, goddess of wisdom, that sees the truth on the darkest night. The Athenians stamped it on their silver coins and simply called the coins \"owls\".",
+    "facts": {
+     "0": "The little owl of Greece bears the goddess's name in science: Athene noctua.",
+     "1": "\"Bringing owls to Athens\" meant doing something pointless: there were plenty there already.",
+     "2": "The olive tree was Athena's gift to her city, so her owl belongs to Wood."
+    }
+   },
+   "ngoc_tho": {
+    "name": "Jade Rabbit",
+    "home": "Moon legend",
+    "word": "THUMP THUMP!",
+    "lore": "The white rabbit that lives on the moon with the lady Chang'e and pounds the elixir of life with a jade pestle every night. On a full moon, look closely at the dark marks: that is its shadow at work.",
+    "facts": {
+     "0": "People in Japan and Korea see a rabbit on the moon too, but theirs is pounding rice cakes.",
+     "1": "China's moon rover was named Jade Rabbit (Yutu).",
+     "2": "It pounds leaves into medicine, and the Rabbit year belongs to Wood."
+    }
+   },
+   "kraken": {
+    "name": "Kraken",
+    "home": "Nordic sea legend",
+    "word": "BLOOOM!",
+    "lore": "A giant squid of the Norwegian sea, so vast that sailors took it for an island. Its arms wrap whole ships, and when it dives it leaves a whirlpool that swallows everything around.",
+    "facts": {
+     "0": "The Kraken story probably grew from real giant squid, up to 12 metres long.",
+     "1": "Norwegian fishermen said: where the fish are suddenly many, beware, the Kraken lies right below.",
+     "2": "A squid has eight arms and two long tentacles."
+    }
+   },
+   "leviathan": {
+    "name": "Leviathan",
+    "home": "Near Eastern legend",
+    "word": "ROAAR-SPLASH!",
+    "lore": "The great sea dragon of the beginning of time, its scales like rows of shields, the sea boiling where it passes. The old book says its eyes shine like the dawn and no hook can catch it.",
+    "facts": {
+     "0": "Leviathan of the sea and Behemoth of the land are a pair in the Book of Job.",
+     "1": "In modern Hebrew, leviathan means whale.",
+     "2": "Even earlier, the people of Ugarit told of Lotan, a sea dragon with seven heads."
+    }
+   },
+   "thuong_luong": {
+    "name": "River Serpent",
+    "home": "Vietnamese river legend",
+    "word": "GLUB-GLUB ROAR!",
+    "lore": "The giant crested water snake of Vietnam's deep river pools, called thuong luong. In the days of the Hung Kings, fishermen tattooed its likeness on their skin so it would take them for its own kind.",
+    "facts": {
+     "0": "The tattoos of the ancient Viet are told of in the old book Linh Nam chich quai.",
+     "1": "Some Tay and Muong villages worship it as a river god and ask it to hold back the floods.",
+     "2": "Old stories also call it giao long, a close cousin of the dragon."
+    }
+   },
+   "con_bang": {
+    "name": "Kunpeng",
+    "home": "The book of Zhuangzi",
+    "word": "WHOOSH-BLOOM!",
+    "lore": "In the northern sea lives a fish called Kun, thousands of miles long; it turns into a bird called Peng that rises ninety thousand miles with a beat of its wings. Kunpeng is that fish becoming a bird: a whale with wings.",
+    "facts": {
+     "0": "Zhuangzi wrote that when Peng beats its wings, the water is thrown up for three thousand miles.",
+     "1": "From this comes the wish \"a Peng's journey of ten thousand miles\": may you go far.",
+     "2": "It began as a fish of the northern sea, so it belongs to Water."
+    }
+   },
+   "yeti": {
+    "name": "Ice Yeti",
+    "home": "Himalayan legend",
+    "word": "GRAAH-BRRR!",
+    "lore": "The white-furred snowman of the Himalayas. The Sherpas say it is huge, walks on two legs, leaves giant footprints in the snow and vanishes into the storm.",
+    "facts": {
+     "0": "In 1951 the climber Eric Shipton photographed strange footprints near Everest and the whole world talked.",
+     "1": "Every \"Yeti hair\" tested so far turned out to be from a bear.",
+     "2": "Living in ice and snow, Yeti belongs to Water."
+    }
+   },
+   "bang_phuong": {
+    "name": "Frost Phoenix",
+    "home": "East Asian legend",
+    "word": "CHIME-SCREE!",
+    "lore": "The phoenix of the frozen north: feathers clear as crystal, and a tail that makes frost flowers bloom wherever it sweeps. The fire phoenix brings summer; the frost phoenix sings the earth to sleep all winter.",
+    "facts": {
+     "0": "In the Five Elements, the north and winter belong to Water.",
+     "1": "In Chinese the male bird is feng and the female huang: together, fenghuang, the phoenix.",
+     "2": "The frost flowers on a morning leaf are vapour turned to crystals, no two alike."
+    }
+   },
+   "hoa_long": {
+    "name": "Fire Dragon",
+    "home": "European legend",
+    "word": "ROAR-FWOOSH!",
+    "lore": "A red dragon with the wings of a bat, breathing fire that sets mountains alight. In European tales it sleeps on a heap of gold in its cave, and only the bravest knight comes knocking.",
+    "facts": {
+     "0": "A red dragon stands on the flag of Wales.",
+     "1": "In the Norse saga, Sigurd beats the dragon Fafnir, guardian of a golden hoard.",
+     "2": "Western dragons have wings and breathe fire; Eastern dragons have none and bring the rain."
+    }
+   },
+   "cuu_vi_ho": {
+    "name": "Nine-Tailed Fox",
+    "home": "East Asian legend",
+    "word": "YIP-FWOOSH!",
+    "lore": "A fox grows a tail for every hundred years of wisdom; at a thousand it has nine and can change its shape. The Vietnamese say Hanoi's West Lake was once the den of a nine-tailed fox, flooded by Lac Long Quan.",
+    "facts": {
+     "0": "In Japan it is called kitsune, in Korea gumiho.",
+     "1": "West Lake's old name means Fox Corpse Swamp, from the tale of Lac Long Quan and the fox spirit.",
+     "2": "The Japanese say fox spirits breathe little flames called foxfire."
+    }
+   },
+   "cerberus": {
+    "name": "Cerberus",
+    "home": "Greek mythology",
+    "word": "WOOF ROAR GRR!",
+    "lore": "The three-headed dog at the gate of Hades: it wags its tail at those coming in and bites those trying to leave. The last labour of Hercules was to carry it up to daylight with his bare hands.",
+    "facts": {
+     "0": "The musician Orpheus played his lyre until all three heads fell asleep.",
+     "1": "People threw it honey cakes to keep it quiet.",
+     "2": "Its three heads are said to be the past, the present and the future."
+    }
+   },
+   "nien_thu": {
+    "name": "Nian",
+    "home": "East Asian New Year legend",
+    "word": "BOOM BOOM ROAR!",
+    "lore": "A beast that came down on the village once a year, on New Year's Eve. The villagers learned it feared red, fire and loud bangs, and so began the red paper and firecrackers of the New Year.",
+    "facts": {
+     "0": "Its name is written with the Chinese character for \"year\".",
+     "1": "The drums and gongs of the lion dance are there to scare the Nian away.",
+     "2": "In the end an old man rode off on its back, so every New Year is peaceful."
+    }
+   },
+   "chimera": {
+    "name": "Chimera",
+    "home": "Greek mythology",
+    "word": "ROAR-BAA-HISS!",
+    "lore": "Three in one: a lion's head, a goat's head on its back and a snake for a tail, and it breathes fire too. Bellerophon could beat it only from the air, riding Pegasus.",
+    "facts": {
+     "0": "In ancient Lycia, now Turkey, Mount Yanartas has burned for thousands of years: people said it was the Chimera.",
+     "1": "Scientists call a creature with the cells of two beings a chimera.",
+     "2": "Bellerophon pushed a lump of lead into its throat; its own fire melted it."
+    }
+   },
+   "hoa_hau": {
+    "name": "Fiery-Eyed Monkey",
+    "home": "Journey to the West",
+    "word": "OOK-FWOOSH!",
+    "lore": "The monkey shut for forty-nine days in the Eight Trigrams Furnace: it did not burn, but came out with fiery golden eyes that see through any demon. One cloud somersault carries it a hundred and eight thousand li.",
+    "facts": {
+     "0": "The furnace belonged to the sage Laozi, who brewed elixirs in it.",
+     "1": "Its eyes see everything but hate smoke: it hid by the furnace's smoky draught.",
+     "2": "Many think the Monkey King was inspired by Hanuman, the monkey god of India."
+    }
+   },
+   "minotaur": {
+    "name": "Minotaur",
+    "home": "Greek mythology",
+    "word": "SNORT-MOOO!",
+    "lore": "A man with a bull's head, living in the middle of the labyrinth that Daedalus built on Crete. Theseus beat it, and only Ariadne's ball of thread led him out again.",
+    "facts": {
+     "0": "Minotaur means \"the bull of Minos\"; its real name was Asterion.",
+     "1": "The palace of Knossos has a painting of people leaping over a bull, over three thousand years old.",
+     "2": "Its labyrinth lies deep in the ground, so it belongs to Earth."
+    }
+   },
+   "golem": {
+    "name": "Stone Golem",
+    "home": "Jewish folklore",
+    "word": "BOOM-CRACK!",
+    "lore": "A giant shaped from earth and stone that wakes when a magic word is written on its brow. They say Rabbi Loew of Prague made one to protect his people: it never tired, and never knew when to stop.",
+    "facts": {
+     "0": "The word is \"emet\", truth; rub out its first letter and \"met\" is left, and the golem turns to clay again.",
+     "1": "A golem cannot speak.",
+     "2": "Made of earth and stone, it belongs to Earth."
+    }
+   },
+   "coc_tia": {
+    "name": "Purple Toad",
+    "home": "Vietnamese folk tale",
+    "word": "GRIND-CROAK!",
+    "lore": "A little toad who led a crab, a bear, a tiger, bees and a fox up to Heaven to complain of a long drought. They beat the heavenly guards, and ever since, when Toad grinds his teeth, Heaven must send rain.",
+    "facts": {
+     "0": "A Vietnamese saying goes: \"Toad is the uncle of Heaven; strike a toad and Heaven strikes you.\"",
+     "1": "Bronze Dong Son drums often carry toad statues, to ask for rain.",
+     "2": "Toads really do call more before rain: their skin loves the damp."
+    }
+   },
+   "behemoth": {
+    "name": "Behemoth",
+    "home": "Near Eastern legend",
+    "word": "BOOOM-RUMBLE!",
+    "lore": "The greatest beast of the land, its bones like tubes of bronze, its tail swaying like a cedar. The old book says it drinks up a river without hurry, and whole mountains grow grass to feed it.",
+    "facts": {
+     "0": "Behemoth is the beast of the land, as Leviathan is of the sea.",
+     "1": "Many think it was inspired by the hippopotamus or the elephant.",
+     "2": "Today the word behemoth means anything enormous."
+    }
+   },
+   "thao_thiet": {
+    "name": "Taotie",
+    "home": "Chinese legend",
+    "word": "CHOMP CHOMP!",
+    "lore": "One of the Four Perils, so greedy that it ate its own body until only a gaping head was left. The ancients cast its face on bronze pots to remind one another not to overeat.",
+    "facts": {
+     "0": "Its face is on Shang bronzes more than three thousand years old.",
+     "1": "The Four Perils are Taotie, Qiongqi, Taowu and Hundun.",
+     "2": "In Chinese, a \"Taotie feast\" is a magnificent meal."
+    }
+   },
+   "anubis": {
+    "name": "Anubis",
+    "home": "Egyptian mythology",
+    "word": "JUDGEMENT!",
+    "lore": "The jackal-headed god who guides people to the next world. Anubis weighs the heart against the feather of truth: a light heart passes into eternity.",
+    "facts": {
+     "0": "Jackals prowled the desert graves, so the Egyptians made Anubis the guardian of tombs.",
+     "1": "The monster Ammit waits by the scales to eat hearts heavy with wrongs.",
+     "2": "His black is the colour of the Nile's rich soil, the colour of rebirth."
+    }
+   }
+  },
+  "rarities": {
+   "rare": {
+    "name": "Rare"
+   },
+   "epic": {
+    "name": "Epic"
+   },
+   "legendary": {
+    "name": "Legendary"
+   }
+  },
+  "elements": {
+   "kim": {
+    "name": "Metal"
+   },
+   "moc": {
+    "name": "Wood"
+   },
+   "tho": {
+    "name": "Earth"
+   },
+   "thuy": {
+    "name": "Water"
+   },
+   "hoa": {
+    "name": "Fire"
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+@layer ui-features {
+  /* Pen only: what the kit has no part for. The two top rows, the beast row's lines, the rarity
+     colour the avatar frame reads, and the two one-shot cues of the level row. */
+  /* the top: the chest row and the level row */
+  .pn-top, .pn-levelbox { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+  .pn-top { gap: var(--ui-space-2); }
+  .pn-chest { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'bar btn' 'sub sub'; align-items: center; gap: var(--ui-space-1) var(--ui-space-2); min-width: 0; }
+  .pn-chest > .pn-bar { grid-area: bar; min-width: 0; }
+  .pn-chest > .pn-sub { grid-area: sub; min-width: 0; margin: 0; font: var(--ty-caption); }
+  .pn-chest > .pn-collect { grid-area: btn; }
+  .pn-level { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); min-width: 0; }
+  .pn-level-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--ui-font); }
+  .pn-level > :not(.pn-level-title) { flex: none; }
+  .pn-max { padding-inline: var(--ui-space-2); }
+  /* a beast row: three equal small icon buttons at the right; nothing wraps under them */
+  .pn-beast, .pn-beast.has-avatar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--ui-space-2); }
+  .pn-acts { grid-column: auto; flex-wrap: nowrap; justify-content: flex-end; gap: var(--ui-space-1); }
+  .pn-rowmain, .pn-feed, .pn-walkbtn { width: calc(36 * var(--ui-u)); height: calc(36 * var(--ui-u)); }
+  .pn-name { font-size: min(var(--ty-label-fs), 4.8cqw); }
+  .pn-long .pn-name { font-size: min(var(--ty-label-fs), 3.9cqw); }
+  .pn-meta { display: flex; flex-direction: column; gap: var(--ui-space-0); min-width: 0; }
+  .pn-rank { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-caption); font-size: min(var(--ty-caption-fs), 3.6cqw); }
+  .pn-starrow { display: inline-flex; align-items: center; gap: var(--ui-space-2); min-width: 0; }
+  .pn-merge { display: inline-flex; align-items: center; gap: var(--ui-space-0); color: var(--ui-muted); font: var(--ty-fw-heavy) var(--ty-badge-fs)/1 var(--ui-font); white-space: nowrap; }
+  .pn-merge > :not(.pn-mergetxt) { width: 1.1em; height: 1.1em; flex: none; }
+  .pn-walkbtn.is-pressed { background: linear-gradient(180deg, var(--ui-gold-top), var(--ui-gold-bot)); border-color: var(--ui-sun-d); }
+  .pn-rowmain.is-dim, .pn-walkbtn.is-dim { opacity: 0.55; }
+  .pn-nestblock { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-2) 0; min-width: 0; }
+  .pn-nestpic { display: grid; width: calc(64 * var(--ui-u)); height: calc(64 * var(--ui-u)); }
+  .pn-nesttext { margin: 0; color: var(--ui-muted); text-align: center; font: var(--ty-fw-regular) var(--ty-body-fs)/1.4 var(--ui-font); }
+  .pn-holes { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(52 * var(--ui-u)), 1fr)); gap: var(--ui-space-2); min-width: 0; }
+  .pn-hole { aspect-ratio: 1; border: calc(var(--ui-border-hair) * 2) dashed var(--ui-panel-rule); border-radius: var(--ui-radius-s); background: var(--ui-paper-2); opacity: 0.7; }
+  .pn-hl { outline: var(--ui-line-w) solid var(--ui-sun-d); outline-offset: calc(var(--ui-line-w) * -1); }
+  .pn-rk-common { --pn-rk: var(--ui-rk-common, var(--ui-wood)); --avatar-line: var(--ui-border-thin) solid var(--ui-rk-common, var(--ui-wood)); }
+  .pn-rk-uncommon { --pn-rk: var(--ui-rk-uncommon, var(--ui-wood)); --avatar-line: var(--ui-border-thin) solid var(--ui-rk-uncommon, var(--ui-wood)); }
+  .pn-rk-rare { --pn-rk: var(--ui-rk-rare, var(--ui-wood)); --avatar-line: var(--ui-border-thin) solid var(--ui-rk-rare, var(--ui-wood)); }
+  .pn-rk-epic { --pn-rk: var(--ui-rk-epic, var(--ui-wood)); --avatar-line: var(--ui-border-thin) solid var(--ui-rk-epic, var(--ui-wood)); }
+  .pn-rk-legendary { --pn-rk: var(--ui-rk-legendary, var(--ui-wood)); --avatar-line: var(--ui-border-thin) solid var(--ui-rk-legendary, var(--ui-wood)); }
+  .pn-rank { color: var(--pn-rk, var(--ui-muted)); }
+  .pn-feedbox { position: relative; display: inline-flex; }
+  .pn-feedbox > span { position: absolute; top: calc(var(--ui-space-1) * -1.5); right: calc(var(--ui-space-1) * -1.5); pointer-events: none; }
+  .pn-pulse { animation: pn-breathe var(--ui-dur-slower) ease-in-out 1; }
+  .pn-flash { animation: pn-flash var(--ui-dur-slow) ease-out 1; }
+  @keyframes pn-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  @keyframes pn-flash { 0%, 100% { opacity: 1; } 40% { opacity: 0.4; } }
+  @media (prefers-reduced-motion: reduce) { .pn-pulse, .pn-flash { animation: none; } }
+}

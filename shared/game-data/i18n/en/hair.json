@@ -1,0 +1,273 @@
+{
+ "hair": {
+  "styles": {
+   "short": {
+    "name": "Short"
+   },
+   "long": {
+    "name": "Long"
+   },
+   "ponytail": {
+    "name": "Ponytail"
+   },
+   "bob": {
+    "name": "Bob"
+   },
+   "parted": {
+    "name": "Side Part"
+   },
+   "buzz": {
+    "name": "Buzz Cut"
+   },
+   "bun": {
+    "name": "Bun"
+   },
+   "pigtails": {
+    "name": "Pigtails"
+   },
+   "spiky": {
+    "name": "Spiky"
+   },
+   "curly": {
+    "name": "Curly"
+   },
+   "braid": {
+    "name": "Braid"
+   },
+   "afro": {
+    "name": "Giant Afro"
+   },
+   "bowl": {
+    "name": "Bowl Cut"
+   },
+   "bedhead": {
+    "name": "Bedhead"
+   },
+   "bald3": {
+    "name": "Three Hairs"
+   },
+   "broccoli": {
+    "name": "Broccoli"
+   },
+   "tallbuzz": {
+    "name": "Tall Buzz"
+   },
+   "horns": {
+    "name": "Hair Horns"
+   },
+   "pineapple": {
+    "name": "Pineapple"
+   },
+   "duster": {
+    "name": "Feather Duster"
+   },
+   "seaweed": {
+    "name": "Long Seaweed"
+   },
+   "softserve": {
+    "name": "Soft Serve Swirl"
+   },
+   "nest": {
+    "name": "Bird's Nest"
+   },
+   "flame": {
+    "name": "Flame Hair"
+   },
+   "rainbowhawk": {
+    "name": "Rainbow Mohawk"
+   },
+   "mohawk": {
+    "name": "Mohawk"
+   }
+  },
+  "colours": {
+   "espresso": {
+    "name": "Espresso Brown"
+   },
+   "black": {
+    "name": "Black"
+   },
+   "chestnut": {
+    "name": "Chestnut"
+   },
+   "walnut": {
+    "name": "Walnut"
+   },
+   "honey": {
+    "name": "Honey Blond"
+   },
+   "ginger": {
+    "name": "Ginger"
+   },
+   "blond": {
+    "name": "Cream Blond"
+   },
+   "rose": {
+    "name": "Powder Pink"
+   },
+   "sky": {
+    "name": "Sky Blue"
+   },
+   "lavender": {
+    "name": "Lavender"
+   },
+   "lime": {
+    "name": "Lime Green"
+   },
+   "orange": {
+    "name": "Burnt Orange"
+   },
+   "tomato": {
+    "name": "Tomato Red"
+   },
+   "teal": {
+    "name": "Teal"
+   },
+   "violet": {
+    "name": "Deep Violet"
+   },
+   "silver": {
+    "name": "Silver"
+   },
+   "duo": {
+    "name": "Black with Gold Tips"
+   },
+   "rainbow": {
+    "name": "Rainbow"
+   },
+   "gold": {
+    "name": "Solid Gold"
+   },
+   "platinum": {
+    "name": "Platinum"
+   },
+   "emerald": {
+    "name": "Emerald"
+   }
+  },
+  "faces": {
+   "plain": {
+    "name": "Default"
+   },
+   "sparkle": {
+    "name": "Sparkly Eyes"
+   },
+   "happy": {
+    "name": "Smiling Eyes"
+   },
+   "blush": {
+    "name": "Blushing Cheeks"
+   },
+   "smile": {
+    "name": "Big Smile"
+   },
+   "brows": {
+    "name": "Bushy Brows"
+   },
+   "freckles": {
+    "name": "Freckles"
+   },
+   "sleepy": {
+    "name": "Gentle Closed Eyes"
+   },
+   "tongue": {
+    "name": "Tongue Out"
+   },
+   "roundglass": {
+    "name": "Round Glasses"
+   },
+   "moustache": {
+    "name": "Moustache"
+   },
+   "cool": {
+    "name": "Cool Wink"
+   },
+   "cross": {
+    "name": "Cross-eyed"
+   },
+   "dizzy": {
+    "name": "Spiral Eyes"
+   },
+   "oddeyes": {
+    "name": "Odd Eyes"
+   },
+   "bulgy": {
+    "name": "Bug Eyes"
+   },
+   "unibrow": {
+    "name": "Unibrow"
+   },
+   "cat": {
+    "name": "Cat Face :3"
+   },
+   "panic": {
+    "name": "Panic"
+   },
+   "gaptooth": {
+    "name": "Gap-toothed Grin"
+   },
+   "crying": {
+    "name": "Crying a River"
+   },
+   "drool": {
+    "name": "Drooling Nap"
+   },
+   "derp": {
+    "name": "Derp with Tongue"
+   },
+   "stars": {
+    "name": "Star Eyes"
+   },
+   "bigmoustache": {
+    "name": "Giant Moustache"
+   },
+   "shades": {
+    "name": "Drawn-on Shades"
+   },
+   "clown": {
+    "name": "Clown Face"
+   }
+  },
+  "shapes": {
+   "normal": {
+    "name": "Default"
+   },
+   "round": {
+    "name": "Round"
+   },
+   "thin": {
+    "name": "Skinny"
+   },
+   "lanky": {
+    "name": "Lanky"
+   },
+   "stout": {
+    "name": "Short and Stout"
+   },
+   "buff": {
+    "name": "Muscle-bound"
+   },
+   "sumo": {
+    "name": "Sumo Wrestler"
+   },
+   "beer": {
+    "name": "Beer Belly"
+   },
+   "model": {
+    "name": "Endless Legs"
+   },
+   "ape": {
+    "name": "Ape Arms"
+   },
+   "neck": {
+    "name": "Giraffe Neck"
+   },
+   "tiny": {
+    "name": "Tiny"
+   },
+   "giant": {
+    "name": "Giant Strongman"
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+@layer ui-features {
+  /* Duel end, lose / draw (28): the pair of the win screen (dw-). Own rules: the picture frame (dusk sky, leaves,
+     portraits) and the big word. Landscape: picture left; portrait: picture on top. */
+  .dl { display: grid; gap: calc(12 * var(--ui-u)); min-width: 0; }
+  .dl [hidden] { display: none; }
+  @media (orientation: landscape) { .dl { grid-template-columns: minmax(0, 1fr) minmax(0, calc(380 * var(--ui-u))); } }
+
+  .dl-art {
+    position: relative;
+    min-height: calc(220 * var(--ui-u));
+    overflow: hidden;
+    border: calc(3 * var(--ui-u)) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-wood-dark);
+  }
+  @media (orientation: portrait) { .dl-art { aspect-ratio: 2 / 1; min-height: 0; } }
+  .dl-bare.dl-lose .dl-art { background: linear-gradient(180deg, var(--ui-dusk-top) 0%, var(--ui-dusk-bot) 100%); }
+  .dl-bare.dl-draw .dl-art { background: linear-gradient(180deg, var(--ui-sky) 0%, var(--ui-sun-soft) 100%); }
+  .dl-pic, .dl-pic > *, .dl-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dl-duo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--ui-u)); }
+  .dl:not(.dl-bare) .dl-duo { display: none; }
+  .dl-face { position: relative; display: block; width: calc(96 * var(--ui-u)); height: calc(96 * var(--ui-u)); }
+  .dl-facein { display: block; width: 100%; height: 100%; overflow: hidden; border: calc(3 * var(--ui-u)) solid var(--ui-wood); border-radius: var(--ui-radius-pill); }
+  .dl-facein > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dl-me { animation: dl-sob var(--ui-dur-long) ease-in-out infinite; }
+  .dl-foe { animation: dl-hop var(--ui-dur-slower) ease-in-out infinite; }
+  .dl-draw .dl-me, .dl-draw .dl-foe { animation: none; }
+  .dl-tear { position: absolute; right: 12%; top: 52%; width: calc(8 * var(--ui-u)); height: calc(12 * var(--ui-u)); border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%; background: var(--ui-sky); opacity: 0.9; }
+  .dl-draw .dl-tear, .dl-foe .dl-tear { display: none; }
+
+  .dl-leaves { display: none; }
+  .dl-bare.dl-lose .dl-leaves { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .dl-leaf { position: absolute; top: calc(-20 * var(--ui-u)); width: calc(14 * var(--ui-u)); height: calc(9 * var(--ui-u)); border-radius: 0 100% 0 100%; background: var(--ui-mood-lose-d); opacity: 0.8; animation: dl-fall var(--ui-dur-epic) linear infinite; }
+  .dl-leaf:nth-child(1) { left: 8%; animation-delay: 0s; }
+  .dl-leaf:nth-child(2) { left: 22%; animation-delay: -2s; }
+  .dl-leaf:nth-child(3) { left: 36%; animation-delay: -4.5s; }
+  .dl-leaf:nth-child(4) { left: 50%; animation-delay: -1s; }
+  .dl-leaf:nth-child(5) { left: 64%; animation-delay: -5.5s; }
+  .dl-leaf:nth-child(6) { left: 78%; animation-delay: -3s; }
+  .dl-leaf:nth-child(7) { left: 90%; animation-delay: -6s; }
+
+  .dl-col { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: calc(10 * var(--ui-u)); min-width: 0; }
+  .dl-word {
+    font: var(--ty-fw-heavy) calc(var(--ty-title-fs) * 1.5)/1.05 var(--ui-font-display);
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .dl-lose .dl-word { color: var(--ui-wood-dark); text-shadow: 0 0 calc(2 * var(--ui-u)) var(--ui-paper-lit), 0 calc(2 * var(--ui-u)) 0 var(--ui-paper-lit), 0 calc(3 * var(--ui-u)) 0 var(--ui-wood-crease); }
+  .dl-lose .dl-facein { border-color: var(--ui-mood-lose-d); }
+  .dl-draw .dl-word { color: var(--ui-mood-draw); text-shadow: 0 calc(3 * var(--ui-u)) 0 var(--ui-wood-crease), 0 0 calc(2 * var(--ui-u)) var(--ui-mood-draw); }
+  .dl-pay, .dl-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(8 * var(--ui-u)); }
+  .dl-pay { flex-direction: column; }
+  .dl-chip { font-size: var(--ty-section-fs); }
+  .dl-hint { justify-content: center; text-align: center; }
+  .dl-btns { display: flex; flex-wrap: wrap; gap: calc(8 * var(--ui-u)); }
+  .dl-btn { flex: 1 1 calc(130 * var(--ui-u)); min-height: calc(48 * var(--ui-u)); }
+
+  @keyframes dl-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(calc(-7 * var(--ui-u))); } }
+  @keyframes dl-sob { 0%, 100% { transform: rotate(-5deg) translateY(calc(2 * var(--ui-u))); } 50% { transform: rotate(5deg) translateY(calc(2 * var(--ui-u))); } }
+  @keyframes dl-fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(calc(260 * var(--ui-u))) rotate(300deg); } }
+  .dl-still .dl-me, .dl-still .dl-foe, .dl-still .dl-leaf { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .dl-me, .dl-foe, .dl-leaf { animation: none; } }
+}

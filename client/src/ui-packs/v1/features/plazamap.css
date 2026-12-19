@@ -1,0 +1,317 @@
+@layer ui-features {
+  /* Zoo map (22): the panel sized by its map (129 : 97), the hint, spots, friends, moment, race overlay, my dot. */
+
+  /* As wide as the map, up to the dock. The shared full content fit does not set the width. */
+  .pm-panel {
+    --pm-hint-h: calc(var(--ty-caption-fs) * 1.4);
+    width: auto;
+    max-width: 100%;
+  }
+
+  .scr-desk .pm-panel { max-height: min(100%, calc(var(--ui-panel-h-max) * 1.2)); }
+
+  .pm-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    padding-top: var(--ui-space-2);
+  }
+
+  /* The picture: as big as the room left on the screen, never stretched (129 : 97, plaza.cut cells).
+     Width room = screen − margins − frame − body padding; height room = screen − margins − frame − header −
+     body padding. The hint line sits under the map and its height is taken off the room. */
+  .pm-map {
+    position: relative;
+    flex: none;
+    width: min(
+      calc(100vw - var(--ui-margin) * 2 - var(--ui-frame) * 2 - var(--ui-pad-x) * 2 - var(--ui-safe-left) - var(--ui-safe-right)),
+      calc((100dvh - var(--ui-margin) * 2 - var(--ui-frame) * 2 - var(--ui-header-h) - var(--ui-space-3) - var(--ui-pad-y) - var(--ui-border-hair) * 3 - var(--pm-hint-h) - var(--ui-space-2) - var(--ui-safe-top) - var(--ui-safe-bottom)) * 129 / 97)
+    );
+    aspect-ratio: 129 / 97;
+    overflow: hidden;
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-switch-on);
+    box-shadow: 0 0 0 calc(var(--ui-border-hair) * 1.5) var(--ui-panel-rule), 0 var(--ui-border-hair) 0 var(--ui-highlight);
+    contain: layout paint;
+  }
+
+  /* Tablet and desktop: the panel's max width; in landscape also the full panel's height cap
+     (--ui-panel-h-max, breakpoints.css). Phones: the panel max is 100 %, the screen room above is the cap. */
+  .scr-tab .pm-map,
+  .scr-desk .pm-map {
+    max-width: calc(var(--ui-panel-max) - var(--ui-frame) * 2 - var(--ui-pad-x) * 2);
+  }
+  @media (orientation: landscape) {
+    .scr-tab .pm-map,
+    .scr-desk .pm-map {
+      max-width: min(
+        calc(var(--ui-panel-max) - var(--ui-frame) * 2 - var(--ui-pad-x) * 2),
+        calc((var(--ui-panel-h-max) - var(--ui-frame) * 2 - var(--ui-header-h) - var(--ui-space-3) - var(--ui-pad-y) - var(--ui-border-hair) * 3) * 129 / 97)
+      );
+    }
+  }
+
+  .pm-pic {
+    position: absolute;
+    inset: 0;
+  }
+  .pm-pic > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* A point: a box as big as the picture, moved by transform to left % / top %; its child sits on the corner. */
+  .pm-layer,
+  .pm-at {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .pm-at > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+  }
+  .pm-glide { transition: transform var(--ui-dur-2xl) linear; }
+
+  /* Hint: one quiet line under the map. */
+  .pm-hint {
+    flex: none;
+    min-width: min(var(--ui-side-min), 100%);
+    max-width: 100%;
+    margin: 0;
+    color: var(--ui-muted);
+    font: var(--ty-hint);
+    line-height: var(--pm-hint-h);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- spots ---------- */
+  /* Tap box 44 px (contract) around a 30 px round chip; 26 px on phones and short screens. */
+  .pm-spot,
+  .pm-friend {
+    display: grid;
+    place-items: center;
+    width: calc(var(--ui-hit) * 1.1);
+    height: calc(var(--ui-hit) * 1.1);
+    padding: 0;
+    border: 0;
+    background: var(--ui-clear);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .pm-chip {
+    display: grid;
+    place-items: center;
+    width: calc(var(--ui-hit) * 0.75);
+    height: calc(var(--ui-hit) * 0.75);
+    border: var(--ui-line-w) solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-btn-top) 100%);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-shadow-deep);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease;
+  }
+  .scr-phone .pm-chip,
+  .scr-low .pm-chip {
+    width: max(calc(var(--ui-touch) * 0.6), calc(var(--ui-hit) * 0.65));
+    height: max(calc(var(--ui-touch) * 0.6), calc(var(--ui-hit) * 0.65));
+  }
+  /* Zone spots (pens): a green rim instead of the fixed spots' dark one. */
+  .pm-zone .pm-chip {
+    border-color: var(--ui-leaf-d);
+    background: linear-gradient(180deg, var(--ui-cream-soft) 0%, var(--ui-leaf-soft) 100%);
+  }
+  .pm-ico {
+    display: grid;
+    place-items: center;
+    width: 60%;
+    height: 60%;
+    font-size: calc(var(--ui-hit) * 0.4);
+    line-height: 1;
+  }
+  .pm-ico > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .pm-spot:active .pm-chip { transform: translateY(var(--ui-press)); }
+  .pm-spot:focus { outline: 0; }
+  .pm-spot:focus-visible .pm-chip {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-border-hair);
+  }
+
+  /* Name plate (target 22): a kit pill, squarer, placed by the view; whole name, wraps rather than cut. */
+  .pm-plate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 48%;
+    margin: 0;
+    border-radius: var(--ui-radius-xs);
+    color: var(--ui-ink);
+    font-size: var(--ty-caption-fs);
+    font-weight: var(--ty-fw-bold);
+    white-space: normal;
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .scr-phone .pm-plate,
+  .scr-low .pm-plate { font-size: max(calc(var(--ty-badge-fs) * 0.85), calc(var(--ty-caption-fs) * 0.92)); }
+  .pm-name { overflow-wrap: break-word; }
+  /* Stage timetable word under the name: sun-yellow "in n min", roof-red "fighting now!". */
+  .pm-sub {
+    margin: var(--ui-border-hair) 0 calc(var(--ui-border-hair) * 1.5);
+    border-radius: var(--ui-radius-xs);
+    border-color: transparent;
+    background: var(--ui-sun);
+    color: var(--ui-on-sun);
+    font-size: 0.86em;
+  }
+  .pm-sub.is-on {
+    background: var(--ui-roof);
+    color: var(--ui-on-leaf);
+  }
+  .pm-sub[hidden] { display: none; }
+
+  /* ---------- moment: gold chip with a star, a pulsing ring, gold plate ---------- */
+  .pm-moment .pm-chip {
+    position: relative;
+    border-color: var(--ui-sun-d);
+    background: linear-gradient(180deg, var(--ui-gold-top) 0%, var(--ui-gold-bot) 100%);
+  }
+  .pm-moment .pm-chip::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--ui-line-w) * -1);
+    border: var(--ui-line-w) solid var(--ui-sun);
+    border-radius: var(--ui-radius-pill);
+    animation: pm-ring var(--ui-dur-long) ease-out infinite;
+    pointer-events: none;
+  }
+  .pm-plate-moment {
+    border-color: var(--ui-sun-d);
+    background: var(--ui-gold-top);
+    color: var(--ui-on-sun);
+  }
+
+  /* ---------- friends: green dot + dark name tag on the right (left near the right edge) ---------- */
+  .pm-fdot,
+  .pm-me {
+    width: calc(var(--ui-hit) * 0.4);
+    height: calc(var(--ui-hit) * 0.4);
+    border: var(--ui-line-w) solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-leaf);
+  }
+  .pm-ftag {
+    position: absolute;
+    left: calc(50% + var(--ui-hit) * 0.25);
+    top: 50%;
+    max-width: calc(var(--ui-hit) * 1.8);
+    padding: 0 var(--ui-space-1);
+    overflow: hidden;
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-tip-bg);
+    color: var(--ui-tip-ink);
+    font: var(--ty-fw-bold) var(--ty-badge-fs)/1.35 var(--ui-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .scr-phone .pm-ftag,
+  .scr-low .pm-ftag { font-size: max(calc(var(--ty-badge-fs) * 0.8), calc(var(--ty-caption-fs) * 0.85)); }
+  .pm-friend.is-flip .pm-ftag {
+    left: auto;
+    right: calc(50% + var(--ui-hit) * 0.25);
+  }
+  .pm-friend:focus { outline: 0; }
+  .pm-friend:focus-visible .pm-fdot {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-border-hair);
+  }
+
+  /* ---------- me: red dot, slow pulse, above the spots, not a control ---------- */
+  .pm-me {
+    background: var(--ui-roof);
+    box-shadow: 0 var(--ui-border-hair) 0 var(--ui-shadow-deep);
+  }
+  .pm-me::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--ui-line-w) * -1);
+    border: var(--ui-line-w) solid var(--ui-roof);
+    border-radius: var(--ui-radius-pill);
+    animation: pm-ring var(--ui-dur-long) ease-out infinite;
+  }
+  .pm-me-at[hidden] { display: none; }
+
+  /* ---------- race: numbered white rings (my next gold, finish = race icon), blue racers (me gold) ---------- */
+  .pm-ring {
+    display: grid;
+    place-items: center;
+    width: calc(var(--ui-hit) * 0.55);
+    height: calc(var(--ui-hit) * 0.55);
+    border: var(--ui-line-3d) solid var(--ui-paper-lit);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-shadow-soft);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-edge);
+    color: var(--ui-paper-lit);
+    font: var(--ty-badge);
+  }
+  .pm-ring.is-next {
+    border-color: var(--ui-sun);
+    color: var(--ui-sun);
+  }
+  .pm-ring-n {
+    display: grid;
+    place-items: center;
+    width: 70%;
+    height: 70%;
+  }
+  .pm-ring-n > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .pm-racer {
+    display: grid;
+    place-items: center;
+    width: calc(var(--ui-hit) * 0.45);
+    height: calc(var(--ui-hit) * 0.45);
+    border: var(--ui-line-w) solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-rk-rare);
+    color: var(--ui-on-leaf);
+    font: var(--ty-badge);
+  }
+  .pm-racer.is-me {
+    background: var(--ui-sun);
+    color: var(--ui-on-sun);
+  }
+
+  @keyframes pm-ring {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-me::after,
+    .pm-moment .pm-chip::after { animation: none; opacity: 0; }
+    .pm-glide { transition: none; }
+  }
+}

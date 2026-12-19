@@ -1,0 +1,14 @@
+/*
+ * Looking through the telescope (game/scope.js): the screen is black but for a round lens with a soft edge and a thin brass
+ * ring; the HUD steps aside (the joystick stays: it steers) and the ✕ takes the top right corner. The lens is the
+ * short side of the screen wide (a phone held either way up), centred.
+ */
+#scope { --lens: min(46vw, 46vh); position: fixed; inset: 0; z-index: var(--ui-z-5); pointer-events: none; }
+#scope[hidden] { display: none; }
+.scope-lens { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent calc(var(--lens) - 10px), color-mix(in srgb, var(--ui-black) 88%, transparent) calc(var(--lens) - 2px), var(--ui-black) calc(var(--lens) + 3px)); }
+.scope-lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--lens) * 2); height: calc(var(--lens) * 2); transform: translate(-50%, -50%);
+  border-radius: 50%; box-sizing: border-box; border: 3px solid var(--ui-wood); box-shadow: 0 0 0 2px var(--ui-line), inset 0 0 14px color-mix(in srgb, var(--ui-black) 50%, transparent); }
+.scope-exit { position: absolute; right: calc(12px + var(--ui-safe-right)); top: calc(12px + var(--ui-safe-top)); width: 48px; height: 48px; border-radius: var(--ui-radius-m);
+  pointer-events: auto; border: 3px solid var(--ui-line); background: var(--ui-paper-low); color: var(--ui-line); font: var(--ty-fw-bold) var(--ty-title-side-fs)/1 var(--ui-font); cursor: pointer; box-shadow: 0 3px 0 var(--ui-line); z-index: calc(var(--ui-z-joy) + 1); }
+.scope-exit:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ui-line); }
+body.scope-on :is(#nameTags, [data-ui="notices"], .wishLayer, .headtag) { display: none !important; }

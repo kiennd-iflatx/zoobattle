@@ -1,0 +1,15 @@
+{
+  "title": "Ảnh kỷ niệm",
+  "login": "Đăng nhập để lưu ảnh vào Album nhé",
+  "empty": "Chưa có ảnh nào. Chụp ảnh chung với một người bạn là có ngay.",
+  "loading": "Đang mở album…",
+  "failed": "Chưa mở được album",
+  "retry": "Thử lại",
+  "count.one": "{n} ảnh",
+  "count.other": "{n} ảnh",
+  "more": "Xem thêm {n} ảnh",
+  "loadingMore": "Đang tải…",
+  "delete": "Xoá ảnh",
+  "deleteSure": "Bấm lần nữa để xoá",
+  "photoAlt": "Ảnh kỷ niệm"
+}

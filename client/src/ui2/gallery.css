@@ -1,0 +1,66 @@
+/* Dev page only. Not imported by ui2/index.css, so the game bundle does not ship this layout. */
+@layer ui-components {
+  .ui-gallery {
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+  }
+  #gallery {
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    padding: calc(var(--ui-margin) + var(--ui-safe-top)) calc(var(--ui-margin) + var(--ui-safe-right)) calc(var(--ui-margin) + var(--ui-safe-bottom)) calc(var(--ui-margin) + var(--ui-safe-left));
+  }
+  #gallery > .ui-panel { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+  .ui-gallery #gallery { padding: 0; }
+  .ui-gallery #gallery > .ui-panel > .ui-panel-body { padding: var(--ui-margin); }
+
+  /* a screen's own tile (tileEl): tile-sized, the word in its middle, not a bar across the page */
+  .ui-tile.demo-own { display: grid; place-items: center; width: min(100%, var(--ui-tile-max)); aspect-ratio: 1; padding: var(--ui-space-1); text-align: center; }
+
+  .ui-iconrow, .ui-dock-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-gap-1);
+    align-items: flex-end;
+    min-width: 0;
+  }
+  .ui-side-hold { display: flex; height: var(--ui-demo-h); min-width: 0; }
+  .ui-side-hold > .ui-panel { height: 100%; max-height: 100%; }
+  .ui-side-hold > .ui-panel[data-fit='content'] { height: auto; align-self: start; }
+
+  .ui-gallery .ui-dock {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: var(--ui-demo-h);
+    pointer-events: auto;
+  }
+  .ui-gallery .ui-card[data-dock] {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: min(100%, var(--ui-card-max-w));
+  }
+
+  .ui-anchor-demo {
+    position: relative;
+    height: var(--ui-demo-h);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .ui-anchor-demo .ui-anchor { position: absolute; transform: none; max-width: 30%; }
+  .ui-label-band {
+    position: relative;
+    height: var(--ui-label-band);
+    min-width: 0;
+  }
+  .ui-label-band .ui-label { position: absolute; }
+}

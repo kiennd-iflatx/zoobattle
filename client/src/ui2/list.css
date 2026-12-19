@@ -1,0 +1,27 @@
+@layer ui-components {
+  .ui-list { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+  .ui-list-empty {
+    margin: 0;
+    padding: var(--ui-space-3) var(--ui-space-2);
+    text-align: center;
+  }
+  .ui-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-2);
+    align-items: center;
+    min-height: var(--ui-touch);
+    min-width: 0;
+    padding-bottom: var(--ui-space-1);
+  }
+  /* a card row pads itself (a screen's own padding still wins: features layer) */
+  .ui-rowcard { padding: var(--ui-space-2); }
+  .ui-row-text { min-width: 0; }
+  .ui-row-name {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

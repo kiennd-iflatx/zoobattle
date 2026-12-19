@@ -1,0 +1,1175 @@
+{
+  "spirits": {
+    "_about": "Linh Thú: sinh vật có thật trong truyền thuyết Việt Nam và thần thoại thế giới (không có con tự chế). Lấy bằng lượt triệu hồi (rewards.levelUp.<cấp>.spiritRolls, mảnh đổi lượt ở rewards.spirits), trứng bay về Ổ ấp ở nhà, chủ chạm vào thì nở. Dắt theo trong đội (team.spiritSlots ô cạnh ô thú đồng hành), xếp theo bậc (Huyền thoại dẫn đầu): đi thì một hàng theo dấu chân chủ, đứng thì tụm thành vòng cung theo bậc sau lưng chủ, khoảng hở giãn team.petSize lần; kích thước gốc (lúc nở, ở nhà, khi cưỡi) dài len mét (không cao quá 3,2 m, không rộng quá 4,5 m; thú đi bộ lưng ≥ 0,95 m để cưỡi được); khi cưỡi, khi dắt theo và trong chuồng, cỡ nhìn thấy theo BẬC: hiếm nhỏ nhất, huyền thoại to nhất (xem size bên dưới; len, petLen và rideLen không còn quyết định cỡ vẽ). len vẫn là độ dài thật của thẻ bài (thẻ, Thú Hoang); rideLen chỉ còn quyết định bán kính va chạm khi cưỡi ở Đua Thú (race.spiritMount.bodyR), giữ nguyên để cuộc đua không đổi. Mọi con cưỡi được: 4 chân (lưng ≥ 0,95 m ở cỡ chuồng) hoặc thú bay sát mặt đất (fly). rarity = bậc (weight = trọng số khi quay, hatchHours = giờ ấp); element = hệ Ngũ Hành (beats = hệ nó khắc). origin vn = truyền thuyết Việt Nam. word = tiếng kêu lúc nở.",
+    "rarities": {
+      "rare": {
+        "name": "Hiếm",
+        "weight": 70,
+        "hatchHours": 1,
+        "egg": "#5fb0e6",
+        "eggDark": "#2f6f9f"
+      },
+      "epic": {
+        "name": "Sử thi",
+        "weight": 25,
+        "hatchHours": 8,
+        "egg": "#a67ce0",
+        "eggDark": "#6a44a8"
+      },
+      "legendary": {
+        "name": "Huyền thoại",
+        "weight": 5,
+        "hatchHours": 20,
+        "egg": "#ffd23f",
+        "eggDark": "#c7950f"
+      }
+    },
+    "rarityOrder": [
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "elements": {
+      "kim": {
+        "name": "Kim",
+        "color": "#d8d2c2",
+        "dark": "#9a9384",
+        "beats": "moc"
+      },
+      "moc": {
+        "name": "Mộc",
+        "color": "#5fa836",
+        "dark": "#3f7420",
+        "beats": "tho"
+      },
+      "tho": {
+        "name": "Thổ",
+        "color": "#d9a85a",
+        "dark": "#8c5a2e",
+        "beats": "thuy"
+      },
+      "thuy": {
+        "name": "Thủy",
+        "color": "#4fa9df",
+        "dark": "#2f6f9f",
+        "beats": "hoa"
+      },
+      "hoa": {
+        "name": "Hỏa",
+        "color": "#e8603c",
+        "dark": "#a83a22",
+        "beats": "kim"
+      }
+    },
+    "team": {
+      "spiritSlots": 5,
+      "petSize": 1.25
+    },
+    "ride": {
+      "_about": "Cưỡi Linh Thú ở mọi nơi: turn = tốc độ xoay đầu thú khi đang cưỡi (rad mỗi giây thật; đi bộ gần như xoay tức thì, thú dài xoay quanh yên thì lắc cả thân, nên cưỡi xoay êm hơn); người cưỡi đi nhanh byRarity[bậc] lần đi bộ, Huyền thoại nhỉnh hơn một chút (server nới ngân sách tốc độ đúng chừng đó)",
+      "byRarity": { "rare": 1.6, "epic": 1.65, "legendary": 1.7 },
+      "_aboutWays": "Nét riêng theo dáng (species.<id>.way = dáng của hình trên trang thiết kế): mỗi dáng một chiêu trên MỘT nút khi đang cưỡi, hồi skillSec giây. water: được bay/bơi thẳng qua sông (chỉ ô nước, không qua chuồng/bể/tường); waterMult: nhanh hơn chừng đó khi ở dưới nước (bơi)",
+      "skillSec": 10,
+      "turn": 4,
+      "ways": {
+        "walk": { "skill": "dash", "water": false },
+        "fly": { "skill": "soar", "water": true },
+        "dragon": { "skill": "soar", "water": true },
+        "serpent": { "skill": "soar", "water": true },
+        "swim": { "skill": "splash", "water": true, "waterMult": 1.35 }
+      },
+      "skills": {
+        "dash": { "mult": 1.4, "sec": 1 },
+        "soar": { "up": 3, "sec": 2 },
+        "splash": { "r": 4 }
+      }
+    },
+    "nest": {
+      "reach": 3.2
+    },
+    "size": {
+      "_doc": "Cỡ nhìn thấy của Linh Thú theo bậc: bậc càng hiếm càng to (huyền thoại > sử thi > hiếm), ở MỌI nơi vẽ: cưỡi (Sở Thú, Đua Thú, Đua Mây qua cloudRace.lanes.fit.byRarity), đi theo chủ (dắt, Thú Hoang), trong chuồng và sân nhà. Đo bằng 'khối' = căn bậc hai của (cạnh dài nhất × cao) của hộp quanh thân, cánh và đuôi tính, hào quang không tính (mét). Mỗi nơi có một dải khối theo bậc [nhỏ, to]; dải của ba bậc không chồng nhau nên con huyền thoại nào cũng to hơn con sử thi nào, con sử thi nào cũng to hơn con hiếm nào. Trong dải, con có len (độ dài thật) lớn đứng gần đầu to: vị trí = (len − lenRange[0]) / (lenRange[1] − lenRange[0]) kẹp 0..1; species.<id>.sizeAt (0..1, tuỳ chọn) đè vị trí đó cho dáng đặc biệt (rắn dài, chim đứng), luôn nằm trong dải của bậc. floor (chỉ khi cưỡi) = khối nhỏ nhất của mọi thú cưỡi, bằng thú đua sở thú miễn phí cỡ vừa (sư tử, ngựa vằn 2,2-2,3) để người ngồi không như ngồi trên đồ chơi; thắng cả maxSide. formMaxR = bán kính thú lớn nhất còn được tính khi xếp hàng đội đi theo chủ (đúng mức cũ: hàng không giãn thêm, thú to không bị đẩy ra khỏi tầm Cưỡi 3,2 m). auraUpTo = hào quang không to thêm khi thân vượt khối này (cỡ sử thi lớn nhất), khỏi che người. sizeAt chỉnh các con lọt tầm mắt (vd Cáo Chín Đuôi lên đỉnh dải huyền thoại). maxSide = cạnh dài nhất tối đa (m) của từng bậc: con dài mà thấp (rắn, cá voi, kỳ nhông) trông to hơn khối của nó nên bị chặn theo bậc, bậc hiếm không bao giờ dài hơn bậc sử thi; chặn thì con ấy nhỏ hơn dải (không bao giờ to hơn), huyền thoại tối đa 7,8 m như xưa. Cỡ không đổi sức mạnh: va chạm đua (bodyR), tốc độ, thân Thú Hoang và đấu trường đọc len/rideLen như cũ. Không có khối này (dữ liệu cũ) thì máy khách dùng rideLen/len như trước. Kiểm: client/src/size-lab.js (đo cả 60 con), server test spirit-size.",
+      "lenRange": [1.8, 6],
+      "auraUpTo": 3.7,
+      "formMaxR": 0.81,
+      "ride": {
+        "band": { "rare": [2.4, 2.8], "epic": [3.3, 3.7], "legendary": [4.2, 4.75] },
+        "maxSide": { "rare": 4.6, "epic": 5.4, "legendary": 7.8 },
+        "floor": 2.3
+      },
+      "pet": {
+        "band": { "rare": [1.25, 1.45], "epic": [1.55, 1.75], "legendary": [1.95, 2.2] },
+        "maxSide": { "rare": 2.2, "epic": 2.8, "legendary": 3.4 }
+      },
+      "pen": {
+        "band": { "rare": [1.25, 1.45], "epic": [1.55, 1.75], "legendary": [1.95, 2.2] },
+        "maxSide": { "rare": 2.2, "epic": 2.8, "legendary": 3.4 }
+      }
+    },
+    "species": {
+      "bach_ho": {
+        "name": "Bạch Hổ",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "kim",
+        "len": 3,
+        "sizeAt": 1,
+        "petLen": 2.5,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông (Tứ Tượng)",
+        "word": "GẦM GÀOO!",
+        "lore": "Một trong Tứ Tượng của thiên văn cổ, cai quản phương Tây và mùa thu. Hổ trắng tượng trưng cho uy vũ và sự bảo hộ, thường được khắc trên đền đài, cổng thành và binh khí.",
+        "facts": [
+          "Theo Ngũ Hành, phương Tây và mùa thu thuộc hành Kim, nên Bạch Hổ là thần thú hệ Kim.",
+          "Ba thần thú còn lại của Tứ Tượng là Thanh Long, Chu Tước và Huyền Vũ.",
+          "Bạch Hổ cũng là tên một nhóm bảy chòm sao ở phía tây bầu trời."
+        ]
+      },
+      "bach_trach": {
+        "name": "Bạch Trạch",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "kim",
+        "len": 2.8,
+        "sizeAt": 1,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết Trung Hoa",
+        "word": "TRẠCH TRẠCH!",
+        "lore": "Thần thú lông trắng biết nói tiếng người, hiểu thấu mọi loài yêu ma. Tương truyền Hoàng Đế gặp Bạch Trạch ở bờ biển phía Đông, được nó kể về hơn một vạn loài quỷ thần cùng cách trừ chúng.",
+        "facts": [
+          "Bạch Trạch biết nói tiếng người và hiểu mọi chuyện trên đời.",
+          "Hình Bạch Trạch xưa được treo trong nhà để xua đuổi tà ma.",
+          "Lông trắng của nó ứng với màu trắng của hành Kim."
+        ]
+      },
+      "ga_chin_cua": {
+        "name": "Gà Chín Cựa",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "kim",
+        "len": 1.8,
+        "sizeAt": 1,
+        "petLen": 1.3,
+        "rideLen": 2.4,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam (Sơn Tinh – Thủy Tinh)",
+        "word": "Ò Ó OOO!",
+        "lore": "Một trong ba sính lễ vua Hùng đòi khi kén rể cho Mỵ Nương: voi chín ngà, gà chín cựa, ngựa chín hồng mao. Sơn Tinh mang lễ đến trước nên cưới được Mỵ Nương.",
+        "facts": [
+          "Cựa là cái móng nhọn ở sau chân gà trống; gà này có tới chín cựa.",
+          "Voi chín ngà, gà chín cựa, ngựa chín hồng mao là ba lễ vật vua Hùng đòi.",
+          "Gà ứng với chi Dậu, mà Dậu thuộc hành Kim."
+        ]
+      },
+      "cuu_long_vang": {
+        "name": "Cừu Lông Vàng",
+        "rarity": "epic",
+        "way": "fly",
+        "element": "kim",
+        "len": 2,
+        "petLen": 1.6,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "BEEE VÀNG!",
+        "lore": "Cừu có cánh với bộ lông bằng vàng ròng, được thần Hermes gửi xuống cứu hai anh em Phrixos và Helle. Bộ lông vàng sau đó được treo trong khu rừng thiêng ở Colchis, trở thành mục tiêu của anh hùng Jason và đoàn thủy thủ tàu Argo; con cừu được đưa lên trời thành chòm sao Bạch Dương.",
+        "facts": [
+          "Đoàn anh hùng đi tìm Bộ Lông Cừu Vàng gọi là các Argonaut, theo tên con tàu Argo.",
+          "Bộ lông được một con rồng không bao giờ ngủ canh giữ.",
+          "Chòm sao Bạch Dương (con cừu) được kể là con cừu vàng này."
+        ]
+      },
+      "bach_hac": {
+        "name": "Bạch Hạc",
+        "rarity": "rare",
+        "way": "fly",
+        "element": "kim",
+        "len": 2.6,
+        "petLen": 1.8,
+        "rideLen": 5,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam, Á Đông",
+        "word": "HẠC HẠC!",
+        "lore": "Hạc trắng là biểu tượng của sự trường thọ và thanh cao. Ở đình chùa Việt, đôi hạc đứng trên lưng rùa là hình ảnh rất quen thuộc; hạc cũng được xem là vật cưỡi đưa tiên nhân bay lên trời.",
+        "facts": [
+          "Đôi hạc đứng trên lưng rùa ở đình chùa tượng trưng cho trời và đất hòa hợp.",
+          "Hạc được xem là loài chim sống rất lâu, nên là biểu tượng của sống thọ.",
+          "Người xưa kể các vị tiên hay cưỡi hạc bay lên trời."
+        ]
+      },
+      "bach_loc": {
+        "name": "Bạch Lộc",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "kim",
+        "len": 2.2,
+        "petLen": 1.8,
+        "origin": "vn",
+        "home": "Truyền thuyết Á Đông",
+        "word": "LỘC LỘC!",
+        "lore": "Hươu trắng là vật cưỡi của Thọ Tinh, ông sao chủ về tuổi thọ trong bộ ba Phúc – Lộc – Thọ. Hươu thường được vẽ ngậm nấm linh chi, chữ \"lộc\" còn gợi bổng lộc, may mắn.",
+        "facts": [
+          "Phúc – Lộc – Thọ là ba ông sao mang may mắn, bổng lộc và sống lâu.",
+          "Chữ \"lộc\" (con hươu) đọc giống chữ \"lộc\" (bổng lộc), nên hươu là con vật may mắn.",
+          "Hươu trắng hiếm gặp nên người xưa coi đó là điềm lành."
+        ]
+      },
+      "thanh_long": {
+        "name": "Thanh Long",
+        "rarity": "legendary",
+        "way": "dragon",
+        "element": "moc",
+        "len": 6,
+        "petLen": 3.4,
+        "rideLen": 7.8,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông (Tứ Tượng)",
+        "word": "GRÀOOO!",
+        "lore": "Rồng xanh trong Tứ Tượng, cai quản phương Đông và mùa xuân, tượng trưng cho sự sinh sôi. Trong phong thủy thường đi cặp với Bạch Hổ: tả Thanh Long, hữu Bạch Hổ.",
+        "facts": [
+          "Phương Đông và mùa xuân thuộc hành Mộc, nên Thanh Long là thần thú hệ Mộc.",
+          "Thanh Long cũng là tên một nhóm bảy chòm sao ở phía đông bầu trời.",
+          "Rồng châu Á không có cánh mà vẫn bay lượn giữa mây."
+        ]
+      },
+      "voi_chin_nga": {
+        "name": "Voi Chín Ngà",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "moc",
+        "len": 3.4,
+        "petLen": 2.5,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam (Sơn Tinh – Thủy Tinh)",
+        "word": "PÒOO PÒOO!",
+        "lore": "Một trong ba sính lễ vua Hùng đòi khi kén rể cho Mỵ Nương: voi chín ngà, gà chín cựa, ngựa chín hồng mao. Sơn Tinh, thần núi Tản Viên, mang đủ lễ vật đến trước nên cưới được Mỵ Nương; Thủy Tinh đến sau, nổi giận dâng nước đánh Sơn Tinh.",
+        "facts": [
+          "Voi thường chỉ có hai ngà, nên voi chín ngà là lễ vật hiếm có nhất trong ba sính lễ.",
+          "Sơn Tinh là thần núi Tản Viên (núi Ba Vì), vùng rừng núi xưa có nhiều voi.",
+          "Voi sống trong rừng già, mà rừng cây ứng với hành Mộc."
+        ]
+      },
+      "thunderbird": {
+        "name": "Chim Sấm Thunderbird",
+        "rarity": "epic",
+        "way": "fly",
+        "element": "moc",
+        "len": 2.8,
+        "petLen": 1.9,
+        "rideLen": 3.5,
+        "origin": "world",
+        "home": "Truyền thuyết bản địa Bắc Mỹ",
+        "word": "ẦM ẦMM!",
+        "lore": "Linh điểu khổng lồ trong truyền thuyết nhiều tộc người bản địa Bắc Mỹ: mỗi lần vỗ cánh là sấm rền, mắt lóe ra tia chớp. Hình Chim Sấm thường đứng trên đỉnh cột totem.",
+        "facts": [
+          "Nhiều tộc người bản địa Bắc Mỹ kể Chim Sấm to đến mức che kín cả bầu trời.",
+          "Chim Sấm hay được tạc ở trên đỉnh các cột totem.",
+          "Sấm ứng với quẻ Chấn trong Bát Quái, thuộc hành Mộc."
+        ]
+      },
+      "thanh_su": {
+        "name": "Thanh Sư",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "moc",
+        "len": 2.6,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết Phật giáo",
+        "word": "GẦM XANH!",
+        "lore": "Sư tử xanh là vật cưỡi của Văn Thù Bồ Tát, tượng trưng cho trí tuệ dũng mãnh. Trong Tây Du Ký, sư tử xanh từng trốn xuống trần ở nước Ô Kê rồi được Văn Thù thu về.",
+        "facts": [
+          "Văn Thù Bồ Tát là vị Bồ Tát của trí tuệ, thường cưỡi sư tử xanh.",
+          "Trong Tây Du Ký, Thanh Sư từng biến làm vua nước Ô Kê.",
+          "Ở chùa, tượng Văn Thù cưỡi sư tử thường đặt cạnh Phổ Hiền cưỡi voi trắng."
+        ]
+      },
+      "thanh_dieu": {
+        "name": "Thanh Điểu",
+        "rarity": "rare",
+        "way": "fly",
+        "element": "moc",
+        "len": 1.8,
+        "petLen": 1.4,
+        "rideLen": 4.5,
+        "origin": "world",
+        "home": "Truyền thuyết Trung Hoa",
+        "word": "CHIU CHIU!",
+        "lore": "Chim xanh, sứ giả đưa tin của Tây Vương Mẫu. Trong thơ văn, \"chim xanh\" trở thành hình ảnh người đưa thư, đưa tin.",
+        "facts": [
+          "Thanh Điểu là chim đưa tin của Tây Vương Mẫu.",
+          "Thấy Thanh Điểu bay tới là biết sắp có khách quý hay tin vui.",
+          "Trong thơ xưa, \"chim xanh\" là cách gọi người đưa thư, đưa tin."
+        ]
+      },
+      "quetzalcoatl": {
+        "name": "Xà Thần Quetzalcoatl",
+        "rarity": "legendary",
+        "way": "serpent",
+        "element": "moc",
+        "len": 5,
+        "petLen": 3,
+        "rideLen": 6.5,
+        "origin": "world",
+        "home": "Thần thoại Aztec, Maya",
+        "word": "XÌÌÌ!",
+        "lore": "Rắn có lông vũ, vị thần sáng tạo được người Aztec và Maya tôn thờ. Quetzalcoatl gắn với gió, ánh sáng và tri thức; tương truyền ngài mang hạt ngô và lịch pháp đến cho loài người.",
+        "facts": [
+          "Tên Quetzalcoatl ghép từ chim quetzal (lông xanh lục) và coatl (rắn).",
+          "Ở thành Teotihuacan (Mexico) có đền thờ Rắn Lông Vũ với nhiều đầu rắn đá.",
+          "Người Maya gọi vị thần này là Kukulkan."
+        ]
+      },
+      "chim_lac": {
+        "name": "Chim Lạc",
+        "rarity": "legendary",
+        "way": "fly",
+        "element": "thuy",
+        "len": 3,
+        "petLen": 2.2,
+        "rideLen": 4.5,
+        "origin": "vn",
+        "home": "Văn hóa Đông Sơn, Việt Nam",
+        "word": "LẠC LẠC!",
+        "lore": "Chim mỏ dài, cổ dài, mào lông dài bay vòng quanh hình mặt trời trên mặt trống đồng Đông Sơn. Chim Lạc được xem là vật tổ của người Lạc Việt và là một trong những biểu tượng tiêu biểu nhất của văn hóa Đông Sơn.",
+        "facts": [
+          "Trên mặt trống đồng Ngọc Lũ có những đàn chim Lạc bay quanh ngôi sao giữa trống.",
+          "Chim Lạc có mỏ dài, cổ dài, chân cao như loài cò, vạc.",
+          "Hình chim Lạc nay có trên logo nhiều cơ quan, giải thưởng của Việt Nam."
+        ]
+      },
+      "huyen_vu": {
+        "name": "Huyền Vũ",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "thuy",
+        "len": 2.8,
+        "petLen": 2.1,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông (Tứ Tượng)",
+        "word": "HUYỀN VŨ!",
+        "lore": "Linh thú phương Bắc trong Tứ Tượng, hình rùa có rắn quấn quanh, cai quản mùa đông và nước. Tượng trưng cho sự trường thọ và vững chãi.",
+        "facts": [
+          "Huyền Vũ là rùa và rắn quấn vào nhau, một con vật mà hai thân.",
+          "Phương Bắc và mùa đông thuộc hành Thủy, màu đen.",
+          "Huyền Vũ cũng là tên bảy chòm sao ở phía bắc bầu trời."
+        ]
+      },
+      "kim_quy": {
+        "name": "Rùa Thần Kim Quy",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "thuy",
+        "len": 2.6,
+        "sizeAt": 0,
+        "petLen": 1.9,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam",
+        "word": "QUY QUY!",
+        "lore": "Rùa thần giúp An Dương Vương xây thành Cổ Loa và tặng móng làm lẫy nỏ thần. Đến thời Lê Lợi, rùa thần ở hồ Tả Vọng nổi lên nhận lại gươm thần, hồ từ đó mang tên Hoàn Kiếm.",
+        "facts": [
+          "Thành Cổ Loa xây mãi cứ bị đổ, đến khi Rùa Vàng hiện lên giúp mới xây xong.",
+          "Rùa Vàng tháo một chiếc vuốt tặng nhà vua để làm lẫy nỏ thần bắn một phát chết trăm quân.",
+          "Chuyện Hồ Gươm kể Rùa Vàng lên đòi lại thanh gươm báu mà vua Lê Lợi đã mượn để đánh giặc."
+        ]
+      },
+      "ca_chep_hoa_rong": {
+        "name": "Cá Chép Hóa Rồng",
+        "rarity": "epic",
+        "way": "swim",
+        "element": "thuy",
+        "len": 2.6,
+        "petLen": 1.9,
+        "rideLen": 3.9,
+        "origin": "vn",
+        "home": "Truyền thuyết Á Đông, Việt Nam",
+        "word": "TÕM TÕM!",
+        "lore": "Cá chép bơi ngược dòng vượt thác Vũ Môn; con nào vượt qua sẽ hóa rồng. Tượng trưng cho sự đỗ đạt, vượt khó. Người Việt thả cá chép ngày 23 tháng Chạp để tiễn ông Táo về trời.",
+        "facts": [
+          "Vũ Môn là ngọn thác cao, cá chép nào nhảy qua được thì hóa rồng.",
+          "Người Việt thả cá chép ngày 23 tháng Chạp để cá đưa ông Táo về trời.",
+          "Câu \"cá chép hóa rồng\" dùng để chúc người đi thi đỗ đạt."
+        ]
+      },
+      "ca_ong": {
+        "name": "Cá Ông Nam Hải",
+        "rarity": "rare",
+        "way": "swim",
+        "element": "thuy",
+        "len": 5.5,
+        "sizeAt": 0,
+        "petLen": 3,
+        "origin": "vn",
+        "home": "Tín ngưỡng biển Việt Nam",
+        "word": "PHÙUU!",
+        "lore": "Ngư dân ven biển miền Trung và miền Nam tôn cá voi là \"Ông\", tin rằng Ông cứu người gặp nạn trên biển. Cá Ông dạt vào bờ được làm lễ an táng và thờ trong các lăng Ông Nam Hải.",
+        "facts": [
+          "Ngư dân miền Trung gọi cá voi là \"Ông\", không gọi thẳng là cá voi.",
+          "Lăng Ông ở nhiều làng biển giữ xương cá Ông đã mất.",
+          "Lễ hội Cầu Ngư hằng năm là để tạ ơn cá Ông và cầu biển yên lặng."
+        ]
+      },
+      "hippocampus": {
+        "name": "Ngựa Biển Hippocampus",
+        "rarity": "rare",
+        "way": "swim",
+        "element": "thuy",
+        "len": 2.8,
+        "petLen": 2.1,
+        "rideLen": 3.4,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "HÍ HÍ ÕM!",
+        "lore": "Sinh vật nửa ngựa nửa cá, kéo cỗ xe của thần biển Poseidon trên mặt sóng. Tên của nó về sau được dùng để gọi loài cá ngựa.",
+        "facts": [
+          "Hippocampus có nửa trước là ngựa, nửa sau là đuôi cá.",
+          "Trong tiếng Hy Lạp, \"hippos\" là ngựa, \"kampos\" là thủy quái.",
+          "Một phần nhỏ trong não người cũng tên là hippocampus vì cong như cá ngựa."
+        ]
+      },
+      "phuong_hoang": {
+        "name": "Phượng Hoàng",
+        "rarity": "legendary",
+        "way": "fly",
+        "element": "hoa",
+        "len": 4,
+        "petLen": 2.6,
+        "rideLen": 5.4,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông",
+        "word": "PHỤNG PHỤNG!",
+        "lore": "Vua của các loài chim, một trong Tứ Linh (Long, Lân, Quy, Phụng), chỉ xuất hiện khi thiên hạ thái bình. Phương Tây cũng có chim lửa Phoenix tự thiêu rồi tái sinh từ tro tàn.",
+        "facts": [
+          "Phượng là chim trống, Hoàng là chim mái: ghép lại thành Phượng Hoàng.",
+          "Phượng Hoàng là một trong Tứ Linh của người Việt, gọi là Phụng.",
+          "Hình Phượng Hoàng hay được chạm trên mái đình, cung điện và trang phục của hoàng hậu."
+        ]
+      },
+      "chu_tuoc": {
+        "name": "Chu Tước",
+        "rarity": "legendary",
+        "way": "fly",
+        "element": "hoa",
+        "len": 2.3,
+        "petLen": 1.6,
+        "rideLen": 3.2,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông (Tứ Tượng)",
+        "word": "TƯỚC TƯỚC!",
+        "lore": "Chim đỏ phương Nam trong Tứ Tượng, cai quản mùa hè và lửa. Chu Tước thường được vẽ trên cửa phía Nam của thành quách và lăng mộ cổ.",
+        "facts": [
+          "Phương Nam và mùa hè thuộc hành Hỏa, màu đỏ.",
+          "\"Chu\" nghĩa là đỏ thắm, \"Tước\" là chim.",
+          "Chu Tước cũng là tên bảy chòm sao ở phía nam bầu trời."
+        ]
+      },
+      "ngua_giong": {
+        "name": "Ngựa Sắt Thánh Gióng",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "hoa",
+        "len": 2.8,
+        "petLen": 2.4,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam",
+        "word": "HÍ PHỪNG!",
+        "lore": "Thời Hùng Vương thứ sáu, cậu bé làng Phù Đổng lớn vụt lên, cưỡi ngựa sắt phun lửa đánh tan giặc Ân rồi cùng ngựa bay về trời ở núi Sóc Sơn. Dân gian kể những ao hồ quanh vùng là dấu chân ngựa, tre đằng ngà vàng ố vì lửa ngựa phun.",
+        "facts": [
+          "Gióng lên ba tuổi chưa biết nói, nghe có giặc thì xin nhà vua một con ngựa sắt và một roi sắt.",
+          "Ngựa sắt phun lửa thiêu cháy cả một vùng tre, nên tre ở làng ấy có màu vàng óng.",
+          "Những ao hồ liên tiếp ở vùng ấy được kể là dấu chân ngựa của Thánh Gióng."
+        ]
+      },
+      "kim_o": {
+        "name": "Kim Ô",
+        "rarity": "rare",
+        "way": "fly",
+        "element": "hoa",
+        "len": 1.8,
+        "petLen": 1.3,
+        "rideLen": 2.5,
+        "origin": "world",
+        "home": "Thần thoại Trung Hoa",
+        "word": "QUẠ QUẠ!",
+        "lore": "Quạ vàng ba chân sống trong mặt trời. Tương truyền xưa có mười Kim Ô cùng bay lên làm mười mặt trời thiêu đốt mặt đất, Hậu Nghệ bắn rơi chín con, chỉ để lại một.",
+        "facts": [
+          "Kim Ô là quạ vàng có ba chân, sống trong mặt trời.",
+          "Hậu Nghệ bắn rơi chín mặt trời, chỉ để lại một cho muôn loài sống.",
+          "Ở Nhật Bản cũng có quạ ba chân Yatagarasu dẫn đường cho người."
+        ]
+      },
+      "ngua_chin_hong_mao": {
+        "name": "Ngựa Chín Hồng Mao",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "hoa",
+        "len": 2.5,
+        "petLen": 2.1,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam (Sơn Tinh – Thủy Tinh)",
+        "word": "HÍ HÍÍ!",
+        "lore": "Sính lễ thứ ba trong truyện Sơn Tinh – Thủy Tinh: ngựa có chín hồng mao (bờm đỏ). Cùng voi chín ngà và gà chín cựa, đó là những lễ vật quý hiếm bậc nhất.",
+        "facts": [
+          "Hồng mao là bờm đỏ: ngựa này có chín cái bờm đỏ.",
+          "Sơn Tinh mang đủ voi chín ngà, gà chín cựa, ngựa chín hồng mao đến trước nên cưới được Mỵ Nương.",
+          "Ngựa ứng với chi Ngọ, mà Ngọ thuộc hành Hỏa."
+        ]
+      },
+      "salamander": {
+        "name": "Kỳ Nhông Lửa Salamander",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "hoa",
+        "len": 3.2,
+        "sizeAt": 0,
+        "petLen": 1.8,
+        "rideLen": 4.4,
+        "origin": "world",
+        "home": "Giả kim thuật châu Âu",
+        "word": "XÈO XÈO!",
+        "lore": "Trong giả kim thuật châu Âu, Paracelsus xếp salamander là tinh linh của lửa, sống được giữa ngọn lửa mà không bị thiêu.",
+        "facts": [
+          "Người châu Âu xưa tin kỳ nhông sống được trong lửa mà không cháy.",
+          "Paracelsus kể bốn tinh linh: lửa (salamander), nước, gió và đất.",
+          "Kỳ nhông thật là loài lưỡng cư thích chỗ ẩm, hay trốn trong những khúc gỗ."
+        ]
+      },
+      "ky_lan": {
+        "name": "Kỳ Lân",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.8,
+        "sizeAt": 1,
+        "petLen": 2.2,
+        "origin": "vn",
+        "home": "Truyền thuyết Á Đông",
+        "word": "LÂN LÂN!",
+        "lore": "Một trong Tứ Linh, mình hươu, đuôi trâu, có sừng, hiền đến mức không giẫm lên cỏ non. Kỳ Lân xuất hiện báo hiệu thánh nhân ra đời; tương truyền nó hiện ra trước khi Khổng Tử sinh. Múa lân Trung thu bắt nguồn từ hình ảnh này.",
+        "facts": [
+          "Kỳ Lân bước đi nhẹ đến mức không giẫm chết một ngọn cỏ hay một con sâu.",
+          "Kỳ Lân là một trong Tứ Linh: Long, Lân, Quy, Phụng.",
+          "Múa lân trong ngày Tết Trung thu là để mời Lân về mang lại may mắn."
+        ]
+      },
+      "hoang_long": {
+        "name": "Hoàng Long",
+        "rarity": "legendary",
+        "way": "dragon",
+        "element": "tho",
+        "len": 6,
+        "petLen": 3.4,
+        "rideLen": 7.8,
+        "origin": "world",
+        "home": "Truyền thuyết Trung Hoa (Ngũ Phương)",
+        "word": "GRÀO VÀNG!",
+        "lore": "Rồng vàng trấn giữ trung tâm trong Ngũ Phương, đứng giữa Thanh Long, Bạch Hổ, Chu Tước và Huyền Vũ. Màu vàng là màu của hoàng đế, nên Hoàng Long là biểu tượng của bậc đế vương.",
+        "facts": [
+          "Ngũ Phương là năm hướng: Đông, Tây, Nam, Bắc và Trung tâm.",
+          "Hoàng Long trấn trung tâm, giữa bốn thần thú Tứ Tượng.",
+          "Màu vàng và hành Thổ ứng với trung tâm, nơi nhà vua ngồi."
+        ]
+      },
+      "nghe": {
+        "name": "Nghê",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.2,
+        "sizeAt": 1,
+        "petLen": 1.8,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam",
+        "word": "GÂU NGHÊ!",
+        "lore": "Linh thú thuần Việt, dáng giống chó hoặc sư tử, đầu to, mắt lồi, bờm xoăn. Nghê thường được đặt ở cổng đình, đền, lăng mộ để canh giữ và trấn yểm.",
+        "facts": [
+          "Nghê là linh thú chỉ người Việt có, hay đứng canh trước cổng đình.",
+          "Nghê có thân giống chó, bờm xoăn, mắt lồi, đuôi như ngọn lửa.",
+          "Chó ứng với chi Tuất, mà Tuất thuộc hành Thổ."
+        ]
+      },
+      "kim_nguu": {
+        "name": "Trâu Vàng Hồ Tây",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "tho",
+        "len": 3,
+        "sizeAt": 0,
+        "petLen": 2.4,
+        "origin": "vn",
+        "home": "Truyền thuyết Việt Nam",
+        "word": "NGHÉ Ọ!",
+        "lore": "Tương truyền Khổng Lồ đúc một quả chuông lớn, tiếng chuông vang xa khiến trâu vàng phương Bắc tưởng tiếng mẹ gọi, lần theo chạy về. Nơi trâu giẫm sụt đất thành Hồ Tây, nên hồ còn có tên là hồ Kim Ngưu.",
+        "facts": [
+          "Hồ Tây xưa còn có tên là hồ Kim Ngưu, nghĩa là hồ Trâu Vàng.",
+          "Chuyện kể Trâu Vàng nghe tiếng chuông của ông Khổng Lồ thì chạy về.",
+          "Trâu ứng với chi Sửu, mà Sửu thuộc hành Thổ."
+        ]
+      },
+      "giai_trai": {
+        "name": "Giải Trãi",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.2,
+        "petLen": 1.7,
+        "origin": "world",
+        "home": "Truyền thuyết Trung Hoa",
+        "word": "HÚC HÚC!",
+        "lore": "Linh thú công lý dáng dê một sừng, biết phân biệt phải trái và húc kẻ gian. Giải Trãi từng là biểu tượng trên mũ áo của quan xử án thời xưa.",
+        "facts": [
+          "Giải Trãi chỉ có một sừng, dùng để húc kẻ nói dối.",
+          "Quan tòa xưa đội mũ có hình Giải Trãi để tỏ ra công bằng.",
+          "Dê ứng với chi Mùi, mà Mùi thuộc hành Thổ."
+        ]
+      },
+      "nhan_su": {
+        "name": "Nhân Sư",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "tho",
+        "len": 3,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Thần thoại Ai Cập",
+        "word": "GRỪ ĐÁ!",
+        "lore": "Mình sư tử nằm phục, đầu người đội khăn nemes của pharaoh, canh giữ lăng mộ và đền đài. Tượng Nhân Sư lớn ở Giza được tạc từ khối đá vôi tự nhiên trước các kim tự tháp, tượng trưng cho sức mạnh và trí tuệ của nhà vua.",
+        "facts": [
+          "Tượng Nhân Sư lớn ở Giza dài khoảng 73 mét.",
+          "Nhân Sư nằm canh gần ba kim tự tháp lớn nhất Ai Cập.",
+          "Mũi của tượng Nhân Sư lớn đã bị mất từ rất lâu."
+        ]
+      },
+      "griffin": {
+        "name": "Sư Điểu Griffin",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "kim",
+        "len": 3.2,
+        "petLen": 2.6,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp, Ba Tư",
+        "word": "KÉC GÀOO!",
+        "lore": "Mình sư tử, đầu và cánh đại bàng: vua của muôn thú ghép với vua của bầu trời. Người xưa kể Griffin làm tổ trên núi cao và canh giữ những mỏ vàng, ai tham lam đến gần là gặp móng vuốt.",
+        "facts": [
+          "Người Hy Lạp xưa kể Griffin canh vàng ở phương Bắc và đánh nhau với tộc người một mắt Arimaspi.",
+          "Vì vừa khoẻ như sư tử vừa tinh như đại bàng, Griffin hay được vẽ trên huy hiệu các dòng họ ở châu Âu.",
+          "Canh giữ vàng là việc của nó, nên Griffin thuộc hành Kim."
+        ]
+      },
+      "pegasus": {
+        "name": "Thiên Mã Pegasus",
+        "rarity": "epic",
+        "way": "fly",
+        "element": "kim",
+        "len": 3,
+        "petLen": 2.4,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "HÍ HÍ VÙU!",
+        "lore": "Con ngựa trắng có cánh sinh ra khi dũng sĩ Perseus hạ Medusa. Pegasus cùng chàng Bellerophon bay lên trời đánh quái vật Chimera, rồi về núi Olympus chở sấm sét cho thần Zeus.",
+        "facts": [
+          "Pegasus giậm móng xuống núi Helicon, chỗ đó phun ra suối Hippocrene: ai uống thì làm thơ rất hay.",
+          "Trên trời đêm có chòm sao Pegasus với bốn ngôi sao xếp thành hình vuông lớn.",
+          "Nó chở sấm sét cho Zeus, mà sét thuộc hành Kim."
+        ]
+      },
+      "nemean": {
+        "name": "Sư Tử Vàng Nemean",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "kim",
+        "len": 2.9,
+        "petLen": 2.4,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "GÀOOO VÀNG!",
+        "lore": "Con sư tử ở vùng Nemea có bộ lông vàng không gươm giáo nào đâm thủng. Đánh bại nó là kỳ công đầu tiên trong mười hai kỳ công của dũng sĩ Hercules.",
+        "facts": [
+          "Tên bắn vào nó đều bật ra, nên Hercules phải vứt cung kiếm mà vật tay đôi.",
+          "Không dao nào lột được bộ da ấy, cuối cùng Hercules phải dùng chính móng của con sư tử.",
+          "Trên trời nó hoá thành chòm sao Sư Tử (Leo)."
+        ]
+      },
+      "ty_huu": {
+        "name": "Tỳ Hưu",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "kim",
+        "len": 2.6,
+        "petLen": 2,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông",
+        "word": "KENG KENG GÀO!",
+        "lore": "Thần thú mình sư tử, đầu rồng, chuyên ăn vàng bạc châu báu. Chuyện kể Tỳ Hưu chỉ ăn vào mà không nhả ra, nên người ta bày tượng nó trong nhà để giữ của.",
+        "facts": [
+          "Dân gian kể Tỳ Hưu chỉ có miệng mà không có đường ra, nên vàng ăn vào là ở lại mãi.",
+          "Người buôn bán hay đặt Tỳ Hưu quay đầu ra cửa để đón tài lộc vào nhà.",
+          "Ăn vàng ăn bạc mà lớn nên nó thuộc hành Kim."
+        ]
+      },
+      "kiem_lang": {
+        "name": "Kiếm Lang",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "kim",
+        "len": 2.8,
+        "sizeAt": 0,
+        "petLen": 2.3,
+        "origin": "world",
+        "home": "Thần thoại Bắc Âu",
+        "word": "HÚÚÚ XOẸT!",
+        "lore": "Con sói bạc mang cả rừng kiếm trên lưng, hậu duệ của sói khổng lồ Fenrir. Ngày xưa các vị thần dùng một thanh kiếm chống hàm Fenrir lại; từ đó bầy sói học cách mang kiếm của kẻ thù làm bờm.",
+        "facts": [
+          "Fenrir là con sói mạnh tới mức các thần phải nhờ người lùn rèn dải lụa Gleipnir mới trói được.",
+          "Dải Gleipnir làm từ những thứ không có thật, như tiếng chân mèo và râu đàn bà.",
+          "Kiếm rèn từ sắt thép nên Kiếm Lang thuộc hành Kim."
+        ]
+      },
+      "co_quan_long": {
+        "name": "Rồng Cơ Quan",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "kim",
+        "len": 4,
+        "petLen": 2.8,
+        "origin": "world",
+        "home": "Truyền thuyết thợ khéo Đông Tây",
+        "word": "XÌÌÌ KÉTT GRÀO!",
+        "lore": "Con rồng bằng đồng chạy bằng bánh răng và hơi nước. Người phương Đông kể chuyện Lỗ Ban làm chim gỗ bay ba ngày không xuống, người Hy Lạp kể thần thợ rèn Hephaestus đúc thú đồng biết đi: Rồng Cơ Quan là giấc mơ chung của mọi người thợ.",
+        "facts": [
+          "Sách Mặc Tử chép Lỗ Ban vót tre làm con chim bay suốt ba ngày.",
+          "Thần Hephaestus đúc cặp chó vàng bạc biết canh cung điện và người khổng lồ đồng Talos giữ đảo Crete.",
+          "Gia Cát Lượng có trâu gỗ ngựa máy chở lương thực cho quân."
+        ]
+      },
+      "unicorn": {
+        "name": "Kỳ Mã Unicorn",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "moc",
+        "len": 2.7,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết châu Âu",
+        "word": "HÍ HÍ LEENG!",
+        "lore": "Ngựa trắng một sừng sống sâu trong rừng già, bờm kết hoa lá. Sừng của nó chạm vào suối là nước độc hoá trong, chỉ người có lòng trong sáng mới lại gần được.",
+        "facts": [
+          "Unicorn là con vật biểu tượng của nước Scotland.",
+          "Ngày xưa người ta bán \"sừng kỳ mã\" rất đắt, thật ra đó là ngà của kỳ lân biển.",
+          "Nó sống giữa rừng và làm cây cỏ xanh tươi nên thuộc hành Mộc."
+        ]
+      },
+      "cuu_sac_loc": {
+        "name": "Hươu Chín Màu",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "moc",
+        "len": 2.6,
+        "petLen": 2.1,
+        "origin": "world",
+        "home": "Truyện Phật giáo, hang Đôn Hoàng",
+        "word": "LỘC LỘC LEENG!",
+        "lore": "Con hươu thần lông chín màu cứu một người sắp chết đuối, chỉ xin người ấy đừng nói ra chỗ nó ở. Người kia tham thưởng dẫn vua tới bắt; hươu kể lại mọi chuyện, vua cảm phục và ra lệnh không ai được làm hại hươu nữa.",
+        "facts": [
+          "Chuyện này được vẽ trên vách hang 257 ở Đôn Hoàng hơn một nghìn năm trăm năm trước.",
+          "Con hươu trong truyện là một kiếp trước của Đức Phật.",
+          "Kẻ phản bội trong truyện bị trừng phạt mọc đầy mụn nhọt."
+        ]
+      },
+      "ho_diep_tien": {
+        "name": "Hồ Điệp Tiên",
+        "rarity": "legendary",
+        "way": "fly",
+        "element": "moc",
+        "len": 1.8,
+        "petLen": 1.4,
+        "rideLen": 4,
+        "origin": "world",
+        "home": "Giấc mộng Trang Chu",
+        "word": "LẤP LÁNHH!",
+        "lore": "Con bướm ngọc của giấc mơ: Trang Chu nằm mộng thấy mình hoá bướm bay chơi, tỉnh dậy không biết mình mơ thành bướm hay bướm đang mơ thành mình. Ai nhìn cánh nó lâu quá cũng thấy buồn ngủ.",
+        "facts": [
+          "Giấc mộng hồ điệp được chép trong sách Trang Tử từ hơn hai nghìn năm trước.",
+          "Trong chuyện Lương Sơn Bá – Chúc Anh Đài, đôi bạn hoá thành hai con bướm bay bên nhau.",
+          "Bướm sống nhờ hoa cỏ nên thuộc hành Mộc."
+        ]
+      },
+      "co_moc_hung": {
+        "name": "Cổ Mộc Hùng",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "moc",
+        "len": 3,
+        "petLen": 2.4,
+        "origin": "world",
+        "home": "Truyền thuyết rừng phương Bắc",
+        "word": "GRỪ RẮC RẮC!",
+        "lore": "Con gấu già ngủ lâu tới mức cây cổ thụ mọc trên lưng và cả khu rừng lớn lên quanh nó. Nhiều dân tộc phương Bắc coi gấu là thần rừng: khi gấu thức dậy, mùa xuân mới về.",
+        "facts": [
+          "Người Ainu ở Nhật gọi gấu là Kim-un-kamuy, vị thần của núi rừng.",
+          "Người Celt thờ nữ thần gấu Artio, tên bà có nghĩa là gấu.",
+          "Cây cổ thụ mọc trên lưng nên Cổ Mộc Hùng thuộc hành Mộc."
+        ]
+      },
+      "cu_athena": {
+        "name": "Cú Thần Athena",
+        "rarity": "rare",
+        "way": "fly",
+        "element": "moc",
+        "len": 2,
+        "petLen": 1.5,
+        "rideLen": 4.2,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "HÚ HÚÚ!",
+        "lore": "Con cú vàng đậu trên vai nữ thần trí tuệ Athena, đêm tối mấy cũng nhìn ra sự thật. Người Athens đúc hình nó lên đồng tiền bạc, gọi luôn đồng tiền là \"con cú\".",
+        "facts": [
+          "Loài cú nhỏ ở Hy Lạp có tên khoa học là Athene noctua, lấy theo tên nữ thần.",
+          "Người xưa nói \"mang cú tới Athens\" để chỉ việc thừa, vì ở đó cú nhiều lắm rồi.",
+          "Cây ô liu là quà Athena tặng thành phố, nên cú của bà thuộc hành Mộc."
+        ]
+      },
+      "ngoc_tho": {
+        "name": "Thỏ Ngọc",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "moc",
+        "len": 2.2,
+        "petLen": 1.5,
+        "rideLen": 3.2,
+        "origin": "world",
+        "home": "Truyền thuyết cung trăng",
+        "word": "CỘP CỘP CỘP!",
+        "lore": "Con thỏ trắng sống trên cung trăng cùng Hằng Nga, đêm đêm cầm chày ngọc giã thuốc tiên. Trung thu trăng tròn, nhìn kỹ vệt đen trên mặt trăng sẽ thấy bóng nó đang giã thuốc.",
+        "facts": [
+          "Người Nhật, người Hàn cũng thấy thỏ trên mặt trăng, nhưng nó đang giã bánh giầy.",
+          "Xe thám hiểm mặt trăng của Trung Quốc được đặt tên là Thỏ Ngọc.",
+          "Nó giã lá cây làm thuốc tiên, mà tuổi Mão thuộc hành Mộc."
+        ]
+      },
+      "kraken": {
+        "name": "Kraken",
+        "rarity": "legendary",
+        "way": "swim",
+        "element": "thuy",
+        "len": 3.4,
+        "petLen": 2.6,
+        "rideLen": 4.4,
+        "origin": "world",
+        "home": "Truyền thuyết biển Bắc Âu",
+        "word": "ÙMM ÙMMM!",
+        "lore": "Con mực khổng lồ ở vùng biển Na Uy, to tới mức thuỷ thủ tưởng là hòn đảo. Nó vươn xúc tu quấn cả con tàu, lúc lặn xuống thì để lại xoáy nước nuốt mọi thứ quanh mình.",
+        "facts": [
+          "Chuyện Kraken có lẽ bắt đầu từ mực khổng lồ có thật, dài tới 12 mét.",
+          "Dân chài Na Uy bảo chỗ nào bỗng dưng thật nhiều cá thì coi chừng Kraken ở ngay bên dưới.",
+          "Mực có tám tay và hai xúc tu dài."
+        ]
+      },
+      "leviathan": {
+        "name": "Leviathan",
+        "rarity": "legendary",
+        "way": "swim",
+        "element": "thuy",
+        "len": 4.8,
+        "petLen": 3.2,
+        "rideLen": 5.6,
+        "origin": "world",
+        "home": "Truyền thuyết Cận Đông",
+        "word": "GÀOOO ÙMM!",
+        "lore": "Rồng biển khổng lồ của thuở hồng hoang, vảy cứng như khiên, đi tới đâu biển sôi tới đó. Sách cổ kể mắt nó sáng như bình minh và không ai câu nổi nó bằng lưỡi câu.",
+        "facts": [
+          "Leviathan ở biển và Behemoth ở cạn là một cặp quái thú trong sách Gióp.",
+          "Ngày nay trong tiếng Do Thái, leviathan có nghĩa là cá voi.",
+          "Trước đó nữa, người Ugarit đã kể về rồng biển bảy đầu Lotan."
+        ]
+      },
+      "thuong_luong": {
+        "name": "Thuồng Luồng",
+        "rarity": "rare",
+        "way": "serpent",
+        "element": "thuy",
+        "len": 4.6,
+        "petLen": 2.8,
+        "rideLen": 5.8,
+        "origin": "vn",
+        "home": "Truyền thuyết sông nước Việt Nam",
+        "word": "ÙNG ỤC GÀO!",
+        "lore": "Con rắn nước khổng lồ có mào ở vực sâu các dòng sông. Thời Hùng Vương, dân chài xăm hình giao long lên mình để thuồng luồng tưởng là đồng loại mà không làm hại.",
+        "facts": [
+          "Tục xăm mình của người Việt cổ được kể trong truyện Hồng Bàng, Lĩnh Nam chích quái.",
+          "Có nơi người Tày, người Mường thờ thuồng luồng làm thần sông, xin cho nước đừng lụt.",
+          "Trong truyện Chử Đồng Tử và nhiều truyện khác, nó là giao long, họ hàng gần của rồng."
+        ]
+      },
+      "con_bang": {
+        "name": "Côn Bằng",
+        "rarity": "epic",
+        "way": "fly",
+        "element": "thuy",
+        "len": 4.4,
+        "petLen": 3,
+        "rideLen": 5.4,
+        "origin": "world",
+        "home": "Sách Trang Tử",
+        "word": "VÙUU ÙMM!",
+        "lore": "Ở biển Bắc có con cá tên Côn, lớn không biết mấy nghìn dặm; hoá thành chim tên là Bằng, vỗ cánh là bay lên chín vạn dặm. Côn Bằng là lúc con cá đang thành chim: mình cá voi, cánh chim.",
+        "facts": [
+          "Trang Tử kể Bằng vỗ cánh thì sóng nước tung lên ba nghìn dặm.",
+          "Từ chuyện này có câu chúc \"bằng trình vạn lý\": đường xa vạn dặm, tiến lên mãi.",
+          "Gốc của nó là con cá ở biển Bắc nên thuộc hành Thủy."
+        ]
+      },
+      "yeti": {
+        "name": "Yeti Băng",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "thuy",
+        "len": 1.8,
+        "petLen": 1.4,
+        "rideLen": 2.6,
+        "origin": "world",
+        "home": "Truyền thuyết Himalaya",
+        "word": "GRÀOO BRRR!",
+        "lore": "Người tuyết lông trắng sống trên dãy Himalaya. Người Sherpa kể nó to lớn, đi hai chân, để lại dấu chân khổng lồ trên tuyết rồi biến mất trong bão.",
+        "facts": [
+          "Năm 1951, nhà leo núi Eric Shipton chụp được dấu chân lạ trên đường lên Everest, cả thế giới xôn xao.",
+          "Các mẫu \"lông Yeti\" đem đi thử đều là lông gấu.",
+          "Sống giữa băng tuyết nên Yeti thuộc hành Thủy."
+        ]
+      },
+      "bang_phuong": {
+        "name": "Băng Phượng",
+        "rarity": "epic",
+        "way": "fly",
+        "element": "thuy",
+        "len": 3.2,
+        "petLen": 2.2,
+        "rideLen": 4.6,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông",
+        "word": "LEENG PHỤNG!",
+        "lore": "Phượng hoàng của phương Bắc lạnh giá: lông trong như pha lê, đuôi quét qua đâu là sương giá nở hoa ở đó. Phượng lửa mang mùa hè tới, Phượng băng ru đất ngủ suốt mùa đông.",
+        "facts": [
+          "Trong Ngũ Hành, phương Bắc và mùa đông thuộc hành Thủy.",
+          "Phượng là con trống, hoàng là con mái, gọi chung là phượng hoàng.",
+          "Hoa băng trên lá buổi sớm là hơi nước đóng thành tinh thể, không bông nào giống bông nào."
+        ]
+      },
+      "hoa_long": {
+        "name": "Hoả Long",
+        "rarity": "legendary",
+        "way": "fly",
+        "element": "hoa",
+        "len": 4.2,
+        "petLen": 3,
+        "rideLen": 5.4,
+        "origin": "world",
+        "home": "Truyền thuyết châu Âu",
+        "word": "GRÀOO PHỪNGG!",
+        "lore": "Rồng đỏ có cánh dơi, phun lửa cháy cả núi. Trong truyện cổ châu Âu, nó nằm ngủ trên đống vàng trong hang, chỉ dũng sĩ gan dạ nhất mới dám tới gõ cửa.",
+        "facts": [
+          "Rồng đỏ là con vật trên lá cờ xứ Wales.",
+          "Trong sử thi Bắc Âu, Sigurd hạ rồng Fafnir đang giữ kho vàng.",
+          "Rồng phương Tây có cánh và phun lửa; rồng phương Đông không cánh và làm mưa."
+        ]
+      },
+      "cuu_vi_ho": {
+        "name": "Cáo Chín Đuôi",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "hoa",
+        "len": 2.8,
+        "sizeAt": 1,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết Á Đông",
+        "word": "KHẠC KHẠC PHỪNG!",
+        "lore": "Cáo tu luyện trăm năm mọc thêm một đuôi, đủ nghìn năm thì có chín đuôi và biết biến hình. Người Việt kể Hồ Tây vốn là hang con cáo chín đuôi bị Lạc Long Quân dâng nước đánh bại.",
+        "facts": [
+          "Nhật gọi nó là kitsune, Hàn gọi là gumiho.",
+          "Hồ Tây ở Hà Nội còn có tên cũ là Đầm Xác Cáo, từ truyện Lạc Long Quân diệt Hồ tinh.",
+          "Người Nhật tin cáo thần thổi ra những đốm lửa gọi là lửa cáo."
+        ]
+      },
+      "cerberus": {
+        "name": "Cerberus",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "hoa",
+        "len": 2.8,
+        "sizeAt": 0,
+        "petLen": 2.3,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "GÂU GÀO GỪ!",
+        "lore": "Chó ba đầu canh cổng âm phủ của thần Hades: ai vào thì nó vẫy đuôi, ai định ra thì nó cắn. Kỳ công cuối cùng của Hercules là vác được nó lên mặt đất mà không dùng vũ khí.",
+        "facts": [
+          "Nhạc sĩ Orpheus gảy đàn lyre ru cả ba cái đầu ngủ để đi qua.",
+          "Người xưa ném bánh mật cho Cerberus ăn để nó im lặng.",
+          "Ba cái đầu được cho là quá khứ, hiện tại và tương lai."
+        ]
+      },
+      "nien_thu": {
+        "name": "Niên Thú",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "hoa",
+        "len": 2.8, "sizeAt": 0.7,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết Tết Á Đông",
+        "word": "TÙNG TÙNG GÀO!",
+        "lore": "Con thú mỗi năm mò về làng một lần đúng đêm giao thừa. Dân làng phát hiện nó sợ màu đỏ, ánh lửa và tiếng nổ, thế là có tục dán giấy đỏ, đốt pháo ngày Tết.",
+        "facts": [
+          "Tên nó chữ Hán viết là Niên, nghĩa là năm.",
+          "Múa lân gõ trống, gõ thanh la ầm ĩ cũng là để đuổi Niên Thú.",
+          "Cuối cùng một ông lão cưỡi nó đi mất, nên Tết nào cũng bình yên."
+        ]
+      },
+      "chimera": {
+        "name": "Chimera",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "hoa",
+        "len": 3,
+        "sizeAt": 0,
+        "petLen": 2.4,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "GÀO BEE XÌÌ!",
+        "lore": "Ba con trong một: đầu sư tử, đầu dê mọc giữa lưng, đuôi là con rắn, lại còn biết phun lửa. Chàng Bellerophon cưỡi Pegasus bay lên cao mới thắng được nó.",
+        "facts": [
+          "Ở xứ Lycia xưa, nay là Thổ Nhĩ Kỳ, có ngọn núi Yanartaş cháy lửa suốt mấy nghìn năm, người ta bảo đó là Chimera.",
+          "Nhà khoa học dùng chữ chimera để gọi sinh vật mang tế bào của hai con khác nhau.",
+          "Bellerophon nhét cục chì vào họng nó, lửa làm chì chảy ra và nó thua."
+        ]
+      },
+      "hoa_hau": {
+        "name": "Hoả Nhãn Kim Hầu",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "hoa",
+        "len": 1.9,
+        "petLen": 1.5,
+        "rideLen": 2.8,
+        "origin": "world",
+        "home": "Truyện Tây Du Ký",
+        "word": "KHẸC KHẸC PHỪNG!",
+        "lore": "Con khỉ bị nhốt bốn mươi chín ngày trong lò bát quái, chẳng những không cháy mà còn luyện được đôi mắt lửa tròng vàng nhìn thấu mọi yêu quái. Một cú cân đẩu vân bay mười vạn tám nghìn dặm.",
+        "facts": [
+          "Lò bát quái là lò luyện thuốc tiên của Thái Thượng Lão Quân.",
+          "Mắt lửa rất tinh nhưng sợ khói, vì trong lò nó trốn ở cửa gió đầy khói.",
+          "Nhiều người cho rằng vua khỉ lấy hình ảnh từ thần khỉ Hanuman của Ấn Độ."
+        ]
+      },
+      "minotaur": {
+        "name": "Minotaur",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "tho",
+        "len": 1.8,
+        "petLen": 1.4,
+        "rideLen": 2.8,
+        "origin": "world",
+        "home": "Thần thoại Hy Lạp",
+        "word": "HÙMM BÒÒ!",
+        "lore": "Mình người đầu bò, sống giữa mê cung đảo Crete do ông thợ Daedalus xây. Chàng Theseus nhờ cuộn chỉ của nàng Ariadne mới tìm được đường ra sau khi thắng nó.",
+        "facts": [
+          "Minotaur có nghĩa là con bò của vua Minos, tên thật của nó là Asterion.",
+          "Ở cung điện Knossos có tranh người nhảy qua lưng bò hơn ba nghìn năm tuổi.",
+          "Mê cung nằm sâu trong lòng đất nên nó thuộc hành Thổ."
+        ]
+      },
+      "golem": {
+        "name": "Golem Đá",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "tho",
+        "len": 1.8,
+        "petLen": 1.4,
+        "rideLen": 2.8,
+        "origin": "world",
+        "home": "Truyện dân gian Do Thái",
+        "word": "ẦM ẦM RẮC!",
+        "lore": "Người khổng lồ nặn từ đất đá, sống dậy khi có người viết chữ phép lên trán. Chuyện kể giáo sĩ Loew ở Praha nặn một Golem để bảo vệ dân mình, làm việc không biết mệt nhưng cũng không biết dừng.",
+        "facts": [
+          "Chữ trên trán là \"emet\" nghĩa là sự thật; xoá chữ đầu còn \"met\" thì Golem thành đất lại.",
+          "Golem không biết nói.",
+          "Nặn từ đất đá nên nó thuộc hành Thổ."
+        ]
+      },
+      "coc_tia": {
+        "name": "Cóc Tía",
+        "rarity": "rare",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.2,
+        "petLen": 1.5,
+        "rideLen": 3,
+        "origin": "vn",
+        "home": "Truyện cổ tích Việt Nam",
+        "word": "KÈN KẸT KẸT!",
+        "lore": "Con cóc nhỏ bé dẫn cua, gấu, cọp, ong, cáo lên trời kiện vì hạn hán lâu ngày. Đánh thắng cả thiên binh, từ đó hễ Cóc nghiến răng là Trời phải đổ mưa.",
+        "facts": [
+          "Có câu \"Con cóc là cậu ông Trời, hễ ai đánh cóc thì trời đánh cho\".",
+          "Trống đồng Đông Sơn hay có tượng cóc trên mặt trống để cầu mưa.",
+          "Cóc kêu nhiều lúc trời sắp mưa là thật, vì da nó thích ẩm."
+        ]
+      },
+      "behemoth": {
+        "name": "Behemoth",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "tho",
+        "len": 3.8,
+        "petLen": 2.8,
+        "origin": "world",
+        "home": "Truyền thuyết Cận Đông",
+        "word": "GÙUUM ẦMM!",
+        "lore": "Con thú lớn nhất trên cạn, xương như ống đồng, đuôi vung như cây bách. Sách cổ kể nó uống cạn cả dòng sông mà chẳng vội, và núi non mọc cỏ cho nó ăn.",
+        "facts": [
+          "Behemoth là con thú của đất liền, đối với Leviathan của biển cả.",
+          "Nhiều người đoán hình ảnh của nó lấy từ hà mã hay voi.",
+          "Chữ behemoth ngày nay trong tiếng Anh chỉ thứ gì khổng lồ."
+        ]
+      },
+      "thao_thiet": {
+        "name": "Thao Thiết",
+        "rarity": "epic",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.8,
+        "petLen": 2.2,
+        "origin": "world",
+        "home": "Truyền thuyết Trung Hoa",
+        "word": "NGOÀM NGOÀMM!",
+        "lore": "Một trong Tứ Hung, tham ăn tới mức nuốt luôn cả thân mình, chỉ còn cái đầu há miệng. Người xưa đúc mặt nó lên đỉnh đồng để nhắc nhau đừng ăn quá no.",
+        "facts": [
+          "Mặt Thao Thiết có trên đồ đồng nhà Thương hơn ba nghìn năm trước.",
+          "Tứ Hung là Thao Thiết, Cùng Kỳ, Đào Ngột và Hỗn Độn.",
+          "Trong tiếng Trung, \"bữa tiệc Thao Thiết\" là bữa ăn thịnh soạn."
+        ]
+      },
+      "anubis": {
+        "name": "Anubis",
+        "rarity": "legendary",
+        "way": "walk",
+        "element": "tho",
+        "len": 2.4,
+        "sizeAt": 1,
+        "petLen": 2,
+        "rideLen": 2.6,
+        "origin": "world",
+        "home": "Thần thoại Ai Cập",
+        "word": "PHÁN QUYẾT!",
+        "lore": "Vị thần đầu chó rừng dẫn đường cho người sang thế giới bên kia. Anubis đặt trái tim lên cân với chiếc lông vũ sự thật: tim nhẹ thì được vào cõi vĩnh hằng.",
+        "facts": [
+          "Chó rừng hay quanh quẩn ở nghĩa địa sa mạc, nên người Ai Cập coi Anubis là thần canh mộ.",
+          "Con quái Ammit ngồi cạnh cái cân, chờ ăn những trái tim nặng tội.",
+          "Màu đen của Anubis là màu đất phù sa sông Nile, màu của sự tái sinh."
+        ]
+      }
+    }
+  }
+}

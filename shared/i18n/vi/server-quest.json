@@ -1,0 +1,9 @@
+{
+  "notFound": "Không tìm thấy nhiệm vụ",
+  "missing": "Nhiệm vụ không tồn tại",
+  "claimed": "Đã nhận thưởng rồi",
+  "notDone": "Nhiệm vụ chưa hoàn thành",
+  "goalNotFound": "Không tìm thấy mục tiêu",
+  "noGoal": "Mục tiêu không tồn tại",
+  "goalNotDone": "Mục tiêu chưa xong"
+}

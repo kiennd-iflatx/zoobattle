@@ -1,0 +1,13 @@
+{
+  "needLogin": "Đăng nhập để kết bạn",
+  "gone": "Người này không còn trong phòng",
+  "guest": "Người này đang chơi khách, chưa kết bạn được",
+  "self": "Đây là bạn mà!",
+  "already": "Hai bạn đã là bạn bè rồi",
+  "theirFull": "Danh sách bạn của người kia đã đầy",
+  "pending": "Đã gửi lời mời rồi, chờ người kia trả lời nhé",
+  "myFull": "Danh sách bạn đã đủ {max} người",
+  "whisperFriends": "Chỉ nhắn riêng được cho bạn bè",
+  "whisperBlocked": "Không gửi được link, email hay số điện thoại",
+  "homeGuard": "Đuổi được người tới đánh nhà"
+}

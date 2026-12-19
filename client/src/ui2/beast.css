@@ -1,0 +1,67 @@
+@layer ui-components {
+  /* Beast card: the face fills the box (aspect 44:54); every inner size follows the card's width (cqi), so one
+     builder serves the deck strip (xs), the dex cell (sm) and the normal card (md). */
+  .ui-bc { position: relative; display: block; min-width: 0; width: 100%; aspect-ratio: 44 / 54; container-type: inline-size; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .ui-bc[role='button'] { cursor: pointer; }
+  .ui-bc-face { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; }
+  .ui-bc-art { position: absolute; inset: 12% 6% 30%; display: grid; place-items: center; }
+  .ui-bc[data-size='xs'] .ui-bc-art { inset: 6%; }
+  .ui-bc[data-size='sm'] .ui-bc-art { inset: 12% 6% 24%; }
+  .ui-bc-art > * { max-width: 100%; max-height: 100%; }
+  .ui-bc-art > img, .ui-bc-art > canvas, .ui-bc-art > svg { width: 100%; height: 100%; object-fit: contain; }
+  .ui-bc-art > .pix, .ui-bc-art > :where(span, div) > .pix { width: auto; height: 100%; aspect-ratio: 1; } /* a wrapped sprite (a lazy holder) fills the art box too, not its own 1.5em */
+  .ui-bc-tag { position: absolute; top: 0; left: 0; padding: 0 0.3em; white-space: nowrap; }
+  .ui-bc-badge { position: absolute; top: 0.2em; right: 0.2em; display: grid; place-items: center; width: 1.7em; height: 1.7em; }
+  .ui-bc-badge > * { width: 1.2em; height: 1.2em; }
+  .ui-bc[data-size='xs'] .ui-bc-tag, .ui-bc[data-size='xs'] .ui-bc-name, .ui-bc[data-size='xs'] .ui-bc-nums { display: none; }
+  .ui-bc-gem { position: absolute; top: 2.1em; right: 0.5em; width: 0.7em; height: 0.7em; transform: rotate(45deg); }
+  .ui-bc[data-size='xs'] .ui-bc-gem { top: auto; bottom: 1.4em; right: 0.5em; }
+  .ui-bc-stars { position: absolute; left: 0.3em; bottom: 4em; }
+  .ui-bc[data-size='xs'] .ui-bc-stars { bottom: 0.3em; }
+  .ui-bc[data-size='sm'] .ui-bc-stars { bottom: 2.1em; }
+  .ui-bc-name { position: absolute; left: 0; right: 0; bottom: 1.6em; margin: 0; padding: 0 0.3em; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-bc[data-size='sm'] .ui-bc-name { bottom: 0; padding-bottom: 0.3em; }
+  .ui-bc-nums { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.2em; height: 1.6em; padding: 0 0.4em; }
+  .ui-bc-nums:empty { display: none; }
+  .ui-bc-pow, .ui-bc-hp, .ui-bc-atk { display: inline-flex; align-items: center; gap: 0.2em; white-space: nowrap; }
+  .ui-bc-pow { margin: 0 auto; }
+  .ui-bc-hp > :first-child, .ui-bc-atk > :first-child { flex: none; width: 0.9em; height: 0.9em; }
+  .ui-bc[data-state='selected'] { transform: translateY(calc(var(--ui-border-hair) * -3)); }
+  .ui-bc[data-state='locked'] .ui-bc-art { opacity: 0.45; }
+  .ui-bc-lock { position: absolute; left: 0; right: 0; bottom: 0.3em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui-bc[data-state='empty'] .ui-bc-art, .ui-bc[data-state='empty'] .ui-bc-gem, .ui-bc[data-state='empty'] .ui-bc-stars, .ui-bc[data-state='empty'] .ui-bc-tag, .ui-bc[data-state='empty'] .ui-bc-badge { display: none; }
+  .ui-bc[data-state='empty'] .ui-bc-name { top: 0; bottom: 0; display: grid; place-items: center; white-space: normal; }
+  .ui-bc-tick { position: absolute; top: -0.2em; right: -0.2em; z-index: var(--ui-z-1); display: grid; place-items: center; width: 1.6em; height: 1.6em; pointer-events: none; }
+
+  /* tag: an optional picture before the text */
+  .ui-bc-tag { display: inline-flex; align-items: center; gap: 0.2em; }
+  .ui-bc-tag-ico { display: inline-grid; place-items: center; width: 1em; height: 1em; }
+  .ui-bc-tag-ico > * { width: 100%; height: 100%; }
+  /* plate (opt-in): the picture on top, the name on its own plate under it (md: plate, then the numbers; sm: the plate) */
+  .ui-bc[data-plate] .ui-bc-art { inset: 0 0 3.2em 0; }
+  .ui-bc[data-plate][data-size='sm'] .ui-bc-art { inset: 0 0 1.8em 0; }
+  .ui-bc[data-plate][data-size='xs'] .ui-bc-art { inset: 0; }
+  .ui-bc[data-plate] .ui-bc-name { bottom: 1.6em; height: 1.6em; padding: 0 0.2em; line-height: 1.6em; }
+  .ui-bc[data-plate][data-size='sm'] .ui-bc-name { bottom: 0; height: 1.8em; padding-bottom: 0; line-height: 1.8em; }
+  .ui-bc[data-plate] .ui-bc-name:empty { display: none; }
+  .ui-bc[data-plate] .ui-bc-stars { bottom: 4em; }
+  .ui-bc[data-plate][data-size='sm'] .ui-bc-stars { bottom: 2.2em; }
+  .ui-bc[data-plate][data-size='xs'] .ui-bc-stars { bottom: 0.3em; }
+  .ui-bc[data-plate] .ui-bc-gem { top: 2.1em; }
+  /* add mark (opt-in): bottom-right corner of the picture; on an empty slot the big plus in the middle */
+  .ui-bc-plus { position: absolute; right: 0.15em; bottom: 3.35em; z-index: var(--ui-z-1); display: grid; place-items: center; width: 1.4em; height: 1.4em; pointer-events: none; }
+  .ui-bc[data-size='sm'] .ui-bc-plus { bottom: 1.95em; }
+  .ui-bc[data-state='empty'] .ui-bc-plus { inset: 0; margin: auto; width: 2.4em; height: 2.4em; }
+  .ui-bc[data-state='empty'][data-plate] .ui-bc-name { top: auto; bottom: 0.3em; height: auto; line-height: 1.1; }
+  /* picked: the tick sits on the picture's corner like the add mark */
+  .ui-bc[data-plate] .ui-bc-tick { top: auto; right: 0.15em; bottom: 3.35em; }
+  .ui-bc[data-plate][data-size='sm'] .ui-bc-tick { bottom: 1.95em; }
+  .ui-bc-dot { position: absolute; top: -0.2em; left: -0.2em; z-index: var(--ui-z-1); width: 0.9em; height: 0.9em; pointer-events: none; }
+  .ui-bc[data-bob] { animation: ui-bc-bob var(--ui-dur-slower) ease-in-out infinite alternate; }
+  .ui-bc-pop { animation: ui-bc-pop var(--ui-dur-l) ease-out; }
+  @keyframes ui-bc-bob { from { transform: translateY(0); } to { transform: translateY(calc(var(--ui-border-hair) * -3)); } }
+  @keyframes ui-bc-pop { from { transform: scale(0.8); opacity: 0.4; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-bc[data-bob], .ui-bc-pop { animation: none; }
+  }
+}

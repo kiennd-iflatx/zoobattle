@@ -1,0 +1,8 @@
+/*
+ * The top-right buttons and the player card are the HUD view's now (ui/hud-view.js, ui/hud-glue.js, pack feature hud.css).
+ * What is left: the ⚙️ panel's footer buttons that stand in for a bar button the screen has no room for.
+ */
+/* ⚙️'s footer: Góc nhìn only where the bar has no 🎥 */
+.sp-phone { display: none !important; }
+.scr-phone .sp-phone:not([hidden]), .scr-low .sp-phone:not([hidden]) { display: inline-flex !important; }
+body:not(.games-btn) #gamesFootBtn { display: none !important; } /* (no games card here: no button; body.games-btn is set by ui/hud-glue.js) */

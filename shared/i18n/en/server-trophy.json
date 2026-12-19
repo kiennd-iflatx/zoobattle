@@ -1,0 +1,13 @@
+{
+  "notHome": "Put trophies down at your own home",
+  "notOwned": "You don't have this one yet",
+  "badSpot": "Can't put it there",
+  "outside": "That's outside the yard, put it inside",
+  "blocked": "Something is in the way, nudge it a little",
+  "crowded": "Too close to another one, nudge it a little",
+  "full": "The yard is full of trophies, pick one up first",
+  "got": "🏆 Achievement gift: {name} (see it in the Bag)",
+  "levelGift": "🎁 Level {level} gift",
+  "collectSpecies": "🎁 Collection gift: {n} Spirit Beasts",
+  "collectStars": "🎁 Collection gift: {n} stars in all"
+}

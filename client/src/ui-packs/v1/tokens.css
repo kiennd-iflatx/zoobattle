@@ -1,0 +1,720 @@
+@layer ui-tokens {
+  :root {
+    /* Palette by role. Surfaces: wood frame + cream paper. Controls: tan strip, dark-brown line. */
+    --ui-white: #ffffff;
+    --ui-black: #000000;
+    --ui-sky: #dce5ef;
+    --ui-paper: #f7e7cd;
+    --ui-paper-low: #f6e6ca;
+    --ui-paper-2: #f3e8cc;
+    --ui-paper-lit: #fff6e1;
+    --ui-join-box: var(--ui-paper-lit);
+    --ui-cream-soft: #fdf5e2;
+    --ui-edge: #4a3320;
+    --ui-depth: #cdbb93;
+    --ui-ink: #3f2915;
+    --ui-ink-2: #5e4025;
+    --ui-muted: #8a6843;
+    --ui-leaf: #45a853;
+    --ui-leaf-d: #2e7d3b;
+    --ui-sun: #ffd23f;
+    --ui-time-warm: #f28a2e;
+    --ui-sun-d: #c7950f;
+    --ui-roof: #c8322f;
+    --ui-roof-d: #8f1f1d;
+    --ui-on-leaf: #fff8e7;
+    --ui-on-leaf-btn: #fff;
+    --ui-on-sun: #33261a;
+    --ui-poor: #cfc6ae;
+    --ui-poor-d: #a79d84;
+
+    /* Wood frame (top light to bottom dark), inner trim and crease */
+    --ui-wood: #c3864f;
+    --ui-wood-light: #d79d6b;
+    --ui-wood-dark: #75481e;
+    --ui-wood-end: #b47941;
+    --ui-wood-bevel: #5c3515;
+    --ui-wood-trim: #d9a76c;
+    --ui-wood-crease: #8a5a32;
+    --ui-shade: rgba(28, 13, 3, 0.72);
+    --ui-shadow-soft: rgba(56, 30, 8, 0.22);
+    --ui-shadow-deep: rgba(34, 17, 4, 0.52);
+
+    /* Tan buttons and strips: rest, hover, on, divider, outline, top highlight */
+    --ui-btn-top: #f2dcb2;
+    --ui-btn-bot: #e1c491;
+    --ui-btn-hover-top: #f8e8c8;
+    --ui-btn-hover-bot: #f5e3be;
+    --ui-btn-on-top: #ecbd85;
+    --ui-btn-on-bot: #dfa76c;
+    --ui-line: #6f441d;
+    --ui-line-divider: #7c4d23;
+    --ui-highlight: #fff7e6;
+    --ui-pill-bg: #ebd2a4;
+    --ui-pill-active: #dfad70;
+    --ui-inset-on: rgba(56, 28, 5, 0.28);
+
+    /* Switch, info mark, slider, help bubble */
+    --ui-switch-off: #c0b097;
+    --ui-switch-off-d: #a29277;
+    --ui-switch-on: #8cb968;
+    --ui-switch-on-d: #6b8e4a;
+    --ui-thumb-white: #f8ebcd;
+    --ui-thumb-edge: #a28d72;
+    --ui-info-bg: transparent;
+    --ui-info-edge: #8e7151;
+    --ui-info-ink: #8e7151;
+    --ui-slider-rest: #a79277;
+    --ui-slider-fill: #eab37b;
+    --ui-slider-edge: #9a7145;
+    --ui-slider-thumb: #f7ecd6;
+    --ui-panel-band: #f3d8b0;
+    /* A reward to take (claim, open; target 05 Nhận): gold face. A done cell / a ready row: soft tints. */
+    --ui-gold-top: #fad05a;
+    --ui-gold-bot: #dcac52;
+    --ui-leaf-soft: #e4ecd2;
+    --ui-leaf-edge: #8ea177;
+    --ui-sun-soft: #fdecb9;
+    --ui-panel-rule: #c9ab85;
+    /* Folder tabs: the chosen tab = the content paper under it; the others sit behind, darker */
+    --ui-seg-edge: #a79378;
+    --ui-seg-top: #fff0d8;
+    --ui-seg-bot: #e2c8a8;
+    --ui-seg-on-top: #e8c497;
+    --ui-seg-on-bot: #dcae84;
+    --ui-seg-divider: #c9a982;
+    /* Chat bubbles (theirs pale green, mine pale yellow) and the text field, sampled on target 11 */
+    --ui-bubble-their: #e6f3d9;
+    --ui-bubble-their-edge: #b1ba9f;
+    --ui-bubble-mine: #ffe9ab;
+    --ui-bubble-mine-edge: #c8b481;
+    --ui-tip-bg: #2c1809;
+    --ui-tip-ink: #fff4dc;
+    --ui-inset-dark: rgba(0, 0, 0, 0.22);
+
+    --ui-swatch-1: #c8322f;
+    --ui-swatch-2: #45a853;
+    --ui-swatch-3: #ffd23f;
+    --ui-swatch-4: #2e7d3b;
+    --ui-swatch-5: #7a6a55;
+    --ui-swatch-6: #c7950f;
+    --ui-swatch-7: #8f1f1d;
+    --ui-swatch-8: #4a3320;
+
+    /* Rarity of a beast or an egg (card frames, rarity names): common, uncommon, rare, epic, legendary */
+    --ui-rk-common: #9a8f7a;
+    --ui-rk-uncommon: #4f9a45;
+    --ui-rk-rare: #3f86c9;
+    --ui-rk-epic: #9150c4;
+    --ui-rk-legendary: #d99a1c;
+    /* Element of a beast card (hoa fire, thuy water, moc wood, kim metal, tho earth): the picture's ground */
+    --ui-el-hoa: #f6b27a;
+    --ui-el-thuy: #9cc8ec;
+    --ui-el-moc: #a9d483;
+    --ui-el-kim: #ece6d3;
+    --ui-el-tho: #dcb985;
+    /* Star glow round a card (★2 silver, ★3 gold, ★4 rose; ★5 = a rainbow of the rarity colours) and the
+       frame of a trick card (trap, spell) */
+    --ui-st-2: #c9d2dc;
+    --ui-st-3: #f6c84a;
+    --ui-st-4: #f08fb8;
+    --ui-trick-trap: #b0543a;
+    --ui-trick-spell: #6f5fc9;
+    /* Duel cards (targets 25, 26): face tint by element (hoa fire, thuy water, moc wood, kim metal, tho earth)
+       and by trick kind (trap, bait), a locked trick, the silver star ring */
+    --ui-el-hoa-soft: #fde2cf;
+    --ui-el-thuy-soft: #dcecf7;
+    --ui-el-moc-soft: #e4f0d2;
+    --ui-el-kim-soft: #f6f0dc;
+    --ui-el-tho-soft: #f1e2c4;
+    --ui-trick-bait-soft: #ece0f4;
+    --ui-card-locked: #4b3560;
+    --ui-star-silver: #c3ccd4;
+    /* Wardrobe (target 30): the dark floor of a tile picture while a glowing look (Phong cách) is shown */
+    --ui-floor-dusk: #4d4259;
+
+    /* Duel end (targets 27/28): the display font of the big result word; the word plate of a loss (purple) and of
+       a draw (blue), light top and dark line; the calm dusk sky of a loss shown without its picture; a tear */
+    --ui-font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --ui-mood-lose-d: #5b3785;
+    --ui-mood-draw: #5b9fd8;
+    --ui-mood-draw-d: #2d5f92;
+    --ui-dusk-top: #7b75a8;
+    --ui-dusk-bot: #f0c39a;
+    --ui-tear: #8fd0f5;
+
+    /* One design px. Phone and low screens shrink it (below); elsewhere it is 1px. */
+    --ui-u: 1px;
+    /* safe area: the CrazyGames SDK sets --safe-area-inset-* (env() is 0 in its Android app); elsewhere the OS value */
+    --ui-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --ui-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --ui-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --ui-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+
+    --ui-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ui-font-mark: var(--ui-font);
+    /* ===== TYPOGRAPHY: one table for the whole game (ui-arch.md section 16) =====
+       Every text is a ROLE = size + weight + line height; the size is set per screen class below
+       (phone and landscape phone = the same px, tablet a bit bigger, desk bigger with a CAP).
+       Use `font: var(--ty-ROLE)` or a weight of the scale with --ty-ROLE-fs. No raw font-size or font-weight
+       anywhere else (look-lint.test.js). Weight scale: regular 400, medium 500, semi 600, bold 700, heavy 800, black 900. */
+    --ty-fw-regular: 400;
+    --ty-fw-medium: 500;
+    --ty-fw-semi: 600;
+    --ty-fw-bold: 700;
+    --ty-fw-heavy: 800;
+    --ty-fw-black: 900;
+
+    /* Role = weight / size / line height. Used as  font: var(--ty-ROLE);  or with another weight of the scale:
+       font: var(--ty-fw-bold) var(--ty-ROLE-fs)/1.2 var(--ui-font).
+       HUD (sizes = the HUD unit times a factor, hud.css): coins black 900, "Lv" medium 500, the level number heavy 800, quest line semi 600. */
+    --ty-title: var(--ty-fw-heavy) var(--ty-title-fs)/1.15 var(--ui-font-display);
+    --ty-title-side: var(--ty-fw-heavy) var(--ty-title-side-fs)/1.15 var(--ui-font-display);
+    --ty-section: var(--ty-fw-heavy) var(--ty-section-fs)/1.25 var(--ui-font-display);
+    --ty-number-big: var(--ty-fw-heavy) var(--ty-number-big-fs)/1 var(--ui-font-display);
+    --ty-row: var(--ty-fw-medium) var(--ty-row-fs)/1.3 var(--ui-font);
+    --ty-button: var(--ty-fw-heavy) var(--ty-button-fs)/1.2 var(--ui-font-display);
+    --ty-num: var(--ty-fw-heavy) var(--ty-num-fs)/1.15 var(--ui-font-display);
+    --ty-body: var(--ty-fw-semi) var(--ty-body-fs)/1.3 var(--ui-font);
+    --ty-label: var(--ty-fw-semi) var(--ty-label-fs)/1.25 var(--ui-font);
+    --ty-caption: var(--ty-fw-semi) var(--ty-caption-fs)/1.3 var(--ui-font);
+    --ty-hint: var(--ty-fw-regular) var(--ty-caption-fs)/1.4 var(--ui-font);
+    --ty-badge: var(--ty-fw-heavy) var(--ty-badge-fs)/1 var(--ui-font);
+    --ty-display-s: var(--ty-fw-heavy) var(--ty-display-s-fs)/1 var(--ui-font-display);
+    --ty-display-m: var(--ty-fw-heavy) var(--ty-display-m-fs)/1 var(--ui-font-display);
+    --ty-display-l: var(--ty-fw-heavy) var(--ty-display-l-fs)/1 var(--ui-font-display);
+
+    /* sizes: the tablet (default) column. Phone and landscape phone, desk: the screen classes below. */
+    --ty-badge-fs: 12px;
+    --ty-caption-fs: 14px;
+    --ty-label-fs: 14px;
+    --ty-body-fs: 16px;
+    --ty-num-fs: 18px;
+    --ty-button-fs: 17px;
+    --ty-row-fs: 18px;
+    --ty-section-fs: 20px;
+    --ty-title-side-fs: 22px;
+    --ty-title-fs: 27px;
+    --ty-number-big-fs: 26px;
+    /* big words (result, countdown, banner): fluid with the short side of the window, capped; the same on every screen class */
+    --ty-display-s-fs: clamp(26px, 7vmin, 36px);
+    --ty-display-m-fs: clamp(38px, 11vmin, 60px);
+    --ty-display-l-fs: clamp(56px, 15vmin, 96px);
+
+    /* the old names: the same values, kept so the many existing rules read the roles */
+    --ui-fs-control: var(--ty-button-fs);
+    --ui-fs-action: var(--ty-row-fs);
+    /* the picture of an icon tile (button kind tile, target 19): 44 desk, 36 phone upright, 32 phone landscape */
+    --ui-tile-ico: 44px;
+    /* Play together (19): the side panel's width, where the invitation and the link bar stand beside it, the tile's extra height */
+    --ui-pt-side-w: clamp(var(--ui-panel-side-min), var(--ui-panel-side), var(--ui-panel-side-max));
+    --ui-pt-left: calc((100% - var(--ui-pt-side-w)) / 2);
+    --ui-pt-right: auto;
+    --ui-pt-tf: translateX(-50%);
+    --ui-pt-top: calc(var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-margin) + var(--ui-safe-top));
+    --ui-pt-link-b: calc(var(--ui-margin) + var(--ui-safe-bottom));
+
+    /* Space: 4 / 8 / 16 / 24 steps; gap-* are the same steps for flex/grid gaps */
+    --ui-space-0: 2px;
+    --ui-space-1: 4px;
+    --ui-space-2: 8px;
+    --ui-space-2h: 12px;
+    --ui-space-3: 16px;
+    --ui-space-4: 24px;
+    --ui-space-5: 32px;
+    --ui-gap-1: 8px;
+    --ui-gap-2: 16px;
+    --ui-gap-3: 24px;
+    --ui-gap-4: 32px;
+    --ui-margin: 12px;
+    --ui-pad-x: 22px;
+    --ui-pad-y: 18px;
+    --ui-group-gap: 16px;
+
+    /* Radius: s = controls, m = cards and inner surface, l = panel frame */
+    --ui-radius-s: 9px;
+    --ui-radius-m: 13px;
+    --ui-radius-l: 24px;
+    --ui-radius: 18px;
+    --ui-radius-sm: 9px;
+    --ui-radius-2xs: 3px;
+    --ui-radius-xs: 6px;
+    --ui-radius-pill: 999px;
+
+    /* Lines and depth */
+    --ui-frame: 9px;
+    --ui-scroll-w: 10px;
+    --ui-scroll-edge: 3px;
+    --ui-scroll-gap: 8px;
+    --ui-scroll-thumb: rgb(111 68 29 / 0.35);
+    --ui-scroll-thumb-hot: rgb(111 68 29 / 0.6);
+    --ui-border: 6px;
+    --ui-line-w: 2px;
+    --ui-line-3d: 3px;
+    --ui-border-thin: 2px;
+    --ui-border-hair: 1px;
+    --ui-press: 2px;
+    --ui-lift: 5px;
+
+    /* Control heights and marks. touch = the smallest tap box. */
+    --ui-touch: 40px;
+    /* hit = the tap box controls use: the touch size, shrunk with --ui-u on screens smaller than the design */
+    --ui-hit: var(--ui-touch);
+    --ui-row-h: 42px;
+    --ui-header-h: 58px;
+    --ui-seg-h: 32px;
+    --ui-seg-gap: 0px;
+    --ui-seg-pad: 0px;
+    --ui-action-h: 36px;
+    --ui-action-h-lg: 42px;
+    --ui-x: 36px;
+    --ui-x-glyph: 20px;
+    --ui-info: 40px;
+    --ui-info-ring: 22px;
+    --ui-mark: 20px;
+    --ui-iconbtn: 56px;
+    /* The HUD (target 01, contract 01 DECIDED: icon buttons without captions): the top-right buttons are square
+       pictures --ui-hud-row-h wide and high, and the player card is exactly as high, so their edges line up.
+       --ui-hud-u = one design px of the HUD (shrinks with the screen width on phones, never above 1px). */
+    --ui-hud-u: 1px;
+    --ui-hud-row-h: 56px;
+    /* the quest line under the player card (target 01: 31-32 design px on phones) */
+    --ui-hud-line-h: calc(32 * var(--ui-u));
+    --ui-round: 72px;
+    --ui-round-lg: 112px;
+    /* the Space button's full height (ring, SPACE band, word plank): tablet 112, desk 130, phone and phone-landscape scale with the screen */
+    --ui-act-h: 112px;
+    --ui-hunt: 64px;
+    /* round actions (target 02): wood ring inside the outline, the count badge on the rim; the joystick base and knob */
+    --ui-round-ring: 5px;
+    --ui-round-ring-lg: 7px;
+    --ui-joy: 136px;
+    --ui-joy-knob: 56px;
+    --ui-title-icon: 32px;
+    --ui-avatar: 40px;
+    --ui-pic-air: 12%;  /* air inside every framed picture (face, row picture): of the frame's width, all four sides */
+    --ui-switch-w: 46px;
+    --ui-switch-h: 26px;
+    --ui-slider-w: 168px;
+    --ui-slider-h: 8px;
+    --ui-slider-rest-h: 4px;
+    --ui-slider-hit: 40px;
+    --ui-thumb: 20px;
+    --ui-val: 40%;
+    --ui-bar-h: 12px;
+    --ui-timebar-h: calc(var(--ui-space-1) * 3.5);
+    --ui-dot: 12px;
+    --ui-count: 20px;
+    --ui-fade: 16px;
+    --ui-cluster-h: 96px;
+    --ui-panel-side: 45%;
+    /* landscape: a side panel is at least this wide (or 45%, whichever is larger) */
+    --ui-panel-side-min: 360px;
+    /* a side panel is a column, never a wall: its width cap, and the small tile of a bag-like grid */
+    --ui-panel-side-max: 440px;
+    --ui-tile-sm-cols: auto-fill;
+    --ui-tile-sm-min: 56px;
+    --ui-tile-sm-max: 72px;
+    /* a small picture / face slot in a row (quest picture, rank face and position), and the progress bar with its text */
+    --ui-ico-m: calc(26 * var(--ui-u));
+    --ui-day-ico: calc(18 * var(--ui-u));
+    --ui-tile-md-cols: auto-fill;
+    --ui-tile-shop-cols: auto-fill;
+    --ui-tile-shop-min: 76px;
+    /* a shop card is the same small card everywhere (a phone: 4 a row; wider: more columns): its picture frame */
+    --ui-tile-shop-pic: 58px;
+    /* item tiles (the grid of a wardrobe, a bag): about 5 to a row in a side pane of a tablet or a desk */
+    --ui-tile-md-min: 72px;
+    --ui-tile-md-max: 112px;
+    --ui-tile-name-fs: var(--ty-badge-fs);
+    --ui-tile-name-lines: 1;
+    /* horizontal item tile (shops): picture size (two tiles per row) */
+    --ui-tile-row-pic: calc(52 * var(--ui-u));
+    /* a fitted side panel (panel fit): width and height caps (05 Quests contract: 340 x 440) */
+    --ui-panel-fit-w: 340px;
+    --ui-panel-fit-h: 440px;
+    /* the controls row (joystick / Space ring) of a phone: a content-fit side panel in portrait grows down to just above it */
+    --ui-controls-h: 120px;
+    /* portrait content fit (fit: 'content' on a side panel): at most 45% of the screen. The vh line is the
+       fallback where dvh is unknown (same pair the bag panel used). */
+    --ui-panel-content-h: 45vh;
+    --ui-panel-content-h: 45dvh;
+    /* Notice lines (target 06): pill height, icon box, left padding, column width, lines before the ellipsis,
+       enter rise and timings */
+    --ui-notice-h: 44px;
+    --ui-notice-icon: 26px;
+    --ui-notice-pad-x: 10px;
+    --ui-notice-w: 320px;
+    --ui-notice-lines: 3;
+    --ui-notice-rise: 6px;
+    --ui-notice-in: 160ms;
+    --ui-notice-out: 300ms;
+
+    --ui-panel-w: 900px;
+    --ui-panel-max: 900px;
+    --ui-panel-h-max: 540px;
+    /* a fitted full panel (panel fit + kind full: a short centred modal such as Hunt): its width */
+    --ui-panel-full-w: 720px;
+    /* a narrow fitted full panel (panel fit + narrow: the start card, target 29 = 579 of 844) */
+    --ui-panel-narrow-w: 580px;
+    --ui-card-w: 200px;
+    --ui-card-max-h: 112px;
+    --ui-card-max-w: 240px;
+    --ui-side-min: 168px;
+    --ui-side: 240px;
+    --ui-tile-min: 92px;
+    --ui-tile-max: 112px;
+    /* Icon tabs (target 30): picture size, space between picture and word, side padding of the face */
+    --ui-tab-ico: 30px;
+    --ui-tab-ico-gap: 2px;
+    --ui-tab-ico-pad: 2px;
+    --ui-label-max: 168px;
+    --ui-demo-h: 248px;
+    --ui-label-band: 40px;
+    --ui-narrow: 280px;
+
+    /* Durations: one scale for every transition and animation (a rule that needs a length between steps writes calc(var(--ui-dur-m) * 1.5)) */
+    --ui-dur-xs: 60ms;
+    --ui-dur-s: 120ms;
+    --ui-dur-m: 180ms;
+    --ui-dur-l: 250ms;
+    --ui-dur-xl: 350ms;
+    --ui-dur-2xl: 500ms;
+    --ui-dur-slow: 700ms;
+    --ui-dur-slower: 1000ms;
+    --ui-dur-long: 1600ms;
+    --ui-dur-epic: 3000ms;
+
+    /* Layers: one scale for the whole game. 0-5 = inside a component; label, joy, dock... = whole layers;
+       a rule needing a place between layers writes calc(var(--ui-z-LAYER) + n) */
+    --ui-z-under: -1;
+    --ui-px: 1px; /* one CSS pixel: the step a size is rounded to (round(1em, var(--ui-px))) */
+    --ui-z-0: 0;
+    --ui-z-1: 1;
+    --ui-z-2: 2;
+    --ui-z-3: 3;
+    --ui-z-4: 4;
+    --ui-z-5: 5;
+    --ui-z-label: 6;
+    --ui-z-joy: 7;
+    --ui-z-dock: 15;
+    --ui-z-anchor: 20;
+    --ui-z-card: 30;
+    --ui-z-panel: 40;
+    --ui-z-notice: 50;
+    --ui-z-cards: 55;
+    --ui-z-veil: 60;
+    --ui-z-modal: 70;
+    --ui-z-top: 90;
+    --ui-z-max: 100;
+    --ui-z-system: 1000;
+
+    /* Shades of the old screens (duel table, races, wild beast, album...) used by two or more rules: one token each,
+       to be folded into the palette above when each screen is redone */
+    --ui-x-3a2b3f: #3a2b3f;
+    --ui-x-6cb33a: #6cb33a;
+    --ui-x-78ba3f: #78ba3f;
+    --ui-x-7fb6e0: #7fb6e0;
+    --ui-x-8a5a00: #8a5a00;
+    --ui-x-a565ea: #a565ea;
+    --ui-x-a8690c: #a8690c;
+    --ui-x-e8402c: #e8402c;
+    --ui-x-ff8a2a: #ff8a2a;
+    --ui-x-ff8a4a: #ff8a4a;
+    --ui-x-ffc21f: #ffc21f;
+    --ui-x-ffe27a: #ffe27a;
+    --ui-x-ffe487: #ffe487;
+    --ui-clear: transparent;
+
+    --bar-h: 64px;
+    --cl-h: 217px;
+    --cl-w: 205px;
+    --m: 22px;
+  }
+
+  .scr-tab {
+    --ui-count: 22px;
+    --ui-hud-row-h: 56px;
+    --ui-margin: 14px;
+    --ui-panel-w: 900px;
+    --ui-panel-max: 900px;
+    --bar-h: 64px;
+    --cl-h: 217px;
+    --cl-w: 205px;
+    --m: 22px;
+  }
+
+  .scr-desk {
+    --ui-tile-md-max: 120px;
+    --ui-count: 22px;
+    --ui-hud-row-h: 64px;
+    /* Desk text: a little above the tablet, with a CAP (it never grows with the window) */
+    --ty-badge-fs: 13px;
+    --ty-caption-fs: 15px;
+    --ty-label-fs: 15px;
+    --ty-body-fs: 17px;
+    --ty-num-fs: 19px;
+    --ty-button-fs: 18px;
+    --ty-row-fs: 19px;
+    --ty-section-fs: 22px;
+    --ty-title-side-fs: 24px;
+    --ty-title-fs: 29px;
+    --ty-number-big-fs: 28px;
+    --ui-margin: 16px;
+    --ui-row-h: 46px;
+    --ui-iconbtn: 64px;
+    --ui-round: 72px;
+    --ui-round-lg: 120px;
+    --ui-act-h: 130px;
+    --ui-hunt: 72px;
+    --ui-panel-side-max: 480px;
+    --ui-tile-sm-min: 60px;
+    --ui-tile-sm-max: 80px;
+    --ui-joy: 144px;
+    --ui-joy-knob: 60px;
+    --ui-panel-w: 960px;
+    /* a full panel (My beasts, bag...) grows with the desk: wider and taller than the tablet's 900 x 540 */
+    --ui-panel-max: 1180px;
+    --ui-panel-h-max: 800px;
+    --ui-demo-h: 264px;
+    --ui-card-w: 240px;
+    --ui-card-max-h: 120px;
+    --ui-tile-min: 96px;
+    --ui-tile-max: 116px;
+    --ui-header-h: 64px;
+    --bar-h: 70px;
+    --cl-h: 217px;
+    --cl-w: 205px;
+    --m: 24px;
+  }
+
+  .scr-phone {
+    /* One design px, shrunk on screens smaller than the design (412×870) so the panel keeps the target's
+       proportions and fits: every size below scales with it, never above its design value. */
+    --ui-u: min(1px, calc(100vw / 412), calc(100dvh / 870));
+
+    /* the HUD scales with the width only: a short phone keeps the 412-wide design (5-6 buttons + the card fit) */
+    --ui-hud-u: min(1px, calc(100vw / 412));
+    --ui-hud-row-h: calc(48 * var(--ui-hud-u));
+    --ui-iconbtn: 48px;
+    --ui-round: calc(88 * var(--ui-u));
+    --ui-round-lg: calc(132 * var(--ui-u));
+    --ui-act-h: calc(104 * var(--ui-u));
+    --ui-controls-h: calc(120 * var(--ui-u));
+    --ui-hunt: calc(56 * var(--ui-u));
+    --ui-panel-side-max: 100%;
+    --ui-tile-sm-cols: 6;
+    --ui-tile-sm-min: 0px;
+    --ui-tile-sm-max: 1fr;
+    --ui-tile-md-cols: 4;
+    --ui-tile-shop-cols: 4;
+    --ui-tile-shop-min: 0px;
+    --ui-tile-shop-pic: calc(58 * var(--ui-u));
+    --ui-tile-name-fs: var(--ty-label-fs);
+    --ui-tile-name-lines: 1;
+    --ui-tile-md-min: 0px;
+    --ui-tile-md-max: 1fr;
+    --ui-tile-row-pic: calc(52 * var(--ui-u));
+    --ui-round-ring: calc(5 * var(--ui-u));
+    --ui-round-ring-lg: calc(7 * var(--ui-u));
+    --ui-joy: calc(168 * var(--ui-u));
+    --ui-joy-knob: calc(68 * var(--ui-u));
+    /* the bottom-right cluster's height (Ném above Đi săn) and a gap: a bottom card clears it in portrait */
+    --ui-cluster-h: calc(var(--ui-round-lg) + var(--ui-gap-2) + var(--ui-round) + var(--ui-gap-1));
+    --ui-panel-w: 100%;
+    --ui-panel-max: 100%;
+    --ui-panel-fit-w: 100%;
+    --ui-panel-full-w: 100%;
+    --ui-panel-narrow-w: 100%;
+    --ui-notice-h: calc(44 * var(--ui-u));
+    --ui-notice-icon: calc(26 * var(--ui-u));
+    --ui-notice-pad-x: calc(10 * var(--ui-u));
+    --ui-notice-w: calc(288 * var(--ui-u));
+    --ui-hud-line-h: calc(32 * var(--ui-hud-u));
+    --ui-demo-h: 300px;
+    --ui-label-band: 44px;
+    --ui-card-w: 148px;
+    --ui-card-max-h: 88px;
+    --ui-card-max-w: 180px;
+    --ui-tile-min: 104px;
+    --ui-tile-max: 148px;
+    --ui-tab-ico: calc(30 * var(--ui-u));
+    --ui-tab-ico-gap: calc(2 * var(--ui-u));
+    --ui-tab-ico-pad: calc(1 * var(--ui-u));
+    --ui-side-min: 148px;
+    --ui-side: 200px;
+    --ui-label-max: 104px;
+    --bar-h: 64px;
+    --cl-w: 148px;
+    --cl-h: 159px;
+    --m: 14px;
+    /* Words are the same px in both orientations and on every phone width: boxes scale with --ui-u, the text does not */
+    --ty-badge-fs: 12px;
+    --ty-caption-fs: 13px;
+    --ty-label-fs: 13.5px;
+    --ty-body-fs: 14.5px;
+    --ty-num-fs: 15.5px;
+    --ty-button-fs: 15.5px;
+    --ty-row-fs: 16px;
+    --ty-section-fs: 18.5px;
+    --ty-title-side-fs: 20px;
+    --ty-title-fs: 23px;
+    --ty-number-big-fs: 22px;
+    --ui-space-0: calc(2 * var(--ui-u));
+    --ui-space-1: calc(4 * var(--ui-u));
+    --ui-space-2: calc(8 * var(--ui-u));
+    --ui-space-2h: calc(12 * var(--ui-u));
+    --ui-space-3: calc(16 * var(--ui-u));
+    --ui-space-4: calc(24 * var(--ui-u));
+    --ui-space-5: calc(32 * var(--ui-u));
+    --ui-gap-1: calc(8 * var(--ui-u));
+    --ui-gap-2: calc(16 * var(--ui-u));
+    --ui-gap-3: calc(24 * var(--ui-u));
+    --ui-gap-4: calc(32 * var(--ui-u));
+    --ui-margin: calc(12 * var(--ui-u));
+    --ui-pad-x: calc(14 * var(--ui-u));
+    --ui-pad-y: calc(14 * var(--ui-u));
+    --ui-group-gap: calc(16 * var(--ui-u));
+    --ui-frame: calc(7 * var(--ui-u));
+    --ui-header-h: calc(54 * var(--ui-u));
+    --ui-row-h: calc(43 * var(--ui-u));
+    --ui-seg-h: calc(32 * var(--ui-u));
+    --ui-slider-w: calc(178 * var(--ui-u));
+    --ui-slider-h: calc(8 * var(--ui-u));
+    --ui-slider-rest-h: calc(4 * var(--ui-u));
+    --ui-slider-hit: calc(34 * var(--ui-u));
+    --ui-thumb: calc(20 * var(--ui-u));
+    --ui-x: calc(36 * var(--ui-u));
+    --ui-tile-ico: calc(36 * var(--ui-u));
+    --ui-pt-left: 50%;
+    --ui-pt-link-b: calc(var(--dock-up, var(--ui-cluster-h)) + var(--ui-margin) + var(--ui-safe-bottom));
+    --ui-x-glyph: calc(20 * var(--ui-u));
+    --ui-info-ring: calc(22 * var(--ui-u));
+    --ui-switch-w: calc(46 * var(--ui-u));
+    --ui-switch-h: calc(26 * var(--ui-u));
+    --ui-action-h: calc(36 * var(--ui-u));
+    --ui-action-h-lg: calc(42 * var(--ui-u));
+    --ui-radius-s: calc(9 * var(--ui-u));
+    --ui-radius-m: calc(13 * var(--ui-u));
+    --ui-radius-l: calc(24 * var(--ui-u));
+    --ui-hit: min(var(--ui-touch), calc(40 * var(--ui-u)));
+  }
+
+  .scr-low {
+    /* One design px, shrunk on screens smaller than the design (844×390) so the panel keeps the target's
+       proportions and fits: every size below scales with it, never above its design value. */
+    --ui-u: min(1px, calc(100vw / 844), calc(100dvh / 390));
+    --ui-tile-ico: calc(32 * var(--ui-u));
+    --ui-pt-side-w: calc(310 * var(--ui-u));
+    --ui-pt-left: auto;
+    --ui-pt-right: calc(var(--ui-pt-side-w) + 2 * var(--ui-margin) + var(--ui-safe-right));
+    --ui-pt-tf: none;
+
+    --ui-hud-u: var(--ui-u);
+    --ui-hud-row-h: calc(50 * var(--ui-hud-u));
+    --ui-iconbtn: 40px;
+    --ui-round: calc(80 * var(--ui-u));
+    --ui-round-lg: calc(108 * var(--ui-u));
+    --ui-act-h: calc(90 * var(--ui-u));
+    --ui-hunt: calc(46 * var(--ui-u));
+    --ui-panel-side-max: 100%;
+    --ui-tile-sm-cols: 7;
+    --ui-tile-sm-min: 0px;
+    --ui-tile-sm-max: 1fr;
+    --ui-tile-md-cols: 5;
+    --ui-tile-shop-cols: auto-fill;
+    --ui-tile-shop-min: calc(72 * var(--ui-u));
+    --ui-tile-shop-pic: calc(58 * var(--ui-u));
+    --ui-tile-name-fs: var(--ty-label-fs);
+    --ui-tile-name-lines: 1;
+    --ui-tile-md-min: 0px;
+    --ui-tile-md-max: 1fr;
+    --ui-tile-row-pic: calc(52 * var(--ui-u));
+    --ui-round-ring: calc(5 * var(--ui-u));
+    --ui-round-ring-lg: calc(7 * var(--ui-u));
+    --ui-joy: calc(156 * var(--ui-u));
+    --ui-joy-knob: calc(64 * var(--ui-u));
+    --ui-radius: 16px;
+    --ui-panel-w: 100%;
+    --ui-panel-max: 100%;
+    --ui-panel-fit-w: calc(290 * var(--ui-u));
+    --ui-panel-full-w: calc(720 * var(--ui-u));
+    --ui-panel-narrow-w: calc(580 * var(--ui-u));
+    --ui-notice-h: calc(44 * var(--ui-u));
+    --ui-notice-icon: calc(26 * var(--ui-u));
+    --ui-notice-pad-x: calc(10 * var(--ui-u));
+    --ui-notice-w: calc(288 * var(--ui-u));
+    --ui-notice-lines: 2;
+    --ui-hud-line-h: calc(32 * var(--ui-u));
+    --ui-demo-h: 120px;
+    --ui-label-band: 32px;
+    --ui-card-w: 132px;
+    --ui-card-max-h: 48px;
+    --ui-card-max-w: 160px;
+    --ui-tile-min: 96px;
+    --ui-tile-max: 128px;
+    --ui-tab-ico: calc(26 * var(--ui-u));
+    --ui-tab-ico-gap: calc(1 * var(--ui-u));
+    --ui-tab-ico-pad: calc(1 * var(--ui-u));
+    --ui-side-min: 160px;
+    --ui-side: 220px;
+    --ui-label-max: 140px;
+    --bar-h: 58px;
+    --cl-w: 148px;
+    --cl-h: 159px;
+    --m: 12px;
+    /* Landscape text is the same px as portrait (design 412 wide): boxes scale with --ui-u, the words do not */
+    --ty-badge-fs: 12px;
+    --ty-caption-fs: 13px;
+    --ty-label-fs: 13.5px;
+    --ty-body-fs: 14.5px;
+    --ty-num-fs: 15.5px;
+    --ty-button-fs: 15.5px;
+    --ty-row-fs: 16px;
+    --ty-section-fs: 18.5px;
+    --ty-title-side-fs: 20px;
+    --ty-title-fs: 23px;
+    --ty-number-big-fs: 22px;
+    --ui-space-0: calc(2 * var(--ui-u));
+    --ui-space-1: calc(4 * var(--ui-u));
+    --ui-space-2: calc(8 * var(--ui-u));
+    --ui-space-2h: calc(12 * var(--ui-u));
+    --ui-space-3: calc(16 * var(--ui-u));
+    --ui-space-4: calc(24 * var(--ui-u));
+    --ui-space-5: calc(32 * var(--ui-u));
+    --ui-gap-1: calc(8 * var(--ui-u));
+    --ui-gap-2: calc(16 * var(--ui-u));
+    --ui-gap-3: calc(24 * var(--ui-u));
+    --ui-gap-4: calc(32 * var(--ui-u));
+    --ui-margin: calc(12 * var(--ui-u));
+    --ui-pad-x: calc(18 * var(--ui-u));
+    --ui-pad-y: calc(6 * var(--ui-u));
+    --ui-group-gap: calc(4 * var(--ui-u));
+    --ui-frame: calc(6 * var(--ui-u));
+    --ui-header-h: calc(52 * var(--ui-u));
+    --ui-row-h: calc(40 * var(--ui-u));
+    --ui-seg-h: calc(32 * var(--ui-u));
+    --ui-slider-w: calc(168 * var(--ui-u));
+    --ui-slider-h: calc(8 * var(--ui-u));
+    --ui-slider-rest-h: calc(4 * var(--ui-u));
+    --ui-slider-hit: calc(32 * var(--ui-u));
+    --ui-thumb: calc(20 * var(--ui-u));
+    --ui-x: calc(36 * var(--ui-u));
+    --ui-x-glyph: calc(20 * var(--ui-u));
+    --ui-info-ring: calc(22 * var(--ui-u));
+    --ui-switch-w: calc(46 * var(--ui-u));
+    --ui-switch-h: calc(26 * var(--ui-u));
+    --ui-action-h: calc(36 * var(--ui-u));
+    --ui-action-h-lg: calc(42 * var(--ui-u));
+    --ui-radius-s: calc(9 * var(--ui-u));
+    --ui-radius-m: calc(13 * var(--ui-u));
+    --ui-radius-l: calc(24 * var(--ui-u));
+    --ui-hit: min(var(--ui-touch), calc(40 * var(--ui-u)));
+  }
+
+  .ui-js-contract {
+    --dock-up: 0px;
+    --vw: 100vw;
+    --z5-top: 0px;
+  }
+}

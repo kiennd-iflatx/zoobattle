@@ -1,0 +1,21 @@
+{
+  "copied": "Đã chép ✓",
+  "copyFail": "Chép không được",
+  "copyLink": "Chép link",
+  "share": "Chia sẻ",
+  "linkLabel": "Link mời",
+  "codeLabel": "Mã mời của bạn",
+  "copyCode": "Chép mã",
+  "qrLabel": "Quét mã QR để vào game",
+  "giftTitle": "Quà mời bạn",
+  "gift": "Bạn bè vào game, bạn nhận tới {coins} xu, bạn của bạn nhận {friend} xu ngay",
+  "countOf": "Đã mời: {n} / {max} bạn",
+  "needLevel": "Lên cấp {level} để có mã mời của riêng bạn",
+  "enterTitle": "Nhập mã của bạn",
+  "enterHint": "Mã bạn bè đưa",
+  "enterGo": "Nhận",
+  "enterBad": "Mã chưa đúng, kiểm tra lại nhé",
+  "entered": "Đã kết bạn với {name}! Bạn nhận {coins} xu",
+  "askSent": "Bạn không còn là người mới nên không nhận quà, nhưng đã gửi lời kết bạn",
+  "enterFail": "Chưa nhận được mã này"
+}

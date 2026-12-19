@@ -1,0 +1,202 @@
+/* Đua Mây làn (game/lane-race, game/lane-race/panel.js): the race HUD in the block theme — place, progress, skill
+   meter, the box just taken, the warning chevron, the countdown's how-to; name tags over rivals. */
+
+/* while racing: the zoo's stick and its ground marks step aside (swipes steer) */
+/* …and the zoo's own HUD: the place card, the map, the action dock, the chat (the race fills the screen; the top bar stays) */
+body.lane-racing :is(#dayHud, #mapOverlay, .chatLog, #chatBtn, .guideBox, .wishLayer, .chaos-arrow, .chaos-banner, .chaos-info, .chaos-self, .chaos-call, .chaos-score) { display: none !important; }
+
+.lrHud { position: fixed; inset: 0; pointer-events: none; z-index: var(--ui-z-joy); font-family: var(--font); color: var(--ink); }
+.lrHud[hidden] { display: none; }
+.lr-top { position: absolute; left: calc(10px + var(--ui-safe-left)); right: calc(10px + var(--ui-safe-right));
+  top: calc(var(--lr-top, 14px) + var(--ui-safe-top)); display: flex; align-items: stretch; gap: var(--ui-space-2h);
+  max-width: calc(100vw - 470px); }
+.lr-place { background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge);
+  padding: var(--ui-space-0) var(--ui-space-2h) var(--ui-space-1); font-weight: var(--ty-fw-black); line-height: 1; pointer-events: auto; flex: none; display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; align-items: baseline; }
+.lr-place-cap { grid-column: 1 / -1; text-align: center; }
+.lr-place b { font-size: var(--ty-title-fs); }
+.lr-place small { font-size: var(--ty-num-fs); color: var(--muted); }
+.lr-place-cap { display: block; font-size: var(--ty-badge-fs); font-weight: var(--ty-fw-heavy); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--ui-space-0); }
+/* the race ribbon: a wooden-edged cream strip, a start post, the finish flag, a round portrait per racer (transform only) */
+.lr-progress { position: relative; flex: 1; max-width: 420px; min-height: 56px; margin: 0 auto; box-sizing: border-box;
+  background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge); pointer-events: auto; }
+.lr-track { position: absolute; left: 14px; right: 14px; top: 50%; height: 14px; margin-top: calc(var(--ui-space-2) * -1); border-radius: var(--ui-radius-xs);
+  background: repeating-linear-gradient(90deg, transparent 0 9px, color-mix(in srgb, var(--ui-swatch-5) 28%, transparent) 9px 11px) center / 100% 2px no-repeat, var(--ui-pill-bg); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ui-edge) 22%, transparent), inset 0 0 0 2px var(--depth); }
+.lr-run { position: absolute; left: 14px; right: 14px; top: 50%; height: 14px; margin-top: calc(var(--ui-space-2) * -1); border-radius: var(--ui-radius-xs); background: var(--leaf); opacity: .5;
+  transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.lr-start { position: absolute; left: 10px; top: 9px; bottom: 9px; width: 5px; border-radius: var(--ui-radius-2xs); background: var(--edge); }
+.lr-flag { position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; margin-top: calc(var(--ui-space-2h) * -1); }
+.lr-flag .pix { width: 22px; height: 22px; display: block; }
+.lr-riders { position: absolute; left: 14px; right: 14px; top: 0; bottom: 0; pointer-events: none; }
+.lr-dot { position: absolute; left: -14px; top: 50%; width: 28px; height: 28px; margin-top: calc(var(--ui-space-3) * -1); box-sizing: border-box; border: 2px solid var(--edge);
+  border-radius: 50%; background: var(--paper-2); box-shadow: 0 0 0 2px var(--ring, var(--depth)), 0 2px 0 2px var(--edge); will-change: transform; }
+.lr-dot img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
+.lr-dot .pix { width: 100%; height: 100%; display: block; padding: var(--ui-space-1); box-sizing: border-box; }
+.lr-dot.me { left: -18px; width: 36px; height: 36px; margin-top: calc(var(--ui-space-3) * -1); border-color: var(--sun-d); box-shadow: 0 0 0 3px var(--sun), 0 3px 0 3px var(--edge); }
+.lr-crown { position: absolute; left: 50%; top: -19px; width: 20px; height: 20px; margin-left: calc(var(--ui-space-2h) * -1); display: none; }
+.lr-crown .pix { width: 20px; height: 20px; display: block; }
+.lr-dot.lead .lr-crown { display: block; }
+.lr-you { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: var(--ui-space-0); padding: 0 var(--ui-space-1); font: var(--ty-fw-black) var(--ty-badge-fs)/13px var(--font); text-transform: uppercase;
+  background: var(--sun); color: var(--ink); border: 2px solid var(--edge); border-radius: var(--ui-radius-xs); white-space: nowrap; }
+.lr-quit { pointer-events: auto; position: absolute; left: calc(12px + var(--ui-safe-left)); bottom: calc(16px + var(--ui-safe-bottom)); --ui-btn-fs: var(--ty-caption-fs); }
+
+.lr-skill { pointer-events: auto; position: absolute; right: calc(18px + var(--ui-safe-right)); bottom: calc(20px + var(--ui-safe-bottom));
+  width: 88px; height: 88px; border-radius: var(--ui-radius); border: 3px solid var(--edge); background: var(--ui-poor); box-shadow: 0 5px 0 var(--edge);
+  overflow: hidden; padding: 0; cursor: pointer; touch-action: none; }
+.lr-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--el, var(--sun)); opacity: .55; transition: height var(--ui-dur-m); }
+.lr-ico { position: relative; display: grid; place-items: center; height: 100%; font-size: var(--ty-display-s-fs); opacity: .55; }
+.lr-ico .pix { width: 48px; height: 48px; }
+html.hud-touch .lr-key { display: none; }
+.lr-key { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font: var(--ty-fw-black) var(--ty-badge-fs) var(--font); background: var(--paper);
+  border: 2px solid var(--edge); border-radius: var(--ui-radius-xs); padding: 0 var(--ui-space-1); white-space: nowrap; }
+.lr-skill.ready { background: var(--paper); box-shadow: 0 5px 0 var(--edge), 0 0 0 5px var(--sun); animation: lrReady var(--ui-dur-slow) ease-in-out infinite alternate; }
+.lr-skill.ready .lr-fill { opacity: 0; }
+.lr-skill.ready .lr-ico { opacity: 1; }
+.lr-skill:active { transform: translateY(5px); box-shadow: 0 0 0 var(--edge); }
+.lr-skill.gulp { animation: lrGulp var(--ui-dur-l) ease-out; }
+.lr-skill.nope { animation: lrNope var(--ui-dur-xl); }
+/* touch screens use the round thumb button (ui/game-hud.js) */
+body.game-thumb .lr-skill { display: none; }
+@keyframes lrReady { from { transform: scale(1); } to { transform: scale(1.07) rotate(-3deg); } }
+@keyframes lrGulp { 50% { transform: scale(1.1); } }
+@keyframes lrNope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* the box just taken: its icon pops beside the skill */
+.lr-item { position: absolute; right: calc(122px + var(--ui-safe-right)); bottom: calc(34px + var(--ui-safe-bottom));
+  width: 54px; height: 54px; display: grid; place-items: center; background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-s);
+  box-shadow: 0 4px 0 var(--edge); opacity: 0; pointer-events: auto; }
+.lr-item .pix { width: 38px; height: 38px; }
+.lr-item.pop { animation: lrItem var(--ui-dur-long) ease-out forwards; }
+body.game-thumb .lr-item { right: auto; left: 50%; bottom: calc(150px + var(--ui-safe-bottom)); margin-left: calc(var(--ui-space-4) * -1); }
+@keyframes lrItem { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 15% { transform: scale(1.2) rotate(4deg); opacity: 1; } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* a skill flying at me: a red block chevron at the bottom over its lane, blinking faster as it nears */
+.lr-warn { position: absolute; left: calc(50% - 30px + var(--lane, 0) * 16vw); bottom: 20%; width: 60px; height: 36px; display: none; transition: left var(--ui-dur-s); }
+.lr-warn.on { display: block; animation: lrBlink var(--blink, .3s) steps(2) infinite; }
+.lr-warn i { position: absolute; top: 12px; width: 36px; height: 12px; background: var(--roof); border: 3px solid var(--edge); border-radius: var(--ui-radius-2xs); }
+.lr-warn i:first-child { left: -2px; transform: rotate(-32deg); }
+.lr-warn i:last-child { right: -2px; transform: rotate(32deg); }
+@keyframes lrBlink { 50% { opacity: .2; } }
+
+.lr-hint { position: absolute; left: 50%; bottom: calc(132px + var(--ui-safe-bottom)); transform: translateX(-50%); display: flex; gap: var(--ui-space-2);
+  flex-wrap: wrap; justify-content: center; width: 92vw; transition: opacity var(--ui-dur-xl); }
+.lr-hint span { background: var(--paper); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); box-shadow: 0 3px 0 var(--edge); padding: var(--ui-space-2) var(--ui-space-2h); font-weight: var(--ty-fw-heavy); font-size: var(--ty-label-fs); }
+.lr-hint.gone { opacity: 0; }
+
+/* name tags over the rivals near me (their element's colour) */
+.lrTags { position: fixed; inset: 0; pointer-events: none; z-index: var(--ui-z-label); overflow: hidden; }
+.lrTags[hidden] { display: none; }
+.lrTag { position: absolute; left: 0; top: 0; font: var(--ty-fw-heavy) var(--ty-badge-fs) var(--font); color: var(--ink); background: var(--paper); border: 2px solid var(--edge);
+  border-radius: var(--ui-radius-xs); padding: var(--ui-space-0) var(--ui-space-2); white-space: nowrap; will-change: transform; box-shadow: 0 2px 0 var(--edge); }
+.lrTag[hidden] { display: none; }
+
+/* narrow screens: the place and the bar go under the top bar */
+/* the place: bigger, a gold pop when a place is gained, a shake when one is lost */
+.lr-place { min-width: 58px; text-align: center; }
+.lr-place b { font-size: var(--ty-display-s-fs); }
+.lr-place.up { animation: lrUp var(--ui-dur-slow) ease-out; }
+.lr-place.down { animation: lrDown var(--ui-dur-2xl); }
+@keyframes lrUp { 0% { transform: scale(1); } 30% { transform: scale(1.3) rotate(-5deg); background: var(--sun); } 100% { transform: scale(1); } }
+@keyframes lrDown { 25% { transform: translateX(-5px); background: var(--ui-panel-band); } 75% { transform: translateX(5px); } }
+
+/* the item slot: what works on me now, its time left as a ring */
+.lr-slot { position: absolute; right: calc(122px + var(--ui-safe-right)); bottom: calc(24px + var(--ui-safe-bottom));
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; pointer-events: auto;
+  background: conic-gradient(var(--sun) calc(var(--k, 0) * 360deg), var(--paper-2) 0); border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
+.lr-slot-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; border: 2px solid var(--edge); }
+.lr-slot-ico .pix { width: 28px; height: 28px; }
+.lr-slot:not(.on) { display: none; } /* an empty slot looked like a joystick: shown only while an item works on me */
+.lr-slot.on { animation: lrSlot var(--ui-dur-xl) ease-out; }
+@keyframes lrSlot { 40% { transform: scale(1.15); } }
+body.game-thumb .lr-slot { right: auto; left: calc(16px + var(--ui-safe-left)); bottom: calc(70px + var(--ui-safe-bottom)); }
+.lr-item { display: none; } /* the slot shows it */
+
+/* the skill button's ring (PC): fills as the bar does */
+.lr-skill { box-shadow: 0 5px 0 var(--edge); outline: 5px solid transparent; }
+.lr-skill::after { content: ''; position: absolute; inset: -9px; border-radius: var(--ui-radius-l); z-index: var(--ui-z-under);
+  background: conic-gradient(var(--el, var(--sun)) calc(var(--k, 0) * 360deg), color-mix(in srgb, var(--ui-edge) 25%, transparent) 0); }
+.lr-skill { overflow: visible; }
+.lr-fill { border-radius: var(--ui-radius); }
+
+
+/* the big countdown (3, 2, 1, BAY!) */
+.lr-big { position: fixed; left: 0; right: 0; top: 30%; z-index: calc(var(--ui-z-cards) + 1); display: grid; justify-items: center; pointer-events: none; }
+.lr-big[hidden] { display: none; }
+.lr-big-text { font: var(--ty-display-l); color: var(--sun); text-shadow: ring(1.5px, var(--edge)); }
+.lr-big.go .lr-big-text { color: var(--leaf, var(--ui-x-6cb33a)); }
+
+/* A phone / narrow window: the race owns the screen, so the system bar (Lv, coins, map, bell, gear) steps away; place +
+   progress take its row and never touch it (Bỏ cuộc stays at the bottom) */
+@media (max-width: 900px) { .lr-top { --lr-top: 12px; max-width: none; } }
+@media (max-width: 600px) {
+  .lr-place b { font-size: var(--ty-title-fs); }
+  .lr-place small { font-size: var(--ty-caption-fs); }
+  .lr-hint span { font-size: var(--ty-badge-fs); }
+  .lrTag { font-size: var(--ty-badge-fs); }
+}
+
+/* ── The lobby (game/lane-race/panel.js; the result card is ui/raceresult-view.js) ── */
+/* My Linh Thú's race card: what I ride, its skill */
+.lr-mountcard { display: grid; gap: var(--ui-space-1); }
+.lr-mount { margin: 0; padding: var(--ui-space-1) var(--ui-space-2); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.35 var(--font); color: var(--ink); background: var(--paper-2); border: 2px dashed var(--depth); border-radius: var(--ui-radius-s); }
+.lr-skill-name { margin: 0; font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.3 var(--font); color: var(--ink); }
+.lr-skill-line { margin: var(--ui-space-0) 0 0; font: var(--ty-fw-bold) var(--ty-badge-fs)/1.3 var(--font); color: var(--muted); }
+/* My Linh Thú to ride: small chips, rank colour on the left edge, the ridden one lit (scrolls when there are many) */
+.lr-picks { display: flex; flex-wrap: wrap; gap: var(--ui-space-1); max-height: 76px; overflow-y: auto; }
+.lr-picks .ui-btn { min-height: 30px; padding: var(--ui-space-0) var(--ui-space-2); font-size: var(--ty-badge-fs); border-left: 5px solid var(--rar, var(--ui-poor)); }
+.lrLobby .hl-desc { margin: 0; font: var(--ty-fw-semi) var(--ty-badge-fs)/1.35 var(--font); color: var(--muted); }
+.lr-racers { display: flex; flex-wrap: wrap; gap: var(--ui-space-1) var(--ui-space-2); }
+.lr-racer { padding: var(--ui-space-0) var(--ui-space-2); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.4 var(--font); background: var(--ui-white); border: 2px solid var(--edge); border-radius: var(--ui-radius-pill); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Đua Mây at Sở Thú: the sign-up block of the 🎮 games card (game/lane-race/zoo-signup.js) ── */
+.zr-picks { display: flex; align-items: stretch; gap: var(--ui-space-2); min-width: 0; }
+.zr-cur { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-1); border: 2px solid var(--ui-panel-rule); border-radius: var(--ui-radius-s); background: var(--ui-paper-lit); box-shadow: none; color: var(--ink); }
+.zr-cur-info { display: flex; flex-direction: column; gap: var(--ui-space-0); min-width: 0; flex: 1 1 auto; }
+.zr-cur-head { display: flex; align-items: baseline; gap: var(--ui-space-2); min-width: 0; }
+.zr-cur-head .zr-pname { font-size: var(--ty-body-fs); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.zr-cur-head .zr-pstars { flex: none; font-size: var(--ty-badge-fs); }
+.zr-pic { flex: none; width: 52px; height: 52px; border-radius: var(--ui-radius-s); overflow: hidden; background: var(--paper-2); }
+.zr-pic img, .zr-gpic img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.zr-pic img.px, .zr-gpic img.px { object-fit: contain; image-rendering: pixelated; }
+.zr-change { flex: none; align-self: center; min-height: 0; }
+.zr-grid { box-sizing: border-box; width: 100%; max-height: min(30vh, 220px); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-space-2); padding: var(--ui-space-2); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); }
+@media (min-width: 560px) { .zr-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.zr-tile { width: 100%; min-width: 0; border-top: 5px solid var(--rar, var(--depth)); }
+.zr-tin { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-0); }
+.zr-gpic { width: 52px; height: 52px; border-radius: var(--ui-radius-xs); overflow: hidden; }
+.zr-pstars { font: var(--ty-fw-bold) calc(var(--ty-badge-fs) * 0.75)/1.1 var(--font); color: var(--ui-line-divider); letter-spacing: -1px; }
+.zr-pname { font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.15 var(--font); white-space: nowrap; }
+.zr-pstat { font: var(--ty-fw-bold) var(--ty-badge-fs)/1.15 var(--font); color: var(--muted); white-space: nowrap; }
+.zr-none { font: var(--ty-fw-bold) var(--ty-badge-fs)/1.3 var(--font); color: var(--muted); }
+.zr-winner { display: block; font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.25 var(--font); color: var(--ui-line-divider); margin: var(--ui-space-0) 0; }
+.zr-prize { display: block; font: var(--ty-fw-bold) var(--ty-badge-fs)/1.3 var(--font); color: var(--ui-line-divider); white-space: normal; overflow-wrap: anywhere; margin: var(--ui-space-1) 0; }
+/* the home game's HUD steps aside while I race (the old zoo's is in social.css / notifications.css) */
+
+/* Phone on its side (html.scr-low, ≤ 500 px high): the top HUD is ONE slim row (≤ 48 px) so the track stays in view: the place is a "4/6" chip,
+   the ribbon is 40 px with small portraits. Portrait, tablet and desktop keep the rules above. Bỏ cuộc and the skill button stay ≥ 40 px. */
+html.scr-low .lr-top { --lr-top: 4px; max-width: none; gap: var(--ui-space-2); align-items: center; }
+html.scr-low .lr-place { min-width: 0; height: 36px; box-sizing: border-box; padding: 0 var(--ui-space-2); border-width: 2px; border-radius: var(--ui-radius-s); box-shadow: 0 2px 0 var(--edge); }
+html.scr-low .lr-place-cap { display: none; }
+html.scr-low .lr-place b { font-size: var(--ty-section-fs); }
+html.scr-low .lr-place small { font-size: var(--ty-badge-fs); }
+html.scr-low .lr-progress { min-height: 0; height: 40px; max-width: 420px; border-width: 2px; border-radius: var(--ui-radius-s); box-shadow: 0 2px 0 var(--edge); }
+html.scr-low .lr-track, html.scr-low .lr-run { left: 12px; right: 12px; height: 10px; margin-top: calc(var(--ui-space-1) * -1); border-radius: var(--ui-radius-xs); }
+html.scr-low .lr-riders { left: 12px; right: 12px; }
+html.scr-low .lr-start { left: 8px; top: 7px; bottom: 7px; width: 4px; }
+html.scr-low .lr-flag, html.scr-low .lr-flag .pix { width: 16px; height: 16px; }
+html.scr-low .lr-flag { right: 4px; margin-top: calc(var(--ui-space-2) * -1); }
+html.scr-low .lr-dot { left: -12px; width: 24px; height: 24px; margin-top: calc(var(--ui-space-2h) * -1); box-shadow: 0 0 0 2px var(--ring, var(--depth)), 0 2px 0 2px var(--edge); }
+html.scr-low .lr-dot.me { left: -14px; width: 28px; height: 28px; margin-top: calc(var(--ui-space-3) * -1); box-shadow: 0 0 0 2px var(--sun), 0 2px 0 2px var(--edge); }
+html.scr-low .lr-dot .pix { padding: var(--ui-space-0); }
+html.scr-low .lr-crown, html.scr-low .lr-crown .pix { width: 12px; height: 12px; }
+html.scr-low .lr-crown { top: -8px; margin-left: calc(var(--ui-space-2) * -1); }
+html.scr-low .lr-you { display: none; }
+html.scr-low .lr-quit { bottom: calc(10px + var(--ui-safe-bottom)); min-height: var(--touch, 40px); }
+html.scr-low .lr-skill { width: 56px; height: 56px; border-width: 2px; border-radius: var(--ui-radius-m); box-shadow: 0 3px 0 var(--edge); right: calc(14px + var(--ui-safe-right)); bottom: calc(14px + var(--ui-safe-bottom)); }
+html.scr-low .lr-skill.ready { box-shadow: 0 3px 0 var(--edge), 0 0 0 3px var(--sun); }
+html.scr-low .lr-ico { font-size: var(--ty-title-fs); }
+html.scr-low .lr-ico .pix { width: 30px; height: 30px; }
+html.scr-low .lr-key { font-size: var(--ty-badge-fs); bottom: 1px; }
+
+
+.lr-game > .zr-go { width: 100%; }

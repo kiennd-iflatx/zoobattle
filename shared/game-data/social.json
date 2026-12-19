@@ -1,0 +1,845 @@
+{
+  "chat": {
+    "text": {
+      "blockLinks": true,
+      "blockPhone": true,
+      "phoneDigits": 8,
+      "blockedWords": [
+        "lồn",
+        "cặc",
+        "buồi",
+        "đéo",
+        "địt",
+        "đụ",
+        "đĩ",
+        "đm",
+        "đmm",
+        "đcm",
+        "đkm",
+        "vãi lồn",
+        "vl",
+        "vcl",
+        "vkl",
+        "cl",
+        "clm",
+        "cc",
+        "đồ ngu",
+        "thằng ngu",
+        "con ngu",
+        "mẹ mày",
+        "bố mày",
+        "đồ chó",
+        "chó chết",
+        "súc vật"
+      ],
+      "blockedPlain": [
+        "dm",
+        "dmm",
+        "dcm",
+        "dkm",
+        "djt",
+        "dit me",
+        "dit con me",
+        "du ma",
+        "vcl",
+        "vkl",
+        "vcc",
+        "clm",
+        "cmm",
+        "loz",
+        "fuck",
+        "fck",
+        "fuk",
+        "shit",
+        "bitch",
+        "dick",
+        "wtf",
+        "stfu",
+        "fucking",
+        "fucker",
+        "motherfucker",
+        "bullshit",
+        "bastard",
+        "asshole",
+        "dickhead",
+        "cunt",
+        "pussy",
+        "cock",
+        "whore",
+        "slut",
+        "faggot",
+        "fag",
+        "nigger",
+        "nigga",
+        "retard",
+        "porn",
+        "rape",
+        "rapist",
+        "wanker",
+        "twat",
+        "bollocks",
+        "puta",
+        "puto",
+        "mierda",
+        "cabron",
+        "pendejo",
+        "gilipollas",
+        "coño",
+        "chinga",
+        "verga",
+        "caralho",
+        "porra",
+        "merda",
+        "foda",
+        "fodase",
+        "viado",
+        "buceta",
+        "arrombado",
+        "filho da puta",
+        "scheisse",
+        "scheiße",
+        "fotze",
+        "hurensohn",
+        "wichser",
+        "arschloch",
+        "putain",
+        "merde",
+        "connard",
+        "salope",
+        "encule",
+        "enculé",
+        "nique",
+        "kurwa",
+        "chuj",
+        "pierdole",
+        "jebac",
+        "spierdalaj",
+        "amk",
+        "orospu",
+        "siktir",
+        "yarrak",
+        "göt"
+      ]
+    },
+    "groups": [
+      {
+        "id": "feeling",
+        "name": "Cảm xúc",
+        "icon": "😀"
+      },
+      {
+        "id": "action",
+        "name": "Cử chỉ",
+        "icon": "👋"
+      },
+      {
+        "id": "animal",
+        "name": "Thú",
+        "icon": "🦁"
+      },
+      {
+        "id": "food",
+        "name": "Đồ ăn",
+        "icon": "🍦"
+      },
+      {
+        "id": "object",
+        "name": "Khác",
+        "icon": "🎉"
+      }
+    ],
+    "emoji": {
+      "😀": [
+        "feeling",
+        "vui"
+      ],
+      "😂": [
+        "feeling",
+        "buồn cười"
+      ],
+      "😍": [
+        "feeling",
+        "mê tít"
+      ],
+      "🥰": [
+        "feeling",
+        "đáng yêu"
+      ],
+      "😮": [
+        "feeling",
+        "ngạc nhiên"
+      ],
+      "😢": [
+        "feeling",
+        "buồn"
+      ],
+      "😡": [
+        "feeling",
+        "bực mình"
+      ],
+      "😴": [
+        "feeling",
+        "buồn ngủ"
+      ],
+      "🤔": [
+        "feeling",
+        "tò mò"
+      ],
+      "😎": [
+        "feeling",
+        "ngầu"
+      ],
+      "🥳": [
+        "feeling",
+        "phấn khích"
+      ],
+      "😱": [
+        "feeling",
+        "hoảng hốt"
+      ],
+      "😋": [
+        "feeling",
+        "thèm ăn"
+      ],
+      "🤩": [
+        "feeling",
+        "tuyệt vời"
+      ],
+      "😇": [
+        "feeling",
+        "ngoan"
+      ],
+      "🙈": [
+        "feeling",
+        "ngại ngùng"
+      ],
+      "👋": [
+        "action",
+        "chào"
+      ],
+      "👍": [
+        "action",
+        "thích"
+      ],
+      "👎": [
+        "action",
+        "chê"
+      ],
+      "👏": [
+        "action",
+        "hoan hô"
+      ],
+      "🙏": [
+        "action",
+        "cảm ơn"
+      ],
+      "💪": [
+        "action",
+        "cố lên"
+      ],
+      "✌️": [
+        "action",
+        "yeah"
+      ],
+      "👌": [
+        "action",
+        "được"
+      ],
+      "🤝": [
+        "action",
+        "bắt tay"
+      ],
+      "🙌": [
+        "action",
+        "tuyệt"
+      ],
+      "👉": [
+        "action",
+        "nhìn kìa"
+      ],
+      "🏃": [
+        "action",
+        "chạy"
+      ],
+      "🛌": [
+        "action",
+        "ngủ"
+      ],
+      "💃": [
+        "action",
+        "nhảy"
+      ],
+      "📸": [
+        "action",
+        "chụp ảnh"
+      ],
+      "🗺️": [
+        "action",
+        "xem bản đồ"
+      ],
+      "🦁": [
+        "animal",
+        "sư tử"
+      ],
+      "🐘": [
+        "animal",
+        "voi"
+      ],
+      "🦒": [
+        "animal",
+        "hươu cao cổ"
+      ],
+      "🦓": [
+        "animal",
+        "ngựa vằn"
+      ],
+      "🦛": [
+        "animal",
+        "hà mã"
+      ],
+      "🐻": [
+        "animal",
+        "gấu"
+      ],
+      "🐧": [
+        "animal",
+        "cánh cụt"
+      ],
+      "🐯": [
+        "animal",
+        "hổ"
+      ],
+      "🐼": [
+        "animal",
+        "gấu trúc"
+      ],
+      "🐨": [
+        "animal",
+        "gấu túi"
+      ],
+      "🦊": [
+        "animal",
+        "cáo"
+      ],
+      "🐵": [
+        "animal",
+        "khỉ"
+      ],
+      "🐬": [
+        "animal",
+        "cá heo"
+      ],
+      "🦈": [
+        "animal",
+        "cá mập"
+      ],
+      "🐢": [
+        "animal",
+        "rùa"
+      ],
+      "🦩": [
+        "animal",
+        "hồng hạc"
+      ],
+      "🦉": [
+        "animal",
+        "cú"
+      ],
+      "🐾": [
+        "animal",
+        "các bạn thú"
+      ],
+      "🍦": [
+        "food",
+        "kem"
+      ],
+      "🌭": [
+        "food",
+        "xúc xích"
+      ],
+      "🍔": [
+        "food",
+        "bánh mì kẹp"
+      ],
+      "🥤": [
+        "food",
+        "nước ngọt"
+      ],
+      "🍕": [
+        "food",
+        "pizza"
+      ],
+      "🍎": [
+        "food",
+        "táo"
+      ],
+      "🥕": [
+        "food",
+        "cà rốt"
+      ],
+      "🐟": [
+        "food",
+        "cá"
+      ],
+      "❤️": [
+        "object",
+        "thương"
+      ],
+      "⭐": [
+        "object",
+        "siêu sao"
+      ],
+      "✨": [
+        "object",
+        "lấp lánh"
+      ],
+      "💯": [
+        "object",
+        "mười điểm"
+      ],
+      "🔥": [
+        "object",
+        "cháy"
+      ],
+      "🎉": [
+        "object",
+        "ăn mừng"
+      ],
+      "☀️": [
+        "object",
+        "trời nắng"
+      ],
+      "🌧️": [
+        "object",
+        "trời mưa"
+      ],
+      "⏰": [
+        "object",
+        "mấy giờ"
+      ],
+      "🚻": [
+        "object",
+        "nhà vệ sinh"
+      ],
+      "💤": [
+        "object",
+        "ngủ say"
+      ],
+      "❓": [
+        "object",
+        "hả"
+      ],
+      "❗": [
+        "object",
+        "chú ý"
+      ],
+      "➡️": [
+        "object",
+        "bên phải"
+      ],
+      "⬅️": [
+        "object",
+        "bên trái"
+      ],
+      "✅": [
+        "object",
+        "đồng ý"
+      ],
+      "❌": [
+        "object",
+        "không"
+      ],
+      "🌳": [
+        "object",
+        "cây"
+      ],
+      "🌸": [
+        "object",
+        "hoa"
+      ],
+      "💧": [
+        "object",
+        "nước"
+      ],
+      "🎈": [
+        "object",
+        "bóng bay"
+      ]
+    },
+    "quick": [
+      [
+        "👋",
+        "😀"
+      ],
+      [
+        "👍"
+      ],
+      [
+        "🙏"
+      ],
+      [
+        "😂",
+        "😂",
+        "😂"
+      ],
+      [
+        "📸"
+      ],
+      [
+        "💃"
+      ],
+      [
+        "🏃",
+        "➡️"
+      ],
+      [
+        "🍦",
+        "🥤"
+      ],
+      [
+        "🤝"
+      ],
+      [
+        "😴",
+        "💤"
+      ]
+    ]
+  },
+  "league": {
+    "groupSize": 30,
+    "promote": 7,
+    "demote": 5,
+    "smallTier": 10,
+    "newAccountHours": 24,
+    "goldenPet": {
+      "minTier": 6,
+      "weeks": 4
+    },
+    "tiers": [
+      {
+        "id": 1,
+        "name": "Giải Kiến",
+        "badge": "🐜"
+      },
+      {
+        "id": 2,
+        "name": "Giải Rùa",
+        "badge": "🐢"
+      },
+      {
+        "id": 3,
+        "name": "Giải Thỏ",
+        "badge": "🐰"
+      },
+      {
+        "id": 4,
+        "name": "Giải Cáo",
+        "badge": "🦊"
+      },
+      {
+        "id": 5,
+        "name": "Giải Hổ",
+        "badge": "🐯"
+      },
+      {
+        "id": 6,
+        "name": "Giải Sư Tử",
+        "badge": "🦁"
+      },
+      {
+        "id": 7,
+        "name": "Giải Kỳ Lân",
+        "badge": "🦄"
+      }
+    ],
+    "trophies": [
+      "🥇",
+      "🥈",
+      "🥉"
+    ],
+    "sources": {
+      "hunt": {
+        "name": "Đi săn"
+      }
+    }
+  },
+  "interact": {
+    "range": 3,
+    "inviteSec": 20,
+    "pairCooldownSec": 5,
+    "declineLimit": 3,
+    "declineBlockSec": 300,
+    "breakDistance": 4,
+    "releaseHoldSec": 1,
+    "greetKinds": [
+      "handshake",
+      "highfive"
+    ],
+    "kinds": {
+      "handshake": {
+        "name": "Bắt tay",
+        "icon": "🤝",
+        "sec": 2,
+        "act": "duo_handshake",
+        "gap": 0.48
+      },
+      "highfive": {
+        "name": "Đập tay",
+        "icon": "✋",
+        "sec": 1.5,
+        "act": "duo_highfive",
+        "posture": "jump",
+        "gap": 0.48
+      },
+      "hug": {
+        "name": "Ôm",
+        "icon": "🤗",
+        "sec": 2.5,
+        "act": "duo_hug",
+        "gap": 0.32
+      },
+      "dance": {
+        "name": "Nhảy đôi",
+        "icon": "💃",
+        "sec": 6,
+        "styles": 3,
+        "act": "duo_dance",
+        "posture": "dance",
+        "gap": 0.48
+      },
+      "photo": {
+        "name": "Chụp ảnh chung",
+        "icon": "📸",
+        "sec": 6,
+        "act": "duo_photo",
+        "gap": 0.48
+      },
+      "animal_greet": {
+        "name": "Chào kiểu thú",
+        "icon": "🐾",
+        "sec": 2,
+        "act": "duo_greet",
+        "posture": "bow",
+        "gap": 0.48
+      },
+      "hold_hand": {
+        "name": "Dắt tay đi",
+        "icon": "🚶",
+        "long": true
+      },
+      "piggyback": {
+        "name": "Cõng",
+        "icon": "🎒",
+        "long": true,
+        "maxSec": 60,
+        "speedMult": 0.8
+      },
+      "train": {
+        "name": "Đoàn tàu",
+        "icon": "🚂",
+        "long": true,
+        "maxLen": 6
+      }
+    }
+  },
+  "lobby": {
+    "boothRadius": 5,
+    "createCooldownSec": 60,
+    "roomNoticeEverySec": 180,
+    "noticesPerPlayer": 3,
+    "noticeWindowSec": 600
+  },
+  "friends": {
+    "max": 50,
+    "comeBackDays": 3
+  },
+  "referral": {
+    "_about": "Mời bạn mới (server/src/referral.js): mỗi tài khoản một mã (codeLength ký tự từ alphabet, không có 0/O/1/I/L để đọc to không nhầm), link ?r=MÃ, mã QR của link, hoặc gõ mã. Tài khoản cấp ≥ inviterMinLevel mới mời được; tài khoản mới nhận lời trong claimWindowHours giờ đầu khi còn cấp ≤ claimMaxLevel, một lần mãi mãi, không tự mời mình. Máy giữ mã keepCodeDays ngày. Bậc: steps theo thứ tự (level = cấp, playDays = số ngày chơi thật trong withinDays ngày đầu kể từ lúc nhận lời). Ngày chơi thật = một ngày UTC kiếm ≥ playDayXp XP từ chơi (không tính điểm danh, quà lên cấp, hộp, thành tích, quà mời). Bạn mời thật = bạn đạt bậc qualifyStep; marks = mốc số bạn mời thật (quà ở rewards.referral.marks, món Phong cách unlock.invites). Quà người mời mỗi bậc: tối đa weeklyCap bạn mỗi tuần (tuần UTC từ thứ Hai), dư thì chờ tuần sau; tối đa lifetimeCap bạn trọn đời, sau đó vẫn đếm mốc nhưng không xu. Số tiền ở rewards.referral",
+    "alphabet": "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
+    "codeLength": 6,
+    "inviterMinLevel": 3,
+    "claimWindowHours": 24,
+    "claimMaxLevel": 5,
+    "keepCodeDays": 14,
+    "playDayXp": 150,
+    "steps": [
+      {
+        "id": "level5",
+        "name": "Đạt cấp 5",
+        "level": 5
+      },
+      {
+        "id": "days3",
+        "name": "Chơi 3 ngày",
+        "playDays": 3,
+        "withinDays": 14
+      },
+      {
+        "id": "long",
+        "name": "Bạn lâu năm",
+        "playDays": 7,
+        "level": 15,
+        "withinDays": 30
+      }
+    ],
+    "qualifyStep": "days3",
+    "weeklyCap": 3,
+    "lifetimeCap": 20,
+    "marks": [
+      1,
+      3,
+      5,
+      10
+    ]
+  },
+  "homeFriends": {
+    "_about": "Bạn bè ở game Nhà (server/src/home-friends). fights.keep: số dòng 'ai tới đánh nhà mình' giữ cho mỗi nhà. hunt: đánh nhà một người được gọi tên (bạn bè, hoặc người từng đánh nhà mình): người KHÔNG phải bạn: mỗi dòng trong sổ ai tới đánh được đánh trả tới khi thắng (một lần), thắng thì có xu và thú như đi săn, mỗi ngày mỗi nhà tối đa winsPerDay trận thắng có thưởng. Bạn bè: không xu, không thú; duels: thách một người bạn tối đa perDay trận một ngày, thắng nemesis trận liền thì thành Khắc tinh. help: người thua liền nhau trước cùng một người bạn được giúp trong trận đó: từ from trận thua liền, mỗi trận +up máu và sức đánh cả bộ bài (tối đa most); từ wiser trận thì máy cầm bài khôn hơn một nấc; từ legend trận thì thêm một Linh Thú huyền thoại stars sao thay con yếu nhất; thắng một trận hoặc nghỉ hours giờ là hết. flags: thua bạn một trận = một lá cờ của họ trên nóc nhà mình; người thắng chọn 1 trong offer câu bốc từ lines (chữ ở i18n friends.flag_<id>); cờ đứng đủ pullHours giờ thì nhổ bằng xu được, pullPrice một lá; shown = vẽ tối đa mấy lá. chat: giữ keep tin mỗi đôi bạn, quá keepDays ngày thì xoá; phrases = câu bấm sẵn (chữ ở i18n friends.phrase_<id>, icon = hình pixel); reportsPerDay lần báo xấu mỗi ngày. Xu giữ nhà: rewards.homeGuard.",
+    "fights": {
+      "keep": 20
+    },
+    "hunt": {
+      "winsPerDay": 2
+    },
+    "duels": {
+      "perDay": 100,
+      "nemesis": 5
+    },
+    "help": {
+      "hours": 24,
+      "from": 2,
+      "up": 0.1,
+      "most": 1,
+      "wiser": 3,
+      "legend": 4,
+      "stars": 3
+    },
+    "flags": {
+      "offer": 3,
+      "shown": 100,
+      "pullHours": 24,
+      "pullPrice": 10000,
+      "lines": [
+        "here",
+        "practice",
+        "easy",
+        "cry",
+        "asleep",
+        "again",
+        "mine",
+        "breakfast"
+      ]
+    },
+    "teases": {
+      "_about": "Trò trêu giữa bạn bè (server/src/home-friends/teases.js). statue: người săn thắng nhà mình để lại tượng của họ trước cổng: gỡ bằng thắng lại họ, hoặc sau kickHours giờ đá đổ bằng kickPrice xu, hoặc tự đi sau keepHours giờ; lines = số câu chế chủ nhà, knocked = số câu lúc tượng đổ (chữ ở i18n teases.statueLine_<n>, teases.knockedLine_<n>). pranks: chỉ bạn bè, mỗi nhà một trò cùng lúc, perDay trò mỗi người mỗi ngày (thắng bài trêu lại không tính); hours = trò tự hết sau bao lâu, need = số lần làm việc ở nhà để gỡ (kidnap: cho ăn món nó thích, stache: tắm, pink: chà, speaker: ném rau, hens: ném thóc), foods = món ném được (speaker, hens); favourite = món Linh Thú mỗi hệ thích (kidnap); payPrice = trả xu gỡ ngay. pet: bạn vuốt Linh Thú nhà mình, perDay lần mỗi bạn mỗi ngày để lại tim, mỗi lần thêm 1 điểm thân thiết của đôi bạn.",
+      "statue": {
+        "keepHours": 72,
+        "kickHours": 24,
+        "kickPrice": 20000,
+        "lines": 8,
+        "knocked": 4
+      },
+      "pranks": {
+        "perDay": 3,
+        "payPrice": 10000,
+        "kinds": {
+          "kidnap": {
+            "hours": 24,
+            "need": 1
+          },
+          "stache": {
+            "hours": 24,
+            "need": 3
+          },
+          "pink": {
+            "hours": 24,
+            "need": 6
+          },
+          "speaker": {
+            "hours": 12,
+            "need": 3,
+            "foods": [
+              "carrot",
+              "cabbage",
+              "pumpkin",
+              "beet",
+              "corn",
+              "apple",
+              "orange",
+              "lemon"
+            ]
+          },
+          "hens": {
+            "hours": 12,
+            "need": 3,
+            "foods": [
+              "grain",
+              "wheat",
+              "sunflower"
+            ]
+          }
+        },
+        "favourite": {
+          "kim": "linh_cake",
+          "moc": "cow_milk",
+          "thuy": "linh_jelly",
+          "hoa": "hen_egg",
+          "tho": "linh_cake"
+        }
+      },
+      "pet": {
+        "perDay": 3
+      }
+    },
+    "chat": {
+      "keep": 30,
+      "keepDays": 60,
+      "reportsPerDay": 5,
+      "phrases": [
+        {
+          "id": "hi",
+          "icon": "wave"
+        },
+        {
+          "id": "fight",
+          "icon": "arena"
+        },
+        {
+          "id": "visit",
+          "icon": "house"
+        },
+        {
+          "id": "nice",
+          "icon": "clap"
+        },
+        {
+          "id": "fit",
+          "icon": "shirt"
+        },
+        {
+          "id": "bright",
+          "icon": "sparkle"
+        },
+        {
+          "id": "stare",
+          "icon": "star"
+        },
+        {
+          "id": "love",
+          "icon": "heart"
+        },
+        {
+          "id": "thanks",
+          "icon": "handshake"
+        },
+        {
+          "id": "wait",
+          "icon": "hourglass"
+        },
+        {
+          "id": "bye",
+          "icon": "moon"
+        }
+      ]
+    }
+  }
+}

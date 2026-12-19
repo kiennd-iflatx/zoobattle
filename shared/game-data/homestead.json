@@ -1,0 +1,2987 @@
+{
+ "homestead": {
+  "note": "The one ready-made homestead every home starts with: fixed, identical, no DB rows. Coordinates are metres from the spawn (x to the right-down of the screen, z to the left-down; the game camera looks from +x +z). Pieces are drawn by client/src/game/homestead; `solid` shapes feed the server's move-guard and the client's walk checks alike (shared/homestead.ts). `spots` are named places the farmer NPC and the tasks use.",
+  "area": [
+   -48,
+   -39,
+   36,
+   35
+  ],
+  "buildings": {
+   "cabin": {
+    "x": -12.5,
+    "z": 1,
+    "w": 7,
+    "d": 8,
+    "wall": 0.4,
+    "height": 3,
+    "door": {
+     "side": "+x",
+     "at": -0.2,
+     "w": 1.5
+    },
+    "view": {
+     "fit": 4.7,
+     "above": 1.6,
+     "closer": 3.4,
+     "tilt": -0.05,
+     "lookY": 0.0
+    },
+    "hide": [
+     "roof",
+     "nearWalls"
+    ],
+    "furniture": [
+     {
+      "id": "stove",
+      "x": -14.9,
+      "z": -1.3,
+      "w": 1.3,
+      "d": 1.4,
+      "solid": "rect"
+     },
+     {
+      "id": "counter",
+      "x": -15.05,
+      "z": 1.3,
+      "w": 1.1,
+      "d": 2.7,
+      "solid": "rect"
+     },
+     {
+      "id": "sink",
+      "x": -15.05,
+      "z": 3.7,
+      "w": 1.1,
+      "d": 1.3,
+      "solid": "rect"
+     },
+     {
+      "id": "table",
+      "x": -11.4,
+      "z": 1.2,
+      "w": 2.1,
+      "d": 1.3,
+      "solid": "rect"
+     },
+     {
+      "id": "stool_a",
+      "x": -11.4,
+      "z": 0.25,
+      "w": 0.5,
+      "d": 0.5,
+      "solid": "rect",
+      "seat": true
+     },
+     {
+      "id": "stool_b",
+      "x": -11.4,
+      "z": 2.15,
+      "w": 0.5,
+      "d": 0.5,
+      "solid": "rect",
+      "seat": true
+     },
+     {
+      "id": "bed",
+      "x": -12.2,
+      "z": 4.0,
+      "w": 2.2,
+      "d": 1.2,
+      "solid": "rect",
+      "seat": true
+     },
+     {
+      "id": "cupboard",
+      "x": -10.2,
+      "z": -2.2,
+      "w": 1.6,
+      "d": 0.7,
+      "solid": "rect"
+     }
+    ],
+    "entry": {
+     "out": [
+      -6.1,
+      -0.2
+     ],
+     "door": [
+      -9.0,
+      -0.2
+     ],
+     "in": [
+      -10.3,
+      -0.2
+     ]
+    },
+    "lights": [
+     {
+      "x": -11.4,
+      "z": 1.2,
+      "r": 2.6
+     },
+     {
+      "x": -14.2,
+      "z": 0.5,
+      "r": 2.0
+     }
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "cabin",
+    "kind": "cabin",
+    "building": "cabin"
+   },
+   {
+    "id": "porch_rail_n",
+    "kind": "block",
+    "x": -7.9,
+    "z": -3.1,
+    "w": 2.2,
+    "d": 0.3
+   },
+   {
+    "id": "porch_rail_s",
+    "kind": "block",
+    "x": -7.9,
+    "z": 3.1,
+    "w": 2.2,
+    "d": 0.3
+   },
+   {
+    "id": "rocker",
+    "kind": "rocker",
+    "x": -8.0,
+    "z": -2.3,
+    "w": 0.9,
+    "d": 0.9,
+    "solid": "rect"
+   },
+   {
+    "id": "garden_fence",
+    "kind": "fence",
+    "segs": [
+     [
+      -25.2,
+      -18.2,
+      -12.9,
+      -18.2
+     ],
+     [
+      -25.2,
+      -18.2,
+      -25.2,
+      -6.4
+     ],
+     [
+      -12.9,
+      -18.2,
+      -12.9,
+      -6.4
+     ]
+    ]
+   },
+   {
+    "id": "bed_carrot",
+    "kind": "veg_bed",
+    "veg": "carrot",
+    "x": -21.9,
+    "z": -10.2,
+    "w": 4.2,
+    "d": 3.8
+   },
+   {
+    "id": "bed_cabbage",
+    "kind": "veg_bed",
+    "veg": "cabbage",
+    "x": -21.9,
+    "z": -15.4,
+    "w": 4.2,
+    "d": 3.8
+   },
+   {
+    "id": "bed_pumpkin",
+    "kind": "veg_bed",
+    "veg": "pumpkin",
+    "x": -15.5,
+    "z": -10.2,
+    "w": 3.8,
+    "d": 3.8
+   },
+   {
+    "id": "bed_beet",
+    "kind": "veg_bed",
+    "veg": "beet",
+    "x": -15.5,
+    "z": -15.4,
+    "w": 3.8,
+    "d": 3.8
+   },
+   {
+    "id": "shed",
+    "kind": "shed",
+    "x": -28.4,
+    "z": -14.6,
+    "w": 2.6,
+    "d": 2.4,
+    "rot": 0,
+    "solid": "rect"
+   },
+   {
+    "id": "crate_can",
+    "kind": "crates",
+    "x": -25.35,
+    "z": -13.0,
+    "solid": "round",
+    "r": 0.7
+   },
+   {
+    "id": "coop_fence",
+    "kind": "fence",
+    "segs": [
+     [
+      -21,
+      9.6,
+      -6.0,
+      9.6
+     ],
+     [
+      -3.6,
+      9.6,
+      -2.4,
+      9.6
+     ],
+     [
+      -21,
+      17,
+      -2.4,
+      17
+     ],
+     [
+      -21,
+      9.6,
+      -21,
+      17
+     ],
+     [
+      -2.4,
+      9.6,
+      -2.4,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "coop",
+    "kind": "coop",
+    "x": -7.8,
+    "z": 13.2,
+    "w": 2.6,
+    "d": 2.4,
+    "solid": "rect"
+   },
+   {
+    "id": "hay",
+    "kind": "hay",
+    "x": -5.4,
+    "z": 15.6,
+    "solid": "rect",
+    "w": 1.2,
+    "d": 0.8
+   },
+   {
+    "id": "bench",
+    "kind": "bench",
+    "x": -15.5,
+    "z": 11.6,
+    "rot": 90,
+    "w": 0.7,
+    "d": 2.0,
+    "solid": "rect"
+   },
+   {
+    "id": "birdhouse",
+    "kind": "birdhouse",
+    "x": -21.6,
+    "z": 5.5
+   },
+   {
+    "id": "tree_apple",
+    "kind": "tree",
+    "variant": "apple",
+    "x": -21.6,
+    "z": 3.0,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.22
+   },
+   {
+    "id": "tree_lemon",
+    "kind": "tree",
+    "variant": "lemon",
+    "x": -19.4,
+    "z": 10.8,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.22
+   },
+   {
+    "id": "tree_back",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -28.0,
+    "z": -20.4,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.22
+   },
+   {
+    "id": "tree_hutch",
+    "kind": "tree",
+    "variant": "orange",
+    "x": 13.6,
+    "z": -14.8,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.22
+   },
+   {
+    "id": "bush_a",
+    "kind": "bush",
+    "x": -16.7,
+    "z": -7.15,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_b",
+    "kind": "bush",
+    "x": -15.0,
+    "z": -7.15,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "sunflowers",
+    "kind": "sunflowers",
+    "x": -10.8,
+    "z": -5.5
+   },
+   {
+    "id": "stream",
+    "kind": "water",
+    "rects": [
+     [
+      4.8,
+      -22,
+      8.4,
+      -14
+     ],
+     [
+      4.1,
+      -14,
+      7.7,
+      -8
+     ],
+     [
+      3.6,
+      -8,
+      7.2,
+      -3
+     ],
+     [
+      3.6,
+      -3,
+      7.2,
+      4
+     ],
+     [
+      4.0,
+      4,
+      7.5,
+      9
+     ],
+     [
+      3.6,
+      9,
+      7.2,
+      14
+     ],
+     [
+      4.2,
+      14,
+      7.8,
+      22
+     ],
+     [
+      4.4,
+      22,
+      8.0,
+      31.5
+     ]
+    ],
+    "gaps": [
+     [
+      -1.6,
+      1.6
+     ],
+     [
+      8.8,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "bridge",
+    "kind": "bridge",
+    "x": 5.4,
+    "z": 0.0,
+    "len": 6.6,
+    "w": 2.6
+   },
+   {
+    "id": "stones",
+    "kind": "stones",
+    "list": [
+     [
+      4.3,
+      10.0
+     ],
+     [
+      5.5,
+      10.3
+     ],
+     [
+      6.7,
+      10.0
+     ],
+     [
+      2.6,
+      8.2
+     ],
+     [
+      3.2,
+      9.4
+     ],
+     [
+      2.2,
+      9.6
+     ]
+    ]
+   },
+   {
+    "id": "well",
+    "kind": "well",
+    "x": 11.8,
+    "z": 8.2,
+    "solid": "round",
+    "r": 1.0
+   },
+   {
+    "id": "hutch",
+    "kind": "hutch",
+    "x": 27.6,
+    "z": 14.2,
+    "w": 2.0,
+    "d": 2.2,
+    "solid": "rect"
+   },
+   {
+    "id": "lamp",
+    "kind": "lamp",
+    "x": -3.0,
+    "z": 4.2,
+    "solid": "round",
+    "r": 0.25
+   },
+   {
+    "id": "tulips_a",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 1.8,
+    "z": 3.8
+   },
+   {
+    "id": "daisies_a",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 9.2,
+    "z": -2.8
+   },
+   {
+    "id": "tulips_b",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 8.4,
+    "z": -10.4
+   },
+   {
+    "id": "daisies_b",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": -4.6,
+    "z": 7.9
+   },
+   {
+    "id": "logs",
+    "kind": "logs",
+    "x": -17.0,
+    "z": -1.2
+   },
+   {
+    "id": "swing",
+    "kind": "swing",
+    "x": 16.8,
+    "z": -9.6,
+    "rot": 90,
+    "solid": "round",
+    "r": 0.5
+   },
+   {
+    "id": "pebbles_0",
+    "kind": "pebbles",
+    "x": -16.5,
+    "z": -3.1
+   },
+   {
+    "id": "pebbles_1",
+    "kind": "pebbles",
+    "x": -1.8,
+    "z": 5.5
+   },
+   {
+    "id": "pebbles_2",
+    "kind": "pebbles",
+    "x": 4.0,
+    "z": 15.0
+   },
+   {
+    "id": "pebbles_3",
+    "kind": "pebbles",
+    "x": 7.9,
+    "z": 12.5
+   },
+   {
+    "id": "pebbles_4",
+    "kind": "pebbles",
+    "x": -8.5,
+    "z": 16.2
+   },
+   {
+    "id": "pebbles_5",
+    "kind": "pebbles",
+    "x": 12.4,
+    "z": -16.8
+   },
+   {
+    "id": "pebbles_6",
+    "kind": "pebbles",
+    "x": -20.0,
+    "z": -9.0
+   },
+   {
+    "id": "pebbles_7",
+    "kind": "pebbles",
+    "x": 8.2,
+    "z": -4.6
+   },
+   {
+    "id": "pond",
+    "kind": "water",
+    "rects": [
+     [
+      4.8,
+      -26,
+      10,
+      -22
+     ],
+     [
+      4,
+      -33,
+      26,
+      -26
+     ],
+     [
+      8,
+      -36,
+      24,
+      -33
+     ],
+     [
+      10,
+      -37,
+      20,
+      -36
+     ],
+     [
+      24,
+      -31,
+      27,
+      -27
+     ]
+    ],
+    "cuts": [
+     [
+      22,
+      -30.2,
+      27.2,
+      -28.2
+     ]
+    ],
+    "gaps": []
+   },
+   {
+    "id": "jetty",
+    "kind": "jetty",
+    "x": 25,
+    "z": -29.2,
+    "len": 5.4,
+    "w": 1.8
+   },
+   {
+    "id": "lilies",
+    "kind": "lilies",
+    "list": [
+     [
+      9,
+      -29
+     ],
+     [
+      12,
+      -27
+     ],
+     [
+      19,
+      -33
+     ],
+     [
+      21.5,
+      -28
+     ],
+     [
+      13,
+      -34.5
+     ],
+     [
+      16.5,
+      -27
+     ]
+    ]
+   },
+   {
+    "id": "reeds_a",
+    "kind": "reeds",
+    "x": 3.4,
+    "z": -27
+   },
+   {
+    "id": "reeds_b",
+    "kind": "reeds",
+    "x": 27.6,
+    "z": -33
+   },
+   {
+    "id": "reeds_c",
+    "kind": "reeds",
+    "x": 10,
+    "z": -38
+   },
+   {
+    "id": "reeds_d",
+    "kind": "reeds",
+    "x": 26.8,
+    "z": -25
+   },
+   {
+    "id": "hill_1",
+    "kind": "terrace",
+    "rect": [
+     -20,
+     -37,
+     0,
+     -27
+    ],
+    "h": 0.9,
+    "path": [
+     [
+      -10,
+      -28.2
+     ],
+     [
+      -9,
+      -29.5
+     ],
+     [
+      -11.5,
+      -30.6
+     ],
+     [
+      -10.2,
+      -31.6
+     ]
+    ]
+   },
+   {
+    "id": "hill_2",
+    "kind": "terrace",
+    "rect": [
+     -15,
+     -37,
+     -5,
+     -32
+    ],
+    "h": 1.8,
+    "path": [
+     [
+      -10.2,
+      -33.4
+     ],
+     [
+      -9.2,
+      -34
+     ],
+     [
+      -9.8,
+      -34.8
+     ]
+    ]
+   },
+   {
+    "id": "stairs_1",
+    "kind": "stairs",
+    "rect": [
+     -11.8,
+     -27,
+     -8.2,
+     -24.5
+    ],
+    "h0": 0,
+    "h1": 0.9,
+    "axis": "z",
+    "dir": -1
+   },
+   {
+    "id": "stairs_2",
+    "kind": "stairs",
+    "rect": [
+     -11.4,
+     -32,
+     -8.6,
+     -30
+    ],
+    "h0": 0.9,
+    "h1": 1.8,
+    "axis": "z",
+    "dir": -1
+   },
+   {
+    "id": "hill_cliff",
+    "kind": "cliff",
+    "segs": [
+     [
+      -20,
+      -27,
+      -11.8,
+      -27
+     ],
+     [
+      -8.2,
+      -27,
+      0,
+      -27
+     ],
+     [
+      0,
+      -37,
+      0,
+      -27
+     ],
+     [
+      -20,
+      -37,
+      -20,
+      -27
+     ],
+     [
+      -15,
+      -32,
+      -11.4,
+      -32
+     ],
+     [
+      -8.6,
+      -32,
+      -5,
+      -32
+     ],
+     [
+      -5,
+      -37,
+      -5,
+      -32
+     ],
+     [
+      -15,
+      -37,
+      -15,
+      -32
+     ],
+     [
+      -11.8,
+      -27,
+      -11.8,
+      -24.5
+     ],
+     [
+      -8.2,
+      -27,
+      -8.2,
+      -24.5
+     ],
+     [
+      -11.4,
+      -32,
+      -11.4,
+      -30
+     ],
+     [
+      -8.6,
+      -32,
+      -8.6,
+      -30
+     ]
+    ]
+   },
+   {
+    "id": "treehouse",
+    "kind": "treehouse",
+    "y": 1.8,
+    "h": 1.2,
+    "deck": [
+     -13.6,
+     -36.7,
+     -6.4,
+     -33.9
+    ],
+    "gap": [
+     -11,
+     -9
+    ],
+    "hut": [
+     -13.3,
+     -36.5,
+     -11.1,
+     -34.4
+    ]
+   },
+   {
+    "id": "treehouse_hut",
+    "kind": "block",
+    "x": -12.2,
+    "z": -35.45,
+    "w": 2.2,
+    "d": 2.1
+   },
+   {
+    "id": "stairs_3",
+    "kind": "stairs",
+    "look": "wood",
+    "rect": [
+     -11,
+     -33.9,
+     -9,
+     -32.3
+    ],
+    "h0": 1.8,
+    "h1": 3,
+    "axis": "z",
+    "dir": -1
+   },
+   {
+    "id": "deck_rail",
+    "kind": "cliff",
+    "segs": [
+     [
+      -13.6,
+      -33.9,
+      -11,
+      -33.9
+     ],
+     [
+      -9,
+      -33.9,
+      -6.4,
+      -33.9
+     ],
+     [
+      -13.6,
+      -36.7,
+      -13.6,
+      -33.9
+     ],
+     [
+      -6.4,
+      -36.7,
+      -6.4,
+      -33.9
+     ],
+     [
+      -13.6,
+      -36.7,
+      -6.4,
+      -36.7
+     ],
+     [
+      -11,
+      -33.9,
+      -11,
+      -32.3
+     ],
+     [
+      -9,
+      -33.9,
+      -9,
+      -32.3
+     ]
+    ]
+   },
+   {
+    "id": "telescope",
+    "kind": "telescope",
+    "x": -7.1,
+    "z": -34.9,
+    "y": 3
+   },
+   {
+    "id": "tree_o0",
+    "kind": "tree",
+    "variant": "apple",
+    "x": -44,
+    "z": -26,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o2",
+    "kind": "tree",
+    "variant": "lemon",
+    "x": -36,
+    "z": -27,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o3",
+    "kind": "tree",
+    "variant": "apple",
+    "x": -31,
+    "z": -23,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o5",
+    "kind": "tree",
+    "variant": "apple",
+    "x": -39,
+    "z": -16.5,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o6",
+    "kind": "tree",
+    "variant": "orange",
+    "x": -34,
+    "z": -12,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o8",
+    "kind": "tree",
+    "variant": "orange",
+    "x": -42,
+    "z": -6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o9",
+    "kind": "tree",
+    "variant": "apple",
+    "x": -37,
+    "z": -3.5,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "tree_o11",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -27.5,
+    "z": -0.5,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.05
+   },
+   {
+    "id": "bench_orchard",
+    "kind": "bench",
+    "x": -32.5,
+    "z": -9.5,
+    "rot": 90,
+    "w": 0.7,
+    "d": 2.0,
+    "solid": "rect"
+   },
+   {
+    "id": "bush_o1",
+    "kind": "bush",
+    "x": -45,
+    "z": -9.8,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_o2",
+    "kind": "bush",
+    "x": -36.5,
+    "z": -8.8,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "flowers_o0",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": -30,
+    "z": -13.7
+   },
+   {
+    "id": "flowers_o1",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": -35,
+    "z": -18
+   },
+   {
+    "id": "flowers_o2",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": -41,
+    "z": -11
+   },
+   {
+    "id": "flowers_o3",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": -46,
+    "z": -2
+   },
+   {
+    "id": "flowers_o4",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": -33,
+    "z": 1
+   },
+   {
+    "id": "tree_m0",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -45,
+    "z": 12,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_m1",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -41,
+    "z": 24,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "windmill",
+    "kind": "windmill",
+    "x": -29,
+    "z": 13,
+    "solid": "rect",
+    "w": 4.4,
+    "d": 4.4
+   },
+   {
+    "id": "mill_crate",
+    "kind": "crates",
+    "x": -27.45,
+    "z": 15.5,
+    "solid": "round",
+    "r": 0.7
+   },
+   {
+    "id": "mill_fence",
+    "kind": "fence",
+    "segs": [
+     [
+      -33,
+      9,
+      -24.5,
+      9
+     ],
+     [
+      -33,
+      9,
+      -33,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "field_wheat_a",
+    "kind": "field",
+    "crop": "wheat",
+    "rect": [
+     -24,
+     21.5,
+     -14,
+     28.5
+    ]
+   },
+   {
+    "id": "field_wheat_b",
+    "kind": "field",
+    "crop": "wheat",
+    "rect": [
+     -37,
+     19,
+     -29,
+     27
+    ]
+   },
+   {
+    "id": "field_maize",
+    "kind": "field",
+    "crop": "maize",
+    "rect": [
+     -12,
+     21.5,
+     -4,
+     28.5
+    ]
+   },
+   {
+    "id": "field_sun",
+    "kind": "field",
+    "crop": "sunflower",
+    "rect": [
+     -3.2,
+     21.5,
+     3.0,
+     28.5
+    ]
+   },
+   {
+    "id": "veg_row_a",
+    "kind": "veg_bed",
+    "veg": "carrot",
+    "x": 15.5,
+    "z": 24,
+    "w": 4.4,
+    "d": 3.6
+   },
+   {
+    "id": "veg_row_b",
+    "kind": "veg_bed",
+    "veg": "cabbage",
+    "x": 20.4,
+    "z": 24,
+    "w": 4.4,
+    "d": 3.6
+   },
+   {
+    "id": "veg_row_c",
+    "kind": "veg_bed",
+    "veg": "beet",
+    "x": 25.3,
+    "z": 24,
+    "w": 4.4,
+    "d": 3.6
+   },
+   {
+    "id": "field_fence",
+    "kind": "fence",
+    "segs": [
+     [
+      13,
+      27.4,
+      27.6,
+      27.4
+     ]
+    ]
+   },
+   {
+    "id": "beehive",
+    "kind": "beehive",
+    "x": 11.6,
+    "z": 17.2,
+    "solid": "round",
+    "r": 0.5
+   },
+   {
+    "id": "pig_pen",
+    "kind": "fence",
+    "segs": [
+     [
+      13.6,
+      9.6,
+      15.6,
+      9.6
+     ],
+     [
+      18.0,
+      9.6,
+      19.4,
+      9.6
+     ],
+     [
+      13.6,
+      9.6,
+      13.6,
+      15.8
+     ],
+     [
+      19.4,
+      9.6,
+      19.4,
+      15.8
+     ],
+     [
+      13.6,
+      15.8,
+      19.4,
+      15.8
+     ]
+    ]
+   },
+   {
+    "id": "pig_trough",
+    "kind": "hay",
+    "x": 18.2,
+    "z": 10.6,
+    "solid": "rect",
+    "w": 1.2,
+    "d": 0.8
+   },
+   {
+    "id": "scarecrow",
+    "kind": "scarecrow",
+    "x": -19,
+    "z": 25
+   },
+   {
+    "id": "plot",
+    "kind": "plot",
+    "rect": [
+     -9.6,
+     -18.0,
+     2.4,
+     -6.0
+    ]
+   },
+   {
+    "id": "plot_rope",
+    "kind": "fence",
+    "style": "pen",
+    "segs": [
+     [
+      2.4,
+      -6.0,
+      -2.4,
+      -6.0
+     ],
+     [
+      -4.8,
+      -6.0,
+      -9.6,
+      -6.0
+     ],
+     [
+      -9.6,
+      -6.0,
+      -9.6,
+      -18.0
+     ],
+     [
+      -9.6,
+      -18.0,
+      2.4,
+      -18.0
+     ],
+     [
+      2.4,
+      -18.0,
+      2.4,
+      -6.0
+     ]
+    ]
+   },
+   {
+    "id": "zoo_sign",
+    "kind": "sign",
+    "x": -1.3,
+    "z": -4.8,
+    "text": "home.plotSign",
+    "textOn": {
+     "linhPen": "pen.sign"
+    },
+    "rot": 0
+   },
+   {
+    "id": "gate",
+    "kind": "gate",
+    "x": 33,
+    "z": 0.2,
+    "w": 3.2
+   },
+   {
+    "id": "border_east",
+    "kind": "fence",
+    "segs": [
+     [
+      33.4,
+      -30,
+      33.4,
+      -1.6
+     ],
+     [
+      33.4,
+      2.0,
+      33.4,
+      2.4
+     ]
+    ]
+   },
+   {
+    "id": "border_south",
+    "kind": "fence",
+    "segs": [
+     [
+      -38,
+      31.2,
+      3.2,
+      31.2
+     ],
+     [
+      8.8,
+      31.2,
+      31,
+      31.2
+     ]
+    ]
+   },
+   {
+    "id": "lamp_n",
+    "kind": "lamp",
+    "x": -6.2,
+    "z": -20.6,
+    "solid": "round",
+    "r": 0.25
+   },
+   {
+    "id": "lamp_w",
+    "kind": "lamp",
+    "x": -27.2,
+    "z": 3.8,
+    "solid": "round",
+    "r": 0.25
+   },
+   {
+    "id": "laundry",
+    "kind": "laundry",
+    "x": -19.2,
+    "z": -1.0,
+    "len": 5.0
+   },
+   {
+    "id": "tree_e0",
+    "kind": "tree",
+    "variant": "apple",
+    "x": 19.6,
+    "z": -20.4,
+    "solid": "round",
+    "r": 0.8,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_e1",
+    "kind": "tree",
+    "variant": "orange",
+    "x": 17.4,
+    "z": -15.0,
+    "solid": "round",
+    "r": 0.8,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_e4",
+    "kind": "tree",
+    "variant": "plain",
+    "x": 27.65,
+    "z": -20,
+    "solid": "round",
+    "r": 0.8,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_e5",
+    "kind": "tree",
+    "variant": "orange",
+    "x": 24,
+    "z": -20,
+    "solid": "round",
+    "r": 0.8,
+    "scale": 1.0
+   },
+   {
+    "id": "bush_e0",
+    "kind": "bush",
+    "x": 32.35,
+    "z": -3.4,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e1",
+    "kind": "bush",
+    "x": 30.6,
+    "z": 4.6,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e2",
+    "kind": "bush",
+    "x": 18.05,
+    "z": -4.2,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e3",
+    "kind": "bush",
+    "x": 25.5,
+    "z": -3.5,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e4",
+    "kind": "bush",
+    "x": 17.6,
+    "z": 18.05,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e5",
+    "kind": "bush",
+    "x": 30,
+    "z": 18.05,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e6",
+    "kind": "bush",
+    "x": 21,
+    "z": -8.6,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_e7",
+    "kind": "bush",
+    "x": 27.65,
+    "z": -14,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "flowers_e0",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 31.7,
+    "z": -2.2
+   },
+   {
+    "id": "flowers_e1",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 31.5,
+    "z": 3.4
+   },
+   {
+    "id": "flowers_e2",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 19.5,
+    "z": -9.2
+   },
+   {
+    "id": "flowers_e3",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 26,
+    "z": -11
+   },
+   {
+    "id": "flowers_e4",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 22.5,
+    "z": 18
+   },
+   {
+    "id": "flowers_e5",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 27.5,
+    "z": 18.6
+   },
+   {
+    "id": "flowers_e6",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 18.2,
+    "z": 28.4
+   },
+   {
+    "id": "flowers_e7",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 26.4,
+    "z": 28
+   },
+   {
+    "id": "bench_gate",
+    "kind": "bench",
+    "x": 32.6,
+    "z": -6.4,
+    "rot": 270,
+    "w": 0.7,
+    "d": 2.0,
+    "solid": "rect"
+   },
+   {
+    "id": "bench_east",
+    "kind": "bench",
+    "x": 17.2,
+    "z": -5.6,
+    "rot": 90,
+    "w": 0.7,
+    "d": 2.0,
+    "solid": "rect"
+   },
+   {
+    "id": "logs_e",
+    "kind": "logs",
+    "x": 15.6,
+    "z": -12.2,
+    "solid": "rect",
+    "w": 1.8,
+    "d": 1.6
+   },
+   {
+    "id": "hay_e",
+    "kind": "hay",
+    "x": 28.8,
+    "z": 29.2,
+    "solid": "rect",
+    "w": 1.2,
+    "d": 0.8
+   },
+   {
+    "id": "pebbles_f0",
+    "kind": "pebbles",
+    "x": 25,
+    "z": -5.6
+   },
+   {
+    "id": "pebbles_f1",
+    "kind": "pebbles",
+    "x": 31,
+    "z": 10
+   },
+   {
+    "id": "pebbles_f2",
+    "kind": "pebbles",
+    "x": 20,
+    "z": 22
+   },
+   {
+    "id": "pebbles_f3",
+    "kind": "pebbles",
+    "x": 8,
+    "z": -18
+   },
+   {
+    "id": "pebbles_f4",
+    "kind": "pebbles",
+    "x": -2,
+    "z": -24
+   },
+   {
+    "id": "pebbles_f5",
+    "kind": "pebbles",
+    "x": -14,
+    "z": -24
+   },
+   {
+    "id": "pebbles_f6",
+    "kind": "pebbles",
+    "x": -8,
+    "z": 24.8
+   },
+   {
+    "id": "pine_h0",
+    "kind": "tree",
+    "variant": "pine",
+    "x": -18.5,
+    "z": -34.2,
+    "y": 0.9,
+    "scale": 1.1,
+    "solid": "round",
+    "r": 0.6
+   },
+   {
+    "id": "pine_h1",
+    "kind": "tree",
+    "variant": "pine",
+    "x": -1.8,
+    "z": -35.2,
+    "y": 0.9,
+    "scale": 1.1,
+    "solid": "round",
+    "r": 0.6
+   },
+   {
+    "id": "pine_h2",
+    "kind": "tree",
+    "variant": "pine",
+    "x": -16.5,
+    "z": -28.6,
+    "y": 0.9,
+    "scale": 1.0,
+    "solid": "round",
+    "r": 0.6
+   },
+   {
+    "id": "bush_h0",
+    "kind": "bush",
+    "x": -13.6,
+    "z": -23.6,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "bush_h1",
+    "kind": "bush",
+    "x": -6.4,
+    "z": -23.8,
+    "solid": "round",
+    "r": 0.8
+   },
+   {
+    "id": "flowers_h0",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": -5.5,
+    "z": -28.5,
+    "y": 0.9
+   },
+   {
+    "id": "flowers_h1",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": -17,
+    "z": -28.8,
+    "y": 0.9
+   },
+   {
+    "id": "clump_h0",
+    "kind": "bouquet",
+    "x": -4,
+    "z": -34,
+    "y": 0.9
+   },
+   {
+    "id": "paddock_fence",
+    "kind": "fence",
+    "segs": [
+     [
+      22.8,
+      9.6,
+      26.4,
+      9.6
+     ],
+     [
+      28.8,
+      9.6,
+      32.4,
+      9.6
+     ],
+     [
+      22.8,
+      9.6,
+      22.8,
+      18.0
+     ],
+     [
+      32.4,
+      9.6,
+      32.4,
+      18.0
+     ],
+     [
+      22.8,
+      18.0,
+      32.4,
+      18.0
+     ]
+    ]
+   },
+   {
+    "id": "seesaw",
+    "kind": "seesaw",
+    "x": 23.4,
+    "z": -6.8,
+    "rot": 0,
+    "solid": "rect",
+    "w": 3.6,
+    "d": 0.6
+   },
+   {
+    "id": "carousel",
+    "kind": "carousel",
+    "x": 23.4,
+    "z": -12.2,
+    "solid": "round",
+    "r": 1.9
+   },
+   {
+    "id": "tree_s0",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -36,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s1",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -30,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s2",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -24,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s3",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -18,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s4",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -12,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s5",
+    "kind": "tree",
+    "variant": "plain",
+    "x": -6,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s6",
+    "kind": "tree",
+    "variant": "plain",
+    "x": 12,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s7",
+    "kind": "tree",
+    "variant": "plain",
+    "x": 18,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s8",
+    "kind": "tree",
+    "variant": "plain",
+    "x": 24,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "tree_s9",
+    "kind": "tree",
+    "variant": "plain",
+    "x": 30.5,
+    "z": 32.6,
+    "solid": "round",
+    "r": 0.7,
+    "scale": 1.0
+   },
+   {
+    "id": "play_edge_0",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 15.1,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_p0",
+    "kind": "pebbles",
+    "x": 13.9,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_1",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 19.82,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_p1",
+    "kind": "pebbles",
+    "x": 21.02,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_2",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 22.18,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_p2",
+    "kind": "pebbles",
+    "x": 20.98,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_3",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 24.54,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_p3",
+    "kind": "pebbles",
+    "x": 25.74,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_4",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 26.9,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_p4",
+    "kind": "pebbles",
+    "x": 25.7,
+    "z": -16.1
+   },
+   {
+    "id": "play_edge_5",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 15.1,
+    "z": -13.74
+   },
+   {
+    "id": "play_edge_p5",
+    "kind": "pebbles",
+    "x": 15.1,
+    "z": -12.54
+   },
+   {
+    "id": "play_edge_6",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 15.1,
+    "z": -9.02
+   },
+   {
+    "id": "play_edge_p6",
+    "kind": "pebbles",
+    "x": 15.1,
+    "z": -7.82
+   },
+   {
+    "id": "play_edge_7",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 15.1,
+    "z": -6.66
+   },
+   {
+    "id": "play_edge_p7",
+    "kind": "pebbles",
+    "x": 15.1,
+    "z": -5.46
+   },
+   {
+    "id": "play_edge_8",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 15.1,
+    "z": -4.3
+   },
+   {
+    "id": "play_edge_p8",
+    "kind": "pebbles",
+    "x": 13.9,
+    "z": -4.3
+   },
+   {
+    "id": "play_edge_9",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 26.9,
+    "z": -11.38
+   },
+   {
+    "id": "play_edge_p9",
+    "kind": "pebbles",
+    "x": 26.9,
+    "z": -10.18
+   },
+   {
+    "id": "play_edge_10",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 26.9,
+    "z": -9.02
+   },
+   {
+    "id": "play_edge_p10",
+    "kind": "pebbles",
+    "x": 26.9,
+    "z": -7.82
+   },
+   {
+    "id": "play_edge_11",
+    "kind": "flowers",
+    "variant": "tulip",
+    "x": 26.9,
+    "z": -6.66
+   },
+   {
+    "id": "play_edge_p11",
+    "kind": "pebbles",
+    "x": 26.9,
+    "z": -5.46
+   },
+   {
+    "id": "play_edge_12",
+    "kind": "flowers",
+    "variant": "daisy",
+    "x": 26.9,
+    "z": -4.3
+   },
+   {
+    "id": "play_edge_p12",
+    "kind": "pebbles",
+    "x": 25.7,
+    "z": -4.3
+   }
+  ],
+  "paths": [
+   [
+    -6.0,
+    -1.2,
+    32.4,
+    1.2
+   ],
+   [
+    -4.8,
+    -6.0,
+    -2.4,
+    -1.2
+   ],
+   [
+    -24.0,
+    -6.0,
+    -2.4,
+    -3.6
+   ],
+   [
+    -12.0,
+    -24.0,
+    -9.6,
+    -6.0
+   ],
+   [
+    -6.0,
+    1.2,
+    -3.6,
+    6.0
+   ],
+   [
+    -33.6,
+    6.0,
+    -1.2,
+    8.4
+   ],
+   [
+    -6.0,
+    8.4,
+    -3.6,
+    9.6
+   ],
+   [
+    -1.2,
+    1.2,
+    1.2,
+    30.0
+   ],
+   [
+    -26.4,
+    18.0,
+    1.2,
+    20.4
+   ],
+   [
+    -26.4,
+    -6.0,
+    -24.0,
+    20.4
+   ],
+   [
+    -32.4,
+    -13.2,
+    -26.4,
+    -10.8
+   ],
+   [
+    1.2,
+    8.4,
+    3.6,
+    10.8
+   ],
+   [
+    8.4,
+    1.2,
+    10.8,
+    21.6
+   ],
+   [
+    10.8,
+    6.0,
+    30.0,
+    8.4
+   ],
+   [
+    15.6,
+    8.4,
+    18.0,
+    9.6
+   ],
+   [
+    26.4,
+    8.4,
+    28.8,
+    9.6
+   ],
+   [
+    8.4,
+    19.2,
+    30.0,
+    21.6
+   ],
+   [
+    19.2,
+    -3.6,
+    21.6,
+    -1.2
+   ],
+   [
+    28.8,
+    -30.0,
+    31.2,
+    1.2
+   ],
+   [
+    27.6,
+    -30.0,
+    28.8,
+    -27.6
+   ]
+  ],
+  "spots": {
+   "porch": {
+    "x": -8.0,
+    "z": -0.2
+   },
+   "doorOutside": {
+    "x": -6.2,
+    "z": -0.2
+   },
+   "doorInside": {
+    "x": -10.0,
+    "z": -0.2
+   },
+   "steps": {
+    "x": -5.9,
+    "z": -0.2
+   },
+   "well": {
+    "x": 10.3,
+    "z": 7.2
+   },
+   "bedCarrot": {
+    "x": -21.9,
+    "z": -10.2
+   },
+   "bedCabbage": {
+    "x": -21.9,
+    "z": -15.4
+   },
+   "bedPumpkin": {
+    "x": -15.5,
+    "z": -10.2
+   },
+   "bedBeet": {
+    "x": -15.5,
+    "z": -15.4
+   },
+   "gardenGate": {
+    "x": -19.0,
+    "z": -5.4
+   },
+   "shed": {
+    "x": -27.2,
+    "z": -12.8
+   },
+   "coop": {
+    "x": -6.2,
+    "z": 11.4
+   },
+   "coopGate": {
+    "x": -4.8,
+    "z": 9.6
+   },
+   "hutch": {
+    "x": 27.6,
+    "z": 16.2
+   },
+   "bridge": {
+    "x": 5.4,
+    "z": 0.0
+   },
+   "eastGate": {
+    "x": 15.4,
+    "z": 0.4
+   },
+   "stones": {
+    "x": 5.5,
+    "z": 10.3
+   },
+   "lamp": {
+    "x": -3.0,
+    "z": 4.2
+   },
+   "spawn": {
+    "x": -0.8,
+    "z": 0.9
+   },
+   "swing": {
+    "x": 16.8,
+    "z": -9.6
+   },
+   "rocker": {
+    "x": -8.0,
+    "z": -2.3
+   },
+   "bench": {
+    "x": -15.5,
+    "z": 11.6
+   },
+   "orchard": {
+    "x": -36,
+    "z": -14
+   },
+   "orchardBench": {
+    "x": -32.5,
+    "z": -9.5
+   },
+   "meadow": {
+    "x": -38,
+    "z": 10
+   },
+   "windmill": {
+    "x": -29,
+    "z": 13
+   },
+   "wheat": {
+    "x": -19,
+    "z": 25
+   },
+   "wheatB": {
+    "x": -33,
+    "z": 23
+   },
+   "maize": {
+    "x": -8,
+    "z": 25
+   },
+   "sunflowers": {
+    "x": 5,
+    "z": 25
+   },
+   "vegRows": {
+    "x": 20.4,
+    "z": 24
+   },
+   "beehive": {
+    "x": 11.6,
+    "z": 17.2
+   },
+   "pigPen": {
+    "x": 16.5,
+    "z": 12.6
+   },
+   "pond": {
+    "x": 15,
+    "z": -30
+   },
+   "jetty": {
+    "x": 25,
+    "z": -29.2
+   },
+   "boat": {
+    "x": 15.5,
+    "z": -30.5
+   },
+   "hillTop": {
+    "x": -10,
+    "z": -34
+   },
+   "treehouse": {
+    "x": -10,
+    "z": -34.6
+   },
+   "telescope": {
+    "x": -7.9,
+    "z": -34.9
+   },
+   "plot": {
+    "x": -3.6,
+    "z": -11.5
+   },
+   "plotLogs": {
+    "x": 0.4,
+    "z": -16.6
+   },
+   "gate": {
+    "x": 33,
+    "z": 0.2
+   },
+   "gateSign": {
+    "x": 33,
+    "z": -1.6
+   },
+   "scarecrow": {
+    "x": -19,
+    "z": 25
+   },
+   "wellFront": {
+    "x": 10.3,
+    "z": 8.2
+   },
+   "appleTree": {
+    "x": -30.8,
+    "z": -19.2
+   },
+   "appleTree2": {
+    "x": -41.2,
+    "z": -17.5
+   },
+   "shedDoor": {
+    "x": -28.4,
+    "z": -12.2
+   },
+   "coopDoor": {
+    "x": -4.9,
+    "z": 13.2
+   },
+   "coopNest": {
+    "x": -10.6,
+    "z": 13.2
+   },
+   "gateBell": {
+    "x": 31.8,
+    "z": -0.6
+   },
+   "jettyEnd": {
+    "x": 23.2,
+    "z": -28.4
+   },
+   "stove": {
+    "x": -13.6,
+    "z": -1.3
+   },
+   "bedSide": {
+    "x": -13.0,
+    "z": 2.7
+   },
+   "teaNorth": {
+    "x": -11.4,
+    "z": -0.45
+   },
+   "teaSouth": {
+    "x": -11.9,
+    "z": 2.8
+   },
+   "laundry": {
+    "x": -17.2,
+    "z": 1.5
+   },
+   "windmillDoor": {
+    "x": -25.7,
+    "z": 13.3
+   }
+  },
+  "slab": {
+   "height": 0.56,
+   "rects": [
+    [
+     -21.1,
+     -19.5,
+     14.6,
+     19.5
+    ],
+    [
+     -23.5,
+     -17.1,
+     17,
+     17.1
+    ],
+    [
+     -22.3,
+     -18.3,
+     15.8,
+     18.3
+    ],
+    [
+     -42,
+     -34,
+     30,
+     31
+    ],
+    [
+     -46,
+     -28,
+     34,
+     25
+    ],
+    [
+     -44,
+     -31,
+     32,
+     29
+    ],
+    [
+     -40,
+     -37,
+     26,
+     33
+    ],
+    [
+     -45,
+     -24,
+     33.4,
+     21
+    ],
+    [
+     -38,
+     -36,
+     22,
+     34.5
+    ]
+   ]
+  },
+  "animals": [
+   {
+    "species": "chicken",
+    "n": 5,
+    "area": [
+     -20,
+     9.8,
+     -3.2,
+     16.8
+    ]
+   },
+   {
+    "species": "rabbit",
+    "n": 1,
+    "area": [
+     -20,
+     9.8,
+     -3.2,
+     16.8
+    ]
+   },
+   {
+    "species": "rabbit",
+    "n": 2,
+    "area": [
+     23.6,
+     10.6,
+     31.6,
+     17.2
+    ]
+   },
+   {
+    "species": "sheep",
+    "n": 2,
+    "area": [
+     -45,
+     -14,
+     -34,
+     -1
+    ]
+   },
+   {
+    "species": "cow",
+    "n": 1,
+    "area": [
+     -45,
+     7.8,
+     -34,
+     18
+    ]
+   },
+   {
+    "species": "chicken",
+    "n": 3,
+    "area": [
+     -44,
+     -28,
+     -34,
+     -17
+    ]
+   },
+   {
+    "species": "rabbit",
+    "n": 2,
+    "area": [
+     -42,
+     -20,
+     -34,
+     -8
+    ]
+   },
+   {
+    "species": "pig",
+    "n": 2,
+    "area": [
+     14.4,
+     10.4,
+     18.8,
+     15.0
+    ]
+   },
+   {
+    "species": "duck",
+    "n": 2,
+    "area": [
+     17,
+     -33,
+     24,
+     -27.5
+    ],
+    "water": true
+   },
+   {
+    "species": "capybara",
+    "n": 2,
+    "area": [
+     23.6,
+     10.6,
+     31.6,
+     17.2
+    ]
+   }
+  ],
+  "parts": {
+   "well_crank": {
+    "at": [
+     11.8,
+     1.3,
+     8.2
+    ],
+    "traits": [
+     "turnable"
+    ]
+   },
+   "well_bucket": {
+    "at": [
+     12.0,
+     1.28,
+     8.2
+    ],
+    "traits": [
+     "holdsWater",
+     "liftable",
+     "wearable"
+    ]
+   },
+   "shed_door": {
+    "at": [
+     -28.85,
+     0.2,
+     -13.3
+    ],
+    "traits": [
+     "openable"
+    ]
+   },
+   "coop_door": {
+    "at": [
+     -6.47,
+     1.4,
+     13.2
+    ],
+    "traits": [
+     "openable"
+    ]
+   },
+   "gate_bell": {
+    "at": [
+     33.35,
+     3.1,
+     -1.1
+    ],
+    "traits": [
+     "ringable"
+    ]
+   },
+   "laundry_cloths": {
+    "at": [
+     -19.2,
+     1.88,
+     -1.0
+    ],
+    "traits": [
+     "flaps",
+     "wearable"
+    ]
+   },
+   "rod": {
+    "at": [
+     22.6,
+     0,
+     -28.6
+    ],
+    "traits": [
+     "holdable",
+     "fishing"
+    ]
+   },
+   "boat": {
+    "at": [
+     15.5,
+     -0.38,
+     -30.5
+    ],
+    "traits": [
+     "floats",
+     "sittable",
+     "rolls"
+    ],
+    "ry": 20
+   },
+   "eggs": {
+    "at": [
+     -9.4,
+     1.08,
+     13.2
+    ],
+    "traits": [
+     "gatherable",
+     "food",
+     "rolls"
+    ]
+   },
+   "stove_pot": {
+    "at": [
+     -14.9,
+     0.99,
+     -1.3
+    ],
+    "traits": [
+     "holdsSoup",
+     "hot",
+     "holdable"
+    ]
+   },
+   "swing_seat": {
+    "piece": "swing",
+    "traits": [
+     "sittable",
+     "swings"
+    ]
+   },
+   "rocking_chair": {
+    "piece": "rocker",
+    "traits": [
+     "sittable",
+     "rocks"
+    ]
+   },
+   "bench_seat": {
+    "piece": "bench",
+    "traits": [
+     "sittable"
+    ]
+   }
+  },
+  "crops": {
+   "note": "What grows in the yard and can be picked (client/src/game/homestead/crops.js): each piece kind names the piece field that picks the crop and the food item it gives. one press takes the `takes` ripe plants (or fruits) nearest to Nana within patchM; they grow back in growSec. reachM (per kind): how far outside its plot counts as at it (a fenced field is picked from the fence). halfM: a tree's plot is a square this far from its trunk. mill: what the windmill turns a food into.",
+   "growSec": 25,
+   "veg_bed": {
+    "key": "veg",
+    "items": {
+     "carrot": "carrot",
+     "cabbage": "cabbage",
+     "pumpkin": "pumpkin",
+     "beet": "beet"
+    },
+    "patchM": 2.2,
+    "takes": 1,
+    "reachM": 2.0
+   },
+   "field": {
+    "key": "crop",
+    "items": {
+     "wheat": "wheat",
+     "maize": "corn",
+     "sunflower": "sunflower"
+    },
+    "patchM": 2.4,
+    "takes": 2,
+    "reachM": 2.6
+   },
+   "tree": {
+    "key": "variant",
+    "items": {
+     "apple": "apple",
+     "orange": "orange",
+     "lemon": "lemon"
+    },
+    "patchM": 4,
+    "takes": 1,
+    "halfM": 1.4,
+    "reachM": 1.0
+   },
+   "mill": {
+    "wheat": "grain"
+   }
+  },
+  "actions": {
+   "pick": {
+    "label": "home.actPick",
+    "seconds": 0.9,
+    "act": "home_pick",
+    "sound": "pop",
+    "crops": true
+   },
+   "draw_water": {
+    "label": "home.actDrawWater",
+    "spot": "wellFront",
+    "seconds": 3.4,
+    "act": "home_crank",
+    "sound": "whoosh",
+    "parts": [
+     {
+      "part": "well_crank",
+      "anim": "spin",
+      "axis": "x",
+      "turns": 3
+     },
+     {
+      "part": "well_bucket",
+      "anim": "lift",
+      "height": 1.0
+     }
+    ],
+    "gives": {
+     "held": "water"
+    },
+    "toast": "home.toastWater"
+   },
+   "water_beds": {
+    "label": "home.actWaterBed",
+    "spots": [
+     "bedCarrot",
+     "bedCabbage",
+     "bedPumpkin",
+     "bedBeet"
+    ],
+    "seconds": 2.2,
+    "act": "home_water",
+    "sound": "pop",
+    "needs": {
+     "held": "water"
+    },
+    "consumes": true,
+    "toast": "home.toastWatered"
+   },
+   "gather_eggs": {
+    "label": "home.actGatherEggs",
+    "spot": "coopNest",
+    "seconds": 2.0,
+    "act": "home_pick",
+    "sound": "pop",
+    "parts": [
+     {
+      "part": "eggs",
+      "anim": "hide"
+     }
+    ],
+    "produce": "egg",
+    "gives": {
+     "held": "egg"
+    },
+    "toast": "home.toastEggs"
+   },
+   "milk_cow": {
+    "label": "home.actMilk",
+    "spot": "meadow",
+    "seconds": 2.4,
+    "act": "home_pick",
+    "sound": "pop",
+    "range": 3.2,
+    "produce": "milk",
+    "toast": "home.toastMilk"
+   },
+   "open_shed": {
+    "label": [
+     "home.actOpenShed",
+     "home.actCloseShed"
+    ],
+    "spot": "shedDoor",
+    "seconds": 0.9,
+    "act": "home_pick",
+    "sound": "tick",
+    "parts": [
+     {
+      "part": "shed_door",
+      "anim": "toggle",
+      "axis": "y",
+      "angle": -1.7
+     }
+    ]
+   },
+   "open_coop": {
+    "label": [
+     "home.actOpenCoop",
+     "home.actCloseCoop"
+    ],
+    "spot": "coopDoor",
+    "seconds": 0.8,
+    "act": "home_pick",
+    "sound": "tick",
+    "parts": [
+     {
+      "part": "coop_door",
+      "anim": "toggle",
+      "axis": "y",
+      "slide": 0.55
+     }
+    ]
+   },
+   "ring_bell": {
+    "label": "home.actRingBell",
+    "spot": "gateBell",
+    "range": 0.9,
+    "seconds": 1.6,
+    "act": "home_ring",
+    "sound": "alarm",
+    "parts": [
+     {
+      "part": "gate_bell",
+      "anim": "swing",
+      "axis": "x",
+      "angle": 0.6
+     }
+    ]
+   },
+   "fish": {
+    "label": "home.actFish",
+    "spot": "jettyEnd",
+    "seconds": 0,
+    "hold": true,
+    "posture": "sit_ground",
+    "sound": "pop",
+    "parts": [
+     {
+      "part": "rod",
+      "anim": "bob"
+     }
+    ],
+    "catchEverySec": 7,
+    "gives": {
+     "held": "fish"
+    },
+    "toast": "home.toastFish"
+   },
+   "look_telescope": {
+    "label": "home.actLook",
+    "spot": "telescope",
+    "seconds": 0,
+    "act": "home_look",
+    "sound": "tick",
+    "hold": true,
+    "scope": {
+     "fov": 48,
+     "fovMin": 6,
+     "fovMax": 70,
+     "pitch": -0.14,
+     "eyeM": 1.5,
+     "aim": "gardenGate"
+    }
+   },
+   "sleep": {
+    "label": "home.actSleep",
+    "endLabel": "home.actWake",
+    "spot": "bedSide",
+    "range": 1.7,
+    "seconds": 0,
+    "hold": true,
+    "posture": "sleep",
+    "act": "home_sleep",
+    "endAct": "home_stretch",
+    "places": {
+     "bedSide": [-11.5, 4.0, 0]
+    },
+    "event": "home:sleep"
+   },
+   "tea": {
+    "label": "home.actTea",
+    "endLabel": "home.actTeaStop",
+    "spots": [
+     "teaNorth",
+     "teaSouth"
+    ],
+    "range": 1.6,
+    "seconds": 0,
+    "hold": true,
+    "posture": "sit_chair",
+    "act": "home_tea",
+    "item": "teacup",
+    "places": {
+     "teaNorth": [-11.4, 0.2, -90],
+     "teaSouth": [-11.4, 2.2, 90]
+    },
+    "event": "home:tea"
+   },
+   "stir_pot": {
+    "label": "home.actStir",
+    "spot": "stove",
+    "seconds": 3.0,
+    "act": "home_stir",
+    "sound": "whoosh",
+    "parts": [
+     {
+      "part": "stove_pot",
+      "anim": "shake"
+     }
+    ],
+    "gives": {
+     "held": "soup"
+    },
+    "toast": "home.toastSoup",
+    "range": 1.7
+   },
+   "mill": {
+    "label": "home.actMill",
+    "labelGrind": "home.actMillGrind",
+    "spot": "windmillDoor",
+    "seconds": 2.6,
+    "act": "home_crank",
+    "sound": "whoosh",
+    "grind": true,
+    "parts": [
+     {
+      "part": "windmill_sails",
+      "anim": "whirl",
+      "axis": "x",
+      "rate": 7
+     }
+    ],
+    "puff": {
+     "color": 16774102,
+     "count": 12
+    }
+   }
+  }
+ }
+}

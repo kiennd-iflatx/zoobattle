@@ -1,0 +1,8 @@
+/*
+ * Type on touch screens and narrow windows (the HUD's own sizes are tokens, tokens.css): panels and cards a
+ * little smaller where they were large, and no label under 11 px (Apple's smallest text; Material's label-small).
+ */
+:is(.scr-tab, .scr-phone, .scr-low, .hud-touch) .gp-body { font-size: var(--ty-label-fs); }
+:is(.scr-tab, .scr-phone, .scr-low, .hud-touch) .hub-pane-title { font-size: var(--ty-label-fs); }
+:is(.scr-tab, .scr-phone, .scr-low, .hud-touch) .ic-text { font-size: var(--ty-label-fs); }
+:is(.scr-tab, .scr-phone, .scr-low, .hud-touch) .gamePanel header { font-size: var(--ty-num-fs); }

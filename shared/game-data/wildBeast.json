@@ -1,0 +1,201 @@
+{
+  "wildBeast": {
+    "_doc": "Thú Hoang, \"Đại Chiến Thú Hoang\": trùm của cả phòng ở Sân Khấu Sở Thú (FEATURES.wildBeast; server/src/wild-beast, client/src/game/wild-beast; luật: docs/nana/thu-hoang.md, docs/nana/luat-choi.md G52–G54). Một Linh Thú hoang khổng lồ (to size lần mô hình, không dài quá maxLen mét; đông người thì to thêm grow mỗi người, tính tối đa 20 người) tới theo lịch timesUtc (giờ UTC: 05:30 = 12:30 và 13:00 = 20:00 giờ Việt Nam), báo trước announceMin phút (weekend: thứ Bảy và Chủ nhật theo giờ Việt Nam (utcOffsetH) thêm trận 09:30 UTC = 16:30). Con nào tới: máy chủ chọn trong các vùng bản đồ săn mà quá nửa người đang ở phòng đã tới, hạng rút theo pick, trong hạng đó con nhiều người chưa có nhất. catch = hạ được nó thì ai có phần (fight.score) được tung một lần bắt chính con đó: cơ hội theo hạng, cộng rankBonus cho hạng 1–3 người thật (hạng = đóng góp); tối đa perDay lần bắt được một ngày (tài khoản và máy). Nhiều tài khoản cùng mạng / cùng máy trong một trận: chỉ người góp nhiều nhất được trứng, lượt bắt, bục và danh hiệu. brawl = đội: mỗi người đem tối đa teamMax Linh Thú mạnh nhất của mình (shared/wild-beast teamOf), con đầu (cưỡi) rồi các con theo sau; đội người máy botTeam [ít, nhiều] con. helpers = người máy đấu bài đang đi dạo ở Sở Thú vào đánh cùng: (fill − số người) con gần Sân Khấu nhất (tối đa max), mỗi chiêu dmgShare × chiêu người; mỗi con làm Thú Hoang thêm máu như hpShare người; không điểm, không thưởng. fight = số của trận (giây, hệ số): enterSec giây (nó rơi xuống, các đội chạy vào, chưa bấm được), rồi sec giây đánh, endSec giây đổ rầm trước thẻ thưởng; máu hpBase + hpPerBeast × (số Linh Thú trong đội của người đã bấm + của bot × hpShare, ≤ hpMaxBeasts): đông không bao giờ yếu đi; thân to theo số người (hpMaxPlayers). Các đội tự đánh, người chơi chỉ bấm CHIÊU của từng con (nút lớn = con đầu): chiêu = skill.base × hạng của con (skill.rarity) × lead (con đầu) × cấp (levelBoost) × chuỗi combo (combo: chiêu của bất kỳ ai cách nhau ≤ windowMs thì nhân mult theo thứ tự) × stun.mult khi nó đang choáng × weakMult khi hành của con là hành sợ của giai đoạn; chiêu hồi cdSec [con đầu, các con khác] giây. Nút đầy mà không bấm auto.afterSec giây thì tự bắn chiêu yếu (× auto.mult). Nó choáng stun.sec giây mỗi stun.everySec giây (sáng lên, chiêu × stun.mult); dưới stun.lastAt máu choáng stun.lastSec giây liền. Đòn lớn (big): sau firstSec giây rồi mỗi everySec giây nó gồng chargeSec giây; chiêu của hành đang sợ (weak) hoặc dồn ≥ breakShare máu trong lúc gồng thì ngắt đòn (cả phòng được cứu, người ngắt được score.save chiêu điểm, nó choáng saveStunSec giây); không ngắt kịp thì đòn rơi: cả đội văng ra và choáng dizzySec giây không bấm được (không mất gì). Đòn thường (attacks, mỗi phase.every giây) chỉ hất các con văng ra cho vui. phases: at = phần máu còn lại lúc vào giai đoạn, attacks = bộ đòn, every = mấy giây một đòn [ít, nhiều]; giai đoạn 2 (at 0.5) nó nổi cơn thịnh nộ: nhanh hơn, đổi màu, hành sợ đổi. Dưới lastHitAt máu: ĐÒN CUỐI. Điểm: sát thương (trần capShare máu) + cứu (score.save); có phần khi bấm đủ (mỗi chiêu bấm tay = perPress giây hoạt động) ≥ minActiveSec và điểm ≥ minShare điểm trung bình người thật. Thưởng: rewards.wildBeast.",
+    "open": true,
+    "timesUtc": [
+      "05:30",
+      "13:00"
+    ],
+    "weekend": {
+      "timesUtc": [
+        "09:30"
+      ],
+      "days": [
+        0,
+        6
+      ],
+      "utcOffsetH": 7
+    },
+    "announceMin": 30,
+    "pick": {
+      "rare": 70,
+      "epic": 25,
+      "legendary": 5
+    },
+    "size": 3.5,
+    "maxLen": 12,
+    "grow": 0.015,
+    "catch": {
+      "rare": 0.5,
+      "epic": 0.3,
+      "legendary": 0.12,
+      "perDay": 1,
+      "rankBonus": [
+        0.2,
+        0.12,
+        0.06
+      ],
+      "ring": {
+        "sec": 2.4,
+        "sweetMin": 0.12,
+        "sweetMax": 0.34,
+        "fullShare": 0.3,
+        "mult": [
+          0.75,
+          1,
+          1.2
+        ],
+        "waitSec": 12
+      }
+    },
+    "helpers": {
+      "fill": 6,
+      "max": 5,
+      "hpShare": 0.25,
+      "dmgShare": 0.5
+    },
+    "fight": {
+      "sec": 120,
+      "enterSec": 7,
+      "endSec": 4,
+      "windSec": 1,
+      "hpBase": 1500,
+      "hpMaxPlayers": 100,
+      "weakMult": 1.5,
+      "skill": {
+        "base": 70,
+        "lead": 1.25,
+        "levelBoost": 0.3,
+        "rarity": {
+          "rare": 1,
+          "epic": 1.2,
+          "legendary": 1.5
+        }
+      },
+      "combo": {
+        "windowMs": 1000,
+        "mult": [
+          1,
+          1.3,
+          1.6,
+          2,
+          2.5
+        ]
+      },
+      "auto": {
+        "afterSec": 6,
+        "mult": 0.3
+      },
+      "stun": {
+        "mult": 2,
+        "lastAt": 0.12,
+        "lastSec": 7,
+        "sec": 4
+      },
+      "big": {
+        "firstSec": 14,
+        "everySec": [
+          18,
+          24
+        ],
+        "rageEveryMult": 0.8
+      },
+      "attacks": {
+        "slam": {
+          "shape": "circ",
+          "r": 3.5,
+          "on": "target"
+        },
+        "sweep": {
+          "shape": "fan",
+          "r": 7,
+          "arc": 1.9,
+          "on": "boss"
+        },
+        "stomp": {
+          "shape": "ring",
+          "r0": 1.5,
+          "r1": 6.5,
+          "on": "boss"
+        },
+        "skill": {
+          "shape": "circ",
+          "r": 6.5,
+          "on": "boss"
+        }
+      },
+      "phases": [
+        {
+          "at": 1,
+          "attacks": [
+            "slam",
+            "sweep"
+          ],
+          "every": [
+            3,
+            4.5
+          ]
+        },
+        {
+          "at": 0.5,
+          "attacks": [
+            "slam",
+            "stomp",
+            "skill",
+            "sweep"
+          ],
+          "every": [
+            2,
+            3
+          ]
+        }
+      ],
+      "lastHitAt": 0.05,
+      "score": {
+        "minActiveSec": 15,
+        "minShare": 0.03,
+        "capShare": 0.35,
+        "save": 5,
+        "perPress": 5
+      },
+      "hpPerBeast": 1900,
+      "hpMaxBeasts": 300,
+      "tap": {
+        "dmg": 7,
+        "maxPerSec": 9,
+        "burst": 4,
+        "batchMs": 100,
+        "energy": 18,
+        "slack": 2,
+        "active": 0.35,
+        "botRate": 3,
+        "leadMult": 1.2
+      },
+      "so": {
+        "everySec": [
+          9,
+          14
+        ],
+        "sec": 2,
+        "mult": 2,
+        "firstSec": 8
+      },
+      "tug": {
+        "sec": 4,
+        "needPerPerson": 12,
+        "botShare": 0.5,
+        "botRate": 1.5,
+        "activeSec": 8,
+        "minTaps": 6,
+        "rageSecMult": 0.85
+      }
+    },
+    "brawl": {
+      "teamMax": 5,
+      "botTeam": [
+        2,
+        4
+      ]
+    }
+  }
+}

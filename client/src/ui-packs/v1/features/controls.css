@@ -1,0 +1,295 @@
+/* Controls (target 02): joystick bottom-left, Space bottom-right with Ném left of it, Đi săn medallion top right. Prefix ctl-. */
+@layer ui-features {
+  .ctl {
+    --ui-joy: var(--ui-controls-h);
+    --ui-joy-knob: calc(50 * var(--ui-u));
+    --ui-round-lg: calc(96 * var(--ui-u));
+    --ui-round: calc(64 * var(--ui-u));
+    --ui-round-ring: calc(4 * var(--ui-u));
+    --ui-round-ring-lg: calc(5 * var(--ui-u));
+    --ctl-gap: calc(26 * var(--ui-u));
+    pointer-events: none;
+  }
+  .ctl [hidden] { display: none; }
+
+  .ctl-zone {
+    position: fixed;
+    z-index: var(--ui-z-anchor);
+    left: calc(var(--ui-margin) + var(--ui-safe-left) - var(--ui-joy) * 0.15);
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom) - var(--ui-joy) * 0.15);
+    width: calc(var(--ui-joy) * 1.3);
+    height: calc(var(--ui-joy) * 1.3);
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* the base: a see-through cream ring with a dark wood edge and four arrows (the old game's stick); the game may set
+     inline left / top / bottom while a finger holds it */
+  .ctl-joy {
+    position: fixed;
+    left: calc(var(--ui-margin) + var(--ui-safe-left));
+    bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+    box-sizing: border-box;
+    width: var(--ui-joy);
+    height: var(--ui-joy);
+    border: var(--ui-line-3d) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 var(--ui-space-1) var(--ui-space-1) var(--ui-shadow-soft);
+    opacity: 0.85;
+    transition: opacity var(--ui-dur-m) ease;
+  }
+  .ctl-joy.ctl-on { opacity: 1; transition: none; }
+  .ctl-joy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ui-paper-lit);
+    border-radius: var(--ui-radius-pill);
+    opacity: 0.6;
+  }
+  .ctl-arr {
+    position: absolute;
+    width: 15%;
+    height: 13%;
+    background: var(--ui-wood-dark);
+    opacity: 0.55;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .ctl-arr-up { left: 42.5%; top: 6%; }
+  .ctl-arr-down { left: 42.5%; bottom: 6%; transform: rotate(180deg); }
+  .ctl-arr-left { left: 6%; top: 43.5%; transform: rotate(-90deg); }
+  .ctl-arr-right { right: 6%; top: 43.5%; transform: rotate(90deg); }
+  .ctl-knob {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: var(--ui-joy-knob);
+    height: var(--ui-joy-knob);
+    background: radial-gradient(circle, var(--ui-wood-light) 0%, var(--ui-wood) 62%, var(--ui-wood-end) 100%);
+    border: var(--ui-line-3d) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: inset 0 0 0 var(--ui-line-w) var(--ui-wood-light), 0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-deep);
+    will-change: transform;
+  }
+  .ctl-knob > .ctl-arr { width: 16%; height: 14%; background: var(--ui-wood-crease); opacity: 0.8; }
+  .ctl-knob > .ctl-arr-up { left: 42%; top: 14%; }
+  .ctl-knob > .ctl-arr-down { left: 42%; bottom: 14%; }
+  .ctl-knob > .ctl-arr-left { left: 14%; top: 43%; }
+  .ctl-knob > .ctl-arr-right { right: 14%; top: 43%; }
+
+  .ctl-cluster {
+    position: relative;
+    flex: none;
+    width: var(--ui-act-h);
+    height: var(--ui-act-h);
+    --ctl-ar: 0.904;
+    --ctl-ring-cy: 44.4%;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .ctl-slot { position: absolute; right: 0; bottom: 0; width: var(--ui-round); height: var(--ui-round); }
+  .ctl-act { width: calc(var(--ui-act-h) * var(--ctl-ar)); height: var(--ui-act-h); }
+  /* Ném: left of the Space ring, centre level with the ring's (the thumb rocks sideways, not up) */
+  .hud-mouse .ctl-cluster { --ctl-ar: 0.828; --ctl-ring-cy: 50.9%; }
+  .ctl-throw {
+    right: calc(var(--ui-act-h) * var(--ctl-ar) + var(--ctl-gap));
+    bottom: calc(var(--ui-act-h) * (1 - var(--ctl-ring-cy) / 100%) - var(--ui-round) / 2);
+  }
+  .ctl-slot > button { position: absolute; inset: 0; margin: 0; touch-action: none; }
+
+  .ctl-huntcorner {
+    top: calc(var(--ui-margin) + var(--ui-safe-top) + var(--ui-hud-row-h) + var(--ui-gap-1));
+  }
+  .ctl-huntcorner > .ctl-slot { position: relative; right: auto; bottom: auto; display: flex; flex-direction: column; align-items: flex-end; gap: var(--ui-space-1); width: auto; height: auto; pointer-events: none; } /* (its empty box must not eat the quest line's taps) */
+  .ctl-huntcorner > .ctl-slot > * { pointer-events: auto; }
+  .ctl-hunt > button { position: relative; inset: auto; flex: none; width: var(--ui-hunt); height: var(--ui-hunt); min-width: 0; min-height: 0; padding: var(--ui-round-ring); }
+
+  .ctl-pic { display: grid; place-items: center; width: 134%; height: 134%; margin: -17%; }
+  .ctl-pic > * { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ctl-busy .ctl-pic { animation: ctl-pulse var(--ui-dur-slower) ease-in-out infinite alternate; }
+
+
+  .ctl-ridepic { position: relative; width: 100%; height: 100%; margin: 0; }
+  .ctl-ride-ico { width: 62%; height: 62%; }
+  .ctl-ride-ico > * { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+  .ctl-cool {
+    --ctl-left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--ui-radius-pill);
+    background: conic-gradient(var(--ui-shade) calc(var(--ctl-left) * 1turn), var(--ui-clear) 0);
+    -webkit-mask: radial-gradient(farthest-side, var(--ui-clear) calc(100% - var(--ui-space-2)), var(--ui-ink) calc(100% - var(--ui-space-2) + var(--ui-border-hair)));
+    mask: radial-gradient(farthest-side, var(--ui-clear) calc(100% - var(--ui-space-2)), var(--ui-ink) calc(100% - var(--ui-space-2) + var(--ui-border-hair)));
+  }
+  .ctl-secs {
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-section-fs)/1 var(--ui-font-mark, var(--ui-font));
+    text-shadow: 0 0 var(--ui-space-1) var(--ui-paper-lit);
+  }
+  /* ONE wood plank for every control word (Space word, side word): sized to its word, min width, covers the ring art's painted plank */
+  .ctl {
+    --ctl-plank-h: calc(var(--ty-caption-fs) * 1.5 + 2 * var(--ui-line-w));
+    --ctl-plank-min: calc(var(--ui-act-h) * var(--ctl-ar) * 0.72);
+    /* how far the Space plank hangs below the cluster: the cluster is lifted by it, so the plank ends a margin above the screen's bottom */
+    --ctl-plank-over: max(0px, calc(var(--ctl-plank-h) / 2 + var(--ui-press) - var(--ui-act-h) * 0.1));
+  }
+  .ctl-cluster { margin-bottom: var(--ctl-plank-over); }
+  .ctl-plank {
+    display: block;
+    box-sizing: border-box;
+    min-width: var(--ctl-plank-min);
+    min-height: max(var(--ctl-plank-h), calc(var(--ui-act-h) * 0.17));
+    max-width: calc(var(--ui-act-h) * var(--ctl-ar) * 1.3);
+    padding: 0 var(--ui-space-2);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    background: var(--ui-wood-light);
+    color: var(--ui-ink);
+    border: var(--ui-line-w) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-wood-dark);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.5 var(--ui-font);
+    pointer-events: none;
+  }
+  /* the side word: centred under its button */
+  .ctl-ridename {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - var(--ui-space-1));
+    transform: translateX(-50%);
+    z-index: var(--ui-z-1);
+    min-width: calc(var(--ui-round) * 0.95);
+    max-width: calc(var(--ui-round) * 1.3);
+  }
+
+  /* the Space word: on the ring art's bottom */
+  .ctl-say {
+    position: absolute;
+    left: 50%;
+    top: 90%;
+    z-index: var(--ui-z-1);
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    pointer-events: none;
+  }
+  .hud-mouse .ctl-say { top: 90.75%; }
+  .ctl-pic.ctl-actpic { width: 66%; height: 66%; margin: 17%; }
+  .ctl-actpic > img { image-rendering: pixelated; }
+  .ctl-idle > button { opacity: 0.55; }
+  /* Space: the ring art is the button (touch round, PC with the SPACE band); states normal, pressed, disabled */
+  .ctl-act {
+    --ctl-face-l: 8.4%; --ctl-face-t: 7%; --ctl-face-w: 82.7%; --ctl-face-h: 74.8%;
+    --ctl-img-n: var(--ctl-m-n); --ctl-img-p: var(--ctl-m-p); --ctl-img-d: var(--ctl-m-d);
+  }
+  .hud-mouse .ctl-act {
+    --ctl-face-l: 7.3%; --ctl-face-t: 15.8%; --ctl-face-w: 84.9%; --ctl-face-h: 70.3%;
+    --ctl-img-n: var(--ctl-pc-n); --ctl-img-p: var(--ctl-pc-p); --ctl-img-d: var(--ctl-pc-d);
+  }
+  .ctl-idle.ctl-act > button { opacity: 1; }
+  .ctl-act > .ctl-actbtn {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: var(--ctl-img-n) center / 100% 100% no-repeat;
+    box-shadow: none;
+    transform: none;
+    filter: drop-shadow(0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft));
+  }
+  .ctl-act > .ctl-actbtn.is-pressed,
+  .ctl-act > .ctl-actbtn:active:not(:disabled) { background-image: var(--ctl-img-p); box-shadow: none; transform: none; }
+  .ctl-act > .ctl-actbtn:disabled { background-image: var(--ctl-img-d); box-shadow: none; }
+  .ctl-act > .ctl-actbtn > .ctl-actface {
+    position: absolute;
+    left: var(--ctl-face-l);
+    top: var(--ctl-face-t);
+    width: var(--ctl-face-w);
+    height: var(--ctl-face-h);
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+  .ctl-act > .ctl-actbtn > .ctl-actface::after { display: none; }
+  .ctl-act .ctl-actpic { width: 72%; height: 72%; margin: 14%; }
+  .ctl-act > .ctl-key { display: none; }
+
+  .ctl-goal {
+    position: relative;
+    flex: none;
+    z-index: var(--ui-z-1);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(150 * var(--ui-u));
+    padding: 0 var(--ui-space-2);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-wood-dark);
+    pointer-events: none;
+  }
+  .ctl-goal-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    white-space: nowrap;
+    text-align: center;
+    font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.3 var(--ui-font);
+  }
+  .ctl-goal-ico { display: inline-grid; flex: none; place-items: center; width: 1.3em; height: 1.3em; }
+  .ctl-goal-ico > * { display: block; width: 100%; height: 100%; }
+  .ctl-goal.ctl-goal-tap {
+    background: var(--ui-sun-soft);
+    border-color: var(--ui-sun-d);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .ctl-goal.ctl-goal-tap:active { transform: translateY(var(--ui-press)); }
+
+  .ctl-key {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: var(--ui-z-1);
+    min-width: var(--ui-count);
+    padding: 0 var(--ui-space-1);
+    background: var(--ui-tip-bg);
+    color: var(--ui-tip-ink);
+    border-radius: var(--ui-radius-xs);
+    font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.6 var(--ui-font);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ctl-pop { animation: ctl-pop var(--ui-dur-l) ease-out; }
+  .ctl-nope { animation: ctl-nope var(--ui-dur-xl) ease-in-out; }
+  @keyframes ctl-pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes ctl-nope {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(calc(-1 * var(--ui-space-2))); }
+    40% { transform: translateX(var(--ui-space-2)); }
+    60% { transform: translateX(calc(-1 * var(--ui-space-1))); }
+    80% { transform: translateX(var(--ui-space-1)); }
+  }
+  @keyframes ctl-pulse {
+    from { opacity: 1; }
+    to { opacity: 0.4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ctl-pop, .ctl-nope, .ctl-busy .ctl-pic { animation: none; }
+    .ctl-joy::before { transition: none; }
+  }
+}

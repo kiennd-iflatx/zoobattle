@@ -1,0 +1,34 @@
+{
+ "rewards": {
+  "buffs": {
+   "luck": {
+    "name": "Blessing"
+   },
+   "fed": {
+    "name": "Stuffed"
+   },
+   "cool": {
+    "name": "Chilled"
+   }
+  },
+  "streakMilestones": {
+   "reason": "{n}-day streak milestone"
+  }
+ },
+ "friendship": {
+  "rarity": {
+   "common": {
+    "name": "Common"
+   },
+   "uncommon": {
+    "name": "Uncommon"
+   },
+   "rare": {
+    "name": "Rare"
+   },
+   "legendary": {
+    "name": "Legendary"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# MadZoo: Spirit Beast Duel — zoosaga.online
+User-agent: *
+Allow: /
+# Game endpoints, and the players' own photos (children's pictures are not for search engines)
+Disallow: /api/
+Disallow: /auth/
+Disallow: /socket.io/
+Disallow: /data/
+# Animal model viewer for the team
+Disallow: /gallery.html
+
+Sitemap: https://zoosaga.online/sitemap.xml

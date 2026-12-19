@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="robots" content="noindex" />
+  <title>Phòng thử chiêu 3D — MadZoo: Spirit Beast Duel</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500..900&display=swap">
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="flash"></div>
+  <div id="cutin" hidden>
+    <div class="ci-dim"></div>
+    <div class="ci-band">
+      <div class="ci-l0"></div>
+      <img class="ci-l1" alt="" />
+      <img class="ci-l2" alt="" />
+      <div class="ci-streaks"></div>
+      <div class="ci-glints"></div>
+    </div>
+    <div class="ci-name"></div>
+  </div>
+  <div id="cutin2" hidden></div>
+  <div id="numbers"></div>
+  <div id="top">
+    <b id="title"></b>
+    <span id="read"></span>
+    <button type="button" id="lang">VI</button>
+  </div>
+  <div id="dock">
+    <div id="pick">
+      <div class="seg" id="tabs"></div>
+      <div id="filters"><select id="fEl"></select><select id="fTier"></select><select id="fTpl"></select><input id="fQ" type="search" autocomplete="off"><span id="count"></span></div>
+    </div>
+    <div id="skills"></div>
+    <div id="row">
+      <button type="button" id="replay"></button>
+      <div class="seg" id="qual"></div>
+      <div class="seg" id="mode"></div>
+    </div>
+    <div id="row2">
+      <div class="seg" id="cstyle"></div>
+      <div class="seg" id="cfirst"></div>
+      <div class="seg" id="big"></div>
+      <div class="seg" id="speed"></div>
+    </div>
+    <div id="note"></div>
+  </div>
+  <script type="module" src="/src/skill-lab/main.js"></script>
+</body>
+</html>

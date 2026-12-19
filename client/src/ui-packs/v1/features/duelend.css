@@ -1,0 +1,128 @@
+@layer ui-features {
+  /* Duel end, win (27): the kit panel; own rules only for the painting frame, the beast tray and the pick animation.
+     Sizes in design px (--ui-u). Landscape: painting left, content right. Portrait: painting on top. */
+  .dw {
+    display: grid;
+    gap: calc(12 * var(--ui-u));
+    min-width: 0;
+    --dw-cols: 4;
+    --dw-cell: calc(98 * var(--ui-u));
+  }
+  .dw [hidden] { display: none; }
+  @media (orientation: landscape) {
+    .dw { grid-template-columns: minmax(0, 1fr) minmax(0, calc(420 * var(--ui-u))); }
+  }
+  @media (orientation: portrait) { .dw { --dw-cell: calc(80 * var(--ui-u)); } }
+
+  .dw-art {
+    position: relative;
+    min-height: calc(220 * var(--ui-u));
+    overflow: hidden;
+    border: calc(3 * var(--ui-u)) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    background: linear-gradient(180deg, var(--ui-sky) 0%, var(--ui-sun-soft) 55%, var(--ui-leaf-soft) 100%);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-wood-dark);
+  }
+  @media (orientation: portrait) { .dw-art { aspect-ratio: 2 / 1; min-height: 0; } }
+  .dw-pic, .dw-pic > *, .dw-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dw-duo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--ui-u)); }
+  .dw:not(.dw-bare) .dw-foe { display: none; }
+  .dw:not(.dw-bare) .dw-me { width: calc(120 * var(--ui-u)); height: calc(120 * var(--ui-u)); }
+  .dw-side { display: flex; flex-direction: column; gap: calc(8 * var(--ui-u)); }
+  .dw-side > * { width: calc(52 * var(--ui-u)); height: calc(52 * var(--ui-u)); overflow: hidden; border: calc(2 * var(--ui-u)) solid var(--ui-wood); border-radius: var(--ui-radius-s); background: var(--ui-paper-lit); }
+  .dw-side img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+  .dw-duo { gap: calc(28 * var(--ui-u)); }
+  .dw-face { display: block; width: calc(72 * var(--ui-u)); height: calc(72 * var(--ui-u)); overflow: hidden; border: calc(3 * var(--ui-u)) solid var(--ui-wood); border-radius: var(--ui-radius-pill); }
+  .dw-face > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dw-me { animation: dw-hop var(--ui-dur-slower) ease-in-out infinite; }
+  .dw-foe { animation: dw-sob var(--ui-dur-long) ease-in-out infinite; }
+  .dw-watch .dw-me, .dw-watch .dw-foe { animation: none; }
+
+  .dw-col { display: flex; flex-direction: column; justify-content: center; gap: calc(10 * var(--ui-u)); min-width: 0; }
+  .dw-pay, .dw-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(8 * var(--ui-u)); min-width: 0; }
+  .dw-pay { flex-direction: column; }
+  .dw-chip { font-size: var(--ty-section-fs); }
+  .dw-hint { justify-content: center; text-align: center; }
+  .dw-choose { margin: 0; color: var(--ui-ink-2); font: var(--ty-fw-heavy) var(--ty-body-fs)/1.2 var(--ui-font); text-align: center; }
+
+  .dw-tray {
+    display: grid;
+    grid-template-columns: repeat(var(--dw-cols), minmax(0, var(--dw-cell)));
+    justify-content: center;
+    gap: calc(8 * var(--ui-u)) calc(10 * var(--ui-u));
+    padding: calc(10 * var(--ui-u));
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-panel-band);
+  }
+  .dw-n1 { --dw-cols: 1; --dw-cell: calc(104 * var(--ui-u)); }
+  .dw-n2 { --dw-cols: 2; }
+  .dw-n3 { --dw-cols: 3; }
+  .dw-n5, .dw-n6 { --dw-cols: 5; }
+  .dw-n6 { --dw-cols: 6; }
+  @media (orientation: portrait) { .dw-n5, .dw-n6 { --dw-cols: 3; } }
+  .dw-bc {
+    animation: dw-in var(--ui-dur-xl) ease-out both;
+    animation-delay: calc(var(--dw-i, 0) * var(--ui-dur-xs) * 1.5);
+    transition: transform var(--ui-dur-2xl) cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .dw-off { opacity: 0; visibility: hidden; transition: opacity var(--ui-dur-xl) ease, visibility 0s linear var(--ui-dur-xl); }
+
+  /* Carried / done: only the chosen card, centred and bigger (twice a pick cell, never wider than the tray); the word block comes under it, and takes no room when it is empty */
+  .dw-carried .dw-tray, .dw-done .dw-tray { display: flex; align-items: center; justify-content: center; }
+  .dw-carried .dw-off, .dw-done .dw-off, .dw-carried .dw-choose, .dw-done .dw-choose { display: none; }
+  .dw-carried .dw-bc[data-state='selected'], .dw-done .dw-bc[data-state='selected'] { flex: 0 0 min(100%, calc(var(--dw-cell) * 2)); }
+  .dw-carried .dw-bc[data-state='selected'] { animation: dw-wiggle var(--ui-dur-l) ease-in-out var(--ui-dur-xl) 3 both; }
+  .dw-got { display: none; }
+  .dw-carried .dw-got, .dw-done .dw-got { display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--ui-u)); min-width: 0; text-align: center; }
+  .dw-gotword { color: var(--ui-leaf-d); font: var(--ty-fw-heavy) var(--ty-section-fs)/1.1 var(--ui-font-display); overflow-wrap: anywhere; animation: dw-pop var(--ui-dur-xl) cubic-bezier(0.3, 1.6, 0.5, 1) var(--ui-dur-slower) both; }
+  .dw-gw-star { color: var(--ui-sun-d); }
+  .dw-gw-copy { color: var(--ui-ink-2); }
+  .dw-stars { display: flex; gap: calc(2 * var(--ui-u)); animation: dw-blink var(--ui-dur-epic) linear both; }
+  .dw-star { display: inline-flex; width: calc(var(--ty-body-fs) * 1.2); height: calc(var(--ty-body-fs) * 1.2); }
+  .dw-star > *, .dw-flycoin > * { width: 100%; height: 100%; }
+  .dw-knows { color: var(--ui-ink-2); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font); animation: dw-blink var(--ui-dur-epic) linear both; }
+
+  /* The hunting map's stars of this match, in the word block: the head, then a row per goal */
+  .dw-ms { display: flex; flex-direction: column; gap: calc(4 * var(--ui-u)); min-width: 0; max-width: 100%; text-align: start; }
+  .dw-mshead { font: var(--ty-fw-black) var(--ty-body-fs)/1.2 var(--ui-font); text-align: center; }
+  .dw-msrows { display: flex; flex-direction: column; gap: calc(4 * var(--ui-u)); }
+  .dw-msrow { display: flex; align-items: flex-start; gap: var(--ui-space-1); }
+  .dw-msstar { flex: none; display: inline-flex; width: calc(20 * var(--ui-u)); height: calc(20 * var(--ui-u)); }
+  .dw-msstar > * { width: 100%; height: 100%; }
+  .dw-msrow.off .dw-msstar { filter: grayscale(1); opacity: 0.45; }
+  .dw-msrow.fresh .dw-msstar { animation: dw-star var(--ui-dur-2xl) cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+  .dw-mswhat { display: flex; flex-direction: column; min-width: 0; }
+  .dw-mswhat b { color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font); overflow-wrap: anywhere; }
+  .dw-mswhat small { color: var(--ui-ink-2); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.25 var(--ui-font); overflow-wrap: anywhere; }
+  .dw-msrow.on .dw-mswhat b, .dw-msrow.fresh .dw-mswhat small { color: var(--ui-leaf-d); }
+
+  /* Coins fly from the chosen card up */
+  .dw-fly { position: absolute; left: 50%; top: 40%; pointer-events: none; }
+  .dw-flycoin { position: absolute; left: 0; top: 0; width: calc(16 * var(--ui-u)); height: calc(16 * var(--ui-u)); opacity: 0; }
+  .dw-carried .dw-bc[data-state='selected'] .dw-flycoin { animation: dw-fly var(--ui-dur-slow) ease-in var(--ui-dur-slower) both; }
+  .dw-carried .dw-bc[data-state='selected'] .dw-flycoin:nth-child(2) { animation-delay: calc(var(--ui-dur-long) * 0.79); }
+  .dw-carried .dw-bc[data-state='selected'] .dw-flycoin:nth-child(3) { animation-delay: var(--ui-dur-long); }
+
+  .dw-btns { display: flex; flex-wrap: wrap; gap: calc(8 * var(--ui-u)); }
+  .dw-btn { flex: 1 1 calc(140 * var(--ui-u)); min-height: calc(48 * var(--ui-u)); }
+  .dw-nudgetext { margin: 0 0 calc(6 * var(--ui-u)); font: var(--ty-fw-bold) var(--ty-label-fs)/1.3 var(--ui-font); }
+  .dw-nudgebtns { display: flex; flex-wrap: wrap; gap: calc(6 * var(--ui-u)); }
+  .dw-nudgebtns > * { flex: 1 1 auto; }
+
+  @keyframes dw-in { from { opacity: 0; transform: translateY(calc(24 * var(--ui-u))) scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes dw-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(calc(-7 * var(--ui-u))); } }
+  @keyframes dw-sob { 0%, 100% { transform: rotate(-5deg) translateY(calc(2 * var(--ui-u))); } 50% { transform: rotate(5deg) translateY(calc(2 * var(--ui-u))); } }
+  @keyframes dw-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+  @keyframes dw-star { from { transform: scale(0) rotate(-90deg); } }
+  @keyframes dw-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+  @keyframes dw-blink { 0%, 43% { opacity: 0; } 46%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes dw-fly { 0% { opacity: 0; transform: translate(-50%, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, calc(-170 * var(--ui-u))) scale(0.6); } }
+
+  /* Reduced motion / low quality: end states at once */
+  .dw-still .dw-me, .dw-still .dw-foe, .dw-still .dw-bc, .dw-still .dw-gotword, .dw-still .dw-stars, .dw-still .dw-knows, .dw-still .dw-flycoin, .dw-still .dw-msstar { animation: none; }
+  .dw-still .dw-bc, .dw-still .dw-off { transition: none; }
+  .dw-still.dw-done .dw-stars, .dw-still.dw-done .dw-knows { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dw-me, .dw-foe, .dw-bc, .dw-gotword, .dw-flycoin, .dw-msstar { animation: none; }
+  }
+}

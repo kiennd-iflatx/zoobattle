@@ -1,0 +1,20 @@
+/*
+ * News column (#layersNews, ui/notifications.js): notices on the left edge, under zone 1 (the place card and
+ * its buttons, --z5-top), as wide as the place card. Away from the player in the middle, the hands at the
+ * bottom and the cards at the top centre; under every panel, the chat and the map (z-lane), so it never
+ * covers anything the player uses. Stops above the chat bar / joystick at the bottom left.
+ * Phones held upright and upright tablets have no room beside: the same box goes into zone 5's column
+ * (.newsBox.inline), a strip at its top edge over the cards.
+ */
+#layersNews { z-index: var(--z-lane); top: var(--z5-top, 80px); left: calc(var(--m) + var(--ui-safe-left));
+  width: var(--place-w); align-items: stretch; }
+.hud-mouse #layersNews { max-height: calc(100vh - var(--z5-top, 80px) - 96px); max-height: calc(100dvh - var(--z5-top, 80px) - 96px); }
+.hud-touch #layersNews { max-height: calc(100vh - var(--z5-top, 80px) - var(--joy) - 2 * var(--m)); max-height: calc(100dvh - var(--z5-top, 80px) - var(--joy) - 2 * var(--m)); }
+/* The round map is a window over everything: the column steps back while it is open */
+
+/* One notice: a small cream card, the icon on the left, the words in full (never cut), a sun edge for the
+   ones that matter (medium) and a wood one for the rest. A tap opens the 🔔 list. */
+/* Leaving: fades and folds to nothing (ui/notifications.js sets the height), taking the column's gap with it */
+/* The notice's own button ("🧠 Đố nhanh" on a fact, "📋 Mở" on a finished chapter): a small block at the end */
+/* A short screen (a phone on its side): a notch smaller */
+/* Phones: the notice strip steps back while the actions sheet is open (it is drawn above it and hid the sheet's header) */

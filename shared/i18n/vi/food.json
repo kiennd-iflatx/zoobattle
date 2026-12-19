@@ -1,0 +1,17 @@
+{
+  "noFoodFor": "Hết thức ăn cho {name}",
+  "cappedNote": "Hôm nay hết thưởng loài này · vẫn +❤️ thân thiết",
+  "stillBuy": "Vẫn mua (chỉ +❤️)",
+  "feedLabel": "Cho ăn:",
+  "buyNow": "Mua ngay:",
+  "feedPays": "Cho ăn: +🪙{coins} +{xp} XP",
+  "cappedTitle": "Hôm nay cho {name} ăn chỉ tăng thân thiết, không có xu và XP",
+  "buyTitle": "Mua 1 {item} rồi cho ăn luôn",
+  "buyTitleFav": "Mua 1 {item} (món bé thích) rồi cho ăn luôn",
+  "noShopFood": "Cửa hàng không bán thức ăn",
+  "goShop": "Tới Cửa hàng Zoo",
+  "shopDist": "{d} m · giá thường",
+  "shopCheaper": "Tới cửa hàng thì rẻ hơn, mua ngay thì khỏi đi",
+  "buyThenFeed": "Mua ngay rồi cho bé ăn luôn",
+  "cappedToast": "{reason} · cho ăn chỉ tăng ❤️ thân thiết"
+}

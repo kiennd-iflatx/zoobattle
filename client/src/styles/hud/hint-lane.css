@@ -1,0 +1,28 @@
+/*
+ * Zone 7 — Làn nhắc việc (#layersBottom): on the bottom edge between zones 6 and 8 (phones held upright: just
+ * above both corners). It grows upward from its edge: lower priority sits lowest, so my own event line
+ * ("Bạn đang hôi: ra chậu nước tắm!", 20), "Buông tay" (20), the arena strip (18) and the walk bar (22) stay
+ * put (the notice lines are not here: they sit under the quest line, ui2 noticeStack).
+ */
+#layersBottom { z-index: var(--z-lane); flex-direction: column-reverse; align-items: center;
+  bottom: calc(var(--m) + var(--ui-safe-bottom)); }
+#layersBottom > * { max-width: min(100%, 460px); }
+/* With a mouse: between the chat bar and the action bar */
+.hud-mouse #layersBottom { left: calc(var(--m) + var(--chat-w) + var(--gap) + var(--ui-safe-left)); right: calc(var(--dock-w, 540px) + var(--gap)); }
+/* Touch: between the stick and the thumb cluster */
+.hud-touch #layersBottom { left: calc(var(--m) + var(--joy) + var(--gap) + 8px + var(--ui-safe-left)); right: calc(var(--dock-w, 160px) + var(--gap)); }
+/* A phone held upright has no width between them: the lane stands just above both corners, the full width */
+.scr-phone #layersBottom { left: calc(var(--m) + var(--ui-safe-left)); right: calc(var(--m) + var(--ui-safe-right));
+  bottom: calc(max(var(--dock-up, 170px), var(--m) + var(--joy) + 4px) + var(--gap)); }
+/* A narrow window with a mouse: no room beside the bars either, so the lane rises over the action bar */
+.scr-tab.hud-mouse #layersBottom, .scr-low.hud-mouse #layersBottom { left: auto; right: calc(var(--m) + var(--ui-safe-right)); align-items: flex-end;
+  bottom: calc(var(--dock-up, 80px) + var(--gap)); max-width: calc(var(--vw, 100vw) - var(--chat-w) - 3 * var(--m)); }
+/* Building: the sheet holds the bottom edge, the lane stands on it */
+/* A low centre card with no veil (the Linh Thú hatch card): the lane stands above its top edge, the full width
+   between the corners, so a toast never hides under it (notifications.js placeLowCard) */
+html body.card-low #layersBottom { bottom: calc(100vh - var(--card-top, 100vh) + var(--gap)); z-index: calc(var(--ui-z-modal) + 1); }
+
+/* What the event asks of me (a view's selfLine): one line in the event's colour, on the lane's edge */
+
+/* A panel open (it covers a phone's screen): the rest of the lane stays under it (the notice lines are above panels, ui2 widgets) */
+body:has(> :is(.gamePanel, .ui-dock:not([data-under])):not([hidden]):not(.gamesPanel)) #layersBottom > * { visibility: hidden; }

@@ -1,0 +1,187 @@
+@layer ui-features {
+  /* Hunt (23) only: the hints, the three home cards, the 12 mini cards, the deck button and Đánh.
+     Sizes are design px × --ui-u (phone 412×870 / landscape phone 844×390 designs; 1 px on tablets),
+     measured on target 23 (numbers in REPORT-23). Frame, header, ✕, button faces come from look.css. */
+
+  .hu-root {
+    --hu-gap: calc(10 * var(--ui-u));
+    --hu-face: calc(40 * var(--ui-u));
+    --hu-pic: calc(96 * var(--ui-u));
+    --hu-card-pad: calc(8 * var(--ui-u));
+    display: flex;
+    flex-direction: column;
+    gap: var(--hu-gap);
+    min-width: 0;
+    padding-top: var(--ui-space-1);
+  }
+  .hu-root [hidden] { display: none; }
+
+  .hu-hints {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--ui-u));
+    min-width: 0;
+  }
+  .hu-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-1);
+    margin: 0;
+    padding: 0 var(--ui-space-1);
+    color: var(--ui-ink-2);
+    font: var(--ty-caption);
+  }
+  .hu-hint-ico {
+    display: inline-flex;
+    flex: none;
+    width: 1.1em;
+    height: 1.3em;
+    align-items: center;
+  }
+  .hu-hint-ico > * { max-width: 100%; max-height: 100%; }
+  .hu-hint-text {
+    display: -webkit-box;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .hu-homes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--hu-hgap, var(--hu-gap));
+    min-width: 0;
+  }
+  .hu-homes.hu-one { grid-template-columns: minmax(0, calc(var(--hu-pic) * 2.1)); justify-content: center; }
+  .hu-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(3 * var(--ui-u));
+    min-width: 0;
+    padding: var(--hu-card-pad);
+    border: var(--ui-border-thin) solid var(--ui-panel-rule);
+    border-bottom-width: var(--ui-line-3d);
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease;
+  }
+  .hu-home:active:not(:disabled) { transform: translateY(var(--ui-press)); }
+  .hu-home:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-thin); }
+  .hu-home.hu-on {
+    border-color: var(--ui-sun-d);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-sun-d);
+  }
+  .hu-home.hu-wait { opacity: 0.55; }
+  .hu-home.hu-wait .hu-beast,
+  .hu-home.hu-wait .hu-tag { visibility: hidden; }
+  .hu-home .hu-beast { width: min(100%, var(--hu-pic)); }
+  .hu-face {
+    flex: none;
+    width: var(--hu-face);
+    height: var(--hu-face);
+    background: var(--ui-btn-top);
+  }
+  .hu-home.hu-wait .hu-face { border-style: dashed; background: var(--ui-el-kim); }
+  .hu-face > * { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .hu-name {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    font: var(--ty-label);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hu-tag {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--ui-muted);
+    font: var(--ty-caption);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hu-deck {
+    display: flex;
+    gap: calc(6 * var(--ui-u));
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hu-mini { flex: none; width: var(--hu-mini-w, calc(60 * var(--ui-u))); }
+  .hu-mini:active { transform: translateY(var(--ui-press)); }
+  .hu-mini:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-hair); }
+  .hu-fresh { box-shadow: 0 0 0 var(--ui-border-thin) var(--ui-st-4); animation: hu-bob var(--ui-dur-slow) ease-in-out infinite; }
+  @keyframes hu-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(calc(-5 * var(--ui-u))); }
+  }
+
+  .hu-bottom {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(10 * var(--ui-u));
+    min-width: 0;
+  }
+  .hu-bottom > .hu-deck { grid-column: 1 / -1; }
+  .hu-deckbtn { min-height: calc(44 * var(--ui-u)); padding: 0 calc(12 * var(--ui-u)); }
+  .hu-deckbtn img, .hu-deckbtn i { width: 1.1em; height: 1.1em; }
+  .hu-go { width: 100%; max-width: calc(220 * var(--ui-u)); justify-self: end; min-height: calc(48 * var(--ui-u)); }
+  .hu-go.is-busy { animation: hu-pulse var(--ui-dur-slow) ease-in-out infinite alternate; }
+  @keyframes hu-pulse {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+  .hu-help { position: relative; }
+  .hu-help::after {
+    content: '';
+    position: absolute;
+    inset: calc((var(--ui-touch) * 1.1 - var(--ui-x)) / -2);
+  }
+
+  .scr-phone .hu-deck {
+    padding: calc(8 * var(--ui-u));
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-pill-bg);
+  }
+  .scr-tab .hu-root,
+  .scr-desk .hu-root { --hu-pic: calc(112 * var(--ui-u)); --hu-face: calc(44 * var(--ui-u)); --hu-mini-w: calc(76 * var(--ui-u)); }
+  .scr-tab .hu-deck,
+  .scr-desk .hu-deck {
+    padding: calc(8 * var(--ui-u));
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-pill-bg);
+  }
+
+  .scr-low .hu-root {
+    --hu-gap: calc(6 * var(--ui-u));
+    --hu-face: calc(28 * var(--ui-u));
+    --hu-pic: calc(60 * var(--ui-u));
+    --hu-card-pad: calc(6 * var(--ui-u));
+    --hu-mini-w: calc(44 * var(--ui-u));
+    padding-top: 0;
+    --hu-hgap: calc(14 * var(--ui-u));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .scr-low .hu-root > * { grid-column: 1 / -1; }
+  .scr-low .hu-hint + .hu-hint { display: none; }
+  .scr-low .hu-home { justify-content: center; gap: calc(2 * var(--ui-u)); }
+  .scr-low [data-ui='hunt'] { align-self: end; }
+  .scr-low .hu-bottom {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: calc(10 * var(--ui-u));
+  }
+  .scr-low .hu-deckbtn { grid-column: 1; grid-row: 1; }
+  .scr-low .hu-bottom > .hu-deck { grid-column: 2; grid-row: 1; gap: calc(3 * var(--ui-u)); }
+  .scr-low .hu-go { grid-column: 3; grid-row: 1; width: calc(132 * var(--ui-u)); }
+
+  @media (prefers-reduced-motion: reduce) { .hu-fresh, .hu-go.is-busy { animation: none; } }
+}

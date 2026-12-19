@@ -1,0 +1,39 @@
+/* ── the new cut-in: slanted bands (CSS transforms only) ── */
+#cutin2 { position: fixed; inset: 0; z-index: calc(var(--ui-z-modal) + 4); overflow: hidden; touch-action: manipulation; }
+#cutin2[hidden] { display: none; }
+#cutin2 .cb-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--ui-black) 35%, transparent) 0%, color-mix(in srgb, var(--ui-black) 72%, transparent) 100%); }
+#cutin2 .cb-sk { position: absolute; left: -35vw; width: 170vw; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, var(--ui-black) 25%, var(--ui-black) 75%, transparent); mask-image: linear-gradient(transparent, var(--ui-black) 25%, var(--ui-black) 75%, transparent); }
+#cutin2 .cb-streaks { position: absolute; inset: 0 -40% 0 -40%; will-change: transform;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 17px, color-mix(in srgb, var(--el) 70%, var(--ui-white)) 17px 20px, transparent 20px 43px, var(--el) 43px 45px, transparent 45px 71px, color-mix(in srgb, var(--ui-white) 80%, transparent) 71px 72px, transparent 72px 97px),
+    repeating-linear-gradient(90deg, transparent 0 140px, color-mix(in srgb, var(--ui-black) 50%, transparent) 140px 360px, transparent 360px 520px); }
+#cutin2 .cb { position: absolute; left: -35vw; width: 170vw; overflow: hidden; will-change: transform; background: var(--el);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ui-white) 28%, transparent), transparent 40%, color-mix(in srgb, var(--ui-black) 30%, transparent)); transform: rotate(var(--ang)); }
+#cutin2 .cb-in { position: absolute; left: 35vw; width: 100vw; top: 0; bottom: 0; overflow: visible; }
+#cutin2 .cb-far { position: absolute; left: 0; top: -40%; width: 100%; height: 180%; object-fit: cover; opacity: .42; filter: blur(3px) saturate(1.3) brightness(.8); will-change: transform; }
+#cutin2.q-low .cb-far { filter: none; opacity: .3; }
+#cutin2 .cb-mid { position: absolute; top: -6%; right: 3%; height: 112%; aspect-ratio: 1; object-fit: cover; will-change: transform;
+  -webkit-mask-image: radial-gradient(circle, var(--ui-black) 60%, transparent 70%); mask-image: radial-gradient(circle, var(--ui-black) 60%, transparent 70%); filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--ui-black) 50%, transparent)); }
+#cutin2 .cb-in.flip .cb-mid { right: auto; left: 3%; }
+#cutin2 .cb-front { position: absolute; inset: 0 -40%; will-change: transform; opacity: .85;
+  background: repeating-linear-gradient(0deg, transparent 0 22px, color-mix(in srgb, var(--ui-white) 45%, transparent) 22px 24px, transparent 24px 61px); }
+#cutin2.q-medium .cb-front, #cutin2.q-low .cb-front { display: none; }
+#cutin2 .cb::before, #cutin2 .cb::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: var(--ui-white); z-index: var(--ui-z-2); }
+#cutin2 .cb::before { top: 0; } #cutin2 .cb::after { bottom: 0; }
+#cutin2.q-high .cb { box-shadow: 0 0 22px 4px var(--el); }
+#cutin2.q-high .cb::before, #cutin2.q-high .cb::after { box-shadow: 0 0 10px 2px var(--ui-white); }
+#cutin2 .cn { position: absolute; left: -35vw; width: 170vw; display: flex; align-items: center; justify-content: center; will-change: transform;
+  background: var(--ui-on-sun); border-top: 3px solid var(--ui-white); border-bottom: 3px solid var(--el); box-shadow: 0 5px 0 color-mix(in srgb, var(--ui-black) 45%, transparent); }
+#cutin2 .cn::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 24%; background: linear-gradient(90deg, var(--el), transparent 70%); opacity: .8; }
+#cutin2 .cn-t { position: relative; max-width: 96vw; white-space: nowrap; font: var(--ty-display-m); font-style: italic; text-transform: uppercase; letter-spacing: .5px; color: var(--ui-white);
+  text-shadow: ring(3.5px, var(--ui-ink)), 0 4px 0 var(--ui-ink), 0 0 18px var(--el); padding: 0 2vw; }
+#cutin2.divine .cn { background: linear-gradient(90deg, var(--ui-ink), var(--ui-ink-2) 50%, var(--ui-ink)); border-color: var(--ui-sun); }
+#cutin2 .cb-pop { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: var(--ui-z-3); }
+#cutin2.mini .cb { box-shadow: none; }
+#cutin2.mini .cn { border-top-width: 2px; border-bottom-width: 2px; }
+#cutin2.popOnly { pointer-events: none; }
+#cutin2 .cb-tag { position: absolute; white-space: nowrap; font: var(--ty-fw-black) var(--ty-title-fs)/1 var(--ui-font); font-style: italic; text-transform: uppercase; color: var(--ui-white);
+  text-shadow: ring(3px, var(--ui-ink)), 0 3px 0 var(--ui-ink), 0 0 14px var(--el); will-change: transform, opacity; }
+#flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: calc(var(--ui-z-modal) + 5); background: var(--ui-white); }
+body.duel-on > #cutin2, body.duel-on > #flash { visibility: visible !important; } /* (duel.css hides everything but the match while it is on) */

@@ -1,0 +1,24 @@
+{
+  "soundFeel": {
+    "_about": "Cảm giác âm thanh (client/src/audio/sound.js): lệch cao độ nhỏ mỗi lần phát, tăng nửa cung khi lặp nhanh, hạ nhạc nền khi có âm lớn, giới hạn số giọng. Chỉ là số; kiểm ở server/src/sound-feel-check.js.",
+    "pitch": {
+      "spread": 0.05,
+      "skip": ["success", "fanfare", "notify", "level_up", "egg_hatch", "beast_caught", "rare_drop", "combo_burst", "chest", "star_up", "box_fanfare", "guide_unlock", "farewell", "combo", "comboBig", "comboBreak", "comboSave", "combo_up", "wb_ting", "wb_keng", "duel_cue", "duel_cap", "duel_winbell", "duel_clear", "duel_tie", "duel_ting", "duel_one", "kart_count", "kart_go", "kart_ding", "lose_funny", "ui_on", "ui_off", "ui_open", "ui_close", "ui_tab", "ui_buy", "ui_poor", "ui_reward", "click"]
+    },
+    "animalSpread": 0.06,
+    "escalate": {
+      "names": ["coin", "coin_drop", "pop", "crunch", "photo_tick", "tick", "tea_sip", "gold_stroke"],
+      "windowMs": 650,
+      "stepSemis": 1,
+      "maxSteps": 7
+    },
+    "duck": {
+      "depth": { "music": 0.35, "ambient": 0.5 },
+      "attack": 0.03,
+      "holdMs": { "default": 700, "fanfare": 1100, "level_up": 1100, "egg_hatch": 1000, "beast_caught": 800, "rare_drop": 1100, "chest": 900, "duel_crit": 450, "duel_big": 700, "duel_winbell": 900, "lose_funny": 1000 },
+      "release": 0.5
+    },
+    "limit": { "sameMs": 30, "windowMs": 100, "most": 10 },
+    "mood": { "happy": 1.12, "angry": 0.82, "sad": 1.0 }
+  }
+}

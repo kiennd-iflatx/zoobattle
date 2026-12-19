@@ -1,0 +1,25 @@
+/* Base: the page itself, form controls, the 3D stage and the full-screen effects over it. */
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--sky); color: var(--ink); font-family: var(--font); }
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+/* No double-tap zoom anywhere (iOS ignores maximum-scale): fast taps on panels or text zoomed the whole game.
+   touch-action narrows down the tree, so this covers every element; lists still pan, the canvas stays `none`. */
+html, body { touch-action: manipulation; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select { -webkit-user-select: text; user-select: text; }
+/* Form controls take the page font (browsers give them the system font) */
+button, input, select, textarea { font-family: inherit; }
+button, select, label, .tool { touch-action: manipulation; }
+/* 16 px in text fields on touch screens: iOS zooms the page in on anything smaller */
+@media (pointer: coarse) { input, select, textarea { font-size: var(--ty-num-fs) !important; } }
+
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+#err { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--ui-space-4); }
+
+/* The camera's flash (📸): white for a moment over everything */
+.flash { position: fixed; inset: 0; background: var(--ui-white); opacity: 0; pointer-events: none; transition: opacity var(--ui-dur-2xl); z-index: var(--ui-z-veil); }
+.flash.on { opacity: 0.85; transition: none; }
+
+/* Numbers that change while you look at them never move what is beside them */

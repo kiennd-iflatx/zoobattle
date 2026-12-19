@@ -1,0 +1,9 @@
+/* Bag: "Đang mặc" strip — the dressed character and one box per wearing place */
+/* "Đang mặc": clothes | the character with its name tag | Phong cách */
+.bag-fly { position: fixed; z-index: var(--ui-z-card); pointer-events: none; }
+.bag-fly .pix { width: 28px; height: 28px; display: block; }
+[data-ui^="hud-btn-"].bump { animation: bagBump var(--ui-dur-l) ease-out; }
+@keyframes bagBump { 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+[data-ui^="hud-btn-"].bump { animation: none; }
+}

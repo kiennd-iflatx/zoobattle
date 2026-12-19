@@ -1,0 +1,10 @@
+/* The home game's quests: the line under the player card is the HUD view's (ui/hud-view.js) and the panel hangs under it
+   (ui/quests-view.js). What is left here: the pulse of a button a task points to, and the newcomer's scenario. */
+.hq-pulse { animation: hq-pulse var(--ui-dur-slow) ease-in-out 4; }
+@keyframes hq-pulse { 50% { transform: scale(1.16); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ui-sun) 85%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .hq-pulse { animation-name: hq-pulse-calm; } @keyframes hq-pulse-calm { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ui-sun) 85%, transparent); } } }
+/* The newcomer's scenario (game/intro): the HUD is asleep but for the card; a piece that comes out (.in-out) pops. Here, not
+   in its own package: nothing may show while that one is on its way. */
+body.intro-on :is([data-ui^="hud-btn-"], [data-ui="hud-quest"], .ui-dock[data-under="line"], [data-ui="ctl-hunt"], [data-ui="ctl-interact"], [data-ui="ctl-throw"], [data-ui="ctl-ride"], [data-ui="ctl-joy-zone"], .hf-strip, .wishLayer, #layersBottom, #layersNews):not(.in-out) { visibility: hidden; pointer-events: none; }
+.in-out { animation: in-pop var(--ui-dur-2xl) cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes in-pop { from { transform: scale(.2); opacity: 0; } }

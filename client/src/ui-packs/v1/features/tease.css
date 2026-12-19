@@ -1,0 +1,25 @@
+@layer ui-features {
+  /* Tease a friend's home (12): the prank row (framed icon, name over description, a small Prank mark), a panel as tall as its rows. */
+  .tz-panel { align-self: start; height: auto; }
+  .tz-step[hidden] { display: none; }
+  .tz-wrap { padding: var(--ui-space-1); }
+  .tz-step, .tz-list { display: flex; flex-direction: column; gap: var(--ui-gap-1); min-width: 0; }
+  .tz-kind {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ui-gap-1);
+    width: 100%;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .tz-ico { display: grid; place-items: center; width: var(--ui-avatar); height: var(--ui-avatar); }
+  .tz-ico > * { width: 78%; height: 78%; object-fit: contain; }
+  .tz-txt { display: flex; flex-direction: column; min-width: 0; }
+  .tz-name { font: var(--ty-fw-heavy) var(--ty-row-fs)/1.2 var(--ui-font); overflow-wrap: anywhere; }
+  .tz-desc { color: var(--ui-ink-2); font: var(--ty-label); overflow-wrap: anywhere; }
+  .tz-go { pointer-events: none; min-height: 0; }
+  .tz-kind.tz-off { cursor: default; opacity: 0.55; }
+  .tz-beast { width: 100%; }
+}

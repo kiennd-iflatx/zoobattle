@@ -1,0 +1,21 @@
+/* ── The egg hatch (game/raid/egg-hatch.js; copied from game/raid/raid-precious.css, which only the old game loads): the rarity banner and the skip button ──
+ * A cream block card under the top HUD, its rarity in a coloured strip; the legendary one is gold with a
+ * stamped look. It springs in once. "Bỏ qua ›" is a plain block button at the bottom right. */
+.hatchBanner {
+  position: fixed; left: 50%; top: max(84px, calc(var(--ui-safe-top) + 70px)); translate: -50% 0; z-index: calc(var(--ui-z-card) + 1);
+  display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-0); min-width: 200px; padding: 0 var(--ui-space-3) var(--ui-space-2h);
+  background: var(--paper, var(--ui-on-leaf)); border: 3px solid var(--edge, var(--ui-edge)); border-radius: var(--ui-radius-m);
+  box-shadow: 0 5px 0 var(--edge, var(--ui-edge)), 0 12px 18px color-mix(in srgb, var(--ui-on-sun) 20%, transparent);
+  font-family: var(--font); color: var(--ink, var(--ui-on-sun)); pointer-events: none;
+  animation: hatchIn var(--ui-dur-2xl) cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.hatchBanner .hb-tier { align-self: stretch; margin: 0 calc(var(--ui-space-3) * -1) var(--ui-space-1); padding: var(--ui-space-1) 0; text-align: center; background: var(--rar, var(--ui-sun));
+  border-bottom: 3px solid var(--edge, var(--ui-edge)); border-radius: var(--ui-radius-s) var(--ui-radius-s) 0 0; font: var(--ty-fw-black) var(--ty-caption-fs)/1.1 var(--font); letter-spacing: .08em; color: var(--ui-white);
+  text-shadow: ring(1.5px, var(--edge, var(--ui-edge))); }
+.hatchBanner .hb-name { font: var(--ty-fw-black) var(--ty-title-side-fs)/1.1 var(--font); }
+.hatchBanner .hb-stars { color: var(--ui-rk-legendary); font-size: var(--ty-row-fs); letter-spacing: 1px; text-shadow: ring(0.5px, var(--edge, var(--ui-edge))); }
+.hatchBanner .hb-var { font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.2 var(--font); font-style: normal; color: var(--muted, var(--ui-swatch-5)); }
+.hatchBanner.tier-huyen { background: var(--ui-sun-soft); border-color: var(--ui-x-8a5a00); box-shadow: 0 5px 0 var(--ui-x-8a5a00), 0 0 0 4px var(--ui-x-ffe27a), 0 14px 22px color-mix(in srgb, var(--ui-ink-2) 30%, transparent); }
+.hatchBanner.tier-huyen .hb-name { font-size: var(--ty-title-fs); }
+@keyframes hatchIn { 0% { scale: .3; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+.gp-btn.hatchSkip {  /* (two classes: this file loads with the hatch, not in a fixed place of the cascade) */ position: fixed; left: 50%; translate: -50% 0; bottom: calc(max(18px, var(--ui-safe-bottom)) + 104px); z-index: calc(var(--ui-z-card) + 2); }

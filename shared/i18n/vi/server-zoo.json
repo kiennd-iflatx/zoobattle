@@ -1,0 +1,20 @@
+{
+  "itemNotFound": "Không tìm thấy vật này",
+  "gone": "Món đó đã được gỡ rồi",
+  "noProfile": "Không tìm thấy hồ sơ",
+  "badItem": "Vật không hợp lệ",
+  "notUsable": "Vật này không dùng được",
+  "noCharacter": "Không tìm thấy nhân vật",
+  "comeCloser": "Lại gần hơn để dùng",
+  "visitorsOnly": "Cái này để khách ghé chơi dùng nha! 🎁",
+  "usedToday": "Hôm nay bạn dùng rồi — mai ghé lại nhé!",
+  "chestGuest": "Đăng nhập thì lần ghé của bạn mới được tính cho chủ nhà, và bạn có rương của riêng mình!",
+  "chestLevel": "Lên cấp {level} thì lần ghé của bạn mới được tính cho chủ nhà nhé!",
+  "chestCap": "Hôm nay bạn đã ghé đủ {n} nhà được tính rồi, mai ghé tiếp nhé!",
+  "chestGave": "{owner} được tính thêm 1 bạn ghé hôm nay",
+  "visitExplore": "Khám phá {name}! 🗺️",
+  "visitorCame": "{name} vừa ghé sở thú!",
+  "toyReward": "{name}!",
+  "plazaRoom": "Sở Thú",
+  "chestOwner": "👥 Rương này để bạn bè ghé mở nhận quà!"
+}

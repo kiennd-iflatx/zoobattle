@@ -1,0 +1,42 @@
+@layer ui-features {
+  /* Race result (18): layout only. The table box is ui-rowcard, rows ui-rowline, gains ui-reward, notes ui-pill. */
+  @media (orientation: landscape) { .rr-panel { width: min(100%, calc(var(--ui-u) * 600)); justify-self: center; } }
+  .rr-btn { flex: 1 1 0; }
+
+  .rr-list { display: flex; flex-direction: column; margin-top: var(--ui-space-2); }
+  .rr-row, .rr-head {
+    display: grid; align-items: center; column-gap: var(--ui-space-2);
+    grid-template-columns: calc(var(--ui-row-h) * 0.7) calc(var(--ui-row-h) * 0.7) minmax(min-content, 1fr) minmax(3.6em, max-content) minmax(0, 1.2fr);
+    min-height: var(--ui-row-h); padding: var(--ui-space-1) var(--ui-space-2);
+    font: var(--ty-fw-semi) var(--ty-row-fs)/1.2 var(--ui-font);
+  }
+  /* My row: the gold band. */
+  .rr-row.is-me { border-radius: var(--ui-radius-s); background: var(--ui-sun-soft); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-gold-bot); }
+  .rr-row.is-me, .rr-row.is-me + .rr-row { border-top-color: var(--ui-clear); }
+  .rr-row.is-out > :not(.rr-pay) { opacity: 0.55; }
+
+  .rr-rank { display: grid; place-items: center; min-width: 0; font-weight: var(--ty-fw-bold); line-height: 1; }
+  .rr-rank > :not(.rr-medal) { width: calc(var(--ui-row-h) * 0.68); height: calc(var(--ui-row-h) * 0.68); object-fit: contain; image-rendering: pixelated; }
+  .rr-medal {
+    display: grid; place-items: center; width: calc(var(--ui-row-h) * 0.58); height: calc(var(--ui-row-h) * 0.58);
+    border: var(--ui-line-w) solid var(--ui-rk-common); border-radius: var(--ui-radius-pill);
+    background: var(--ui-sky); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1 var(--ui-font);
+  }
+  .rr-medal3 { border-color: var(--ui-wood-crease); background: var(--ui-wood-light); }
+
+  .rr-pic { display: grid; place-items: center; width: calc(var(--ui-row-h) * 0.7); height: calc(var(--ui-row-h) * 0.7); }
+  .rr-pic:empty { border: 0; background: none; }
+  .rr-pic > * { width: 100%; height: 100%; object-fit: cover; }
+  .rr-who { display: flex; flex-direction: column; min-width: 0; }
+  .rr-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: normal; word-break: normal; }
+  .rr-beast { overflow: hidden; color: var(--ui-muted); font: var(--ty-caption); text-overflow: ellipsis; white-space: nowrap; }
+  .rr-beast[hidden] { display: none; }
+  .rr-time { min-width: 0; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+
+  /* My reward: the last column (target 18); the chips stack when it is narrow. */
+  .rr-pay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-1); min-width: 0; grid-column: 5; }
+  .rr-pay:empty { display: none; }
+  .rr-head { min-height: 0; color: var(--ui-muted); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--ui-font); background: var(--ui-panel-band); }
+  .rr-h-rank { text-align: center; }
+  .rr-h-who { grid-column: 2 / 4; }
+}

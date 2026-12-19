@@ -1,0 +1,92 @@
+@layer ui-features {
+  /* Incoming challenge card (21) only. Prefix ch-. The frame, buttons, bar and fonts come from the shared card,
+     button, timebar and tokens; values measured on target 21 are in REPORT-21. Sizes are token multiples.
+     The host places the card (top centre, or on the duel screen) and gives its box; the card fills it up to the
+     target's width (phone portrait: the whole box). */
+
+  .ch-card {
+    width: min(100%, calc(var(--ui-space-1) * 98));
+    max-width: 100%;
+    padding: calc(var(--ui-space-1) * 3.5) calc(var(--ui-space-1) * 4);
+  }
+  .ch-card[hidden] { display: none; }
+  .scr-phone .ch-card,
+  .ch-card.ch-duel {
+    width: 100%;
+    padding: calc(var(--ui-space-1) * 3);
+  }
+
+  /* face | sentence over the two buttons; the bar under all (target 21 landscape).
+     Phone portrait and the duel screen: the buttons take the whole row under face + sentence. */
+  .ch-in {
+    display: grid;
+    grid-template-areas: 'face say' 'face acts' 'time time';
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--ui-space-1) * 2.5) calc(var(--ui-space-1) * 4);
+    min-width: 0;
+  }
+  .scr-phone .ch-in,
+  .ch-duel .ch-in {
+    grid-template-areas: 'face say' 'acts acts' 'time time';
+    gap: calc(var(--ui-space-1) * 3);
+  }
+
+  /* The face in a dark wood frame, square (target 21: 83 px) */
+  .ch-face {
+    display: grid;
+    grid-area: face;
+    place-items: center;
+    width: calc(var(--ui-space-1) * 20.75);
+    height: calc(var(--ui-space-1) * 20.75);
+    border: calc(var(--ui-border-hair) * 2.5) solid var(--ui-wood-dark);
+    box-shadow: inset 0 0 0 calc(var(--ui-border-hair) * 2) var(--ui-wood-trim);
+  }
+  .ch-face > * { width: 100%; height: 100%; }
+  .ch-duel .ch-face {
+    width: calc(var(--ui-space-1) * 12);
+    height: calc(var(--ui-space-1) * 12);
+  }
+
+  .ch-say {
+    grid-area: say;
+    align-self: end;
+    min-width: 0;
+    margin: 0;
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) calc(var(--ty-row-fs) * 1.1)/1.25 var(--ui-font);
+    overflow-wrap: anywhere;
+  }
+  .scr-phone .ch-say,
+  .ch-duel .ch-say { align-self: center; }
+  .scr-phone .ch-say { font-size: var(--ty-section-fs); }
+  .ch-duel .ch-say { font-size: var(--ty-body-fs); }
+
+  /* Để sau | Đấu, equal halves; the words stay on one line at the game's smallest font */
+  .ch-acts {
+    display: grid;
+    grid-area: acts;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-self: start;
+    gap: calc(var(--ui-space-1) * 3);
+    min-width: 0;
+  }
+  .ch-act {
+    --ui-fs-control: var(--ui-fs-action);
+    min-height: var(--ui-action-h-lg);
+    white-space: nowrap;
+  }
+  .scr-phone .ch-act { min-height: calc(var(--ui-action-h-lg) * 1.1); }
+  .ch-duel .ch-act {
+    --ui-fs-control: var(--ty-label-fs);
+    min-height: var(--ui-action-h);
+  }
+
+  /* The time bar: the whole width, a little thicker than the shared one (target 21: 14 px) */
+  .ch-time {
+    --ui-timebar-h: calc(var(--ui-space-1) * 3.5);
+    grid-area: time;
+    min-width: 0;
+  }
+  .ch-duel .ch-time { --ui-timebar-h: calc(var(--ui-space-1) * 2.5); }
+}

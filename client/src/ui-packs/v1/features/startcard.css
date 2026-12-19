@@ -1,0 +1,78 @@
+@layer ui-features {
+  /* Start card (29): a kit panel (header, no X). Own rules: the width, the logo lettering, the three groups, the status
+     inside Chơi ngay, the loading strip. Prefix sk-. */
+  .sk { display: grid; gap: var(--ui-space-3); justify-items: center; text-align: center; color: var(--ui-ink); }
+  .sk[hidden], .sk [hidden] { display: none; }
+  .sk-a, .sk-b, .sk-c { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-3); width: 100%; min-width: 0; }
+  .sk-b { gap: var(--ui-space-2h); }
+  .sk-btn, .sk-go { width: 100%; }
+  /* short landscape (phones, CrazyGames): logo and footnote left, the player's part right */
+  .sk.sk-short { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: 'a b' 'c b'; align-items: center; gap: var(--ui-space-2) var(--ui-space-3); }
+  .sk-short .sk-a { grid-area: a; } .sk-short .sk-b { grid-area: b; } .sk-short .sk-c { grid-area: c; }
+
+  /* The logo: a box whose width sets the lettering (cqw); decorative, never takes a tap */
+  .sk-logo { width: min(100%, calc(360 * var(--ui-u))); container-type: inline-size; pointer-events: none; }
+  .sk-logo .game-title { display: flex; flex-direction: column; align-items: center; margin: 0; padding: .1em .3em .26em;
+    font: var(--ty-fw-heavy) min(var(--ty-display-l-fs), 17cqw)/1.2 var(--ui-font-display); letter-spacing: .02em; }
+  .sk-logo .gt { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; padding: 0 .06em; will-change: transform; }
+  .sk-logo .gt-1 { font-size: 1.45em; transform: rotate(-2.5deg); }
+  .sk-logo .gt-2 { font-size: .6em; text-transform: uppercase; transform: rotate(1.5deg); margin-top: -.12em; }
+  .sk-logo .gf { display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text; padding: .35em 0 .15em; margin: -.35em 0 -.15em; }
+  .sk-logo .gt::before { content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: var(--ui-z-under); color: var(--ui-ink-2);
+    text-shadow: .06em .08em 0 var(--ui-tip-bg), .079em .107em 0 var(--ui-tip-bg), 0 .285em .12em color-mix(in srgb, var(--ui-ink) 40%, transparent); }
+  .sk-logo .gt-1 .gf { background-image: linear-gradient(var(--ui-sun-soft) 0%, var(--ui-gold-top) 30%, var(--ui-sun) 55%, var(--ui-rk-legendary) 78%); }
+  .sk-logo .gt-2 .gf { background-image: linear-gradient(var(--ui-el-thuy-soft) 0%, var(--ui-tear) 30%, var(--ui-mood-draw) 55%, var(--ui-rk-rare) 78%, var(--ui-mood-draw-d) 100%); }
+
+  /* Chơi ngay: the status is its small second line */
+  .sk-play { --ui-hit: calc(60 * var(--ui-u)); --ui-fs-control: var(--ty-section-fs); text-align: center; }
+  .sk-play-ico { display: inline-block; width: 1.15em; height: 1.15em; margin-inline-end: var(--ui-space-1); vertical-align: -0.2em; }
+  .sk-play-ico:empty { display: none; }
+  .sk-play-ico > * { display: block; width: 100%; height: 100%; }
+  .sk-status { display: block; font: var(--ty-fw-semi) var(--ty-caption-fs)/1.2 var(--ui-font); opacity: .8; overflow-wrap: anywhere; }
+  .sk-status.sk-err { color: var(--ui-roof); opacity: 1; }
+  .sk-status.sk-empty { display: none; }
+
+  /* Guest: Đăng nhập · Tạo tài khoản · Google; Google drops its word on a narrow card */
+  .sk-accrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--ui-space-2h); width: 100%; }
+  .sk-me { display: flex; align-items: center; gap: var(--ui-space-2); width: 100%; }
+  .sk-face { flex: none; width: var(--ui-avatar); height: var(--ui-avatar); border-radius: var(--ui-radius-pill); overflow: hidden; }
+  .sk-face > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sk-me-name { flex: 1 1 auto; min-width: 0; text-align: start; font: var(--ty-fw-heavy) var(--ty-row-fs)/1.25 var(--ui-font); overflow-wrap: anywhere; }
+  .sk-out { flex: none; width: auto; }
+
+  /* Footnote and the small links */
+  .sk-hint { margin: 0; color: var(--ui-ink-2); font: var(--ty-fw-semi) var(--ty-caption-fs)/1.35 var(--ui-font); }
+  .sk-hint b { font-weight: var(--ty-fw-heavy); color: var(--ui-ink); }
+  .sk-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-space-1) var(--ui-space-3); }
+  .sk-link { display: inline-flex; align-items: center; min-height: var(--ui-space-4); color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .sk-link:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); }
+  .sk-link:disabled { opacity: .5; }
+
+  /* Name field: [Khách] · the name · dice; its check line */
+  .sk-name, .sk-invite, .sk-rooms { width: 100%; min-width: 0; }
+  .sk-name-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ui-space-2); }
+  .sk-name-pre { color: var(--ui-muted); font: var(--ty-fw-heavy) var(--ty-label-fs)/1 var(--ui-font); white-space: nowrap; }
+  .sk-name-in { text-align: start; }
+  .sk-dice { --ui-hit: var(--ui-action-h); width: var(--ui-action-h); }
+  .sk-name-hint { margin: var(--ui-space-1) 0 0; color: var(--ui-muted); font: var(--ty-caption); text-align: start; overflow-wrap: anywhere; }
+  .sk-name-hint.sk-ok { color: var(--ui-leaf-d); }
+  .sk-name-hint.sk-err { color: var(--ui-roof); }
+  .sk-lock { margin: 0; color: var(--ui-ink-2); font: var(--ty-caption); }
+
+  /* Invite note and the worlds */
+  .sk-invite { display: flex; flex-direction: column; gap: var(--ui-space-1); padding: var(--ui-space-2) var(--ui-space-2h); border: var(--ui-border-hair) solid var(--ui-panel-rule); border-radius: var(--ui-radius-m); background: var(--ui-sun-soft); box-sizing: border-box; }
+  .sk-invite-who { margin: 0; font: var(--ty-fw-heavy) var(--ty-label-fs)/1.3 var(--ui-font); overflow-wrap: anywhere; }
+  .sk-invite-gift { margin: 0; color: var(--ui-ink-2); font: var(--ty-caption); overflow-wrap: anywhere; }
+  .sk-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ui-space-2h); }
+  .sk-rooms { display: flex; flex-direction: column; gap: var(--ui-space-2); }
+  .sk-room { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ui-space-2); box-sizing: border-box; padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-2h); border: var(--ui-border-hair) solid var(--ui-panel-rule); border-radius: var(--ui-radius-m); background: var(--ui-paper-lit); text-align: start; }
+  .sk-room-words { display: flex; flex-direction: column; min-width: 0; }
+  .sk-room-name { font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--ui-font); overflow-wrap: anywhere; }
+  .sk-room-sub { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font); }
+  .sk-join { width: auto; }
+
+  /* Loading strip (before the card may show) */
+  .sk-load { box-sizing: border-box; width: min(100%, calc(320 * var(--ui-u))); margin: 0 auto; padding: var(--ui-space-2h) var(--ui-space-3); border: var(--ui-line-w) solid var(--ui-wood); border-radius: var(--ui-radius-m); background: var(--ui-paper); box-shadow: 0 var(--ui-space-1) var(--ui-space-3) var(--ui-shadow-soft); color: var(--ui-ink); --ui-bar-h: calc(8 * var(--ui-u)); }
+  .sk-load-line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ui-space-2); margin-bottom: var(--ui-space-2); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.2 var(--ui-font); }
+  .sk-load-pct { color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+}

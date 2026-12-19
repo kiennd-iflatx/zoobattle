@@ -1,0 +1,7 @@
+/* ── Quest panel ─────────────────────────────────────────────── */
+.quest-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 var(--ui-space-1); box-sizing: border-box;
+  border-radius: var(--ui-radius-s); background: var(--ui-roof); color: var(--ui-white); font: var(--ty-fw-heavy) var(--ty-badge-fs)/17px var(--font); text-align: center;
+  box-shadow: 0 0 0 2px var(--ui-white); pointer-events: none;
+}
+.quest-badge[hidden] { display: none; }

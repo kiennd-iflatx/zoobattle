@@ -1,0 +1,31 @@
+{
+  "scheduleProfiles": {
+    "_doc": "Giờ cho từng máy chủ (shared/schedule-profile.ts). Không đặt ZOO_SCHEDULE = giờ Việt Nam trong venue / chaos / bots (không đổi). ZOO_SCHEDULE=intl: các mục dưới đây đè lên lúc máy chủ và bộ bot khởi động (một chỗ), rồi máy chủ gửi lịch cho client (MSG.SCHEDULE) nên đổi giờ chỉ cần deploy máy chủ. Mỗi hồ sơ: venue = utcOffsetMin + schedule của Đêm Nhạc, bots = nhịp ngày của bot (dayOffsetMin, hourFactor và hourProfiles theo giờ địa phương của dayOffsetMin, concert.nightFrom/nightTo).",
+    "intl": {
+      "_doc": "Người chơi chủ yếu Mỹ, châu Âu, Brazil, nên tối của mỗi vùng đều có một buổi nhạc gần như mọi ngày. Nhạc ngày thường 19:30, 22:30, 01:30, 04:30 UTC = 20:30 Berlin, 16:30 Brazil, 20:30 New York, 20:30 Los Angeles (mùa đông; mùa hè lệch một giờ). Cuối tuần (thứ Bảy, Chủ nhật UTC) thêm 16:30 (chiều tối châu Âu) và 00:00 (tối Brazil, chiều Mỹ). Mọi giờ nhạc bắt đầu đúng lúc game tối (đêm game bắt đầu mỗi 90 phút từ 00:00 UTC). Bot: đỉnh 17-02 UTC (trộn đường cong giờ Việt Nam đặt theo múi châu Âu 30%, Mỹ Đông 30%, Mỹ Tây 15%, Brazil 25%), bot đi xem nhạc mọi lúc (nightFrom 0, nightTo 24).",
+      "venue": {
+        "utcOffsetMin": 0,
+        "schedule": [
+          { "id": "concert_1930", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "19:30", "durationMin": 6, "night": true },
+          { "id": "concert_2230", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "22:30", "durationMin": 6, "night": true },
+          { "id": "concert_0130", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "01:30", "durationMin": 6, "night": true },
+          { "id": "concert_0430", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "04:30", "durationMin": 6, "night": true },
+          { "id": "concert_1630", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "16:30", "durationMin": 6, "night": true, "days": [6, 7] },
+          { "id": "concert_0000", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "00:00", "durationMin": 6, "night": true, "days": [6, 7] }
+        ]
+      },
+      "bots": {
+        "dayOffsetMin": 0,
+        "hourFactor": [0.9, 0.8, 0.72, 0.57, 0.49, 0.46, 0.4, 0.36, 0.36, 0.41, 0.52, 0.65, 0.61, 0.63, 0.71, 0.85, 0.87, 0.96, 0.94, 0.96, 1.0, 0.93, 0.9, 0.91],
+        "hourProfiles": {
+          "student": [0.99, 0.81, 0.65, 0.4, 0.28, 0.25, 0.13, 0.01, 0.0, 0.04, 0.09, 0.15, 0.15, 0.15, 0.32, 0.41, 0.49, 0.68, 0.82, 0.93, 1.0, 0.88, 0.87, 1.0],
+          "evening": [1.0, 0.88, 0.77, 0.55, 0.37, 0.32, 0.24, 0.16, 0.07, 0.1, 0.25, 0.4, 0.31, 0.25, 0.32, 0.48, 0.61, 0.8, 0.8, 0.84, 0.93, 0.85, 0.86, 0.94],
+          "lunch": [0.51, 0.41, 0.28, 0.21, 0.16, 0.16, 0.21, 0.19, 0.16, 0.26, 0.55, 0.71, 0.72, 0.54, 0.64, 0.81, 1.0, 0.97, 0.95, 0.77, 0.67, 0.63, 0.55, 0.58],
+          "morning": [0.28, 0.17, 0.12, 0.06, 0.14, 0.3, 0.46, 0.58, 0.5, 0.47, 0.67, 0.88, 0.91, 1.0, 0.92, 0.85, 0.79, 0.63, 0.54, 0.56, 0.51, 0.49, 0.41, 0.34],
+          "night": [1.0, 0.94, 0.84, 0.68, 0.62, 0.48, 0.45, 0.34, 0.2, 0.2, 0.17, 0.2, 0.18, 0.17, 0.23, 0.36, 0.43, 0.52, 0.6, 0.68, 0.79, 0.81, 0.83, 0.87]
+        },
+        "concert": { "nightFrom": 0, "nightTo": 24 }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@layer ui-components {
+  .ui-label {
+    position: fixed;
+    z-index: var(--ui-z-label);
+    max-width: var(--ui-label-max);
+    margin: 0;
+    padding: var(--ui-space-1) var(--ui-space-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}

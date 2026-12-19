@@ -1,0 +1,13 @@
+{
+  "notHome": "Về nhà mình mới đặt cúp được",
+  "notOwned": "Mình chưa có món này",
+  "badSpot": "Chỗ này không đặt được",
+  "outside": "Chỗ này ngoài sân rồi, đặt vào trong sân nha",
+  "blocked": "Chỗ này vướng, dịch ra một chút nha",
+  "crowded": "Gần món khác quá, dịch ra một chút nha",
+  "full": "Sân đầy đồ trang trí rồi, nhặt bớt một món nha",
+  "got": "🏆 Quà thành tích: {name} (xem trong Túi)",
+  "levelGift": "🎁 Quà lên cấp {level}",
+  "collectSpecies": "🎁 Quà sưu tập: đủ {n} Linh Thú",
+  "collectStars": "🎁 Quà sưu tập: tổng {n} sao"
+}

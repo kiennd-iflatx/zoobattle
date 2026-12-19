@@ -1,0 +1,20 @@
+{
+  "itemNotFound": "Can't find this item",
+  "gone": "That item was already removed",
+  "noProfile": "Can't find your profile",
+  "badItem": "Invalid item",
+  "notUsable": "This item can't be used",
+  "noCharacter": "Can't find your character",
+  "comeCloser": "Come closer to use it",
+  "visitorsOnly": "This one is for visitors to use! 🎁",
+  "usedToday": "You've used it today: come back tomorrow!",
+  "chestGuest": "Log in and your visit counts for the owner, and you get a chest of your own!",
+  "chestLevel": "Reach level {level} and your visit will count for the owner!",
+  "chestCap": "You've already visited {n} homes that count today, visit more tomorrow!",
+  "chestGave": "{owner} got 1 more visitor today",
+  "visitExplore": "Explore {name}! 🗺️",
+  "visitorCame": "{name} just visited your zoo!",
+  "toyReward": "{name}!",
+  "plazaRoom": "The Zoo",
+  "chestOwner": "👥 This chest is for friends to drop by and open!"
+}

@@ -1,0 +1,8 @@
+/* ── Accessibility: colour-blind palette (no red/green pairs) and reduced motion ── */
+body.colorblind { --leaf: var(--ui-rk-rare); }
+/* Only the green (main) buttons turn blue: white, red and disabled ones keep their colour */
+body.colorblind .gp-btn:not(.ghost):not(.danger):not(:disabled) { background: var(--ui-rk-rare); }
+.gp-btn.plain { background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 var(--edge); border: 2px solid var(--edge); }
+.gp-btn.plain:disabled { background: var(--ui-el-tho-soft); color: var(--ui-poor-d); border-color: var(--ui-poor-d); box-shadow: 0 3px 0 var(--ui-poor-d); cursor: default; } /* off looks off, also on the white buttons */
+body.colorblind .ui-seg button.is-on { color: var(--ui-rk-rare); }
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

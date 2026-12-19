@@ -1,0 +1,26 @@
+{
+ "trophy": {
+  "items": {
+   "cup_boss": {
+    "name": "Boss Slayer Cup",
+    "desc": "The gold cup of someone who beat a region boss. Tap it: a mini boss roars!"
+   },
+   "cup_wild": {
+    "name": "Wild Beast Cup",
+    "desc": "The cup of the best fighter of a Wild Beast round. Tap it: victory horn!"
+   },
+   "cup_nemesis": {
+    "name": "Nemesis Cup",
+    "desc": "The cup of someone's Nemesis. Tap it: the thief's face yelps ouch!"
+   },
+   "cup_herd30": {
+    "name": "Herd of Thirty Cup",
+    "desc": "The cup of someone who keeps 30 Spirit Beasts. Tap it: the yard cheers!"
+   },
+   "cup_herd60": {
+    "name": "Full Herd Cup",
+    "desc": "The gold cup of someone who has all 60 Spirit Beasts. Tap it: the crown sparkles!"
+   }
+  }
+ }
+}

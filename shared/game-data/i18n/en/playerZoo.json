@@ -1,0 +1,139 @@
+{
+ "playerZoo": {
+  "world": {
+   "tiers": {
+    "0": {
+     "name": "Tent"
+    },
+    "1": {
+     "name": "Thatched Hut"
+    },
+    "2": {
+     "name": "Brick House"
+    },
+    "3": {
+     "name": "Villa"
+    },
+    "4": {
+     "name": "Castle"
+    },
+    "5": {
+     "name": "Flying Castle"
+    }
+   }
+  },
+  "buildItems": {
+   "treasure_chest": {
+    "name": "Friends' Chest",
+    "interact": {
+     "label": "Open chest 🔑",
+     "fortunes": {
+      "0": "🎁 Inside the chest… a monkey-scented sock! And some coins.",
+      "1": "🗝️ The chest creaks… it's pirate Greenbeard Parrot's coins!",
+      "2": "🦀 A crab pinched your hand and ran off, leaving some coins!",
+      "3": "🍌 Three wilted bananas and a handful of coins. Save the bananas for the monkeys!",
+      "4": "🐢 The Turtle Spirit says: 'Come back tomorrow, the chest will be full again!'",
+      "5": "🗺️ A scrap of map says: 'The real treasure is friends'. And a few coins too.",
+      "6": "🦉 An owl dozed off in the chest, woke up startled and gave you some coins!"
+     }
+    }
+   }
+  },
+  "life": {
+   "lines": {
+    "look": {
+     "0": "Look at the {a}, so cute!",
+     "1": "Wow, a real {a}!",
+     "2": "The {a} is looking at me!",
+     "3": "What does the {a} eat to get so round?",
+     "4": "Mum, I want to keep a {a}!",
+     "5": "Hey {a}, over here!",
+     "6": "Look at the {a}, so cool!",
+     "7": "I wish I could hug the {a}…"
+    },
+    "fact": {
+     "0": "Did you know? {f}",
+     "1": "The sign says: {f}",
+     "2": "Learned something new: {f}"
+    },
+    "photo": {
+     "0": "Click! Gorgeous photo!",
+     "1": "One more shot, {a}!",
+     "2": "Gotta post this online right now!",
+     "3": "Oh, the {a} blinked…"
+    },
+    "admire": {
+     "0": "{o}'s zoo is awesome!",
+     "1": "Who built this so nicely?",
+     "2": "Worth the ticket price!",
+     "3": "I'll bring my whole class here tomorrow!",
+     "4": "Great spot for photos!",
+     "5": "The owner is so skilled!"
+    },
+    "empty": {
+     "0": "It's so empty here… build something, owner!",
+     "1": "Hey, where did all the animals go?",
+     "2": "A place to sit would be great!",
+     "3": "If only there were an ice cream stall…"
+    },
+    "sit": {
+     "0": "My feet hurt, let me sit a bit…",
+     "1": "This bench is comfy!",
+     "2": "Watching animals from here is the best!"
+    },
+    "eat": {
+     "0": "The ice cream here is so good!",
+     "1": "Nom nom… yummy!",
+     "2": "Finished eating, off to see more animals!"
+    },
+    "buy": {
+     "0": "One for me please!",
+     "1": "One portion please!",
+     "2": "Buying this for my little one!"
+    },
+    "drink": {
+     "0": "Ice cold! So good!",
+     "1": "So thirsty…"
+    },
+    "pray": {
+     "0": "Please let me get top marks!",
+     "1": "May the zoo get lots of visitors!",
+     "2": "May every animal be healthy!"
+    },
+    "yield": {
+     "0": "Please, take my seat!",
+     "1": "It's your seat, sit down!",
+     "2": "I'm off to see more animals!"
+    },
+    "hat": {
+     "0": "Hey hey! My hat!",
+     "1": "Wind, give me my hat back!",
+     "2": "Hat, stop!"
+    },
+    "hatBack": {
+     "0": "Phew!",
+     "1": "Got it!",
+     "2": "Whew… almost lost my hat!"
+    },
+    "stealIce": {
+     "0": "Hey! My ice cream!!",
+     "1": "Monkey, give my ice cream back!",
+     "2": "It snatched my ice cream!"
+    },
+    "steal": {
+     "0": "Hey! My food!!",
+     "1": "Give it back, snack thief!"
+    },
+    "slip": {
+     "0": "I'm fine… I'm fine!",
+     "1": "Who dropped a banana peel?!",
+     "2": "Ow, my bottom…"
+    },
+    "slipIce": {
+     "0": "My ice cream!!! I only had one bite…",
+     "1": "My ice cream cone…"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+/* The end of a duel with a friend (game/home-friends/duel-end.js): a card over the foot of the ending, over its button. */
+.fe { position: absolute; z-index: var(--ui-z-4); left: 50%; bottom: calc(var(--bottom) + 8px + 72px * var(--u)); transform: translateX(-50%) scale(var(--u)); transform-origin: 50% 100%; width: 330px; max-width: calc(100% / var(--u) - 20px); box-sizing: border-box; padding: var(--ui-space-2h) var(--ui-space-2h) var(--ui-space-2h); border: 3px solid var(--edge); border-radius: var(--ui-radius); background: var(--paper); box-shadow: 0 4px 0 var(--edge); color: var(--ink); text-align: center; transition: opacity var(--ui-dur-l) ease, margin var(--ui-dur-l) ease; }
+.fe.late { opacity: 0; margin-bottom: calc(var(--ui-space-4) * -1); pointer-events: none; }
+.fe, .fe * { overflow-wrap: anywhere; min-width: 0; }
+.fe-head > * { display: block; }
+.fe-head .hf-score { font: var(--ty-fw-heavy) var(--ty-section-fs)/1.2 var(--font); overflow-wrap: anywhere; }
+.fe-head .hf-score b { color: var(--ui-roof); white-space: nowrap; }
+.fe-head .hf-nemesis { margin-top: var(--ui-space-1); }
+.hf-nemesis { color: var(--ui-rk-epic); font: var(--ty-fw-black) var(--ty-caption-fs)/1.25 var(--font); }
+.hf-nemesis .pix { width: 16px; height: 16px; margin-right: var(--ui-space-1); vertical-align: -3px; }
+.hf-nemesis.theirs { color: var(--ui-roof); }
+.fe-pulled { margin-top: var(--ui-space-1); color: var(--ui-leaf-d); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--font); }
+.fe-say { margin: var(--ui-space-2) 0 var(--ui-space-2); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.3 var(--font); }
+.fe-flags { display: flex; flex-direction: column; gap: var(--ui-space-2); }
+/* a flag: a pole, a cloth cut like a swallow's tail */
+.fe-flag { position: relative; display: block; width: 100%; min-height: 44px; box-sizing: border-box; margin: 0; padding: var(--ui-space-1) var(--ui-space-4) var(--ui-space-1) var(--ui-space-4); border: 0; background: none; color: var(--ui-white); font: var(--ty-fw-black) var(--ty-body-fs)/1.15 var(--font); text-align: center; text-shadow: 0 2px 0 color-mix(in srgb, var(--ui-ink) 60%, transparent); }
+div.fe-flag { display: flex; align-items: center; justify-content: center; }
+button.fe-flag { cursor: pointer; }
+.fe-flag::before { content: ''; position: absolute; z-index: var(--ui-z-0); left: 8px; right: 0; top: 2px; bottom: 2px; background: var(--c); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--ui-ink) 18%, transparent); }
+.fe-flag::after { content: ''; position: absolute; left: 4px; top: -2px; bottom: -4px; width: 7px; border: 2px solid var(--edge); border-radius: var(--ui-radius-xs); box-sizing: content-box; background: var(--ui-wood-end); }
+.fe-flag span { position: relative; z-index: var(--ui-z-1); }
+.fe-flag.c0 { --c: var(--ui-roof); } .fe-flag.c1 { --c: var(--ui-rk-rare); } .fe-flag.c2 { --c: var(--ui-leaf-d); }
+button.fe-flag:active { transform: translateY(3px); }
+.fe-flag.up { animation: fe-up var(--ui-dur-2xl) cubic-bezier(.3, 1.8, .5, 1); cursor: default; opacity: 1; }
+@keyframes fe-up { from { transform: translateY(16px) scale(.8); } }
+/* wide: beside the two */
+@media (orientation: landscape) and (max-height: 620px) {
+  .fe { left: auto; right: calc(var(--ui-safe-right) + 24px); bottom: 50%; transform: translateY(50%) scale(min(1, var(--u))); transform-origin: 100% 50%; width: min(330px, 44vw); max-width: calc(100vw - 48px); }
+  .duel.friend .du-over { right: 34%; }
+  .duel.friend .du-word.stay { left: 33%; font-size: var(--ty-display-m-fs); }
+}
+@media (prefers-reduced-motion: reduce) { .fe { transition: none; } .fe-flag.up { animation: none; } }
+/* a narrow portrait screen: the card never passes either edge */
+@media (orientation: portrait) { .fe { width: min(330px, calc(100% / var(--u) - 20px)); } }

@@ -1,0 +1,57 @@
+{
+  "homeQuest": {
+    "_doc": "Nhiệm vụ của game Nhà (server/src/homequest, client/src/game/homequest; thưởng: rewards.homequest; chữ: i18n homequest). resetUtcHour = giờ UTC ngày mới bắt đầu: 0 = 0h UTC = 7h sáng giờ Việt Nam, một ngày chung cho mọi vùng máy chủ (server/src/day.js). intro = các cảnh của kịch bản người mới, theo thứ tự (grant = xong cảnh thì tặng Linh Thú đầu, event = máy chủ tự thấy xong nhờ sự kiện EventBus này); thưởng: rewards.homequest.intro. daily / weekly: BA nhóm (groups: hunt = Săn, nurture = Nuôi, meet = Gặp người); mỗi ngày bốc ĐÚNG MỘT việc mỗi nhóm, mỗi tuần một mục tiêu lớn mỗi nhóm (server/src/homequest/pick.js). Trong nhóm: việc ĐANG làm được (needs, friend) mới được bốc; ưu tiên việc mà tính năng đó người chơi CHƯA từng làm (dấu 'hqTried' của tài khoản, ghi khi sự kiện của việc xảy ra); đã thử hết thì xoay vòng, tránh việc của hôm qua/tuần trước nếu còn việc khác. Việc nào cũng có chỗ làm: go = chạm vào dòng nhiệm vụ thì đi đâu (hunt: nút Đi săn nháy; map: mở bản đồ săn ở nhà kế; friends: nút Bạn bè; pen: Chuồng Linh Thú; beast: con Linh Thú gần nhất; produce: ổ gà / bò; fix: nút gỡ trò trêu; zooPeople, zooRace, zooMoment, wild: ở nhà thì đi tới cổng Sở Thú, ở Sở Thú thì tới chỗ làm). event / match / anyOf / target: việc tính khi sự kiện này xảy ra; distinct = chỉ tính mỗi giá trị khác nhau một lần; friend = chỉ người có bạn; zoo = làm ở Sở Thú (đứng ở đó thì dòng nhiệm vụ nói việc này); needs = chỉ chia khi feature hook homequest.needs.<needs>(userId, target) trả lời có; QUY TẮC: việc chỉ được chia khi làm được NGAY, không chờ giờ, không may rủi, đủ số của target (map: bản đồ săn còn nhà chưa hạ; boss: nhà kế là trùm vùng VÀ đã qua nhà tập + nhà dễ (duel.match.practice + soft.hunts trận); combo: đủ các lá của một bộ nằm trong bộ bài ĐANG dùng đi săn VÀ đã qua mốc đó; loose: chuồng có xu trong hũ; egg: có trứng ĐÃ CHÍN; eggs: số trứng trong ổ >= target (trứng nào cũng chín trong ngày); pen: có đồ ăn trong túi và chỗ cho ăn (bữa tới mức, thân thiết tới mức) >= target; produce: ổ gà hoặc bò đã có hàng; ride: có Linh Thú ★3 để cưỡi; teased: nhà đang bị trêu; moment: Sở Thú đang có khoảnh khắc; wild: Thú Hoang đang đánh hoặc mở trong wildSoonMin phút). THAY VIỆC: việc của ngày đã chia mà hết làm được (Thú Hoang đã đánh xong, khoảnh khắc đã hết, trứng đã bán, bạn không còn) và CHƯA có tiến độ thì được đổi sang việc khác CÙNG nhóm đang làm được ngay (cùng luật chọn: chưa thử trước, không phải hôm qua, không trùng việc đã giữ); việc cũ bỏ hẳn trong ngày (hàng đánh dấu 'dropped', không quay lại). Một nhóm chỉ đổi việc một lần mỗi swapCooldownSec giây (đổi ý liên tục không được). Việc ĐÃ xong chưa nhận thì không bao giờ bị đổi. Việc có tiến độ mà hết làm được thì chỉ ẩn và không tính vào “xong cả ngày”; khi nhận hết phần còn lại và trả thưởng xong cả ngày, việc ẩn đó bỏ khỏi ngày. Mục tiêu tuần: cùng luật đổi (không có thưởng xong cả tuần). Nhóm không còn việc nào làm được thì bỏ việc đó khỏi ngày: dòng và thưởng “xong cả ngày” chỉ tính việc còn lại. Việc ĐÃ có tiến độ thì chỉ ẩn, hiện lại khi làm được. friend: true = có ít nhất một bạn; friend: 'target' = có ít nhất target bạn. wildSoonMin = Thú Hoang sắp mở trong chừng này phút thì mới chia việc đấu Thú Hoang. weekDays = bảng Tuần hiện sau mấy ngày từ ngày bắt đầu; rankWins = bảng Hạng hiện sau mấy trận thắng.",
+    "resetUtcHour": 0,
+    "swapCooldownSec": 60,
+    "wildSoonMin": 5,
+    "weekDays": 1,
+    "rankWins": 5,
+    "intro": [
+      { "id": "egg", "grant": true },
+      { "id": "pet" },
+      { "id": "hunt", "event": "duel:won" },
+      { "id": "carry" },
+      { "id": "pen" },
+      { "id": "plaza" },
+      { "id": "gift" }
+    ],
+    "daily": {
+      "count": 3,
+      "groups": ["hunt", "nurture", "meet"],
+      "types": [
+        {"id": "win", "icon": "paw", "go": "hunt", "group": "hunt", "event": "duel:won", "target": 1},
+        {"id": "map", "icon": "paw", "go": "map", "group": "hunt", "event": "duel:map", "target": 1, "needs": "map"},
+        {"id": "caught", "icon": "star", "go": "hunt", "group": "hunt", "event": "duel:caught", "target": 1},
+        {"id": "combo", "icon": "star", "go": "hunt", "group": "hunt", "event": "duel:combo", "target": 1, "needs": "combo"},
+        {"id": "boss", "icon": "trophy", "go": "map", "group": "hunt", "event": "duel:map", "match": {"boss": true}, "target": 1, "needs": "boss"},
+        {"id": "penCollect", "icon": "coin", "go": "pen", "group": "nurture", "event": "pen:collect", "target": 1, "needs": "loose"},
+        {"id": "hatch", "icon": "egg_forest", "go": "pen", "group": "nurture", "event": "pen:hatch", "target": 1, "needs": "egg"},
+        {"id": "penFeed", "icon": "leaf", "go": "beast", "group": "nurture", "event": "pen:feed", "target": 3, "needs": "pen"},
+        {"id": "penMilk", "icon": "egg_forest", "go": "produce", "group": "nurture", "event": "pen:produce", "target": 1, "needs": "produce"},
+        {"id": "ride", "icon": "paw", "go": "beast", "group": "nurture", "event": "spirit:ride", "target": 1, "needs": "ride"},
+        {"id": "fix", "icon": "hand", "go": "fix", "group": "nurture", "event": "tease:fixed", "target": 1, "needs": "teased"},
+        {"id": "zooDuel", "icon": "paw", "go": "zooPeople", "group": "meet", "event": "plaza:duel", "match": {"left": false}, "target": 1, "zoo": true},
+        {"id": "friend", "icon": "arena", "go": "friends", "group": "meet", "event": "duel:friend", "match": {"left": false}, "target": 1, "friend": true},
+        {"id": "prank", "icon": "arena", "go": "friends", "group": "meet", "event": "friend:prank", "target": 1, "friend": true},
+        {"id": "petFriend", "icon": "hand", "go": "friends", "group": "meet", "event": "friend:pet", "target": 2, "friend": true},
+        {"id": "zooRace", "icon": "cloud_race", "go": "zooRace", "group": "meet", "event": "cloud:zoo", "target": 1, "zoo": true},
+        {"id": "wild", "icon": "arena", "go": "wild", "group": "meet", "event": "wildBeast:fought", "target": 1, "needs": "wild", "zoo": true},
+        {"id": "zooMoment", "icon": "star", "go": "zooMoment", "group": "meet", "event": "moment:joined", "target": 1, "needs": "moment", "zoo": true}
+      ]
+    },
+    "weekly": {
+      "count": 3,
+      "groups": ["hunt", "nurture", "meet"],
+      "types": [
+        {"id": "win", "icon": "paw", "go": "hunt", "group": "hunt", "event": "duel:won", "target": 5},
+        {"id": "map", "icon": "paw", "go": "map", "group": "hunt", "event": "duel:map", "target": 3, "needs": "map"},
+        {"id": "caught", "icon": "star", "go": "hunt", "group": "hunt", "event": "duel:caught", "target": 2},
+        {"id": "penCollect", "icon": "coin", "go": "pen", "group": "nurture", "event": "pen:collect", "target": 3, "needs": "loose"},
+        {"id": "penFeed", "icon": "leaf", "go": "beast", "group": "nurture", "event": "pen:feed", "target": 15, "needs": "pen"},
+        {"id": "hatch", "icon": "egg_forest", "go": "pen", "group": "nurture", "event": "pen:hatch", "target": 2, "needs": "eggs"},
+        {"id": "friends", "icon": "arena", "go": "friends", "group": "meet", "event": "duel:friend", "match": {"left": false, "fresh": true}, "target": 3, "friend": "target"},
+        {"id": "zooRace", "icon": "cloud_race", "go": "zooRace", "group": "meet", "event": "cloud:zoo", "target": 3, "zoo": true}
+      ]
+    }
+  }
+}

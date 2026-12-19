@@ -1,0 +1,15 @@
+{
+  "name": "MadZoo",
+  "sub": "Spirit Beast Duel",
+  "full": "MadZoo: Spirit Beast Duel",
+  "title": "MadZoo: Spirit Beast Duel – Game đấu thẻ Linh Thú online miễn phí",
+  "welcome": "Chào mừng đến MadZoo: Spirit Beast Duel!",
+  "inviteShare": "Vào MadZoo: Spirit Beast Duel chơi với mình nhé! Bấm link là được quà chào bạn mới 🎁 Mã mời: {code}",
+  "photoShare": "Ảnh kỷ niệm ở MadZoo: Spirit Beast Duel",
+  "buildFailed": "Lỗi khi dựng sở thú — xem console",
+  "fpvExit": "Thoát góc nhìn sau lưng",
+  "fpvExitShort": "Thoát",
+  "noWebgl": "Trình duyệt không bật được đồ họa 3D (WebGL). Hãy bật tăng tốc phần cứng, đóng bớt tab rồi tải lại trang.",
+  "noWebgl": "Trình duyệt không bật được đồ họa 3D (WebGL). Hãy bật tăng tốc phần cứng, đóng bớt tab rồi tải lại trang.",
+  "pawName": "Vuốt {name}"
+}

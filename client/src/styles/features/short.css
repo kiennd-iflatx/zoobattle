@@ -1,0 +1,17 @@
+/* A phone on its side (ui/screen.js `.scr-low`, 500 px high or less): the shared shell of every panel. It does one thing only:
+   TOKENS: tokens.css sets --x / --touch / --head-* / --body-pad for `html.scr-low`; panels read them (unset = their own portrait number).
+   (The old `.gp-split` two-column primitive left with the last panels that used it; ui2 panels have `ui-split`.)
+   Portrait, tablet and desktop never match a rule here. `html.scr-low` first, so it wins whatever order the bundle loads the files in. */
+
+/* The compact header of EVERY panel: whatever sits in a `.gamePanel` header (the ✕ comes from --x in blocks.css) */
+html.scr-low .gamePanel > header, html.scr-low .gamePanel.hub > .hub-head { flex: none; min-height: var(--head-min); padding-top: var(--head-pad-y); padding-bottom: var(--head-pad-y); padding-right: var(--x-inset); }
+html.scr-low .gamePanel.hub > .hub-head { gap: var(--ui-space-2); }
+
+/* Hung panels (bag, friends, flags, pen, stall…) share one shell (hud/home.css): the full height, over the top bar's buttons (their own ✕ closes them) */
+html.scr-low .gamePanel.homeBag { top: calc(6px + var(--ui-safe-top)) !important; bottom: auto; max-height: calc(100vh - 12px - var(--ui-safe-top)); max-height: calc(100dvh - 12px - var(--ui-safe-top)); --hang-max: 9999px; }
+
+/* What tokens cannot say (3 blocks, one reason each) */
+/* a laptop window of 760 px or less (1280x720): the sign-in card gives back a few px so nothing scrolls (never under 600 px wide: portrait phones and tablets are not touched) */
+@media (orientation: landscape) and (min-width: 900px) and (max-height: 760px) {
+  html .local-auth { padding-top: var(--ui-space-2h); padding-bottom: var(--ui-space-2h); }
+}

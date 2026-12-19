@@ -1,0 +1,382 @@
+{
+ "flair": {
+  "slots": {
+   "head": {
+    "name": "On the head"
+   },
+   "wing": {
+    "name": "On the back"
+   },
+   "aura": {
+    "name": "Around you"
+   },
+   "body": {
+    "name": "Body outline"
+   },
+   "feet": {
+    "name": "Underfoot"
+   },
+   "plate": {
+    "name": "Name plate"
+   }
+  },
+  "items": {
+   "halo": {
+    "name": "Holy Halo",
+    "desc": "A golden halo over your head and a spinning magic ring at your feet"
+   },
+   "notes": {
+    "name": "Music Notes",
+    "desc": "Music notes bouncing around your head"
+   },
+   "fireworks": {
+    "name": "Mini Fireworks",
+    "desc": "Little fireworks shoot up and burst into stars"
+   },
+   "flies": {
+    "name": "Buzzing Flies",
+    "desc": "Flies buzz round your head in green smoke: the aura of someone who skips baths"
+   },
+   "wings": {
+    "name": "Light Wings",
+    "desc": "A pair of glowing feathered wings that flap gently and shed feathers"
+   },
+   "swords": {
+    "name": "Flying Swords",
+    "desc": "Four swords of light circle around you"
+   },
+   "stars": {
+    "name": "Star Ring",
+    "desc": "Five golden stars fly around you"
+   },
+   "softSparkle": {
+    "name": "Sparkle",
+    "desc": "Twinkling sparks flicker around you"
+   },
+   "hearts": {
+    "name": "Floating Hearts",
+    "desc": "Pink hearts float up, wobble and burst into sparkles"
+   },
+   "bubbles": {
+    "name": "Bubbles",
+    "desc": "Rainbow bubbles float up and pop"
+   },
+   "petals": {
+    "name": "Petal Whirl",
+    "desc": "Petals spiral around you"
+   },
+   "coins": {
+    "name": "Coin Rain",
+    "desc": "Gold coins rain down: show off your wealth"
+   },
+   "rim": {
+    "name": "Golden Glow",
+    "desc": "Your whole body pulses with a golden outline"
+   },
+   "sheen": {
+    "name": "Gold Sheen",
+    "desc": "A band of light sweeps from feet to head like silk catching the sun"
+   },
+   "rimRainbow": {
+    "name": "Rainbow Outline",
+    "desc": "An outline that shifts through rainbow colours"
+   },
+   "groundGlow": {
+    "name": "Glow Pool",
+    "desc": "A soft pool of light underfoot with a spinning ring of rays"
+   },
+   "bulb": {
+    "name": "Bright Idea Bulb",
+    "desc": "A light bulb over your head goes \"ding!\" like you just had a great idea; now and then it flickers as if about to burn out"
+   },
+   "rainCloud": {
+    "name": "Chaos Rain Cloud",
+    "desc": "A grey cloud that rains only on you and trails behind as you walk; now and then a tiny lightning bolt"
+   },
+   "dizzyBirds": {
+    "name": "Dizzy Birds",
+    "desc": "Chicks and stars circle your head as if you just got bonked"
+   },
+   "bunnyEars": {
+    "name": "Bunny Ears",
+    "desc": "Bunny ears, one twitching up, one flopped; they fly back when you run"
+   },
+   "unicornHorn": {
+    "name": "Unicorn Horn",
+    "desc": "A seven-colour pastel spiral horn with a softly sparkling tip"
+   },
+   "turtleShell": {
+    "name": "Turtle Shell",
+    "desc": "A huge turtle shell on your back; stand still a while and a baby turtle pokes its head out to look around"
+   },
+   "wingsBat": {
+    "name": "Bat Wings",
+    "desc": "Bat wings that flap in jerks; now and then a little bat zips off your back"
+   },
+   "wingsButterfly": {
+    "name": "Butterfly Wings",
+    "desc": "Orange-yellow butterfly wings that flap and glide, scattering glittering dust"
+   },
+   "cape": {
+    "name": "Superhero Cape",
+    "desc": "A red cape with a star: it hangs down when you stand and billows when you run"
+   },
+   "jetpack": {
+    "name": "Rocket Backpack",
+    "desc": "Two rocket tubes that spit fire: long flames and smoke when you run, and now and then a cough of black smoke"
+   },
+   "foxTails": {
+    "name": "Spirit Fox Tails",
+    "desc": "Seven fluffy fox tails fanned out and swaying, with blue flames floating off the tips"
+   },
+   "wingsDragon": {
+    "name": "Baby Dragon Wings",
+    "desc": "Blue dragon wings and a row of spikes on your back; the baby dragon hiccups smoke and embers"
+   },
+   "bees": {
+    "name": "Bee Swarm",
+    "desc": "A buzzing swarm that follows you: trailing behind when you walk, circling your head when you stop, and now and then diving down"
+   },
+   "mapleLeaves": {
+    "name": "Falling Maple Leaves",
+    "desc": "Red and yellow maple leaves drift around you; a gust of wind swirls them up"
+   },
+   "butterflies": {
+    "name": "Butterflies",
+    "desc": "Colourful butterflies flutter around you, and now and then one lands on your head"
+   },
+   "fishSwim": {
+    "name": "Swimming Fish",
+    "desc": "Little fish swim in circles round you as if underwater, blowing bubbles; now and then one leaps over your head"
+   },
+   "rimIce": {
+    "name": "Ice Outline",
+    "desc": "A cold blue ice outline, glittering crystals and snowflakes falling around you"
+   },
+   "rimZap": {
+    "name": "Electric Outline",
+    "desc": "A crackling electric outline with tiny bolts jumping over you; now and then a \"zzzt!\""
+   },
+   "rimFire": {
+    "name": "Fire Outline",
+    "desc": "A flickering fire outline, tongues of flame licking up your body and embers rising"
+   },
+   "splashSteps": {
+    "name": "Puddle Steps",
+    "desc": "A puddle follows your feet, every step splashing and rippling"
+   },
+   "pawPrints": {
+    "name": "Paw Prints",
+    "desc": "Every step leaves an animal paw print that fades; now and then a duck's foot sneaks in"
+   },
+   "flowerSteps": {
+    "name": "Flower Steps",
+    "desc": "A small colourful flower blooms with every step"
+   },
+   "noteSteps": {
+    "name": "Piano Keys",
+    "desc": "Every step lights up a piano key underfoot and pops out a music note"
+   },
+   "frostSteps": {
+    "name": "Frost Steps",
+    "desc": "Every step freezes a snowflake underfoot and flicks up ice chips"
+   },
+   "cloudWalk": {
+    "name": "Cloud Walk",
+    "desc": "Stand on a floating fluffy cloud, leaving a puff of cloud wherever you go"
+   },
+   "plate_wood": {
+    "name": "Wood",
+    "desc": "Wooden name plate"
+   },
+   "plate_silver": {
+    "name": "Silver",
+    "desc": "Silver name plate"
+   },
+   "plate_ice": {
+    "name": "Ice",
+    "desc": "Frosty name plate"
+   },
+   "plate_sakura": {
+    "name": "Cherry Blossom",
+    "desc": "Pink cherry blossom name plate"
+   },
+   "plate_night": {
+    "name": "Starry Night",
+    "desc": "A night sky name plate sparkling with stars"
+   },
+   "plate_gold": {
+    "name": "Gold",
+    "desc": "Gold name plate with a sweeping shine"
+   },
+   "plate_rainbow": {
+    "name": "Rainbow",
+    "desc": "A name plate with a running rainbow border"
+   },
+   "plate_friends": {
+    "name": "Best Pals",
+    "desc": "A cream name plate with a block heart at each end: the inviter and the invited friend wear the same one"
+   },
+   "plate_leader": {
+    "name": "Friends Club Leader",
+    "desc": "A name plate with a golden leaf border for someone who invited 5 friends who really play"
+   },
+   "friendRing": {
+    "name": "Friendship Ring",
+    "desc": "Tiny block people hold hands and circle around you"
+   },
+   "friendKite": {
+    "name": "Friendship Kite",
+    "desc": "A block kite with a bow tail fluttering behind you"
+   },
+   "luxeCrown": {
+    "name": "Diamond Crown",
+    "desc": "A gold two-arch crown set with ruby, sapphire and emerald and a big diamond on top; wear it and it drops from the sky onto your head, and now and then a gem flashes"
+   },
+   "luxeWings": {
+    "name": "Solid Gold Wings",
+    "desc": "Layered solid gold feather wings: folded behind your shoulders when still, spread and flapping when you walk, flapping hard when you run, shedding gold dust with every beat"
+   },
+   "luxeCoins": {
+    "name": "Golden Rain",
+    "desc": "Square-holed gold coins circle around you, faster the faster you go; now and then one leaps over your head with a clink"
+   },
+   "luxeCarpet": {
+    "name": "Royal Red Carpet",
+    "desc": "When you stop, a red carpet with gold trim, tassels and a gold crest unrolls before you; when you walk it rolls up, leaving a sparkling trail of red carpet with each step"
+   },
+   "plate_wild": {
+    "name": "Wild Beast Hunter",
+    "desc": "A tiger-striped name plate with a red rim for the best fighter of a crowded Wild Beast fight"
+   },
+   "plate_honor1": {
+    "name": "Forest Guard",
+    "desc": "A leafy name plate for those who set many animals free: Conservation Title 1"
+   },
+   "plate_honor2": {
+    "name": "Green Forest Keeper",
+    "desc": "A jade name plate with a leaf border: Conservation Title 3"
+   },
+   "plate_honor3": {
+    "name": "Lord of the Forest",
+    "desc": "A golden cloud name plate with stars: Conservation Title 5, the highest"
+   },
+   "plate_bac25": {
+    "name": "Morning Star",
+    "desc": "A night-blue name plate with a little morning star (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_bac30": {
+    "name": "Milky Way",
+    "desc": "A deep purple name plate with a Milky Way streak (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_bac35": {
+    "name": "Aurora",
+    "desc": "A name plate shifting from green to violet like an aurora (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_bac40": {
+    "name": "Sun and Moon",
+    "desc": "A name plate half gold, half silver, with a sun and a moon at its ends (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_bac45": {
+    "name": "World Tree",
+    "desc": "An ancient wood name plate with golden leaves and roots (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_bac50": {
+    "name": "Lord of All Creatures",
+    "desc": "The top name plate: cloud gold with a rainbow rim and stars (Gift for a Spirit Beast collection milestone)"
+   },
+   "plate_lv100": {
+    "name": "Century",
+    "desc": "A silver name plate with a copper rim for reaching level 100"
+   },
+   "plate_lv150": {
+    "name": "Hundred Battles",
+    "desc": "A jade name plate with a silver rim, level 150"
+   },
+   "plate_lv200": {
+    "name": "Grandmaster",
+    "desc": "A purple name plate with a gold rim, level 200"
+   },
+   "plate_lv300": {
+    "name": "Living Legend",
+    "desc": "A fiery red name plate with a gold rim and stars, level 300"
+   },
+   "plate_lv500": {
+    "name": "Immortal",
+    "desc": "A rainbow name plate, level 500: the longest players"
+   },
+   "sprout": {
+    "name": "Silly Sprout",
+    "desc": "A sprout grows on your head, gets a drop of water from nowhere, wilts dramatically, then sprouts again"
+   },
+   "catEars": {
+    "name": "Cat Ears",
+    "desc": "Ginger cat ears that twitch now and then, listening for snacks"
+   },
+   "devilHorns": {
+    "name": "Little Devil Horns",
+    "desc": "Tiny red horns with crackling embers drifting off the tips"
+   },
+   "miniUfo": {
+    "name": "Mini UFO",
+    "desc": "A tiny flying saucer hovering over your head; now and then it flicks on its beam and tries to abduct you"
+   },
+   "rainbowArc": {
+    "name": "Mini Rainbow",
+    "desc": "A little rainbow arching over your head with a cloud at each end, swaying and sparkling"
+   },
+   "starCrown": {
+    "name": "Star Crown",
+    "desc": "A gold band with five stars circling your head (opens at level 60)"
+   },
+   "balloons": {
+    "name": "Balloon Bunch",
+    "desc": "Three balloons tied to your back, bobbing; run and the wind blows them behind you"
+   },
+   "propeller": {
+    "name": "Propeller Pack",
+    "desc": "A backpack with a propeller on top: lazy when you stand, whirring faster the faster you run"
+   },
+   "wingsFairy": {
+    "name": "Fairy Wings",
+    "desc": "Four pastel fairy wings buzzing like a dragonfly, glitter dust drifting behind"
+   },
+   "wingsPhoenix": {
+    "name": "Phoenix Wings",
+    "desc": "Feathered wings fading from gold to blazing red; now and then a big flap throws embers (gift for owning 40 Spirit Beast kinds)"
+   },
+   "fireflies": {
+    "name": "Fireflies",
+    "desc": "A swarm of blinking fireflies drifting round you like a summer night"
+   },
+   "snowfall": {
+    "name": "Snowfall",
+    "desc": "A little snowfall just for you; now and then a snowball goes plop on your head"
+   },
+   "ghosts": {
+    "name": "Tiny Ghosts",
+    "desc": "Three blushing little ghosts orbit you; now and then one shouts BOO"
+   },
+   "shootingStars": {
+    "name": "Shooting Stars",
+    "desc": "Stars streak over your head leaving gold dust (reward of the Cloud Race Champion achievement)"
+   },
+   "leafSteps": {
+    "name": "Leaf Steps",
+    "desc": "Every footstep lays a green leaf; a few flutter up"
+   },
+   "starSteps": {
+    "name": "Star Steps",
+    "desc": "Every step stamps a twinkling gold star on the road"
+   },
+   "fireSteps": {
+    "name": "Fire Steps",
+    "desc": "Cheeky flaming footprints with crackling embers"
+   },
+   "rainbowTrail": {
+    "name": "Rainbow Trail",
+    "desc": "Every step paints a rainbow stripe behind you (or earn it with the Open House achievement)"
+   }
+  }
+ }
+}

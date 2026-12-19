@@ -1,0 +1,79 @@
+{
+ "zones": {
+  "0": {
+   "name": "Plaza"
+  },
+  "1": {
+   "name": "Chaos Stage"
+  },
+  "2": {
+   "name": "Temperate Forest"
+  },
+  "3": {
+   "name": "Frozen Land"
+  },
+  "4": {
+   "name": "Asian Forest"
+  },
+  "5": {
+   "name": "Night House"
+  },
+  "6": {
+   "name": "Savanna Grassland"
+  },
+  "7": {
+   "name": "Farm"
+  },
+  "8": {
+   "name": "Birds & Tropics"
+  },
+  "9": {
+   "name": "Swamp"
+  },
+  "10": {
+   "name": "Aquarium"
+  }
+ },
+ "layout": {
+  "props": {
+   "3": {
+    "label": "MAP"
+   },
+   "20": {
+    "label": "↑ PLAZA"
+   },
+   "21": {
+    "label": "← FARM"
+   },
+   "22": {
+    "label": "ASIAN FOREST →"
+   },
+   "24": {
+    "label": "TROPICS →"
+   },
+   "25": {
+    "label": "↑ STAGE"
+   },
+   "26": {
+    "label": "← NIGHT HOUSE"
+   },
+   "27": {
+    "label": "SWAMP →"
+   },
+   "28": {
+    "label": "← TEMPERATE FOREST"
+   },
+   "29": {
+    "label": "↑ FROZEN LAND"
+   },
+   "30": {
+    "label": "AQUARIUM →"
+   }
+  }
+ },
+ "rooms": {
+  "0": {
+   "name": "MadZoo: Spirit Beast Duel"
+  }
+ }
+}

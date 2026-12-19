@@ -1,0 +1,373 @@
+{
+  "cloudRace": {
+    "_about": "Đua Mây làn: chạy theo làn trên đường mây, cưỡi Linh Thú, Thú máy lấp ghế trống (server/src/lane-race, client game/lane-race + game/lane-race/panel.js, luật chung shared/lane-race). Phòng chờ ở quầy 🎮 (maxPlayers người, lobbySec giây), đếm ngược gridSec, giữ đích finishHoldSec sau người cuối, bảng kết quả resultSec. Không có Linh Thú thì mượn borrow (tính như Hiếm). Số của đường đua: lane. Thời gian theo giây thật.",
+    "maxPlayers": 6,
+    "lobbySec": 15,
+    "gridSec": 4,
+    "resultSec": 12,
+    "finishHoldSec": 3,
+    "borrow": "bach_loc",
+    "hits": {
+      "_about": "Bị trúng: sec s (chiêu có thể ghi giây riêng: chói mắt), tốc độ trần ×mult trong lúc đó, tốc độ còn keep, lùi knockM m (không bao giờ rơi khỏi đường vì đồ), steer: còn rẽ được không; mark: dấu hiện trên đầu người bị trúng suốt đòn (statusFx: stun sao quay, sleep Zzz, slow ốc sên, burn lửa, rage gân, freeze băng, shock điện, blind quáng; mỗi đòn một dấu riêng, stall ngắn quá nên không có); jolt: m/s giật ngang (bị điện giật). Chiêu nào cho đòn nào: shared/lane-race raceHitOf (đóng băng → freeze, điện → shock, chói → blind, hất/choáng → toss, đẩy → bump, sát thương → spin, cháy → singe, chậm → slow).",
+      "toss": {
+          "mark": "stun",
+        "sec": 1.0,
+        "mult": 0.3,
+        "keep": 0.35,
+        "knockM": 1.8,
+        "steer": false
+      },
+      "spin": {
+          "mark": "sleep",
+        "sec": 0.9,
+        "mult": 0.35,
+        "keep": 0.5,
+        "knockM": 1.5,
+        "steer": false
+      },
+      "slow": {
+          "mark": "slow",
+        "sec": 1.6,
+        "mult": 0.55,
+        "keep": 0.7,
+        "knockM": 0,
+        "steer": true
+      },
+      "singe": {
+          "mark": "burn",
+        "sec": 0.5,
+        "mult": 0.7,
+        "keep": 0.8,
+        "knockM": 0.4,
+        "steer": true
+      },
+      "bump": {
+          "mark": "rage",
+        "sec": 0.6,
+        "mult": 0.5,
+        "keep": 0.6,
+        "knockM": 1.2,
+        "steer": false
+      },
+      "stall": {
+        "sec": 0.4,
+        "mult": 0,
+        "keep": 0,
+        "knockM": 0,
+        "steer": true
+      },
+      "freeze": {
+          "mark": "freeze",
+        "sec": 1.0,
+        "mult": 0.05,
+        "keep": 0.15,
+        "knockM": 0,
+        "steer": false
+      },
+      "shock": {
+          "mark": "shock",
+        "sec": 0.9,
+        "mult": 0.45,
+        "keep": 0.5,
+        "knockM": 0.6,
+        "steer": true,
+        "jolt": 3
+      },
+      "blind": {
+          "mark": "blind",
+        "sec": 2.4,
+        "mult": 0.9,
+        "keep": 0.95,
+        "knockM": 0,
+        "steer": true
+      }
+    },
+    "spirits": {
+      "_about": "Linh Thú là nhân vật đua (racerCard trong shared/lane-race): form = phần tốc độ tối đa theo bậc (spirits.ride.byRarity, chỉ lấy rarityGap phần chênh, Hiếm ↔ Huyền thoại ≤ 4%) × top theo dáng (ways.<dáng>.top, 0,95–1,05); chiêu = chiêu trong kit của thẻ loài, không có thì chiêu đặc trưng của hệ (elements.<hệ>.skill; Linh Thú mượn dùng chiêu hệ).",
+      "rarityGap": 0.12,
+      "speed": {
+        "_about": "Đua Mây ở Sở Thú (cloudRace.zoo): mỗi Linh Thú có TỐC ĐỘ riêng (creatures.<id>.race.speed, range 1..10, do scripts/race-speed.js tính: weights.duel phần là con đó YẾU cỡ nào trong Đấu bài, phần còn lại là thẻ loài nhanh cỡ nào (base.spd × accel), để con yếu ở bàn bài lại đua giỏi: sưu tập nhiều loài có lợi). form = (1 + gap × (speed − giữa) / nửa khoảng + star × (sao − 1)) × top theo dáng; gap 0,04 = ±4 %, mỗi sao thêm star.",
+        "range": [1, 10],
+        "weights": { "duel": 0.6 },
+        "gap": 0.04,
+        "star": 0.004
+      },
+      "ways": {
+        "walk": {
+          "top": 1.0
+        },
+        "fly": {
+          "top": 1.012
+        },
+        "dragon": {
+          "top": 1.022
+        },
+        "serpent": {
+          "top": 1.016
+        },
+        "swim": {
+          "top": 1.004
+        }
+      },
+      "elements": {
+        "kim": {
+          "skill": "kim_quang_kiem"
+        },
+        "moc": {
+          "skill": "day_leo_troi"
+        },
+        "thuy": {
+          "skill": "song_than"
+        },
+        "hoa": {
+          "skill": "long_hoa"
+        },
+        "tho": {
+          "skill": "dia_chan"
+        }
+      }
+    },
+    "bots": {
+      "_about": "Thú máy lấp ghế trống: spirits = Linh Thú chúng cưỡi, nicknames = tên (thêm 🤖). Tay lái của chúng: lane.bots.",
+      "spirits": [
+        "bach_loc",
+        "thanh_su",
+        "giai_trai",
+        "nhan_su",
+        "bach_hac",
+        "kim_o",
+        "hippocampus",
+        "nghe",
+        "kim_nguu",
+        "ngua_chin_hong_mao",
+        "cuu_long_vang"
+      ],
+      "nicknames": [
+        "Mây Bông",
+        "Gió Lốc",
+        "Sấm Nhí",
+        "Lông Vũ",
+        "Kẹo Bông",
+        "Cầu Vồng",
+        "Tia Chớp",
+        "Bánh Bao",
+        "Mưa Phùn",
+        "Nắng Sớm"
+      ]
+    },
+    "zoo": {
+      "_about": "Đua Mây ở Sở Thú (FEATURES.zooRace; server/src/lane-race/zoo.js): đua lúc nào cũng được (chủ nhân 12-12: không bắt chờ giờ). Vào ở quầy trò chơi 🎮 trên quảng trường (cùng thẻ với Đua Thú, đứng đâu trong Sở Thú cũng bấm được): chưa có cuộc thì mở phòng chờ, lobbySec giây sau xuất phát (đủ người thật thì xuất phát ngay); đang có phòng chờ thì vào; đang đua thì xếp hàng, đua xong là phòng mới mở với người xếp hàng. Mỗi người chọn một Linh Thú của mình (bộ sưu tập Đấu bài; tốc độ: spirits.speed); ghế trống là người máy Đấu bài. Kinh tế giữ bằng trần ngày của rewards.cloud.zoo, không bằng thời gian chờ. Thưởng chỉ trả cho ai đã bấm ít nhất minPresses lần trong cuộc (treo máy không có gì); hai tài khoản cùng mạng hay cùng máy trong một cuộc: chỉ người về trước được tính.",
+      "lobbySec": 20,
+      "minPresses": 6
+    },
+    "lane": {
+      "_about": "Đua Mây làn (FEATURES.cloudRace; luật: shared/lane-race): chạy tự động trên 5 làn mây, người chơi đổi làn, nhảy, ném chiêu của Linh Thú; hộp đồ trên đường. Đường mới mỗi ván (seed máy chủ chọn). Giây thật, mét.",
+      "racers": 6,
+      "lanes": 5,
+      "laneW": 2.5,
+      "fit": { "_about": "Linh Thú dưới đường đua: cái lớn nhất cũng vừa khung này (m, giữ tỉ lệ; chiêu phóng to chỉ có ở Đấu Linh Thú); byRarity = khung của bậc ấy bằng chừng này lần khung (bậc càng hiếm càng to: huyền thoại 1, hiếm nhỏ nhất; chỉ để vẽ, không đổi va chạm hay tốc độ)", "len": 3.4, "height": 2.4, "byRarity": { "rare": 0.75, "epic": 0.88, "legendary": 1 } },
+      "maxSec": 90,
+      "countSec": 3.2,
+      "speed": {
+        "_about": "v0 lúc xuất phát, lên v1 sau rampSec; dốc: ×(1 − slopeK × độ dốc) trong [slopeMin, slopeMax]; accel/decel: tốc độ bắt kịp (1/s); form = phần tốc theo Linh Thú (racerCard trong shared/lane-race, số ở cloudRace.spirits); về đích rồi ×finished",
+        "v0": 19,
+        "v1": 25,
+        "rampSec": 42,
+        "slopeK": 0.75,
+        "slopeMin": 0.8,
+        "slopeMax": 1.3,
+        "accel": 1.6,
+        "decel": 5,
+        "finished": 0.55
+      },
+      "move": {
+        "_about": "laneSec: đổi một làn (hằng số thời gian); grav m/s²; jumpV: nhảy (cao ≈ 1,65 m); hopV: nhún khi bay; padV: đệm bật (cao ≈ 3,3 m); bufferSec: bấm nhảy sớm vẫn nhảy khi chạm đất; hopGrav: hệ số trọng lực của cú nhún khi bay",
+        "laneSec": 0.067,
+        "grav": 28,
+        "jumpV": 9.6,
+        "hopV": 7,
+        "padV": 13.5,
+        "bufferSec": 0.18,
+        "hopGrav": 0.8
+      },
+      "hit": {
+        "_about": "Phần thêm (hằng số của luật va chạm, shared/lane-race): fallSec = chậm bao lâu khi bị hất rơi, khiên đỡ xong thì bất khả xâm phạm invSec × shieldInvMult, secMax = trần giây của một đòn, multFloor / keepFloor = sàn của ×mult / keep; pad = cú bật (dx lệch làn, clear cao tối đa khi đang nhảy, zoomSec tăng tốc sau bật); bodyLift = độ nâng tâm thân người đua khi đo lệch cao; storm = mây bão (dy, nearDy lệch cao); tall = độ cao vật cản phải vượt (crateTall, crate, hurdle) và overPad = dư để tính suýt trúng; seed / box = tầm nhặt hạt (cửa sổ window theo s, dx lệch ngang, dy lệch cao); hazard = len mặc định, cloudDy, trapClear; jumpedOverM = cao hơn đường bao nhiêu thì tính là nhảy qua. half: |dx| dưới số này là đụng vật cản; near: suýt trúng (tăng tốc ×nearMult trong nearSec); invSec: sau một cú trúng không bị gì nữa; bump: đâm vật cản (chậm ×bumpMult bumpSec giây, giữ bumpKeep tốc); airM: đang nhảy cao hơn số này mà trúng chiêu thì rơi; rơi xuống thung lũng: bật lên fallVy, chậm ×fallMult tới khi chạm đất, rồi ×landSlow trong landSec",
+        "half": 1.4,
+        "near": 2.7,
+        "invSec": 1.3,
+        "nearSec": 0.55,
+        "nearMult": 1.12,
+        "bumpSec": 0.75,
+        "bumpMult": 0.42,
+        "bumpKeep": 0.55,
+        "airM": 2.2,
+        "fallVy": 3.5,
+        "fallMult": 0.62,
+        "landSec": 0.7,
+        "landSlow": 0.8,
+        "fallSec": 10,
+        "shieldInvMult": 0.5,
+        "secMax": 6,
+        "multFloor": 0.05,
+        "keepFloor": 0.15,
+        "pad": { "dx": 1.15, "clear": 0.6, "zoomSec": 0.9 },
+        "bodyLift": 0.8,
+        "storm": { "dy": 1.9, "nearDy": 2.2 },
+        "tall": { "crateTall": 2.5, "crate": 1.9, "hurdle": 0.95, "overPad": 0.8 },
+        "seed": { "window": 0.6, "dx": 1.2, "dy": 1.7 },
+        "box": { "dx": 1.25, "dy": 2.4 },
+        "hazard": { "len": 1.2, "cloudDy": 1.9, "trapClear": 1.2 },
+        "jumpedOverM": 1.2
+      },
+      "skill": {
+        "_about": "Chiêu của Linh Thú (Kho Chiêu, đọc qua skillUse → laneUse trong shared/lane-race). Thanh đầy sau fillSec giây (bắt đầu ở start), mỗi hạt vàng +seedFill; máy chủ không cho dùng lại sớm hơn minSec. throw (ném): khoá nạn nhân lúc ném = người gần nhất phía trước trong range m (khác làn tính thêm laneCost m/làn); bay nhanh hơn người ném speed m/s, đuổi theo đúng người đó (đổi làn, nhảy) tới khi chạm (tối đa homeLife giây); tới nơi mà họ đang nhảy cao thì né, có khiên thì chặn, vừa bị trúng thì bật ra; không có ai thì bay thẳng life giây rồi tan. strike: đòn từ trời rơi xuống làn mục tiêu sau warnSec. trap: bẫy nằm trên làn dài trapLen m trong trapSec giây (trúng thì bị đòn của chiêu trapHitSec giây nếu chiêu không ghi giây riêng), trước mục tiêu trapAhead m (không ai phía trước thì sau lưng). wave: trúng tối đa waveMax người gần nhất trong waveM m, làn ±1. dash: lao ×dashMult trong dashSec, đâm người cùng làn.",
+        "fillSec": 9,
+        "start": 0.35,
+        "seedFill": 0.1,
+        "minSec": 3,
+        "speed": 24,
+        "life": 2.2,
+        "homeLife": 4,
+        "range": 55,
+        "laneCost": 6,
+        "warnSec": 0.8,
+        "trapSec": 10,
+        "trapAhead": 8,
+        "trapLen": 6,
+        "trapHitSec": 2.0,
+        "waveM": 10,
+        "waveMax": 2,
+        "dashSec": 1.2,
+        "dashMult": 1.2
+      },
+      "items": {
+        "_about": "Hộp đồ có hình đồ trên mặt hộp (ai cũng thấy hộp nào cho gì), chạy qua là dùng ngay. boost: tốc ×mult trong sec; bolt: sét đánh mọi người phía trước trong range m (đang bay thì rơi); shield: chặn cú trúng kế tiếp trong sec; magnet: hút hạt vàng ở làn bên cạnh (±lanes) trong sec; storm: thả một đám mây giông lên làn người dẫn đầu (mình dẫn đầu thì lên làn người thứ hai), cách họ ahead m, ở đó sec giây. backSec: hộp hiện lại. rows: số hàng hộp mỗi ván [ít, nhiều]; perRow: số hộp mỗi hàng; odds: tỉ lệ loại hộp.",
+        "backSec": 2.5,
+        "rows": [
+          5,
+          6
+        ],
+        "perRow": [
+          2,
+          3
+        ],
+        "odds": {
+          "boost": 3,
+          "bolt": 2,
+          "shield": 2,
+          "magnet": 2,
+          "storm": 2
+        },
+        "boost": {
+          "sec": 2.2,
+          "mult": 1.35
+        },
+        "bolt": {
+          "range": 70,
+          "hit": "shock"
+        },
+        "shield": {
+          "sec": 8
+        },
+        "magnet": {
+          "sec": 6,
+          "lanes": 1
+        },
+        "storm": {
+          "ahead": 22,
+          "sec": 6,
+          "hit": "shock"
+        }
+      },
+      "shape": {
+        "_about": "Khuôn của đường (shared/lane-race buildTrack, đọc cùng seed ra cùng đường): rows = các hàng vật cản theo làn (. trống, h rào nhảy, c thùng đổi làn), warnRow = hàng đầu chỉ để báo. first = khúc đầu (hai kiểu bốc ngẫu nhiên: đồi rồi đất phẳng hoặc đất phẳng rồi đồi; hill = [min, max] cao, len = {base, span} dài, flat... m). air = dốc nhảy (ramp m, lip cao mép dốc, valleyIn / valleyOut m trước và sau đáy, exitH, runOut m, wave2 sóng của đoạn bay thứ hai, gapToFinish = chừa m trước đích cho đoạn bay thứ hai). rollers / padZone = đồi nhấp nhô (peaks [x, cao, nhân theo k?]) và vùng đệm bật. finish = khúc cuối. obstacles / boxes / seeds / storms = chỗ đặt vật; path = đường xoắn trên sở thú.",
+        "rows": ["cc.cc", ".ccc.", "hhhhh", "c.h.c", ".c.c.", "cc..h", "h..cc", "hc.ch", ".hhh.", "ccc.h", "h.ccc", "c.c.c", "chhhc"],
+        "warnRow": "c...c",
+        "first": { "hill": [2.5, 4], "hillLen": { "base": 80, "span": 20 }, "flat": 40, "altFlat": 30, "altHillLen": 90, "altFlatAfter": 20, "ground": [8, 6] },
+        "air": { "ramp": 26, "lip": 5, "valleyIn": 28, "valleyOut": 38, "exitH": 2, "runOut": 22, "wave2": 2.2, "gapToFinish": 150 },
+        "rollers": { "k": { "base": 0.8, "span": 0.4 }, "peaks": [[24, 3.5, 1], [52, 1, 0], [80, 4, 1], [114, 0, 0]] },
+        "padZone": { "len": 60, "wallAt": 26 },
+        "mid": { "flat": 16, "ground": [4, 6] },
+        "finish": { "long": 150, "flat": 30, "hill": [3, 4], "hillLen": 70, "mid": 90, "midHill": [2.5, 3.5], "midHillLen": 60, "downFrom": 50, "ground": [4, 20], "after": [30, -4], "tail": [40, -4] },
+        "rowsAt": { "from": 8, "to": 6, "padClear": 26, "padSkip": 10, "skipFirst": 2, "boxSpread": [0.3, 0.4], "minRows": 3, "retry": 4 },
+        "seedLine": { "before": 14, "n": 5, "gap": 3, "padAt": 3, "padN": 4, "padGap": 3.5, "padWall": 9, "airBefore": 12, "airN": 4, "airGap": 2.5 },
+        "storms": { "from": 26, "to": 20, "second": 0.45, "gap": 22, "gapSpan": 8 },
+        "pathShape": { "step": 2, "turns1": 3, "turns2Base": 4, "turns2Extra": 2, "phase": 6.283, "th0": -0.3, "dth": 0.0005 }
+      },
+      "track": {
+        "_about": "Đường mới mỗi ván từ seed: khúc đất đầu dài start m, rồi các khúc (đồi, đồi nhấp nhô, dốc nhảy + đoạn bay qua thung lũng sâu valley m, đệm bật + tường thùng) theo thứ tự seed chọn, đích ở finish m (rồi đoạn đổ dốc). airs: số đoạn bay; airLen: dài đoạn bay; arc: độ vồng; airMult: tốc khi bay ×; rowGap: khoảng cách hàng vật cản; seedLine: tỉ lệ hàng có hạt vàng chỉ đường",
+        "start": 60,
+        "finish": 1060,
+        "valley": [
+          -16,
+          -21
+        ],
+        "airs": 2,
+        "airLen": [
+          160,
+          230
+        ],
+        "arc": [
+          7,
+          11
+        ],
+        "airMult": [
+          1.4,
+          1.5
+        ],
+        "rowGap": [
+          24,
+          34
+        ],
+        "seedLine": 0.75,
+        "path": {
+          "_about": "Đường bay trên sở thú (chỉ để nhìn; luật chạy theo s và làn): vòng xoáy đi xuống quanh sở thú bán kính radius m, bán kính lượn sóng wave1 / wave2 m (cua trái, cua phải), độ cao alt[0] lúc xuất phát xuống alt[1] ở đích (m trên mặt đất); mặt đường nghiêng vào cua bankK × độ cong, tối đa bankMax rad",
+          "radius": 85,
+          "wave1": [
+            10,
+            14
+          ],
+          "wave2": [
+            2,
+            5
+          ],
+          "alt": [
+            96,
+            40
+          ],
+          "bankK": 22,
+          "bankMax": 0.3
+        }
+      },
+      "rubber": {
+        "_about": "Chỉ thú máy: tụt sau người chơi gần nhất hơn behindM m thì ×behind; vượt trước người chơi dẫn đầu hơn aheadM m thì ×ahead",
+        "behindM": 22,
+        "behind": 1.08,
+        "aheadM": 45,
+        "ahead": 0.93
+      },
+      "bots": {
+        "_about": "Thú máy: tay nghề skill (0..1) trong khoảng; nhìn trước react giây (tay nghề thấp nhìn gần hơn, bớt tới reactSlow giây); miss: tỉ lệ bỏ sót vật cản ở tay nghề 0; jump: tỉ lệ nhảy qua rào (thay vì đổi làn); skillWait: giây chờ ném sau khi đầy; atPerson: tỉ lệ nhắm người thật khi có",
+        "skill": [
+          0.6,
+          0.9
+        ],
+        "react": 0.95,
+        "reactSlow": 0.5,
+        "miss": 0.5,
+        "jump": 0.65,
+        "skillWait": [
+          1.5,
+          4.5
+        ],
+        "atPerson": 0.4
+      },
+      "check": {
+        "_about": "Máy chủ chạy luật cho mọi tay đua (cả người): màn hình chỉ gửi nút bấm kèm thời điểm (in); bấm tới trễ thì máy chủ chạy lại tối đa rewindSec giây; quá inputsPerSec nút mỗi giây thì bỏ; một nút có giờ đi trước máy chủ (đồng hồ màn hình chạy tiếp giữa hai tick) được giữ và áp đúng bước của nó, tối đa aheadSec giây",
+        "inputsPerSec": 14,
+        "rewindSec": 0.35,
+        "aheadSec": 0.3
+      }
+    }
+  }
+}

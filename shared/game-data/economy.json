@@ -1,0 +1,682 @@
+{
+  "economy": {
+    "album": {
+      "maxPhotos": 100,
+      "maxBytes": 204800,
+      "saveWindowSec": 10,
+      "pageSize": 60
+    }
+  },
+  "steps": {
+    "metersPerStep": 0.8
+  },
+  "hunger": {
+    "_about": "Thanh no 0..max, tụt theo quãng đường đi. Đói không bị phạt gì: từ warnAt trở xuống là đói, ăn món ở quầy lúc đó thì được hiệu ứng của món (snacks.items.<id>.grants, số ở rewards.buffs)",
+    "max": 100,
+    "metersPerPoint": 60,
+    "warnAt": 25
+  },
+  "rewards": {
+    "_about": "Mọi phần thưởng coin/XP/vật phẩm. Server đọc qua server/src/rewards.js (kiểm tra khi khởi động). Ước tính dòng tiền: npm run economy",
+    "starter": {
+      "_doc": "Quà người mới (tài khoản mới hoặc khách, một lần lúc tạo hồ sơ; tài khoản cũ không được bù). items: thức ăn (không tặng đồ mặc hay Phong cách: Nana bắt đầu đúng như cô ấy); flair: để trống. Nếu sau này tặng đồ mặc hay Phong cách thì được mặc sẵn nếu ô đó còn trống. rewards.js kiểm: đồ mặc phải bán ở cửa hàng, Phong cách phải có giá, không điều kiện/hộp/mời, mỗi món giá ≤ coins (không tặng món mục tiêu lớn)",
+      "coins": 1200000,
+      "items": [
+        ["apple", 5],
+        ["carrot", 3],
+        ["fish", 2]
+      ],
+      "flair": []
+    },
+    "streakMilestones": {
+      "_doc": "Mốc chuỗi đăng nhập dài (profile/streak-milestones.js): lúc bấm Nhận ở Quà hôm nay mà chuỗi LIÊN TIẾP chạm đúng `days` ngày thì được hộp (box × boxCount) + mảnh Linh Thú + Vé Giữ Chuỗi, mỗi lần chuỗi chạm mốc (chuỗi gãy rồi đếm lại thì lại có). Qua mốc cuối: cứ `after.every` ngày một phần quà `after`. Không có xu, không bị buff nhân; mảnh Linh Thú của người đủ bộ / khách đổi ra xu (rewards.spirits.shardCoins). Thẻ Quà hôm nay hiện 'còn N ngày tới mốc'. Vé Giữ Chuỗi nối một ngày lỡ nên người chơi nhẹ vẫn giữ được chuỗi",
+      "reason": "Mốc chuỗi {n} ngày",
+      "list": [
+        { "days": 14, "spiritShards": 3, "streakTokens": 1 },
+        { "days": 30, "spiritShards": 5 },
+        { "days": 60, "spiritShards": 10 }
+      ],
+      "after": { "every": 30, "spiritShards": 5 }
+    },
+    "dailyLogin": {
+      "_doc": "Quà hôm nay: trả một lần mỗi ngày UTC khi người chơi bấm Nhận (không trả lúc vào game), cùng ô lịch điểm danh (rewards.homequest.login). Không bị hiệu ứng tạm thời nhân thêm. Chuỗi ngày liên tiếp chỉ tính ngày đã nhận; Vé Giữ Chuỗi nối qua một ngày lỡ",
+      "coins": 100000,
+      "xp": 100
+    },
+    "feedAnimal": {
+      "_doc": "Cho thú ăn: coin/XP chỉ cho dailyPerSpecies lần đầu mỗi loài mỗi ngày (sau đó vẫn tăng thân thiết). Món thú thích (species.favorite, hoặc món mọi thú thích) trả theo byFood[món]: món đắt thưởng nhiều hơn (≈ 2 × giá + 1), luôn lời hơn giá Cửa hàng Zoo và giá Mua ngay (giá × shop.quickMult). Món thú không thích, hoặc món không có trong byFood, trả coins/xp mặc định ở đây. Luật: shared/feed-reward; server/src/rewards.js chặn hàng nào làm cho ăn bị lỗ",
+      "coins": 10000,
+      "xp": 10,
+      "dailyPerSpecies": 3,
+      "byFood": {
+        "apple": { "coins": 11000, "xp": 10 },
+        "carrot": { "coins": 11000, "xp": 10 },
+        "corn": { "coins": 11000, "xp": 10 },
+        "wheat": { "coins": 11000, "xp": 10 },
+        "cabbage": { "coins": 11000, "xp": 10 },
+        "beet": { "coins": 11000, "xp": 10 },
+        "orange": { "coins": 11000, "xp": 10 },
+        "grain": { "coins": 13000, "xp": 11 },
+        "sunflower": { "coins": 13000, "xp": 11 },
+        "pumpkin": { "coins": 13000, "xp": 11 },
+        "insect": { "coins": 13000, "xp": 11 },
+        "plankton": { "coins": 13000, "xp": 11 },
+        "fish": { "coins": 17000, "xp": 12 },
+        "bamboo": { "coins": 17000, "xp": 12 },
+        "shrimp": { "coins": 17000, "xp": 12 },
+        "meat": { "coins": 21000, "xp": 14 },
+        "squid": { "coins": 21000, "xp": 14 },
+        "premium_feed": { "coins": 36000, "xp": 20 }
+      },
+      "wish": { "_doc": "Thú đòi món (feedPlay.wish): cho đúng món con thú đang đòi = thưởng thêm coins/xp (nguồn feedWish), tối đa dailyCount lần mỗi ngày, mỗi lần đòi chỉ một lần; chỉ khi lần cho ăn đó còn trả xu.", "coins": 8000, "xp": 10, "dailyCount": 4 }
+    },
+    "newZone": {
+      "coins": 0,
+      "xp": 200
+    },
+    "newExhibit": {
+      "coins": 15000,
+      "xp": 50
+    },
+    "collectible": {
+      "coins": 10000,
+      "xp": 30
+    },
+    "collectibleAgain": {
+      "coins": 3000,
+      "xp": 5
+    },
+    "outfitDupe": {
+      "_about": "Đồ mặc trùng: món đã có (trong tủ đồ hoặc đang mặc) mà nhận thêm thì không giữ bản thứ hai, tự đổi ra xu ngay (không bao giờ nhân buff). Xu = byItem[món] nếu có, không thì round(giá cửa hàng × ratio). byItem cho món không bán trong cửa hàng (giá 0).",
+      "ratio": 0.5,
+      "byItem": { "hat_fox": 500000, "shirt_tiger": 500000, "mane_lion": 500000, "horn_unicorn": 500000, "tee_boss": 300000, "cap_boss": 400000, "pants_boss": 600000, "tee_wild": 300000, "cap_nemesis": 300000, "cap_scout": 150000, "bag_gold": 250000, "tee_star": 350000, "pants_night": 450000, "hoodie_legend": 700000, "hat_laurel": 250000, "shirt_champion": 400000, "bag_trophy": 300000, "cap_caller": 150000, "tee_myth": 500000, "pants_five": 400000, "cap_cloud": 300000, "tee_speed": 350000, "bag_friends": 250000, "tee_ambassador": 400000, "cap_week": 200000, "pants_month": 450000, "tee_herd": 400000, "cap_herd": 700000 }
+    },
+    "removedItems": {
+      "_doc": "Món đã gỡ khỏi game: tài khoản cũ còn giữ (trong túi, tủ đồ hoặc đang mang) được hoàn lại đúng giá cũ một lần khi vào game (profile.js _refundRemoved, nguồn refund:removedItem không nhân buff). Máy ảnh bị gỡ vì không có tác dụng: chụp ảnh không cần nó",
+      "camera": { "coins": 100000 }
+    },
+    "zoneComplete": {
+      "coins": 100000,
+      "xp": 200
+    },
+    "walking": {
+      "coins": 10000,
+      "xp": 20,
+      "everySteps": 1000
+    },
+    "playTogether": {
+      "coins": 0,
+      "xp": 5
+    },
+    "referral": {
+      "_doc": "Mời bạn mới (referral.js; luật ở game-data referral): welcome = quà người mới nhận lời (box = một hộp bậc đó); steps.<bậc>.invitee / .inviter = quà mỗi bên khi người mới đạt bậc (flair = món Phong cách tặng). marks.<N> = hộp thêm khi đủ N bạn mời thật (món Phong cách của mốc mở bằng flair unlock.invites). Không buff nào nhân các quà này",
+      "welcome": { "coins": 400000, "xp": 0 },
+      "steps": {
+        "level5": { "invitee": { "coins": 200000, "xp": 0 }, "inviter": { "coins": 200000, "xp": 100 } },
+        "days3": { "invitee": { "coins": 300000, "xp": 0 }, "inviter": { "coins": 500000, "xp": 0 } },
+        "long": { "invitee": { "coins": 500000, "xp": 0, "flair": ["plate_friends"] }, "inviter": { "coins": 600000, "xp": 0 } }
+      },
+      "marks": {}
+    },
+    "spirits": {
+      "_doc": "Linh Thú (server/src/spirits.js): lượt triệu hồi đến từ levelUp.<cấp>.spiritRolls (người đã qua mốc được bù lúc vào game); đủ shardsPerRoll mảnh đổi 1 lượt. Mảnh rơi hiếm, cố ý: boxes.<bậc>.spiritShards (cơ hội trong Hộp Vàng / Cầu Vồng), weeklyAllShards khi nhận đủ mọi mục tiêu tuần, league.tiers.<hạng>.spiritShards khi chốt tuần ở hạng cao (có chơi tuần đó); nở ra con đã có (chỉ save cũ) thì được shards.<bậc>. Khách, hoặc người đã có (hoặc đang ấp) mọi Linh Thú, nhận shardCoins xu cho mỗi mảnh thay vì mảnh",
+      "shards": { "rare": 1, "epic": 3, "legendary": 8 },
+      "shardsPerRoll": 10,
+      "shardCoins": 20000,
+      "weeklyAllShards": 1
+    },
+    "levelUp": {
+      "2": { "coins": 20000 },
+      "3": { "coins": 30000 },
+      "4": { "coins": 40000 },
+      "5": {
+        "coins": 50000,
+        "items": [
+          [
+            "premium_feed",
+            2
+          ]
+        ]
+      },
+      "6": { "coins": 60000 },
+      "7": { "coins": 70000 },
+      "8": { "coins": 80000 },
+      "9": { "coins": 90000 },
+      "10": {
+        "coins": 100000,
+        "spiritRolls": 1,
+        "items": [
+          [
+            "premium_feed",
+            3
+          ]
+        ]
+      },
+      "15": {
+        "coins": 150000
+      },
+      "20": {
+        "coins": 200000,
+        "spiritRolls": 1,
+        "items": [
+          [
+            "premium_feed",
+            5
+          ]
+        ]
+      },
+      "25": {
+        "coins": 250000
+      },
+      "30": {
+        "coins": 300000,
+        "spiritRolls": 1,
+        "items": [
+          [
+            "premium_feed",
+            8
+          ]
+        ]
+      },
+      "35": { "coins": 350000 },
+      "40": {
+        "coins": 400000,
+        "spiritRolls": 1
+      },
+      "45": { "coins": 450000 },
+      "50": {
+        "coins": 500000,
+        "spiritRolls": 1
+      },
+      "55": { "coins": 550000 },
+      "60": { "coins": 600000, "items": [["premium_feed", 10]], "spiritRolls": 1 },
+      "65": { "coins": 650000 },
+      "70": { "coins": 700000, "items": [["charm_luck", 2]], "spiritRolls": 1 },
+      "75": { "coins": 750000 },
+      "80": { "coins": 800000, "items": [["premium_feed", 12]], "spiritRolls": 1 },
+      "85": { "coins": 850000 },
+      "90": { "coins": 900000, "items": [["charm_luck", 3]], "spiritRolls": 1 },
+      "95": { "coins": 950000 },
+      "100": { "coins": 2000000, "items": [["premium_feed", 20], ["charm_luck", 3], ["cake_fed", 3]], "spiritRolls": 1 }
+    },
+    "collect": {
+      "_about": "Quà MỘT LẦN của bộ sưu tập Linh Thú (server/src/duel/collect.js; như quà cấp, chỉ tặng, không khoá gì, người chơi cũ nhận bù): species = số Linh Thú khác loài đang có (10 … 60), stars = TỔNG sao của các Linh Thú (60 con ★1 = 60 … ★5 = 300). Mỗi mốc: coins, egg = hạng một quả trứng vào ổ Chuồng Linh Thú, plate = bảng tên \"Bậc\" (flair source collection), outfit = đồ mặc tặng hẳn, trophy = cúp của sân. Dấu đã nhận: discovery collect:s<mốc> / collect:t<mốc>. Chỉ hiện mốc kế ở dòng nhiệm vụ (game/homequest). starNear = dòng nhiệm vụ 'Săn <thú> → ★X' khi một Linh Thú chỉ còn ≤ chừng ấy bản là lên sao VÀ nhà của nó trên bản đồ săn chơi được ngay (bấm vào mở thẳng nhà đó); near = mốc còn ≤ chừng ấy con / sao thì dòng nhắc trước việc mua kế.",
+      "starNear": 1,
+      "near": { "species": 3, "stars": 6 },
+      "species": {
+        "10": { "coins": 100000, "egg": "rare", "plate": "plate_bac25" },
+        "20": { "coins": 200000, "egg": "rare", "plate": "plate_bac30" },
+        "30": { "coins": 300000, "egg": "epic", "plate": "plate_bac35", "outfit": "tee_herd", "trophy": "cup_herd30" },
+        "40": { "coins": 400000, "egg": "epic", "plate": "plate_bac40", "flair": "wingsPhoenix" },
+        "50": { "coins": 500000, "egg": "epic", "plate": "plate_bac45", "outfit": "hat_laurel" },
+        "60": { "coins": 1000000, "egg": "legendary", "plate": "plate_bac50", "outfit": "cap_herd", "trophy": "cup_herd60" }
+      },
+      "stars": {
+        "90": { "coins": 150000, "egg": "rare" },
+        "120": { "coins": 200000 },
+        "150": { "coins": 250000, "egg": "epic" },
+        "180": { "coins": 250000 },
+        "210": { "coins": 300000, "egg": "epic" },
+        "240": { "coins": 300000 },
+        "270": { "coins": 350000, "egg": "legendary" },
+        "300": { "coins": 400000 }
+      }
+    },
+    "levelGift": {
+      "_about": "Quà MỚI của cấp (ngoài rewards.levelUp: xu, đồ ăn, lượt Linh Thú): egg = một quả trứng vào ổ Chuồng Linh Thú (hạng theo rarity), outfit = một món đồ mặc tặng hẳn (items.json, không bán), trophy = một đồ trang trí thành tích của sân (trophy.items). CHỈ TẶNG, không khoá gì. Người chơi cũ nhận bù các cấp đã qua, một lần mỗi cấp (đánh dấu discovery lvgift:<cấp>, server/src/trophy/index.js settle). Không có xu ở đây: xu của cấp ở rewards.levelUp.",
+      "5": {"egg": "rare"},
+      "10": {"egg": "epic", "outfit": "cap_scout"},
+      "15": {"egg": "rare"},
+      "20": {"egg": "epic", "outfit": "bag_gold"},
+      "25": {"egg": "rare"},
+      "30": {"egg": "epic", "outfit": "tee_star"},
+      "35": {"egg": "rare"},
+      "40": {"egg": "epic", "outfit": "pants_night"},
+      "45": {"egg": "rare"},
+      "50": {"egg": "legendary", "outfit": "hoodie_legend"},
+      "55": {"egg": "rare"},
+      "60": {"egg": "legendary"},
+      "65": {"egg": "rare"},
+      "70": {"egg": "legendary"},
+      "75": {"egg": "rare"},
+      "80": {"egg": "legendary"},
+      "85": {"egg": "rare"},
+      "90": {"egg": "legendary"},
+      "95": {"egg": "rare"},
+      "100": {"egg": "legendary"}
+    },
+    "levelForever": {
+      "_about": "Cấp không có đỉnh: sau cấp cuối của levelCurve, MỖI cấp một quà nhỏ (every), cấp chia hết cho 10 quà lớn hơn (every10), chia hết cho 50 lớn nhất (every50); Hộp Quà theo boxes.once.levelUp.forever. Quà một lần, không nhân Hệ số Bậc, không nhân buff; tính trung bình ≈ 260.000 🪙 một cấp (cộng Hộp Quà), cùng cỡ các cấp 85–100 (190.000), nên không có xu chạy lố.",
+      "every": { "coins": 100000 },
+      "every10": { "coins": 1000000, "items": [["premium_feed", 15]] },
+      "every50": { "coins": 5000000, "items": [["charm_luck", 5], ["cake_fed", 5], ["premium_feed", 20]] }
+    },
+    "softDaily": {
+      "_about": "Luật thưởng mềm theo ngày của MỌI trò quầy (Đua thú, Đua Mây, Đấu trường, Trốn tìm, Đêm Nhạc): KHÔNG có trần cứng, KHÔNG có 'chỉ còn XP' (Đua Mây Sở Thú cũng theo luật này). Trần cứng CÓ CHỦ Ý còn ở giữ nhà (homeGuard), hái cây (cropPick) và cho thú ăn (feedAnimal): các nguồn ấy đến từ đồ nhà hay từ tài khoản khác nên một máy nhiều tài khoản quay vòng được nếu chỉ giảm dần. Những lượt đầu trong ngày (rewards.<trò>.dailyLimit, giờ có nghĩa là số lượt nhận ĐỦ xu, hiện là 'Thưởng đầu ngày') trả 100%; các lượt sau trả theo decay (lượt thứ nhất sau đó 60%, thứ hai 40%) rồi giữ floor (25%), không bao giờ về 0 nên người cày vẫn có xu nhưng không phá cơ cấu (một lượt thứ 10 chỉ bằng 1/4 lượt đầu). XP, hộp, mảnh và linh kiện không bị giảm. machineShare: đua/đấu chỉ với Thú máy (không có người thật) vẫn nhận 25% thưởng podium theo hạng giữa mọi người đua, để chơi một mình vẫn có động lực; luật giảm dần chặn việc cày thú máy. Luật thuần ở shared/soft-daily.ts; mọi chữ báo đều tích cực ('Thưởng đầu ngày, còn N', 'Thưởng 60%').",
+      "decay": [0.6, 0.4],
+      "floor": 0.25,
+      "machineShare": 0.25
+    },
+
+    "race": {
+      "_doc": "Đua thú (race.js): coin chỉ cho dailyLimit cuộc mỗi ngày, sau đó chỉ XP về đích; podium = coin thêm cho hạng 1/2/3 (Cuộc dài ~2 phút 20 giây cả vòng nên thưởng nâng ~1,3-1,5 lần so với bản 40 giây; số hạng có thưởng theo số người thật còn ở lại, xem plan 7.5 C)",
+      "dailyLimit": 3,
+      "finish": {
+        "coins": 22000,
+        "xp": 45
+      },
+      "podium": [
+        130000,
+        80000,
+        50000
+      ]
+    },
+    "moment": { "_doc": "Khoảnh khắc Sở Thú (moment.json): mỗi khoảnh khắc đã dự trả coins + xp; dailyPaid khoảnh khắc đầu trong ngày trả đủ, sau đó giảm dần như thưởng mềm (softDaily). Nguồn 'moment'.", "dailyPaid": 3, "coins": 15000, "xp": 20 },
+    "cloud": {
+      "_doc": "Đua Mây (làn, lane-race): coin chỉ cho dailyLimit cuộc mỗi ngày, sau đó chỉ XP về đích; podium = coin thêm cho hạng 1/2/3 trong số người thật (số hạng có thưởng theo số người thật, như Đua thú). Mốc TẠM bằng Đua thú, chờ economy-balance xem lại.",
+      "dailyLimit": 3,
+      "finish": {
+        "coins": 15000,
+        "xp": 30
+      },
+      "podium": [
+        100000,
+        60000,
+        40000
+      ],
+      "zoo": {
+        "_doc": "Đua Mây ở Sở Thú theo giờ (cloudRace.zoo; luật: docs/nana/so-thu.md \"Đua Mây\"). Hạng tính trên mọi tay đua (người lẫn người máy Đấu bài). Về đích và đã bấm đủ cloudRace.zoo.minPresses lần: finish (XP, xu: dailyLimit cuộc đầu trong ngày đủ, sau đó theo rewards.softDaily, không về 0; XP luôn đủ). Hạng 1..eggPlaces: một trứng Linh Thú độ hiếm eggRarity vào Ổ ấp của Chuồng Linh Thú (nở ra thêm một bản của con mình đã có), tối đa eggsPerDay quả một ngày. Ít xu, chủ yếu là trứng và Hạng.",
+        "dailyLimit": 3,
+        "finish": {
+          "coins": 5000,
+          "xp": 20
+        },
+        "eggPlaces": 2,
+        "eggRarity": "rare",
+        "eggsPerDay": 1
+      }
+    },
+    "homequest": {
+      "_doc": "Nhiệm vụ của game Nhà (game-data homeQuest, server/src/homequest): intro = các cảnh của kịch bản người mới (một lần một tài khoản, bấm Bỏ qua vẫn nhận đủ; gift = hộp quà: xu + đồ mặc); login = quà đăng nhập 7 ngày xoay vòng (lỡ ngày không mất gì); daily / weekly = từng việc của ngày / tuần (số xu chốt lúc chia việc), dailyAll = xong cả 3 việc trong ngày; box = việc đó trả bằng Rương Bạn Bè (friendBox: xu trong khoảng coins, chance được thêm một món quần áo chưa có giá tới maxPrice). Không bị hiệu ứng tạm thời nhân thêm.",
+      "intro": {
+        "pet": { "coins": 50000, "xp": 50 },
+        "gift": { "coins": 100000, "xp": 60, "items": [["hat_safari", 1]] }
+      },
+      "login": [
+        { "coins": 30000, "xp": 20 }, { "coins": 40000, "xp": 20 }, { "coins": 50000, "xp": 20 }, { "coins": 60000, "xp": 20 },
+        { "coins": 70000, "xp": 20 }, { "coins": 90000, "xp": 30 }, { "coins": 150000, "xp": 50 }
+      ],
+      "daily": {
+        "win": { "coins": 45000, "xp": 30 },
+        "map": { "coins": 45000, "xp": 30 },
+        "caught": { "coins": 45000, "xp": 30 },
+        "combo": { "coins": 40000, "xp": 25 },
+        "boss": { "coins": 60000, "xp": 40 },
+        "penCollect": { "coins": 25000, "xp": 15 },
+        "hatch": { "coins": 35000, "xp": 25 },
+        "penFeed": { "coins": 25000, "xp": 15 },
+        "penMilk": { "coins": 20000, "xp": 15 },
+        "ride": { "coins": 30000, "xp": 20 },
+        "fix": { "coins": 30000, "xp": 20 },
+        "zooDuel": { "coins": 35000, "xp": 25 },
+        "friend": { "coins": 40000, "xp": 25 },
+        "prank": { "coins": 30000, "xp": 20 },
+        "petFriend": { "coins": 30000, "xp": 20 },
+        "zooRace": { "coins": 40000, "xp": 25 },
+        "wild": { "coins": 50000, "xp": 35 },
+        "zooMoment": { "coins": 25000, "xp": 15 }
+      },
+      "dailyAll": { "coins": 60000, "xp": 40 },
+      "weekly": {
+        "win": { "coins": 150000, "xp": 150 },
+        "map": { "coins": 140000, "xp": 140 },
+        "caught": { "coins": 130000, "xp": 120 },
+        "penCollect": { "coins": 100000, "xp": 100 },
+        "penFeed": { "coins": 117000, "xp": 93 },
+        "hatch": { "coins": 130000, "xp": 120 },
+        "friends": { "coins": 130000, "xp": 110 },
+        "zooRace": { "coins": 120000, "xp": 100 }
+      },
+      "friendBox": { "coins": [120000, 200000], "chance": 0.15, "maxPrice": 600000, "never": ["glasses_star", "hat_panda", "cape_royal", "hat_golden"] }
+    },
+    "duel": {
+      "_doc": "Đi săn Linh Thú (server/src/duel/hunt.js): một trận thắng / thua trả coins + xp; dailyLimit trận đầu mỗi ngày trả đủ xu, sau đó theo rewards.softDaily; bỏ dở giữa trận không được gì. foe: thắng nhà mạnh hơn (yếu hơn) thường lệ thì xu thắng nhân thêm (bớt): mỗi 1 đơn vị sức × per, trong lo..hi (0.1 = 10%; sức: duel.match). combo: quà cho mỗi bộ nổ lần đầu (Sổ Bộ), một lần mỗi bộ.",
+      "dailyLimit": 8,
+      "win": { "coins": 50000, "xp": 30 },
+      "loss": { "coins": 12000, "xp": 8 },
+      "foe": { "per": 1, "lo": 0.95, "hi": 1.5 },
+      "combo": { "coins": 15000, "xp": 10 },
+      "moments": {
+        "_doc": "Xu Trong Trận (shared/duel/moments.ts): mỗi khoảnh khắc đẹp của trận săn trả xu, giữ cả khi thua. pay = xu mỗi khoảnh khắc: carry vác một thú địch, fight thắng một đòn đánh, hop mỗi bước dây chuyền, trap địch sa bẫy mình, combo bộ nhỏ, big bộ to / Thần Thú, finisher vác con chốt thắng. cap = trần xu trong trận của MỘT ván. Máy chủ đếm từ sự kiện của engine, trả MỘT lần lúc hết trận, qua thưởng mềm (rewards.softDaily) cùng với tiền thắng / thua.",
+        "cap": 60000,
+        "pay": { "carry": 6000, "fight": 2000, "hop": 1000, "trap": 3000, "combo": 5000, "big": 12000, "finisher": 5000 }
+      },
+      "highlights": {
+        "_doc": "Điểm nhấn cuối trận (shared/duel/moments.ts highlightsOf): tối đa max điểm nhấn mỗi trận, mỗi cái một thưởng; tổng không quá cap. when: win / lose / any. goal: dùng lại đúng phép thử của sao Bản đồ săn (duelMap.goals: fast turns, clean most, trap n, combo) với số riêng ở đây. Tên chữ: duel.hl_<id> (vi + en). Trả MỘT lần cùng xu trong trận, qua thưởng mềm.",
+        "max": 3,
+        "cap": 40000,
+        "list": {
+          "clean": { "when": "win", "goal": "clean", "most": 2, "coins": 15000 },
+          "fast": { "when": "win", "goal": "fast", "turns": 6, "coins": 10000 },
+          "comeback": { "when": "win", "behind": 2, "coins": 15000 },
+          "double": { "when": "any", "n": 2, "coins": 8000 },
+          "traps": { "when": "any", "goal": "trap", "n": 2, "coins": 8000 },
+          "hops": { "when": "any", "n": 2, "coins": 6000 },
+          "chainFinish": { "when": "win", "coins": 8000 },
+          "underdog": { "when": "any", "gap": 2, "coins": 8000 },
+          "ledLost": { "when": "lose", "short": 1, "coins": 6000 }
+        }
+      }
+    },
+    "duelMap": {
+      "_doc": "Bản đồ săn (server/src/duel/map-play.js; luật: docs/nana/luat-choi.md \"Bản đồ săn\"). Thắng một nhà trả như trận săn thường (rewards.duel). chests: ba rương mỗi vùng (đủ duelMap.chests sao một nhà), coins + xp, beast: rương có thêm một bản con Trùm vùng (lên sao). set: đủ bộ (có đủ thú của một bộ trong Sổ Bộ), một lần mỗi bộ. spare: bắt được một con đã ★5 (hết sao: duel.stars) thì bản dư đổi ra chừng này.",
+      "chests": [
+        { "coins": 60000, "xp": 40 },
+        { "coins": 100000, "xp": 70 },
+        { "coins": 150000, "xp": 100, "beast": true }
+      ],
+      "set": { "coins": 30000, "xp": 20 },
+      "spare": { "coins": 20000, "xp": 10 }
+    },
+    "homeGuard": {
+      "_doc": "Giữ nhà (server/src/home-friends/fights.js): người tới săn nhà mình mà thua thì chủ nhà được coins, dailyLimit lần đầu mỗi ngày.",
+      "coins": 8000,
+      "dailyLimit": 5
+    },
+    "wildBeast": {
+      "_doc": "Thú Hoang ở Sân Khấu Sở Thú, sự kiện lớn 1–2 lần một ngày (server/src/wild-beast; luật: docs/nana/thu-hoang.md). Ai có phần (đủ công sức: wildBeast.fight.score) nhận ĐÚNG MỘT bậc theo điểm so với điểm trung bình của người thật (join; hạ được nó thì bronze ≥ 1× trung bình, silver ≥ 2×, gold = topGold người đầu), nguồn 'wildBeast:<bậc>'; cộng podium nếu vào hạng 1–3 người thật của trận thắng có ≥ podiumMinHumans người thật (nguồn 'wildBeast:podium'). Nó chạy mất (hết giờ): chỉ join. dailyPaid trận đầu mỗi ngày trả đủ xu, sau đó theo rewards.softDaily (lịch chỉ 1–2 trận một ngày; dư cho trận gọi thêm khi thử). XP không giảm. Hạ được: trứng vào ổ Chuồng Linh Thú (hạng theo eggOf) với cơ hội eggChance, hạng 1..eggTop người thật thì chắc chắn; tối đa eggPerDay trứng một ngày; lượt bắt: wildBeast.catch. Danh hiệu: người hạng 1 của trận thắng có ≥ title.minHumans người thật được bảng tên title.flair (giữ mãi, chỉ để khoe). Nhiều tài khoản cùng mạng / cùng máy trong một trận: chỉ người góp nhiều nhất được trứng, lượt bắt, podium và danh hiệu (xu bậc vẫn trả theo luật mềm).",
+      "dailyPaid": 2,
+      "tiers": {
+        "join":   { "coins": 40000,  "xp": 40 },
+        "bronze": { "coins": 60000,  "xp": 60 },
+        "silver": { "coins": 80000,  "xp": 80 },
+        "gold":   { "coins": 100000, "xp": 100 }
+      },
+      "topGold": 3,
+      "podium": [
+        { "coins": 120000, "xp": 60 },
+        { "coins": 80000,  "xp": 40 },
+        { "coins": 50000,  "xp": 30 }
+      ],
+      "podiumMinHumans": 2,
+      "title": { "flair": "plate_wild", "minHumans": 3 },
+      "eggPerDay": 1,
+      "eggChance": 0.35,
+      "eggTop": 3,
+      "eggOf": { "rare": "rare", "epic": "rare", "legendary": "epic" }
+    },
+    "linhPen": {
+      "_doc": "Chuồng Linh Thú ở nhà (server/src/linh-pen; luật và bảng số: docs/nana/luat-choi.md \"Chuồng Linh Thú\"). Mỗi Linh Thú thả rông trong chuồng đẻ perHour[độ hiếm] × starMult[sao - 1] xu một giờ, cả lúc tắt game, vào Hũ Xu; hũ chứa tối đa jarHours giờ đẻ của cả chuồng (đầy thì thôi đẻ: không dồn vô hạn lúc vắng nhà). Gom xu chỉ ở nhà mình (đứng trong nhà); mỗi ngày (giờ Việt Nam, như mọi ngày của game) gom được tối đa dailyCap xu (~10–15% thu nhập một ngày); quá trần thì xu nằm lại trong hũ cho hôm sau. Không bị hiệu ứng tạm thời nhân thêm (nguồn pen:loc).",
+      "perHour": { "rare": 1200, "epic": 2000, "legendary": 3200 },
+      "starMult": [1, 1.2, 1.45, 1.75, 2.1],
+      "jarHours": 6,
+      "dailyCap": 100000
+    },
+    "cropPick": {
+      "_about": "Hái cây ở nhà (MSG.CROP_PICK, server/src/player-actions.js _cropPick): mỗi lần hái trả coins + xp; dailyCount lần đầu mỗi ngày (sau đó vẫn hái được nhưng không có thưởng, như cho ăn quá trần); minGapMs: hai lần hái cách nhau ít nhất.",
+      "coins": 3000,
+      "xp": 2,
+      "dailyCount": 40,
+      "minGapMs": 600
+    },
+    "petStroke": {
+      "_about": "Vuốt ve 'càng bấm càng có tiền' (server/src/pet-strokes.js, shared/pet-stroke): bấm nhanh bao nhiêu cũng được (mỗi lần bấm một cái, giữ không tự vuốt), không cần nhịp. Server đếm cái vuốt theo thời gian thật (cách nhau ít nhất minGapMs = tối đa ~10 cái/giây, không quá thời gian đã trôi). Cái thứ i trị giá perStroke × max(fadeFloor, 1 - i×fade) (thú chán dần) × combo × hệ số trong ngày; combo = liền comboAt[i] cái mà mỗi cái cách cái trước ≤ flowMs thì ×comboMult[i]; đều như máy (độ lệch chuẩn < robotStdMs qua 12 nhịp) thì combo dừng ở robotMult. Mỗi cái có goldenChance là cái VÀNG ×goldenMult (hạt giống seed do server chọn, hai bên cùng tính). Kiên nhẫn: mỗi lượt con thú chịu patience[0]..patience[1] cái (server chọn ngẫu nhiên, không báo số); nó chỉ cho thấy tâm trạng: bực nhẹ từ uneasyFrac × patience, khó chịu rõ grumbleBefore cái trước khi hết; vuốt quá là TÁT NGAY: mất phần thưởng combo (chỉ còn slapKeep phần) và đứng hình, không bị đẩy đi đâu. idleEndMs không bấm là lượt xong. Mỗi loài mỗi ngày: lượt thứ n trả dayFactor[n-1] (sàn là số cuối). cooldownSec = nghỉ giữa hai lượt cùng một loài; maxSec = một lượt dài nhất.",
+      "perStroke": 1000,
+      "minGapMs": 100,
+      "flowMs": 380,
+      "fade": 0.035,
+      "fadeFloor": 0.45,
+      "goldenChance": 0.07,
+      "goldenMult": 4,
+      "comboAt": [4, 8, 12],
+      "comboMult": [1.5, 2, 3],
+      "robotStdMs": 6,
+      "robotMult": 1.2,
+      "patience": [8, 16],
+      "uneasyFrac": 0.55,
+      "grumbleBefore": 3,
+      "grumbleFloor": 2,
+      "uneasyFloor": 1,
+      "slapKeep": 0.4,
+      "idleEndMs": 1000,
+      "dayFactor": [1, 0.5, 0.25, 0.1],
+      "cooldownSec": 20,
+      "maxSec": 12,
+      "xp": 1
+    },
+    "coinDrop": {
+      "_about": "Xu rơi xuống đất khi một sự kiện bất ổn kết thúc (server/src/coin-drops.js): mỗi người được thưởng sự kiện có thêm share × số xu sự kiện của mình rơi thành count đồng quanh chỗ đứng (server); chạy qua trong pickM m là nhặt (vị trí server), quá ttlSec giây thì tự bay vào ví (không bao giờ mất).",
+      "share": 0.4,
+      "count": 6,
+      "spreadM": 3,
+      "pickM": 1.4,
+      "ttlSec": 8
+    },
+    "duo": {
+      "_about": "Hai người làm trò đôi (interactions.js) hoặc cùng chơi đồ chơi đôi: cả hai được coins (một chút, có Hệ số Bậc), tối đa dailyCap lần/ngày mỗi người.",
+      "coins": 5000,
+      "xp": 1,
+      "dailyCap": 20
+    },
+    "playerZoo": {
+      "_about": "Nhà riêng. visitor: chủ nhà nhận khi có khách ghé, tối đa visitorDailyCap lượt mỗi ngày. sellRefund: phần giá mua được hoàn khi bán thú, gỡ đồ (0..1). Giá mua nằm ở playerZoo. jarCap: Hũ tiền — tiền khách ghé (visitor, vẫn tính visitorDailyCap) lúc chủ offline dồn vào hũ, tối đa jarCap; chủ vào lại thế giới của mình thì nhận hết một lần.",
+      "visitor": {
+        "coins": 8000
+      },
+      "visitorDailyCap": 10,
+      "sellRefund": 0.8,
+      "service": {
+        "coins": 2000
+      },
+      "visitReward": {
+        "coins": 4000,
+        "xp": 2
+      },
+      "_play_about": "Đồ chơi trong thế giới (buildItems interact.reward; play có chút xu từ đợt 6, nhân Hệ số Bậc). chest: khách mở rương báu (1 lần/ngày mỗi thế giới); play: lần đầu mỗi ngày chơi một loại đồ chơi ở một thế giới (bạt nhún, sân khấu, khung ảnh, nhà bóng, cầu trượt). dailyCap: số lần được thưởng mỗi ngày cộng mọi thế giới. Chủ nhận service khi khách có tài khoản được thưởng.",
+      "chest": {
+        "coins": 6000,
+        "xp": 4,
+        "dailyCap": 8
+      },
+      "play": {
+        "coins": 3000,
+        "xp": 2,
+        "dailyCap": 15
+      },
+      "jarCap": 120000
+    },
+    "buffs": {
+      "_about": "Hiệu ứng tạm thời: vật trong nhà riêng (thắp nhang…), món ăn ở quầy lúc đói (snacks.items.<id>.grants) và món dùng từ Hộp quà (items.<id>.consume: Bùa Phúc Lành, Bánh No Căng — dùng thêm thì cộng giờ, tối đa maxSec). affect='coins' nhân thưởng xu, affect='xp' nhân kinh nghiệm khi còn hiệu lực; cùng nhóm (group) thì không nhân chồng: lấy hệ số cao nhất (Phúc lành + Cùng bạn; No căng + Mát lạnh). Các buff KHÔNG nhân nhiệm vụ, thành tích, quà lên cấp, thưởng tuần giải đấu (phần thưởng đã công bố), Hũ Xu, hộp, hoàn tiền. Không lưu DB, hết hạn hoặc thoát là mất; ăn lại lúc đói thì tính lại từ đầu (không bao giờ ngắn hơn phần còn lại).",
+      "luck": {
+        "name": "Phúc lành",
+        "icon": "🧧",
+        "affect": "coins",
+        "mult": 1.2,
+        "group": "coinBoost"
+      },
+      "fed": {
+        "name": "No căng",
+        "icon": "🌭",
+        "affect": "xp",
+        "mult": 2,
+        "group": "xpBoost"
+      },
+      "cool": {
+        "name": "Mát lạnh",
+        "icon": "🍦",
+        "affect": "xp",
+        "mult": 1.5,
+        "group": "xpBoost"
+      }
+    },
+    "friendship": {
+      "feed": 10,
+      "favoriteMult": 2,
+      "pet": 5,
+      "photo": 2,
+      "nearTick": 1,
+      "quiz": 3,
+      "quizReview": 1,
+      "quizMastery": 10
+    },
+    "starPoints": {
+      "streak": [
+        [
+          7,
+          1.3
+        ],
+        [
+          5,
+          1.2
+        ],
+        [
+          3,
+          1.1
+        ]
+      ],
+      "sources": {
+        "hunt": {
+          "points": 1,
+          "cap": 0
+        }
+      }
+    },
+    "achievements": {
+      "boss_1": {"coins": 100000, "xp": 100},
+      "boss_5": {"coins": 300000, "xp": 200},
+      "boss_all": {"coins": 1000000, "xp": 500},
+      "wild_top": {"coins": 200000, "xp": 150},
+      "wild_hero": {"coins": 300000, "xp": 200},
+      "cloud_champ": {"coins": 400000, "xp": 200},
+      "quest_100": {"coins": 500000, "xp": 300},
+      "nemesis_first": {"coins": 100000, "xp": 100},
+      "friend_chest_50": { "coins": 150000, "xp": 120 },
+      "world_tourist": {
+        "coins": 30000,
+        "xp": 30
+      },
+      "world_explorer": {
+        "coins": 80000,
+        "xp": 80
+      },
+      "world_globetrotter": {
+        "coins": 200000,
+        "xp": 150
+      },
+      "animal_home": {
+        "coins": 200000,
+        "xp": 60
+      },
+      "warm_heart": {
+        "coins": 50000,
+        "xp": 40
+      }
+    },
+    "league": {
+      "promoteBonus": 100000,
+      "tiers": {
+        "1": {
+          "coins": 50000
+        },
+        "2": {
+          "coins": 80000
+        },
+        "3": {
+          "coins": 120000
+        },
+        "4": {
+          "coins": 170000,
+          "outfit": "hat_fox"
+        },
+        "5": {
+          "coins": 230000,
+          "outfit": "shirt_tiger",
+          "spiritShards": 1
+        },
+        "6": {
+          "coins": 300000,
+          "outfit": "mane_lion",
+          "spiritShards": 1
+        },
+        "7": {
+          "coins": 400000,
+          "outfit": "horn_unicorn",
+          "spiritShards": 2
+        }
+      }
+    }
+  },
+  "levelCurve": [
+    [1, 0],
+    [5, 500],
+    [10, 2000],
+    [15, 4000],
+    [20, 6670],
+    [25, 10000],
+    [30, 14000],
+    [35, 18330],
+    [40, 23000],
+    [45, 28000],
+    [50, 33330],
+    [55, 39330],
+    [60, 46330],
+    [65, 54330],
+    [70, 63330],
+    [75, 73330],
+    [80, 84670],
+    [85, 97330],
+    [90, 111330],
+    [95, 126670],
+    [100, 143330]
+  ],
+  "levelTail": { "_about": "Cấp không có đỉnh: sau cấp cuối của levelCurve, cấp kế tốn base XP, mỗi cấp sau đắt thêm step, tới cap thì giữ nguyên cap mãi (≈ 3.700 XP/cấp ở cấp 101, 12.000 từ cấp ≈ 268). badgeAt = cấp mở khung Lv của chip (chỉ để khoe). bigEvery / biggestEvery = sau cấp cuối của levelCurve, cứ mỗi bội số này của cấp thì quà là every10 / every50 của rewards.levelForever (tên cũ của hai quà). Quà: rewards.levelForever.", "base": 3700, "step": 50, "cap": 12000, "badgeAt": [100, 150, 200, 300, 500], "bigEvery": 10, "biggestEvery": 50 },
+  "feedPlay": {
+    "_about": "Thú đòi món (thưởng ở rewards.feedAnimal.wish): wish = cứ windowMin phút một cửa sổ, mỗi loài có xác suất chance được đòi món trong showMin phút đầu. react = Cho ăn một chạm thi thoảng (xác suất chance) diễn một phản ứng hài ngắn, chỉ để cười, không đổi thưởng.",
+    "wish": { "windowMin": 10, "showMin": 5, "chance": 0.35 },
+    "react": { "chance": 0.25 },
+    "_toss": "Ném đồ ăn = Cho ăn từ xa (cùng ANIMAL_FEED, cùng thưởng/hồi/trần của cho ăn tay, không số tiền riêng). range: tầm ném tối đa (m) từ người tới con thú (chuồng ở nhà rộng cỡ 15 m); slack: server cho thêm vì vị trí trễ; penMargin: điểm rơi cách chuồng có loài đó tối đa (m); flySec: thời gian bay ngắn–dài; bonk/squabble: xác suất cảnh cốc đầu / giành ăn khi ném món thích (chỉ để cười); botChance: phần lần cho ăn bot làm bằng cách ném.",
+    "toss": { "range": 15, "slack": 2, "penMargin": 1.5, "flySec": [0.55, 0.85], "bonk": 0.2, "squabble": 0.3, "botChance": 0.4 }
+  },
+  "friendship": {
+    "max": 100,
+    "nearTickSec": 30,
+    "decayPerDay": 1,
+    "feedCooldownSec": 60,
+    "petCooldownSec": 30,
+    "photoCooldownSec": 30,
+    "milestones": {
+      "calm": 20,
+      "approach": 40,
+      "trick": 60,
+      "aura": 100
+    },
+    "_rarity": "Bạn đồng hành: mỗi loài có species.<id>.rarity; cần thân thiết petAt và người chơi đạt cấp level. Bậc xếp từ dễ tới khó",
+    "rarity": {
+      "common": {
+        "name": "Phổ biến",
+        "petAt": 60,
+        "level": 5
+      },
+      "uncommon": {
+        "name": "Ít gặp",
+        "petAt": 70,
+        "level": 15
+      },
+      "rare": {
+        "name": "Hiếm",
+        "petAt": 85,
+        "level": 30
+      },
+      "legendary": {
+        "name": "Huyền thoại",
+        "petAt": 100,
+        "level": 40
+      }
+    }
+  },
+  "ranges": {
+    "interact": 4.5,
+    "collect": 3,
+    "exhibitVisit": 6
+  }
+}

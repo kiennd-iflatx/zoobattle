@@ -1,0 +1,334 @@
+/* Main HUD (target 01): player card + quest line (top-left), button row (top-right). Sizes come from the row
+   height --ui-hud-row-h (the card is as high) or the quest line height --ui-hud-line-h. */
+@layer ui-features {
+  .hd {
+    display: contents;
+    --hd-b: var(--ui-hud-row-h);
+    --hd-gap: calc(var(--ui-hud-row-h) / 6);
+    --hd-ln: var(--ui-hud-line-h);
+    /* width both corners share */
+    --hd-room: calc(100vw - 2 * var(--ui-margin) - var(--ui-safe-left) - var(--ui-safe-right));
+    /* the card never gets narrower than this */
+    --hd-cmin: calc(var(--hd-b) * 3);
+  }
+  .hd [hidden] { display: none; }
+
+  /* ---------- player card ---------- */
+  .hd-card {
+    position: relative;
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: auto minmax(0, auto) auto minmax(0, auto);
+    grid-template-areas: 'face lv sep coin';
+    align-items: center;
+    column-gap: calc(var(--hd-b) * 0.2);
+    height: var(--hd-b);
+    min-width: 0;
+    max-width: max(var(--hd-cmin), calc(var(--hd-room) - var(--hd-gap) - var(--hd-n, 4) * var(--hd-b) - (var(--hd-n, 4) - 1) * var(--hd-gap)));
+    padding: 0 calc(var(--hd-b) * 0.24) 0 calc(var(--hd-b) * 0.2);
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    color: var(--ui-ink);
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    border-radius: calc(var(--hd-b) * 0.2);
+    box-shadow:
+      0 0 0 var(--ui-border-hair) var(--ui-wood-dark),
+      inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease),
+      0 var(--ui-border-thin) var(--ui-space-1) var(--ui-shadow-soft);
+    font-family: var(--ui-font);
+    pointer-events: auto;
+  }
+  .hd-card.is-tap { cursor: pointer; }
+  /* the "tap opens the wardrobe" mark: a small framed badge on the face's lower-left corner (the count badge's look), never near the coins */
+  .hd-shirt {
+    position: absolute;
+    left: calc(var(--hd-b) * 0.08);
+    bottom: calc(var(--hd-b) * 0.06);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: calc(var(--hd-b) * 0.4);
+    height: calc(var(--hd-b) * 0.4);
+    padding: calc(var(--hd-b) * 0.05);
+    background: var(--ui-paper);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 var(--ui-border-hair) 0 var(--ui-wood-dark);
+    pointer-events: none;
+  }
+  .hd-shirt > * { width: 100%; height: 100%; }
+  .hd-card:not(.has-face) { grid-template-columns: minmax(0, auto) auto minmax(0, auto); grid-template-areas: 'lv sep coin'; }
+
+  .hd-face {
+    grid-area: face;
+    display: block;
+    width: calc(var(--hd-b) * 0.68);
+    height: calc(var(--hd-b) * 0.68);
+    border-radius: var(--ui-radius-pill);
+    box-sizing: border-box;
+  }
+  .hd-face > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .hd-lv {
+    grid-area: lv;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--hd-b) * 0.07);
+    min-width: 0;
+  }
+  .hd-lvtext {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    font-weight: var(--ty-fw-heavy);
+    font-size: calc(var(--hd-b) * 0.34);
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hd-lvl { font-weight: var(--ty-fw-medium); }
+  /* level badge frames by tier: 0 plain .. 5 rainbow */
+  .hd-lvtext:not(.hd-t0) {
+    padding: 0 calc(var(--hd-b) * 0.1);
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+  }
+  .hd-lvtext.hd-t2 { border-color: var(--ui-star-silver); background: var(--ui-cream-soft); }
+  .hd-lvtext.hd-t3 { border-color: var(--ui-sun-d); background: var(--ui-sun-soft); }
+  .hd-lvtext.hd-t4 { border-color: var(--ui-st-4); background: var(--ui-paper-lit); }
+  .hd-lvtext.hd-t5 {
+    border-color: var(--ui-clear);
+    background:
+      linear-gradient(var(--ui-paper-lit), var(--ui-paper-lit)) padding-box,
+      linear-gradient(90deg, var(--ui-rk-rare), var(--ui-rk-uncommon), var(--ui-rk-legendary), var(--ui-roof), var(--ui-rk-epic)) border-box;
+  }
+
+
+  .hd-sep {
+    grid-area: sep;
+    width: var(--ui-border-thin);
+    height: 64%;
+    background: var(--ui-panel-rule);
+    border-radius: var(--ui-radius-pill);
+  }
+  .hd-coin {
+    grid-area: coin;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hd-b) * 0.1);
+    min-width: 0;
+    font-weight: var(--ty-fw-black);
+    font-size: calc(var(--hd-b) * 0.4);
+    line-height: 1;
+  }
+  .hd-coin-ico {
+    display: inline-flex;
+    flex: none;
+    width: calc(var(--hd-b) * 0.44);
+    height: calc(var(--hd-b) * 0.44);
+  }
+  .hd-coin-ico > * { width: 100%; height: 100%; object-fit: contain; }
+  .hd-coin > :last-child {
+    min-width: min(100%, calc(var(--hd-cw, 0) * 1ch));
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* is-compact (hud-glue: phone, short or upright screen): two rows, the face spans both */
+  .hd.is-compact { --hd-cmin: calc(var(--hd-b) * 2.1); }
+  .hd.is-compact .hd-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 'face lv' 'face coin';
+    column-gap: calc(var(--hd-b) * 0.14);
+    row-gap: 0;
+    padding: calc(var(--hd-b) * 0.04) calc(var(--hd-b) * 0.2) calc(var(--hd-b) * 0.04) calc(var(--hd-b) * 0.12);
+  }
+  .hd.is-compact .hd-card:not(.has-face) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'lv' 'coin';
+    padding-left: calc(var(--hd-b) * 0.2);
+  }
+  .hd.is-compact .hd-face { width: calc(var(--hd-b) * 0.66); height: calc(var(--hd-b) * 0.66); }
+  .hd.is-compact .hd-sep { display: none; }
+  .hd.is-compact .hd-lv {
+    flex-direction: row;
+    align-items: center;
+    align-self: end;
+    gap: calc(var(--hd-b) * 0.12);
+  }
+  .hd.is-compact .hd-lvtext { flex: none; align-self: center; font-size: calc(var(--hd-b) * 0.3); }
+  .hd.is-compact .hd-coin { align-self: start; font-size: calc(var(--hd-b) * 0.33); gap: calc(var(--hd-b) * 0.08); }
+  .hd.is-compact .hd-coin-ico { width: calc(var(--hd-b) * 0.32); height: calc(var(--hd-b) * 0.32); }
+  
+
+  /* ---------- quest line (under the card) ---------- */
+  .hd-qrow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hd-gap);
+    min-width: 0;
+    max-width: 100%;
+    pointer-events: none;
+  }
+  .hd-qrow > * { pointer-events: auto; }
+  .hd-quest {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    max-width: min(100%, calc(var(--hd-ln) * 12), calc(var(--hd-room) - var(--ui-hunt) - var(--hd-gap)));
+    min-height: var(--hd-ln);
+    padding: 0 calc(var(--hd-ln) * 0.12) 0 calc(var(--hd-ln) * 0.3);
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    color: var(--ui-ink);
+    border: var(--ui-line-w) solid var(--ui-wood);
+    border-radius: var(--ui-radius-s);
+    box-shadow:
+      0 0 0 var(--ui-border-hair) var(--ui-wood-dark),
+      inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease),
+      0 var(--ui-border-thin) 0 var(--ui-border-hair) var(--ui-shadow-soft);
+    font: var(--ty-fw-semi) calc(var(--hd-ln) * 0.5)/1.2 var(--ui-font);
+  }
+  .hd-q-line {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hd-ln) * 0.18);
+    min-width: 0;
+    min-height: calc(var(--hd-ln) - 2 * var(--ui-line-w));
+  }
+  .hd-q-main {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: calc(var(--hd-ln) * 0.2);
+    min-width: 0;
+    min-height: calc(var(--hd-ln) - 2 * var(--ui-line-w));
+    padding: 0;
+    text-align: start;
+  }
+  .hd-q-ico {
+    display: inline-flex;
+    flex: none;
+    width: calc(var(--hd-ln) * 0.56);
+    height: calc(var(--hd-ln) * 0.56);
+  }
+  .hd-q-ico > * { width: 100%; height: 100%; object-fit: contain; }
+  .hd-q-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hd-quest.is-icononly .hd-q-text { display: none; }
+  .hd-quest.is-icononly { padding-left: calc(var(--hd-ln) * 0.2); }
+
+  /* the chevron opens the quest panel */
+  .hd-q-chev {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hd-ln) * 0.8);
+    min-height: calc(var(--hd-ln) - 2 * var(--ui-line-w));
+    padding: 0;
+  }
+  .hd-q-chev::before { content: ''; position: absolute; inset: calc(var(--hd-ln) * -.3) calc(var(--hd-ln) * -.8) calc(var(--hd-ln) * -.3) calc(var(--hd-ln) * -.2); }
+  .hd-q-mark {
+    width: 0;
+    height: 0;
+    border-top: calc(var(--hd-ln) * 0.2) solid var(--ui-ink-2);
+    border-right: calc(var(--hd-ln) * 0.16) solid var(--ui-clear);
+    border-left: calc(var(--hd-ln) * 0.16) solid var(--ui-clear);
+  }
+  .hd-q-chev > :last-child:not(.hd-q-mark) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--hd-ln) * 0.32);
+    height: calc(var(--hd-ln) * 0.32);
+  }
+  .hd-q-leave { display: inline-flex; flex: none; align-items: center; }
+  /* Start (leaf): the shared button, one line tall */
+  .hd-q-start {
+    --ui-hit: calc(var(--hd-ln) * 0.76);
+    --ui-fs-control: calc(var(--hd-ln) * 0.44);
+    --ui-fs-action: calc(var(--hd-ln) * 0.44);
+    flex: none;
+    font-size: calc(var(--hd-ln) * 0.44);
+  }
+  .hd-q-bar {
+    margin: 0 0 calc(var(--hd-ln) * 0.16);
+    height: calc(var(--hd-ln) * 0.2);
+  }
+
+  /* kinds: claim gold, done leaf, wait muted, live plug-in */
+  .hd-quest.hd-k-claim {
+    background: linear-gradient(180deg, var(--ui-gold-top) 0%, var(--ui-gold-bot) 100%);
+    border-color: var(--ui-sun-d);
+    font-weight: var(--ty-fw-heavy);
+  }
+  .hd-quest.hd-k-done { background: var(--ui-leaf-soft); border-color: var(--ui-leaf-edge); }
+  .hd-quest.hd-k-wait { color: var(--ui-muted); }
+  .hd-quest.hd-k-live { background: var(--ui-sun-soft); }
+
+  /* the round chip beside the line (another task / back to the lobby) */
+  .hd-chip {
+    --ui-hit: var(--hd-ln);
+    --ui-fs-control: calc(var(--hd-ln) * 0.44);
+    --ui-fs-action: calc(var(--hd-ln) * 0.4);
+    flex: none;
+    border-radius: var(--ui-radius-pill);
+    font-size: calc(var(--hd-ln) * 0.44);
+  }
+  .hd-chip.hd-chip-ico { width: var(--hd-ln); }
+
+  /* the lobby drop-down (the game's node), under the line */
+  .hd-q-drop { max-width: min(100%, calc(var(--hd-ln) * 12), calc(var(--hd-room) - var(--ui-hunt) - var(--hd-gap))); }
+
+  /* ---------- button row (top-right) ---------- */
+  .hd-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--hd-gap);
+    min-width: 0;
+    --ui-iconbtn: var(--hd-b);
+  }
+  .hd-btn { flex: none; min-width: 0; }
+  /* place buttons and extras shrink first when a landscape row is crowded */
+  .hd-btn.hd-flex {
+    --ui-iconbtn: max(calc(var(--hd-b) * 0.7), min(var(--hd-b), calc((var(--hd-room) - var(--hd-cmin) - var(--hd-gap) - var(--hd-f, 4) * var(--hd-b) - (var(--hd-n, 4) - 1) * var(--hd-gap)) / var(--hd-k, 1))));
+  }
+  .hd-in { animation: hd-pop var(--ui-dur-l) ease-out backwards; }
+  @keyframes hd-pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* portrait: the card beside the four fixed buttons; added buttons form a second row, same size and gap */
+  @media (orientation: portrait) {
+    .hd-card { max-width: max(var(--hd-cmin), calc(var(--hd-room) - 4 * var(--hd-b) - 4 * var(--hd-gap))); }
+    .hd-row {
+      display: grid;
+      grid-template-columns: repeat(4, var(--hd-b));
+      grid-auto-rows: var(--hd-b);
+      justify-content: start;
+      direction: rtl; /* fills from the right; --hd-o keeps reading order */
+    }
+    .hd-btn { direction: ltr; grid-row: 2; order: var(--hd-o, 0); }
+    .hd-btn:not(.hd-flex) { grid-row: 1; grid-column: var(--hd-c, auto); }
+    .hd-btn.hd-flex { --ui-iconbtn: var(--hd-b); }
+    .hd-quest, .hd-q-drop { max-width: min(100%, calc(var(--hd-room) - var(--hd-k0, 0) * (var(--hd-b) + var(--hd-gap))), calc(var(--hd-room) - var(--ui-hunt) - var(--hd-gap))); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hd-in { animation: none; }
+  }
+}

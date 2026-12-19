@@ -1,0 +1,13 @@
+{
+  "needLogin": "Log in to make friends",
+  "gone": "This person is no longer in the room",
+  "guest": "This person is playing as a guest and can't be friended yet",
+  "self": "That's you!",
+  "already": "You're already friends",
+  "theirFull": "The other player's friend list is full",
+  "pending": "Request already sent, wait for them to answer",
+  "myFull": "Your friend list is full ({max} friends)",
+  "whisperFriends": "You can only whisper to friends",
+  "whisperBlocked": "Links, emails and phone numbers can't be sent",
+  "homeGuard": "You drove off a visitor who came to fight"
+}

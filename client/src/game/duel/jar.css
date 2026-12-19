@@ -1,0 +1,25 @@
+/* The match jar (jar.js): a small cream-and-wood tag by my plate (upright: to its right; sideways: over it). It shows only while the match is played. */
+.du-jar { position: absolute; z-index: var(--ui-z-3); left: calc(var(--left) + 208px * var(--u)); bottom: calc(var(--bottom) + 14px * var(--u)); display: flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-1) var(--ui-space-2h) var(--ui-space-1) var(--ui-space-2); box-sizing: border-box; border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: linear-gradient(var(--ui-tip-ink), var(--ui-panel-band)); box-shadow: 0 3px 0 var(--edge), inset 0 0 0 1px var(--ui-on-leaf); transform: scale(var(--u)); transform-origin: left bottom; pointer-events: none; font-family: var(--font); color: var(--ink); }
+.du-jar .pix { flex: none; width: 22px; height: 22px; }
+.du-jar-col { display: flex; flex-direction: column; line-height: 1; min-width: 44px; }
+.du-jar-label { font: var(--ty-fw-black) var(--ty-badge-fs)/1 var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ui-wood-crease); white-space: nowrap; }
+.du-jar-n { font: var(--ty-fw-black) var(--ty-section-fs)/1.05 var(--font); color: var(--ui-wood-bevel); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.du-jar.full { background: linear-gradient(var(--ui-x-ffe487), var(--ui-sun)); }
+.du-jar.full .du-jar-label { color: var(--ui-line); }
+.du-jar-share { position: absolute; right: -4px; top: -11px; padding: var(--ui-space-0) var(--ui-space-2); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-el-thuy-soft); color: var(--ui-mood-draw-d); font: var(--ty-fw-black) var(--ty-badge-fs)/1.2 var(--font); font-style: normal; white-space: nowrap; }
+.duel.wide .du-jar { left: var(--left); bottom: calc(var(--bottom) + 80px * var(--u)); }
+.duel.ended .du-jar, .duel.rs-on .du-jar { display: none; }
+.du-num.jar { color: var(--ui-x-ffe487); }
+.du-jarcoin { z-index: var(--ui-z-3); }
+.du-jar.hint .du-jar-label { font-size: calc(var(--ty-badge-fs) * 0.79); text-transform: none; letter-spacing: 0; color: var(--ui-wood-bevel); }
+
+/* Inside my plate (owner 12-15): the jar is a small coin + number at the right end of my name bar; the name is cut with … before it. Nothing lies over the Hết lượt button. */
+.duel .du-plate .du-jar.in-plate { position: absolute; left: auto; bottom: auto; right: 8px; top: 4px; height: 18px; padding: 0 var(--ui-space-1) 0 var(--ui-space-1); gap: var(--ui-space-1); border: 1px solid var(--side-dark, var(--ui-wood-bevel)); border-radius: var(--ui-radius-xs); background: var(--ui-seg-top); box-shadow: none; transform: none; z-index: var(--ui-z-2); }
+.duel .du-plate .du-jar.in-plate .pix { width: 13px; height: 13px; }
+.duel .du-plate .du-jar.in-plate .du-jar-col { min-width: 0; }
+.duel .du-plate .du-jar.in-plate .du-jar-label, .duel .du-plate .du-jar.in-plate .du-jar-share { display: none; }
+.duel .du-plate .du-jar.in-plate .du-jar-n { font: var(--ty-fw-black) var(--ty-badge-fs)/16px var(--font); color: var(--ui-wood-bevel); }
+.duel .du-plate .du-jar.in-plate.full { background: linear-gradient(var(--ui-x-ffe487), var(--ui-sun)); }
+.duel .du-plate .du-jar.in-plate.hint .du-jar-label { display: none; } /* (no hint bubble: it would lie over the hand) */
+.du-plate.has-jar .du-name { padding-right: calc(var(--ui-space-6, 48px) + var(--ui-space-2)); }
+.duel.ended .du-plate .du-jar.in-plate, .duel.rs-on .du-plate .du-jar.in-plate { display: none; }

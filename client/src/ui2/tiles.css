@@ -1,0 +1,178 @@
+@layer ui-components {
+  .ui-tiles {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-tile-min)), var(--ui-tile-max)));
+    gap: var(--ui-space-2);
+    justify-content: start;
+    min-width: 0;
+  }
+  /* Grid tiles only. A screen tile wears .ui-tile for the look and keeps its own layout. */
+  .ui-tiles > .ui-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    width: 100%;
+    max-width: var(--ui-tile-max);
+    min-width: 0;
+  }
+  .ui-tile-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: var(--ui-space-2);
+  }
+  .ui-tile-name {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ui-tile-name-lines);
+    line-clamp: var(--ui-tile-name-lines);
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: manual;
+    text-overflow: ellipsis;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .ui-tile-price, .ui-tile-ok, .ui-tile-lock {
+    position: absolute;
+    z-index: var(--ui-z-1);
+    pointer-events: none;
+  }
+  /* the price hangs on the picture's bottom edge, centred: it never hides the picture */
+  .ui-tile-price {
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    padding: 0 var(--ui-space-1);
+    white-space: nowrap;
+  }
+  .ui-tile-ok, .ui-tile-lock {
+    top: var(--ui-space-1);
+    display: grid;
+    place-items: center;
+    height: var(--ui-mark);
+  }
+  .ui-tile-ok {
+    right: var(--ui-space-1);
+    width: var(--ui-mark);
+  }
+  .ui-tile-lock {
+    left: var(--ui-space-1);
+    padding: 0 var(--ui-space-1);
+  }
+  /* sizes: the columns come from tokens (a count on a phone, auto-fill and capped on a wide screen) */
+  .ui-tiles.is-sm {
+    grid-template-columns: repeat(var(--ui-tile-sm-cols), minmax(min(100%, var(--ui-tile-sm-min)), var(--ui-tile-sm-max)));
+    gap: var(--ui-space-1);
+  }
+  .ui-tiles.is-md {
+    grid-template-columns: repeat(var(--ui-tile-md-cols), minmax(min(100%, var(--ui-tile-md-min)), var(--ui-tile-md-max)));
+  }
+  .ui-tiles.is-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* shop: vertical cards, 4 a row on a phone; equal height (the grid stretches them, the buy button rests at the bottom) */
+  .ui-tiles.is-shop {
+    grid-template-columns: repeat(var(--ui-tile-shop-cols), minmax(min(100%, var(--ui-tile-shop-min)), 1fr));
+    align-items: stretch;
+  }
+  .ui-tiles.is-shop { --ui-tile-name-fs: var(--ty-caption-fs); --ui-tile-name-lines: 1; justify-content: stretch; }
+  .ui-tiles.is-shop > .ui-tile { max-width: none; }
+  /* a small picture frame, centred in the card (a big card only gets more air, never a bigger picture) */
+  .ui-tiles.is-shop > .ui-tile > .ui-tile-art { width: min(100%, var(--ui-tile-shop-pic)); margin-inline: auto; }
+  .ui-tiles.is-shop .ui-tile-buy .ui-btn { --ui-hit: var(--ui-action-h); --ui-btn-fs: var(--ty-caption-fs); }
+  .ui-tiles.is-shop .ui-tile-buy .ui-btn-in { padding-inline: var(--ui-space-1); gap: var(--ui-space-0); }
+  .ui-tiles.is-sm > .ui-tile, .ui-tiles.is-md > .ui-tile, .ui-tiles.is-row > .ui-tile { max-width: none; }
+  /* row tile: picture | a column of name, sub and the buy node under them (its own width); the tile is about the picture's height */
+  .ui-tiles > .ui-tile.is-row {
+    display: grid;
+    grid-template-columns: var(--ui-tile-row-pic) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--ui-space-2);
+    row-gap: var(--ui-space-1);
+    align-items: center;
+    align-content: center;
+    padding: var(--ui-space-2);
+  }
+  .ui-tile.is-row > .ui-tile-art { grid-column: 1; grid-row: 1 / 4; margin-bottom: 0; align-self: center; }
+  .ui-tile.is-row > .ui-tile-name { -webkit-line-clamp: 2; line-clamp: 2; grid-column: 2; grid-row: 1; align-self: end; text-align: left; }
+  .ui-tile.is-row > .ui-tile-sub { grid-column: 2; grid-row: 2; align-self: start; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui-tile.is-row > .ui-tile-buy { grid-column: 2; grid-row: 3; justify-self: start; max-width: 100%; margin-top: 0; }
+  .ui-tile.is-row > .ui-tile-buy > * { flex: 0 1 auto; }
+  .ui-tile-buy > .ui-btn, .ui-tile-buy > .ui-btn .ui-btn-in { min-height: var(--ui-seg-h); }
+  .ui-tile.is-row > .ui-tile-name:empty + .ui-tile-sub { grid-row: 1 / 3; align-self: center; }
+  .ui-tile.is-row .ui-tile-pic { inset: var(--ui-pic-air); }
+  .ui-tile-sub:empty { display: none; }
+  .ui-tile-flag {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    padding: 0 var(--ui-space-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: var(--ui-z-1);
+    pointer-events: none;
+  }
+  .ui-tile-fav {
+    position: absolute;
+    top: var(--ui-space-1);
+    right: var(--ui-space-1);
+    z-index: var(--ui-z-1);
+    width: var(--ui-mark);
+    height: var(--ui-mark);
+    clip-path: polygon(50% 92%, 8% 48%, 8% 22%, 22% 8%, 38% 8%, 50% 22%, 62% 8%, 78% 8%, 92% 22%, 92% 48%);
+    pointer-events: none;
+  }
+  .ui-tile-name:empty { display: none; }
+  /* item tile: the picture fills the art, the count sits in its bottom-right corner, the buy node is full width */
+  .ui-tile.has-pic { container-type: inline-size; }
+  .ui-tile.has-pic > .ui-tile-art { margin-bottom: 0; }
+  .ui-tile.has-pic.has-price > .ui-tile-art { margin-bottom: var(--ui-space-3); }
+  /* small-pic tile: the art box is a column in normal flow (picture, then the price pill), so the pill never hangs over the small picture and the name under it keeps its air */
+  .ui-tile.is-smallpic > .ui-tile-art,
+  .ui-tile.is-smallpic.has-pic.has-price > .ui-tile-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-2);
+    aspect-ratio: auto;
+    height: auto;
+    margin-bottom: var(--ui-space-2);
+  }
+  .ui-tile.is-smallpic .ui-tile-pic { position: static; inset: auto; flex: none; width: var(--ui-tab-ico); height: var(--ui-tab-ico); }
+  .ui-tile.is-smallpic .ui-tile-pic > * { width: var(--ui-tab-ico); height: var(--ui-tab-ico); max-width: none; max-height: none; }
+  .ui-tile.is-smallpic .ui-tile-price { position: static; flex: none; left: auto; bottom: auto; transform: none; }
+  .ui-tile-pic {
+    position: absolute;
+    inset: 9% 12% 17% 9%;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .ui-tile-pic > * { max-width: 100%; max-height: 100%; }
+  .ui-tile-pic > img, .ui-tile-pic > canvas, .ui-tile-pic > svg { width: 100%; height: 100%; object-fit: contain; }
+  /* a pixel / pack sprite (span.pix, sheet as background): sized by the picture box, square, like the svg before */
+  .ui-tile-pic > .pix { width: auto; height: 100%; aspect-ratio: 1; }
+  .ui-tile-n {
+    position: absolute;
+    z-index: var(--ui-z-1);
+    right: 6%;
+    bottom: 14%;
+    min-width: var(--ui-count);
+    padding-inline: var(--ui-space-1);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .ui-tile-buy { display: flex; min-width: 0; margin-top: auto; }
+  .ui-tile-buy > * { flex: 1 1 auto; min-width: 0; }
+}

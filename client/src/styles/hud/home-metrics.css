@@ -1,0 +1,5 @@
+/* Home HUD metrics. The pack tokens also set --m / --cl-w / --cl-h (JS reads those names).
+   This layer sits above ui-tokens, so the home's own numbers keep winning and the old HUD does not move. */
+html.home-only { --row: 44px; --m: 16px; --hm: 72px; --hs: 56px; --hd: 56px; --hg: 12px; --hfoot: 8px; --hlab: 30px; --hrim: var(--ui-wood);
+  --cl-w: calc(var(--hm) + var(--hg) + var(--hs)); --cl-h: calc(var(--hfoot) + var(--hm) + var(--hlab)); --dock-w: 156px; --dock-up: 164px; }
+html.home-only:is(.scr-phone, .scr-low) { --m: 12px; --hm: 68px; --hs: 52px; }

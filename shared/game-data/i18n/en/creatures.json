@@ -1,0 +1,116 @@
+{
+ "creatures": {
+  "zebra": {
+   "arena": {
+    "skill": {
+     "name": "Back kick",
+     "sfx": "BOP!",
+     "desc": "Kick backwards while running: 32 damage, knocks chasers far away"
+    }
+   }
+  },
+  "lion": {
+   "arena": {
+    "blurb": "Hunter",
+    "skill": {
+     "name": "Intimidating roar",
+     "sfx": "ROAAR!",
+     "desc": "Roar within 8 m: no damage, but foes panic, hit 30% weaker and slow down for 3.5 seconds"
+    }
+   }
+  },
+  "bear": {
+   "arena": {
+    "skill": {
+     "name": "Spin swipe",
+     "sfx": "WHAP!",
+     "desc": "Swipe all around you, 3.6 m: 30 damage, 1 second stun"
+    }
+   }
+  },
+  "tiger": {
+   "arena": {
+    "blurb": "Ambusher",
+    "skill": {
+     "name": "Ambush pounce",
+     "sfx": "POUNCE!",
+     "desc": "Pounce up to 9 m: the first foe hit loses 42 health and is stunned"
+    }
+   }
+  },
+  "antelope": {
+   "arena": {
+    "skill": {
+     "name": "Great leap",
+     "sfx": "WHOOSH!",
+     "desc": "Leap towards your aim, immune to damage in the air, then run faster for 3 seconds"
+    }
+   }
+  },
+  "wolf": {
+   "arena": {
+    "skill": {
+     "name": "Call the pack",
+     "sfx": "AWOOO!",
+     "desc": "Call 2 wolf pups to fight beside you for 12 seconds"
+    }
+   }
+  },
+  "polar_bear": {
+   "arena": {
+    "blurb": "Thick fat",
+    "skill": {
+     "name": "Sky-splitting smash",
+     "sfx": "SLAM!",
+     "desc": "Smash hard in front: 52 damage, knocks foes far away"
+    }
+   }
+  },
+  "hippo": {
+   "arena": {
+    "blurb": "Thick skin",
+    "skill": {
+     "name": "Charging ram",
+     "sfx": "BOOM BOOM!",
+     "desc": "Charge 12 m: every animal on the way loses 26 health, is knocked back and stunned"
+    }
+   }
+  },
+  "panda": {
+   "arena": {
+    "skill": {
+     "name": "Bamboo munch",
+     "sfx": "CRUNCH",
+     "desc": "Munch bamboo for 3 seconds: heal 15 health per second, take 30% less damage, move slowly"
+    }
+   }
+  },
+  "giraffe": {
+   "arena": {
+    "skill": {
+     "name": "Neck whip",
+     "sfx": "WHOOSH!",
+     "desc": "Whip your neck all around you, 4.6 m: 26 damage, knocks foes far away"
+    }
+   }
+  },
+  "elephant": {
+   "arena": {
+    "skill": {
+     "name": "Ground stomp",
+     "sfx": "BOOM!",
+     "desc": "Stomp all around you, 4.5 m: 24 damage, 1.5 second stun"
+    }
+   }
+  },
+  "baby": {
+   "arena": {
+    "skill": {
+     "name": "Little stomp",
+     "sfx": "THUMP!",
+     "desc": "Stomp all around you, 3.5 m: 18 damage, 0.8 second stun"
+    }
+   }
+  }
+ }
+}

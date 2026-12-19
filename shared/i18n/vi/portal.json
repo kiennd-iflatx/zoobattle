@@ -1,0 +1,9 @@
+{
+  "retryTitle": "Chưa vào được nhà",
+  "retryButton": "Thử lại",
+  "retryDown": "Chưa nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.",
+  "retrySlow": "Mạng hơi chậm nên chưa vào được. Thử lại nhé.",
+  "retryError": "Chưa vào được: {reason}",
+  "retryKicked": "Bạn vừa bị mời ra khỏi nhà: {reason}",
+  "retryReplaced": "Tài khoản này đang chơi ở nơi khác. Bấm thử lại để chơi ở đây."
+}

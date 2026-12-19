@@ -1,0 +1,189 @@
+{
+ "wildlife": {
+  "species": {
+   "cheo_cheo": {
+    "name": "Mouse-deer",
+    "home": "Forests of south-central Vietnam",
+    "why": "Poachers' snares are set all over the forest.",
+    "moment": "freezes and stares straight into the lens",
+    "facts": {
+     "0": "The silver-backed chevrotain is about the size of a rabbit, one of the smallest hoofed animals in the world.",
+     "1": "For almost 30 years nobody saw one, until camera traps in south-central Vietnam's forests caught it in 2019.",
+     "2": "People call it a \"mouse deer\", but it is neither a deer nor a mouse.",
+     "3": "Male chevrotains have no antlers; instead, two small fangs stick out.",
+     "4": "Its front half is reddish brown and its back half silvery gray, hence the name \"silver-backed\"."
+    }
+   },
+   "cao_vit_gibbon": {
+    "name": "Cao Vit gibbon",
+    "home": "Trung Khanh, Cao Bang (Vietnam) and forests across the border",
+    "why": "Forest is cut for fields and firewood.",
+    "moment": "sings a duet that echoes through the forest",
+    "word": "OO-OOP!",
+    "facts": {
+     "0": "Only about 70 Cao Vit gibbons are left in the whole world, living in one small limestone forest.",
+     "1": "Once thought extinct, the Cao Vit gibbon was found again in Cao Bang in 2002.",
+     "2": "Every early morning, the gibbon family sings duets that echo across the mountains.",
+     "3": "Females are pale gold, while males turn black as they grow up.",
+     "4": "Gibbons have no tail; they swing from branch to branch very fast on long arms."
+    }
+   },
+   "snub_nosed_monkey": {
+    "name": "Snub-nosed monkey",
+    "home": "Limestone forests of Tuyen Quang and Ha Giang (Vietnam)",
+    "why": "Illegal hunting and shrinking forest.",
+    "moment": "sits picking young leaves and munching happily",
+    "word": "MUNCH MUNCH",
+    "facts": {
+     "0": "The Tonkin snub-nosed monkey lives only in Vietnam, with about 250 left in the world.",
+     "1": "Its nose, turned up to the sky, makes it easy to tell apart from other langurs.",
+     "2": "It has lovely pink lips.",
+     "3": "It lives in groups high in the trees and rarely comes down to the ground.",
+     "4": "It eats young leaves, fruit and flowers."
+    }
+   },
+   "swinhoe_turtle": {
+    "name": "Swinhoe's turtle",
+    "home": "Lakes and rivers of northern Vietnam",
+    "why": "Polluted and filled-in lakes and rivers, and getting caught in fishing nets.",
+    "moment": "pokes its head up for one long breath",
+    "word": "PHHH…",
+    "facts": {
+     "0": "The Swinhoe's softshell turtle is one of the biggest softshell turtles on Earth and can weigh over 100 kg.",
+     "1": "Many scientists think the famous Hoan Kiem Lake turtle in Hanoi belonged to this species.",
+     "2": "Very few are left; scientists have confirmed just one at Dong Mo Lake (Hanoi).",
+     "3": "Its shell is soft like leather, not hard like other turtles' shells.",
+     "4": "It likes to poke its head above the water to breathe, then dive back into the mud."
+    }
+   },
+   "sarus_crane": {
+    "name": "Sarus crane",
+    "home": "Mekong Delta (Vietnam), Cambodia, India",
+    "why": "Flooded fields are turned into rice paddies, so cranes lose their feeding grounds.",
+    "moment": "spreads its wings and dances",
+    "facts": {
+     "0": "The sarus crane is the tallest flying bird in the world, standing almost as high as a grown person.",
+     "1": "Cranes pick one mate and stay together for life.",
+     "2": "When happy, a pair spreads their wings, dances and calls across the whole field.",
+     "3": "Sarus cranes once flew to Tram Chim National Park (Dong Thap) every dry season, but only a few come back now.",
+     "4": "The crane's red head is bare skin, with no feathers."
+    }
+   },
+   "owston_civet": {
+    "name": "Owston's civet",
+    "home": "Forests of northern Vietnam, Laos and southern China",
+    "why": "Wire snares are set in the forest.",
+    "moment": "pushes its nose to the ground sniffing for worms",
+    "word": "SNIFF SNIFF",
+    "facts": {
+     "0": "Owston's civet has big black stripes across its back, like a tiny tiger.",
+     "1": "Its favorite food is earthworms, and it sniffs them out with its long nose.",
+     "2": "It hunts at night and sleeps by day in tree hollows or rock caves.",
+     "3": "Cuc Phuong National Park has a rescue center that cares for Owston's civets.",
+     "4": "Its tail has black rings, and the back half is solid black."
+    }
+   },
+   "malayan_tapir": {
+    "name": "Malayan tapir",
+    "home": "Rainforests of the Malay Peninsula, southern Thailand, Myanmar and Sumatra",
+    "why": "Forest is cleared for plantations and many are hit by cars crossing roads.",
+    "moment": "curls its short trunk up to sniff the wind",
+    "word": "PHEW PHOO",
+    "facts": {
+     "0": "The Malayan tapir wears a two-tone \"coat\": black head and legs with a white saddle on its back. In the dark forest, that makes it look like a boulder.",
+     "1": "Its short trunk is its nose and upper lip joined together, and it plucks leaves with it like a small hand.",
+     "2": "Baby tapirs have white stripes and spots like a watermelon, which fade after a few months.",
+     "3": "Tapirs swim very well and can even walk along the river bottom.",
+     "4": "The tapir's closest relatives are horses and rhinos, not pigs."
+    }
+   },
+   "shoebill": {
+    "name": "Shoebill",
+    "home": "East African swamps (Uganda, South Sudan, Zambia…)",
+    "why": "Swamps are drained and eggs are stolen.",
+    "moment": "clacks its bill to greet you",
+    "word": "CLACK CLACK!",
+    "facts": {
+     "0": "The shoebill's huge bill, like a big shoe, lets it catch even large fish.",
+     "1": "It can stand still for hours, waiting for fish to swim close.",
+     "2": "Shoebills clatter their bills to greet each other.",
+     "3": "It is called a stork but is actually a close relative of pelicans.",
+     "4": "A shoebill can stand over 1 meter tall."
+    }
+   },
+   "hirola": {
+    "name": "Hirola",
+    "home": "Grasslands on the Kenya–Somalia border (Africa)",
+    "why": "Hunting, drought, disease and livestock competing for grass.",
+    "moment": "rubs the gland under its eye on a grass tip to mark it",
+    "word": "RUSTLE",
+    "facts": {
+     "0": "The hirola is also called the \"four-eyed antelope\": a big black gland under each eye looks like an extra pair of eyes.",
+     "1": "White rings around its eyes make it look like it is wearing glasses.",
+     "2": "Only a few hundred hirolas are left in the world.",
+     "3": "The hirola is the last living member of its genus; its relatives survive only as fossils.",
+     "4": "In Kenya, local people built fenced reserves to shelter hirolas from lions."
+    }
+   },
+   "sifaka": {
+    "name": "Sifaka",
+    "home": "Dry forests of north-west Madagascar (Africa)",
+    "why": "Forest is burned for fields and the animals are hunted.",
+    "moment": "hops sideways on two legs as if dancing",
+    "word": "TWANG TWANG!",
+    "facts": {
+     "0": "A sifaka's legs are much longer than its arms, so on the ground it does not crawl but hops sideways on two legs, as if dancing.",
+     "1": "The name \"sifaka\" imitates its alarm call, \"shi-fak!\".",
+     "2": "In the morning, sifakas like to sit with their arms spread wide to warm up in the sun.",
+     "3": "In the trees, a sifaka can leap up to 10 m from trunk to trunk.",
+     "4": "Sifakas live only on the island of Madagascar and nowhere else on Earth."
+    }
+   },
+   "black_footed_ferret": {
+    "name": "Black-footed ferret",
+    "home": "Grasslands of western North America",
+    "why": "Prairie dogs, its main food, were almost wiped out, plus the plague.",
+    "moment": "arches its back and hops with a \"dook dook\" like a martial dance",
+    "word": "DOOK DOOK!",
+    "facts": {
+     "0": "The black-footed ferret was thought extinct, until a small group was found in Wyoming (USA) in 1981.",
+     "1": "Every black-footed ferret alive today descends from the last 18 rescued and bred.",
+     "2": "It eats prairie dogs and sleeps in their burrows too.",
+     "3": "The black mask around its eyes makes it look like a tiny burglar.",
+     "4": "When happy, a ferret arches its back and hops around, saying \"dook dook\"; people call it the weasel war dance."
+    }
+   },
+   "pygmy_loris": {
+    "name": "Pygmy slow loris",
+    "home": "Forests of Vietnam, Laos, Cambodia and southern China",
+    "why": "Captured for the pet trade and medicine, and forests are cut down.",
+    "moment": "raises both arms over its head defensively",
+    "word": "HISS!",
+    "facts": {
+     "0": "The pygmy loris is one of very few venomous mammals: its venom gland is in its elbow.",
+     "1": "When scared, it raises both arms over its head to bring the gland close to its mouth, like a martial-arts stance.",
+     "2": "Its big round eyes help it see in the dark. It climbs trees slowly and very quietly.",
+     "3": "The pygmy loris loves sweet tree sap and insects.",
+     "4": "Never buy a loris as a pet: every one sold was taken from the forest. The rescue center at Cuc Phuong has cared for many and released them back into the wild."
+    }
+   }
+  },
+  "statuses": {
+   "CR": "Critically endangered",
+   "EN": "Endangered",
+   "VU": "Vulnerable",
+   "DD": "Data deficient (too rare to count)"
+  },
+  "tiers": {
+   "rare": {
+    "name": "Rare"
+   },
+   "very_rare": {
+    "name": "Very rare"
+   },
+   "ultra_rare": {
+    "name": "Ultra rare"
+   }
+  }
+ }
+}

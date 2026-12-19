@@ -1,0 +1,16 @@
+@layer ui-features {
+  /* Quests (05): the only two rules the kit has no part for. */
+
+  /* The panel is hidden while there is no tab (no quest of any kind): the kit panel has no hidden rule. */
+  .qs-panel[hidden] { display: none; }
+
+  /* The tab strip stays on top while the body scrolls under it; room above for the corner dot. */
+  .qs-top {
+    position: sticky;
+    top: 0;
+    z-index: var(--ui-z-1);
+    padding-block: var(--ui-space-1) 0;
+    margin-top: calc(var(--ui-space-1) * -1);
+    background: var(--ui-paper);
+  }
+}

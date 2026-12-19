@@ -1,0 +1,66 @@
+/* ── Care moments with an animal: Vuốt ve (ui/care-hud.js) ──────────────────────────────────────
+   Focus mode: the dock, the action panel, the animal menu and a booth game's thumb hide while a session runs;
+   the one action is the round thumb button where the main button is; feedback sits on the animal (.care-tag). */
+/* The one corner rule: while a care moment runs the care thumb is the only round action button in the bottom-right corner.
+   Everything else that can sit there steps aside: the dock (main button, ride skill, toss, choice buttons), the slot's thumb and side
+   buttons, and a game's own slot button ([data-slot-el], marked by ui/game-hud.js). */
+body.care-on :is(.gameThumb, .gameExtras, [data-slot-el]) { display: none !important; }
+.care-tag[hidden] { display: none; }
+.careHud { position: fixed; inset: 0; z-index: var(--z-lane); pointer-events: none; }
+.careHud[hidden] { display: none; }
+.care-thumb { --size: calc(var(--pri) + 30px); position: absolute; pointer-events: auto; cursor: pointer;
+  right: calc(var(--m) + 14px + var(--ui-safe-right)); bottom: calc(var(--m) + 14px + var(--ui-safe-bottom));
+  width: var(--size); height: var(--size); padding: 0; box-sizing: border-box; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ui-space-0);
+  color: var(--ink); background: var(--sun); border: 4px solid var(--edge);
+  box-shadow: 0 5px 0 var(--edge), 0 10px 16px color-mix(in srgb, var(--ui-on-sun) 22%, transparent);
+  font: var(--ty-number-big); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ui-dur-xs), box-shadow var(--ui-dur-xs), background var(--ui-dur-m); }
+.care-thumb.down { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+.care-thumb .ct-label { position: relative; z-index: var(--ui-z-1); letter-spacing: .02em; }
+.care-thumb .ct-sub { position: relative; z-index: var(--ui-z-1); font: var(--ty-fw-black) var(--ty-badge-fs)/1.1 var(--font); color: var(--edge); }
+.care-thumb .ct-sub:empty { display: none; }
+.care-thumb .ct-sub .pix { width: 1.2em; height: 1.2em; vertical-align: -.25em; }
+.care-thumb .ct-ring { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+.care-thumb .ct-track { fill: none; stroke: color-mix(in srgb, var(--ui-on-leaf) 90%, transparent); stroke-width: 7; }
+.care-thumb .ct-arc { fill: none; stroke: var(--leaf); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset var(--ui-dur-m), stroke var(--ui-dur-m); }
+.care-thumb[data-tone="sun"] .ct-arc { stroke: var(--sun-d); }
+.care-thumb[data-tone="roof"] .ct-arc { stroke: var(--roof); }
+.care-thumb[data-tone="roof"] { background: var(--ui-panel-band); }
+.care-thumb.on { background: var(--ui-bubble-mine); }
+.care-thumb.pop .ct-ring { animation: care-ring var(--ui-dur-l) ease-out; }
+@keyframes care-ring { 40% { transform: rotate(-90deg) scale(1.08); } }
+.care-x { position: absolute; pointer-events: auto; cursor: pointer; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  right: calc(var(--m) + 14px + var(--ui-safe-right) + var(--pri) + 30px + 2px);
+  bottom: calc(var(--m) + 14px + var(--ui-safe-bottom) + var(--pri) + 30px - 30px);
+  font: var(--ty-fw-black) var(--ty-row-fs)/1 var(--font); color: var(--ink); background: var(--paper); border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); }
+.care-x:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+.care-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-1); will-change: transform; }
+.care-tag .ct-mood { display: grid; place-items: center; width: 40px; height: 40px; background: var(--paper); border: 3px solid var(--edge); border-radius: 50%; box-shadow: 0 3px 0 var(--edge); }
+.care-tag .ct-mood .pix { width: 26px; height: 26px; }
+.care-tag .ct-mood[data-mood="2"] { background: var(--ui-slider-thumb); animation: care-twitch var(--ui-dur-m) linear infinite; }
+.care-tag .ct-coins { padding: var(--ui-space-1) var(--ui-space-2h); white-space: nowrap; font: var(--ty-fw-black) var(--ty-num-fs)/1.2 var(--font); color: var(--ink); background: var(--sun); border: 3px solid var(--edge); border-radius: var(--ui-radius-pill); box-shadow: 0 3px 0 var(--edge); }
+.care-tag .ct-coins .pix { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+.care-tag .ct-hint { padding: var(--ui-space-0) var(--ui-space-2); white-space: nowrap; font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.2 var(--font); color: var(--paper); background: color-mix(in srgb, var(--ui-on-sun) 82%, transparent); border-radius: var(--ui-radius-xs); }
+.care-tag .ct-hint kbd { font: var(--ty-fw-black) var(--ty-badge-fs) var(--font); padding: 0 var(--ui-space-1); color: var(--ink); background: var(--paper); border-radius: var(--ui-radius-2xs); }
+.care-tag [hidden] { display: none !important; }
+.care-tag .pop { animation: care-pop var(--ui-dur-l) ease-out; }
+@keyframes care-pop { 35% { transform: scale(1.22) translateY(-3px); } }
+@keyframes care-twitch { 25% { transform: translateX(-2px) rotate(-4deg); } 75% { transform: translateX(2px) rotate(4deg); } }
+.hud-touch .care-tag .ct-hint { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+.care-tag .pop,
+.care-thumb.pop .ct-ring,
+.care-tag .ct-mood[data-mood="2"] { animation: none; }
+}
+.wishLayer { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-tags); }
+.wish-bubble { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: 0; padding: 0; transition: opacity var(--ui-dur-l); will-change: transform; }
+.wish-bubble { width: 32px; height: 32px; box-sizing: border-box; padding: var(--ui-space-1); border-radius: var(--ui-radius-m); background: color-mix(in srgb, var(--ui-white) 55%, transparent); box-shadow: 0 2px 6px color-mix(in srgb, var(--ui-on-sun) 30%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--ui-white) 70%, transparent); }
+.wish-bubble::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: calc(var(--ui-space-1) * -1); transform: rotate(45deg); background: color-mix(in srgb, var(--ui-white) 55%, transparent); border-radius: 0 0 var(--ui-radius-2xs) 0; }
+.wish-bubble .pix { display: block; position: relative; z-index: var(--ui-z-1); width: 24px; height: 24px;
+  filter: drop-shadow(1px 0 0 var(--ui-tip-bg)) drop-shadow(-1px 0 0 var(--ui-tip-bg)) drop-shadow(0 1px 0 var(--ui-tip-bg)) drop-shadow(0 -1px 0 var(--ui-tip-bg)); }
+.wish-bubble b { z-index: var(--ui-z-2); position: absolute; right: -6px; top: -6px; width: 13px; height: 13px; display: block; box-sizing: border-box; border: 1.5px solid var(--ui-tip-bg); border-radius: 50%;
+  background: var(--roof); color: var(--ui-white); font: var(--ty-fw-black) calc(var(--ty-badge-fs) * 0.75)/10px var(--font); text-align: center; box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-black) 40%, transparent); }
+.wish-bubble[hidden] { display: none; }
+body.care-on .wishLayer,
+body.game-playing .wishLayer { display: none; }

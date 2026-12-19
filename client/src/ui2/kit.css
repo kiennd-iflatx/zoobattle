@@ -1,0 +1,120 @@
+/* Structure of the kit marks (stars, hint, empty, lock mark, reward chip) and the region tab / tile corners. No colours. */
+@layer ui-components {
+  /* [hidden] always wins on a kit part whose rule sets display (higher selector, no !important). */
+  [class*='ui-'][hidden] { display: none; }
+
+  .ui-stars {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ui-star { display: inline-grid; place-items: center; width: 1em; height: 1em; }
+  /* a pixel star on a fractional em size lands on a different sub-pixel in every cell (nearest-neighbour makes them unequal): a whole pixel size, the same for all */
+  @supports (width: round(1em, var(--ui-px))) { .ui-star { width: round(1em, var(--ui-px)); height: round(1em, var(--ui-px)); } }
+  .ui-star > * { width: 100%; height: 100%; }
+  .ui-stars.is-ring { padding: 0 var(--ui-space-1); }
+
+  .ui-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-1);
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ui-hint-ico { display: inline-grid; flex: none; width: 1.2em; height: 1.2em; }
+  .ui-hint-ico > * { width: 100%; height: 100%; }
+
+  .ui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    min-width: 0;
+    padding: var(--ui-space-3) var(--ui-space-2);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .ui-empty-ico { display: grid; place-items: center; width: calc(48 * var(--ui-u)); height: calc(48 * var(--ui-u)); }
+  .ui-empty-ico > * { width: 100%; height: 100%; }
+  .ui-empty-title, .ui-empty-text { margin: 0; max-width: 100%; }
+
+  .ui-lockmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+    min-width: 0;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  .ui-lockmark-ico { flex: none; width: 0.9em; height: 1.05em; }
+  .ui-lockmark-text { min-width: 0; overflow-wrap: anywhere; }
+
+  .ui-reward {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: calc(var(--ui-mark) + var(--ui-space-2));
+    padding: 0 var(--ui-space-2);
+    vertical-align: middle;
+  }
+  .ui-reward-ico { display: inline-grid; flex: none; width: 1.25em; height: 1.25em; }
+  .ui-reward-ico > * { width: 100%; height: 100%; }
+  .ui-reward-text { min-width: 0; overflow-wrap: anywhere; }
+
+  /* Region tab: the name over a second line (a star and a number, a lock...). Grows with the text, never cut. */
+  .ui-tabs-region { align-items: stretch; }
+  .ui-tab.has-meta { align-self: stretch; white-space: normal; }
+  .ui-tab.has-meta .ui-btn-in {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(var(--ui-space-1) / 2);
+    padding: var(--ui-space-1) var(--ui-space-2);
+    white-space: normal;
+    text-align: left;
+  }
+  .ui-tab-name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .ui-tab-meta { display: inline-flex; align-items: center; gap: var(--ui-space-1); min-width: 0; }
+  .ui-tab-meta-ico { display: inline-grid; flex: none; width: 1.1em; height: 1.1em; }
+  .ui-tab-meta-ico > * { width: 100%; height: 100%; }
+
+  /* Beast card corners (target 25): level tag top-left, element top-right, add mark bottom-right */
+  .ui-tile-tag, .ui-tile-elem, .ui-tile-plus { position: absolute; z-index: var(--ui-z-1); pointer-events: none; }
+  .ui-tile-tag { top: var(--ui-space-1); left: var(--ui-space-1); padding: 0 var(--ui-space-1); white-space: nowrap; }
+  .ui-tile-elem { top: var(--ui-space-1); right: var(--ui-space-1); width: var(--ui-mark); height: var(--ui-mark); }
+  .ui-tile-elem > * { width: 100%; height: 100%; }
+  .ui-tile-plus { right: var(--ui-space-1); bottom: var(--ui-space-1); display: grid; place-items: center; width: var(--ui-mark); height: var(--ui-mark); }
+
+  /* A bar that carries its time as text */
+  .ui-timebar.has-text .ui-timebar-track { height: calc(var(--ty-caption-fs) * 1.7); }
+  .ui-timebar-text {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+  }
+
+  /* A badge number rides the tab's top-right corner, like the dot */
+  .ui-tab > .ui-count {
+    position: absolute;
+    top: calc(var(--ui-count) / -3);
+    right: calc(var(--ui-count) / -3);
+  }
+  /* Equal-width tabs may wrap a long word instead of cutting it */
+  .ui-tabs.is-even > .ui-tab .ui-btn-in { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .ui-tile > .ui-stars { align-self: center; }
+  /* The caption under an icon button: air between the letters and the pill border */
+  .ui-iconbtn-label {
+    box-sizing: border-box;
+    padding: calc(var(--ui-space-1) / 2) var(--ui-space-2);
+  }
+}

@@ -1,0 +1,98 @@
+@layer ui-components {
+  .ui-card {
+    contain: layout paint;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--ui-space-1);
+    width: min(var(--ui-card-w), 100%);
+    max-width: min(var(--ui-card-max-w), 100%);
+    max-height: var(--ui-card-max-h);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--ui-space-1);
+    overflow: hidden;
+  }
+  .ui-card-title {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ui-card-foot { grid-column: 2; grid-row: 1; align-self: center; }
+  .ui-card-body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 0;
+    margin: 0;
+    overflow: auto;
+  }
+  .scr-low .ui-card {
+    max-height: none;
+    padding: 0 var(--ui-space-1);
+    gap: 0;
+  }
+  .scr-low .ui-card-body { display: none; }
+
+  .ui-card.is-section {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+  .ui-card.is-section .ui-card-title {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ui-card.is-section .ui-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-space-2);
+    overflow: visible;
+  }
+  .scr-low .ui-card.is-section {
+    padding: var(--ui-space-2);
+    gap: var(--ui-space-1);
+  }
+  .scr-low .ui-card.is-section .ui-card-body { display: flex; }
+
+  .ui-card[data-dock] { position: fixed; z-index: var(--ui-z-card); width: min(var(--ui-card-max-w), calc(100% - 2 * var(--ui-margin))); }
+  .ui-card[data-dock='top'] {
+    top: calc(var(--ui-margin) + var(--ui-safe-top));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  /* a phone in portrait has no room between the HUD corners: a top card hangs under the HUD row and the quest line */
+  .scr-phone .ui-card[data-dock='top'] {
+    top: calc(var(--ui-margin) + var(--ui-safe-top) + var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1));
+  }
+  .ui-card[data-dock='bottom'] {
+    bottom: calc(var(--dock-up, var(--ui-cluster-h)) + var(--ui-margin) + var(--ui-safe-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .ui-card[data-dock='world'] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -100%);
+  }
+  .ui-card.is-band { padding: 0; gap: 0; }
+  .ui-card-head { display: flex; grid-column: 1 / -1; align-items: center; gap: var(--ui-space-2); min-width: 0; padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-3); }
+  .ui-card-head > .ui-card-title { flex: 1 1 auto; }
+  .ui-card.is-band .ui-card-body { padding: var(--ui-space-2) var(--ui-space-3) var(--ui-space-3); }
+  .ui-card.has-time { grid-template-rows: auto auto minmax(0, 1fr); }
+  .ui-card.has-time > .ui-timebar { grid-column: 1 / -1; grid-row: 1; }
+  .ui-card.has-time .ui-card-title { grid-row: 2; }
+  .ui-card.has-time .ui-card-foot { grid-row: 2; }
+  .ui-card.has-time .ui-card-body { grid-row: 3; }
+  .ui-card.is-bare .ui-card-body { grid-row: 1 / -1; }
+  .ui-card.is-bare.has-time .ui-card-body { grid-row: 2 / -1; }
+}

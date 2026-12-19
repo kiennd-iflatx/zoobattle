@@ -1,0 +1,1119 @@
+{
+ "species": {
+  "lion": {
+   "name": "Lion",
+   "facts": {
+    "0": "Lions are the only big cats that live in groups.",
+    "1": "A lion's roar can be heard from about 8 km away.",
+    "2": "Lions can sleep up to 20 hours a day.",
+    "3": "Only male lions have a mane.",
+    "4": "In a pride, the lionesses are the main hunters."
+   },
+   "personality": "Majestic"
+  },
+  "cub": {
+   "name": "Lion cub",
+   "facts": {
+    "0": "Lion cubs are born with faint spots on their fur.",
+    "1": "The lionesses of a pride often raise their cubs together.",
+    "2": "Lion cubs learn to hunt through wrestling games.",
+    "3": "Newborn lion cubs can't open their eyes yet, and see only after about a week.",
+    "4": "Lion cubs nurse for about 6 months."
+   },
+   "personality": "Mischievous"
+  },
+  "zebra": {
+   "name": "Zebra",
+   "facts": {
+    "0": "Each zebra's stripes are unique, like fingerprints.",
+    "1": "A baby zebra can stand just minutes after birth.",
+    "2": "The stripes help keep biting flies away.",
+    "3": "Zebras can run at about 60 km/h.",
+    "4": "Under the fur, a zebra's skin is black."
+   },
+   "personality": "Watchful"
+  },
+  "giraffe": {
+   "name": "Giraffe",
+   "facts": {
+    "0": "Giraffes are the tallest land animals in the world.",
+    "1": "A giraffe's neck has only 7 vertebrae, the same as a human's.",
+    "2": "Their tongue is about 45 cm long.",
+    "3": "A giraffe's heart weighs about 11 kg to pump blood all the way up to its head.",
+    "4": "Giraffes sleep very little, just a few minutes at a time."
+   },
+   "personality": "Gentle"
+  },
+  "elephant": {
+   "name": "Elephant",
+   "facts": {
+    "0": "Elephants are the largest land animals alive today.",
+    "1": "An elephant's trunk has about 40,000 muscle bundles.",
+    "2": "Elephants can recognise themselves in a mirror.",
+    "3": "The big ears help elephants shed heat to stay cool.",
+    "4": "Elephants drink by sucking water into the trunk and spraying it into their mouth."
+   },
+   "personality": "Calm"
+  },
+  "hippo": {
+   "name": "Hippo",
+   "facts": {
+    "0": "Hippos spend most of the day soaking in water.",
+    "1": "Hippo skin secretes a red fluid that works as sunscreen.",
+    "2": "Hippos can hold their breath for about 5 minutes.",
+    "3": "Hippos come ashore to graze at night.",
+    "4": "Hippos don't really swim: they walk and bounce along the bottom."
+   },
+   "personality": "Sleepy"
+  },
+  "bear": {
+   "name": "Brown bear",
+   "facts": {
+    "0": "Brown bears are omnivores, eating everything from berries to salmon.",
+    "1": "Bears gain weight very fast before hibernation.",
+    "2": "A bear's sense of smell is many times better than a dog's.",
+    "3": "Brown bears can run at about 50 km/h.",
+    "4": "Brown bear cubs are born in the den while their mother hibernates."
+   },
+   "personality": "Composed"
+  },
+  "panda": {
+   "name": "Giant panda",
+   "facts": {
+    "0": "Giant pandas eat bamboo almost all day.",
+    "1": "Pandas have a \"false thumb\" for holding bamboo.",
+    "2": "A newborn panda cub weighs only about 100 g.",
+    "3": "A panda eats dozens of kilos of bamboo every day.",
+    "4": "A newborn panda cub is pink and almost hairless, and gets its black-and-white patches a few weeks later."
+   },
+   "personality": "Lazy"
+  },
+  "red_panda": {
+   "name": "Red panda",
+   "facts": {
+    "0": "Red pandas aren't closely related to giant pandas.",
+    "1": "They use their tail as a warm blanket when sleeping.",
+    "2": "Red pandas spend most of their time in trees.",
+    "3": "Red pandas also have a \"false thumb\" for holding bamboo.",
+    "4": "Red pandas climb down trees head first.",
+    "5": "Red pandas are listed as Endangered: fewer than 10,000 are left in the wild."
+   },
+   "personality": "Timid"
+  },
+  "wolf": {
+   "name": "Wolf",
+   "facts": {
+    "0": "Wolves live and hunt in packs with a hierarchy.",
+    "1": "Howling lets wolves keep in touch from far away.",
+    "2": "Wolves are the ancestors of pet dogs.",
+    "3": "Wolves can travel dozens of kilometres a day to find food.",
+    "4": "Newborn wolf pups can't open their eyes yet, and see only after about two weeks."
+   },
+   "personality": "Loyal"
+  },
+  "koala": {
+   "name": "Koala",
+   "facts": {
+    "0": "Koalas sleep up to about 20 hours a day.",
+    "1": "Koalas aren't bears: they're marsupials.",
+    "2": "A koala's main food is eucalyptus leaves.",
+    "3": "A baby koala lives in its mother's pouch for about 6 months.",
+    "4": "Koalas hardly need to drink because eucalyptus leaves hold lots of water."
+   },
+   "personality": "Drowsy"
+  },
+  "penguin": {
+   "name": "Penguin",
+   "facts": {
+    "0": "Penguins can't fly but are superb swimmers.",
+    "1": "Emperor penguin dads incubate the egg all winter.",
+    "2": "The black-and-white plumage camouflages them in the water.",
+    "3": "Penguins live in the Southern Hemisphere and polar bears in the north, so they never meet in the wild.",
+    "4": "Emperor penguins can dive deeper than 500 metres."
+   },
+   "personality": "Cheerful"
+  },
+  "polar_bear": {
+   "name": "Polar bear",
+   "facts": {
+    "0": "A polar bear's skin is black, under transparent fur.",
+    "1": "Polar bears can swim very long distances between ice floes.",
+    "2": "Seals are their main prey.",
+    "3": "A thick layer of fat under the skin keeps polar bears warm.",
+    "4": "The polar bear is the largest land carnivore."
+   },
+   "personality": "Powerful"
+  },
+  "arctic_fox": {
+   "name": "Arctic fox",
+   "facts": {
+    "0": "An Arctic fox's fur changes colour with the seasons.",
+    "1": "Arctic foxes endure extreme cold thanks to their thick fur.",
+    "2": "They use their bushy tail to stay warm while sleeping.",
+    "3": "Arctic foxes have small round ears to lose less heat.",
+    "4": "An Arctic fox can hear prey moving under the snow and then pounce."
+   },
+   "personality": "Quick-witted"
+  },
+  "flamingo": {
+   "name": "Flamingo",
+   "facts": {
+    "0": "Flamingos are pink thanks to pigments in their food.",
+    "1": "Flamingos often stand on one leg when resting.",
+    "2": "They filter their food with a specially curved beak.",
+    "3": "Baby flamingos hatch with grey-white feathers and turn pink as they grow.",
+    "4": "When feeding, flamingos put their heads upside down in the water."
+   },
+   "personality": "Graceful"
+  },
+  "parrot": {
+   "name": "Parrot",
+   "facts": {
+    "0": "Many parrot species can imitate human speech.",
+    "1": "Parrots use their feet to hold food up to their beak.",
+    "2": "Some parrots live for many decades.",
+    "3": "A parrot's foot has two toes pointing forward and two pointing back.",
+    "4": "A parrot's beak is curved and so strong it can crack hard seeds."
+   },
+   "personality": "Chatty"
+  },
+  "monkey": {
+   "name": "Monkey",
+   "facts": {
+    "0": "Monkeys communicate with calls and facial expressions.",
+    "1": "Monkey troops often groom each other to bond.",
+    "2": "Many monkeys use their tail for balance.",
+    "3": "Some monkeys use stones to crack nuts.",
+    "4": "Monkeys have fingerprints just like humans."
+   },
+   "personality": "Playful"
+  },
+  "chameleon": {
+   "name": "Chameleon",
+   "facts": {
+    "0": "Chameleons change colour mainly to communicate and regulate body temperature.",
+    "1": "Their two eyes move independently of each other.",
+    "2": "A chameleon's tongue shoots out extremely fast to catch prey.",
+    "3": "A chameleon's tongue can be almost twice as long as its body.",
+    "4": "Chameleon toes pinch together like tongs to grip branches."
+   },
+   "personality": "Reserved"
+  },
+  "butterfly": {
+   "name": "Butterfly",
+   "facts": {
+    "0": "Butterflies taste with organs on their feet.",
+    "1": "Butterflies go through four stages of metamorphosis.",
+    "2": "Butterfly wings are covered in countless tiny scales.",
+    "3": "Butterflies sip nectar with a long, coiled tube.",
+    "4": "Butterflies need warm sun to heat their bodies before flying."
+   },
+   "personality": "Dreamy"
+  },
+  "dolphin": {
+   "name": "Dolphin",
+   "facts": {
+    "0": "Dolphins are mammals and must come up to breathe.",
+    "1": "Dolphins navigate using sound waves.",
+    "2": "Each dolphin has its own whistle, like a name.",
+    "3": "When sleeping, a dolphin rests only half of its brain.",
+    "4": "Dolphins can swim at about 30 km/h, sometimes even faster."
+   },
+   "personality": "Clever"
+  },
+  "shark": {
+   "name": "Shark",
+   "facts": {
+    "0": "A shark's skeleton is made of cartilage, not bone.",
+    "1": "Sharks keep replacing their teeth throughout their lives.",
+    "2": "Sharks existed before the dinosaurs.",
+    "3": "Sharks can sense the very weak electric currents given off by prey.",
+    "4": "The whale shark is the biggest fish in the world but eats only plankton."
+   },
+   "personality": "Aloof"
+  },
+  "sea_turtle": {
+   "name": "Sea turtle",
+   "facts": {
+    "0": "Sea turtles often return to the beach where they were born to lay eggs.",
+    "1": "Sea turtles can't pull their head into their shell.",
+    "2": "Sea turtles have lived on Earth for over 100 million years.",
+    "3": "The temperature of the sand decides whether baby turtles hatch as male or female.",
+    "4": "Sea turtles can mistake plastic bags for jellyfish and eat them."
+   },
+   "personality": "Leisurely"
+  },
+  "jellyfish": {
+   "name": "Jellyfish",
+   "facts": {
+    "0": "Jellyfish have no brain, heart or bones.",
+    "1": "A jellyfish's body is about 95% water.",
+    "2": "Some jellyfish glow by themselves in the dark.",
+    "3": "Jellyfish have been in the oceans for over 500 million years, longer than the dinosaurs.",
+    "4": "One tiny jellyfish species can revert to its young stage, earning it the name \"immortal jellyfish\"."
+   },
+   "personality": "Drifting"
+  },
+  "manta_ray": {
+   "name": "Manta ray",
+   "facts": {
+    "0": "A manta ray's wingspan can reach several metres.",
+    "1": "They feed on plankton by filtering the water.",
+    "2": "Manta rays have one of the biggest brains among fish.",
+    "3": "Manta rays don't have a venomous tail spine like many other rays.",
+    "4": "Manta rays sometimes leap clean out of the water."
+   },
+   "personality": "Tolerant"
+  },
+  "octopus": {
+   "name": "Octopus",
+   "facts": {
+    "0": "Octopuses have three hearts.",
+    "1": "Octopus blood is blue.",
+    "2": "Octopuses change skin colour in a flash.",
+    "3": "Each octopus arm has hundreds of suckers.",
+    "4": "Octopuses squirt ink to escape enemies."
+   },
+   "personality": "Wise"
+  },
+  "clownfish": {
+   "name": "Clownfish",
+   "facts": {
+    "0": "Clownfish live in partnership with sea anemones.",
+    "1": "A layer of mucus keeps clownfish from being stung by the anemone.",
+    "2": "Clownfish are all born male and can change into female.",
+    "3": "The clownfish dad guards the eggs and fans them with water until they hatch.",
+    "4": "Clownfish rarely swim far from their home anemone."
+   },
+   "personality": "Bashful"
+  },
+  "beluga": {
+   "name": "Beluga whale",
+   "facts": {
+    "0": "Beluga whales are called the \"canaries of the sea\" because they chatter so much.",
+    "1": "A beluga's neck can move flexibly.",
+    "2": "Newborn beluga calves are grey.",
+    "3": "Belugas live in cold seas near the Arctic.",
+    "4": "Belugas have no dorsal fin, which helps them swim under the ice."
+   },
+   "personality": "Friendly"
+  },
+  "owl": {
+   "name": "Owl",
+   "facts": {
+    "0": "Owls can turn their heads about 270 degrees.",
+    "1": "Owl feathers let them fly almost silently.",
+    "2": "An owl's eyes are fixed in their sockets, so it has to turn its head to look.",
+    "3": "Owls swallow prey whole, then cough up the bones and fur as small pellets.",
+    "4": "The ears of many owls sit at different heights so they can tell exactly where a sound comes from."
+   },
+   "personality": "Learned"
+  },
+  "bat": {
+   "name": "Bat",
+   "facts": {
+    "0": "Bats are the only mammals that truly fly.",
+    "1": "Many bats navigate by echolocation.",
+    "2": "Bats sleep hanging upside down.",
+    "3": "Many bats eat insects, catching hundreds of mosquitoes a night.",
+    "4": "Fruit bats spread seeds and pollinate plants."
+   },
+   "personality": "Hyper"
+  },
+  "firefly": {
+   "name": "Firefly",
+   "facts": {
+    "0": "Fireflies glow through a chemical reaction.",
+    "1": "Each firefly species has its own flashing pattern.",
+    "2": "Firefly light gives off almost no heat.",
+    "3": "Fireflies are actually a kind of beetle.",
+    "4": "Fireflies flash to find a mate."
+   },
+   "personality": "Shimmering"
+  },
+  "baby": {
+   "name": "Baby elephant",
+   "facts": {
+    "0": "A baby elephant weighs about 100 kg at birth.",
+    "1": "Baby elephants suck their trunk like human babies suck their thumb.",
+    "2": "The whole herd looks after the calf together.",
+    "3": "Newborn elephants don't know how to use their trunk and practise for months.",
+    "4": "Baby elephants nurse with their mouth, not their trunk."
+   },
+   "personality": "Curious"
+  },
+  "tiger": {
+   "name": "Tiger",
+   "facts": {
+    "0": "Each tiger's stripes are unique, no two are alike.",
+    "1": "The tiger is the biggest cat in the world.",
+    "2": "Unlike many cats, tigers love to swim.",
+    "3": "Not just the fur: a tiger's skin underneath is striped too.",
+    "4": "Tigers usually live and hunt alone."
+   },
+   "personality": "Quiet"
+  },
+  "antelope": {
+   "name": "Antelope",
+   "facts": {
+    "0": "Antelopes often graze in the same herd as zebras.",
+    "1": "Antelopes can leap higher than 2 metres.",
+    "2": "Antelope horns never fall off.",
+    "3": "Antelopes can run at about 80 km/h to escape predators.",
+    "4": "Antelope eyes sit on the sides of the head, so they see very wide to watch for predators."
+   },
+   "personality": "Nimble"
+  },
+  "deer": {
+   "name": "Deer",
+   "facts": {
+    "0": "Male deer grow new antlers every year and then shed them.",
+    "1": "Fawns have white spots to camouflage in the grass.",
+    "2": "Deer run very fast to avoid predators.",
+    "3": "Deer can swivel their ears in many directions to hear sounds.",
+    "4": "Deer are plant eaters, living on grass, young leaves and forest fruit."
+   },
+   "personality": "Gentle"
+  },
+  "fox": {
+   "name": "Fox",
+   "facts": {
+    "0": "Foxes can hear prey running under the snow.",
+    "1": "The bushy tail helps foxes stay warm and balanced.",
+    "2": "Foxes are close relatives of dogs and wolves.",
+    "3": "Foxes usually hunt alone at dusk.",
+    "4": "Foxes are cunning and know how to play dead to trick enemies."
+   },
+   "personality": "Cunning"
+  },
+  "camel": {
+   "name": "Camel",
+   "facts": {
+    "0": "A camel's hump stores fat, not water.",
+    "1": "Camels can go many days without water in the desert.",
+    "2": "Long eyelashes keep blowing sand out of a camel's eyes.",
+    "3": "Broad, flat feet keep camels from sinking into the sand.",
+    "4": "Camels can drink a huge amount of water at once to store it."
+   },
+   "personality": "Tireless"
+  },
+  "rhino": {
+   "name": "Rhinoceros",
+   "facts": {
+    "0": "Rhino horn is made of keratin, like human fingernails.",
+    "1": "Rhinos love to wallow in mud to protect against sun and insects.",
+    "2": "Rhinos see poorly but have a sharp sense of hearing and smell.",
+    "3": "Rhinos are among the heaviest land animals.",
+    "4": "Small birds often perch on a rhino's back to catch insects."
+   },
+   "personality": "Stubborn"
+  },
+  "leopard": {
+   "name": "Leopard",
+   "facts": {
+    "0": "Leopards often drag their prey up a tree to eat alone.",
+    "1": "Each leopard has its own spot pattern, no two are alike.",
+    "2": "Leopards are excellent at both climbing and swimming.",
+    "3": "Leopards hunt mostly at night.",
+    "4": "Leopards are so strong they can haul prey heavier than themselves up a tree."
+   },
+   "personality": "Aloof"
+  },
+  "gorilla": {
+   "name": "Gorilla",
+   "facts": {
+    "0": "Gorillas beat their chests to send signals, not because they're angry.",
+    "1": "Gorillas share up to 98% of their DNA with humans.",
+    "2": "Every evening a gorilla builds a fresh leafy nest to sleep in.",
+    "3": "Gorillas live in troops led by a silverback male.",
+    "4": "Gorillas eat mostly leaves, shoots and fruit."
+   },
+   "personality": "Composed"
+  },
+  "kangaroo": {
+   "name": "Kangaroo",
+   "facts": {
+    "0": "Kangaroos can't walk backwards because their tail and hind legs are too big.",
+    "1": "A baby kangaroo lives in its mother's pouch for the first several months.",
+    "2": "A single kangaroo hop can cover up to 9 metres.",
+    "3": "Kangaroos use their big tail as a prop when standing.",
+    "4": "Kangaroos are marsupials that live in Australia."
+   },
+   "personality": "Hyper"
+  },
+  "sloth": {
+   "name": "Sloth",
+   "facts": {
+    "0": "Sloths sleep nearly 15 hours a day on a branch.",
+    "1": "Sloths move so slowly that green algae can grow on their fur.",
+    "2": "A sloth climbs down to the ground only about once a week.",
+    "3": "Sloths swim quite well even though they're very slow on land.",
+    "4": "Long claws let a sloth hang securely from a branch."
+   },
+   "personality": "Lazy"
+  },
+  "raccoon": {
+   "name": "Raccoon",
+   "facts": {
+    "0": "Raccoons often dip their food in water before eating.",
+    "1": "The black rings round a raccoon's eyes help it see better at night.",
+    "2": "A raccoon's hands are so nimble they can open lids.",
+    "3": "Raccoons are omnivores and will eat almost anything.",
+    "4": "Raccoons usually forage at night."
+   },
+   "personality": "Cunning"
+  },
+  "rabbit": {
+   "name": "Rabbit",
+   "facts": {
+    "0": "A rabbit's teeth keep growing all its life, so it has to gnaw constantly.",
+    "1": "Rabbits can see almost everything behind them without turning their head.",
+    "2": "A happy rabbit leaps and twists in mid-air, called a 'binky'.",
+    "3": "Long ears help rabbits hear far and shed heat.",
+    "4": "Rabbits run in zigzags to escape predators."
+   },
+   "personality": "Timid"
+  },
+  "seal": {
+   "name": "Seal",
+   "facts": {
+    "0": "Seals can sleep right underwater while diving.",
+    "1": "A thick layer of blubber keeps seals warm in freezing water.",
+    "2": "Whiskers help seals find fish in murky water.",
+    "3": "Seals swim very fast but only slide slowly on land.",
+    "4": "Seals can hold their breath and dive deep to catch fish."
+   },
+   "personality": "Cheerful"
+  },
+  "otter": {
+   "name": "Otter",
+   "facts": {
+    "0": "Otters sleep floating and hold hands so they don't drift apart.",
+    "1": "An otter keeps a favourite stone in a skin pouch under its arm.",
+    "2": "Otters have the thickest fur of any animal.",
+    "3": "Otters use stones to crack open shellfish.",
+    "4": "Otters love to play, often sliding in mud and diving about."
+   },
+   "personality": "Mischievous"
+  },
+  "crab": {
+   "name": "Crab",
+   "facts": {
+    "0": "Crabs walk sideways because their leg joints only bend sideways.",
+    "1": "Crabs grow by shedding their old, cramped shell.",
+    "2": "A broken crab claw can grow back.",
+    "3": "A crab's eyes sit on two small raised stalks.",
+    "4": "Crabs can live both in water and on damp shores."
+   },
+   "personality": "Watchful"
+  },
+  "eagle": {
+   "name": "Eagle",
+   "facts": {
+    "0": "An eagle's eyes see many times farther than a human's.",
+    "1": "Eagles can fly higher than the clouds.",
+    "2": "Eagles reuse their nests for years, and some nests weigh a tonne.",
+    "3": "Eagle talons are very strong for gripping prey.",
+    "4": "Eagles glide on warm air currents with little flapping."
+   },
+   "personality": "Majestic"
+  },
+  "swan": {
+   "name": "Swan",
+   "facts": {
+    "0": "Swans often pair up and stay together for a very long time.",
+    "1": "When two swans bow heads together, their necks form a heart shape.",
+    "2": "Swans have more feathers than most birds.",
+    "3": "Baby swans are grey and turn pure white as they grow.",
+    "4": "Swans dip their long necks into the water to find weed to eat."
+   },
+   "personality": "Graceful"
+  },
+  "bee": {
+   "name": "Bee",
+   "facts": {
+    "0": "Bees dance to show where the flowers are.",
+    "1": "A spoonful of honey is the lifetime work of many worker bees.",
+    "2": "Bees pollinate most of the crops we eat.",
+    "3": "A hive has one queen who lays eggs and a great many workers.",
+    "4": "Worker bees sip flower nectar and carry it home to make honey."
+   },
+   "personality": "Hyper"
+  },
+  "bison": {
+   "name": "Bison",
+   "facts": {
+    "0": "Bison are the heaviest land animals in North America.",
+    "1": "Despite their size, bison can run up to 55 km/h.",
+    "2": "Bison roll in the dust to drive off insects.",
+    "3": "Bison live in big herds to protect each other.",
+    "4": "A thick coat helps bison survive icy winters."
+   },
+   "personality": "Composed"
+  },
+  "warthog": {
+   "name": "Warthog",
+   "facts": {
+    "0": "Warthogs kneel on their front legs to graze close to the ground.",
+    "1": "When fleeing, warthogs hold their tail straight up like a flag.",
+    "2": "Warthogs often shelter in abandoned burrows of other animals.",
+    "3": "A warthog's curved tusks are used for self-defence.",
+    "4": "Warthogs cope well with heat and love to wallow in mud to cool off."
+   },
+   "personality": "Hyper"
+  },
+  "cheetah": {
+   "name": "Cheetah",
+   "facts": {
+    "0": "The cheetah is the fastest land animal, up to 110 km/h.",
+    "1": "The black marks under a cheetah's eyes cut down sun glare.",
+    "2": "Cheetahs can't roar: they chirp like birds.",
+    "3": "A cheetah can only run fast over a short stretch before it must rest.",
+    "4": "A long tail helps a cheetah balance when turning sharply."
+   },
+   "personality": "Nimble"
+  },
+  "meerkat": {
+   "name": "Meerkat",
+   "facts": {
+    "0": "There's always one meerkat standing guard to watch for enemies.",
+    "1": "Meerkats live in big groups in underground burrows.",
+    "2": "Dark rings around a meerkat's eyes help it see in harsh sun.",
+    "3": "Meerkats often stand upright on their hind legs to look around.",
+    "4": "The whole meerkat group helps look after the pups."
+   },
+   "personality": "Watchful"
+  },
+  "crocodile": {
+   "name": "Crocodile",
+   "facts": {
+    "0": "Crocodiles grow new teeth continuously throughout their lives.",
+    "1": "A mother crocodile gently carries her babies to the water in her mouth.",
+    "2": "Crocodiles can hold their breath underwater for an hour.",
+    "3": "Crocodiles bask with their mouths open to regulate their body temperature.",
+    "4": "Crocodiles lie in wait almost motionless, then strike in a flash."
+   },
+   "personality": "Reserved"
+  },
+  "squirrel": {
+   "name": "Squirrel",
+   "facts": {
+    "0": "Squirrels hide nuts everywhere and forget them, which is how forests grow.",
+    "1": "The bushy tail helps squirrels balance when running along branches.",
+    "2": "A squirrel's front teeth never stop growing.",
+    "3": "Squirrels can leap far between branches.",
+    "4": "Squirrels store food for the cold winter."
+   },
+   "personality": "Nimble"
+  },
+  "hedgehog": {
+   "name": "Hedgehog",
+   "facts": {
+    "0": "When scared, a hedgehog curls into a ball of spikes.",
+    "1": "One hedgehog has several thousand sharp spines.",
+    "2": "Hedgehogs feed at night and sleep all day.",
+    "3": "Hedgehogs mainly eat grubs, worms and insects.",
+    "4": "Hedgehogs can hibernate when it gets too cold."
+   },
+   "personality": "Bashful"
+  },
+  "walrus": {
+   "name": "Walrus",
+   "facts": {
+    "0": "Walruses use their long tusks to haul themselves onto the ice.",
+    "1": "Sensitive whiskers help walruses find clams on the sea floor.",
+    "2": "When cold, a walrus's skin turns pale white.",
+    "3": "Walruses are huge, weighing a tonne or more.",
+    "4": "A thick layer of blubber keeps walruses warm in icy seas."
+   },
+   "personality": "Leisurely"
+  },
+  "seahorse": {
+   "name": "Seahorse",
+   "facts": {
+    "0": "In seahorses, it's the dad who gets pregnant and gives birth.",
+    "1": "Seahorses wrap their tail round seaweed so currents don't sweep them away.",
+    "2": "A seahorse's eyes can swivel independently of each other.",
+    "3": "Seahorses swim upright, very slowly.",
+    "4": "Seahorses eat by sucking tiny creatures through their long snout."
+   },
+   "personality": "Drifting"
+  },
+  "pufferfish": {
+   "name": "Pufferfish",
+   "facts": {
+    "0": "When in danger, a pufferfish gulps water and swells into a spiky ball.",
+    "1": "Pufferfish swim slowly, so they rely on the puffing-up trick.",
+    "2": "A pufferfish's teeth are fused into a strong beak.",
+    "3": "Many pufferfish are poisonous to defend themselves.",
+    "4": "When the danger passes, a pufferfish lets the water out and goes back to normal."
+   },
+   "personality": "Watchful"
+  },
+  "starfish": {
+   "name": "Starfish",
+   "facts": {
+    "0": "Starfish can regrow a lost arm.",
+    "1": "Starfish have no brain yet can sense light.",
+    "2": "Starfish move on hundreds of tiny tube feet underneath.",
+    "3": "Starfish usually have five arms spread evenly.",
+    "4": "A starfish can flip itself back over when turned upside down."
+   },
+   "personality": "Quiet"
+  },
+  "ostrich": {
+   "name": "Ostrich",
+   "facts": {
+    "0": "The ostrich is the largest bird but can't fly.",
+    "1": "Ostriches are the fastest runners among birds, up to 70 km/h.",
+    "2": "One ostrich egg is as big as twenty-four chicken eggs.",
+    "3": "Ostriches have very strong legs and a powerful kick for defence.",
+    "4": "Ostriches use their wings for balance when running."
+   },
+   "personality": "Hyper"
+  },
+  "toucan": {
+   "name": "Toucan",
+   "facts": {
+    "0": "A toucan's beak is big but very light because it's hollow.",
+    "1": "Toucans use their beak to shed body heat.",
+    "2": "Toucans sleep with their beak folded onto their back.",
+    "3": "Toucans often sleep in tree hollows.",
+    "4": "A toucan tosses fruit in the air and tilts its head back to gulp it down."
+   },
+   "personality": "Noisy"
+  },
+  "peacock": {
+   "name": "Peacock",
+   "facts": {
+    "0": "Only the male peacock has the showy tail.",
+    "1": "A peacock's tail can be over 1.5 metres long.",
+    "2": "Peacocks fan their tails to attract peahens.",
+    "3": "Peacocks can fly and often sleep on high branches.",
+    "4": "The \"eyes\" on a peacock's tail are really patterns on the feathers."
+   },
+   "personality": "Proud"
+  },
+  "saola": {
+   "name": "Saola",
+   "facts": {
+    "0": "The saola was discovered by scientists in 1992 in Vu Quang, Ha Tinh.",
+    "1": "Saolas live only in the Annamite mountain forests of Vietnam and Laos.",
+    "2": "Both male and female saolas have two long, straight, sharp horns.",
+    "3": "The saola is called the \"Asian unicorn\" because very few people have ever seen one.",
+    "4": "No zoo in the world keeps saolas right now.",
+    "5": "The saola is Critically Endangered because snares are set all over the Annamite forests; nobody has counted how many are left."
+   },
+   "personality": "Mysterious"
+  },
+  "douc": {
+   "name": "Red-shanked douc",
+   "facts": {
+    "0": "The red-shanked douc is called the \"queen of primates\" for its beautifully multicoloured fur.",
+    "1": "Its shins are reddish-brown and its face is orange-yellow.",
+    "2": "The Son Tra peninsula in Da Nang is home to over a thousand red-shanked doucs.",
+    "3": "Doucs mainly eat leaves, and a many-chambered stomach helps them digest them.",
+    "4": "Doucs live in troops and love swinging through the tall treetops."
+   },
+   "personality": "Graceful"
+  },
+  "sun_bear": {
+   "name": "Sun bear",
+   "facts": {
+    "0": "The sun bear is the smallest bear in the world.",
+    "1": "The yellow U-shaped patch on a sun bear's chest is different on every bear.",
+    "2": "Sun bears have a very long tongue for licking honey and termites from their nests.",
+    "3": "Long, curved claws make sun bears excellent climbers.",
+    "4": "Sun bears get their name from the yellow patch on their chest, which looks like a rising sun."
+   },
+   "personality": "Curious"
+  },
+  "pangolin": {
+   "name": "Pangolin",
+   "facts": {
+    "0": "Pangolins are the only mammals covered all over in scales.",
+    "1": "Pangolin scales are made of keratin, the same stuff as our fingernails.",
+    "2": "When in danger, a pangolin curls up into a ball.",
+    "3": "Pangolins have no teeth: they catch ants and termites with a long, sticky tongue.",
+    "4": "Pangolins usually forage at night.",
+    "5": "The Sunda pangolin is Critically Endangered and is the most trafficked mammal in the world."
+   },
+   "personality": "Timid"
+  },
+  "tam_dao_newt": {
+   "name": "Tam Dao salamander",
+   "facts": {
+    "0": "Although it has \"fish\" in its Vietnamese name, the Tam Dao salamander is an amphibian, related to frogs.",
+    "1": "The Tam Dao salamander is found only in Vietnam, most famously in the Tam Dao mountains.",
+    "2": "Its back is rough dark brown, while its belly is orange-red with black spots.",
+    "3": "Tam Dao salamanders like cool, clear streams.",
+    "4": "Their young live in water and breathe through gills like fish."
+   },
+   "personality": "Silent"
+  },
+  "pheasant": {
+   "name": "Edwards's pheasant",
+   "facts": {
+    "0": "Edwards's pheasant is a bird found only in central Vietnam.",
+    "1": "The male has glossy blue feathers, a white crest and red facial skin.",
+    "2": "The female has brown feathers so she can hide while incubating eggs.",
+    "3": "No one has seen an Edwards's pheasant in the wild for many years; zoos are breeding them to release back into the forest.",
+    "4": "Pheasants can fly but prefer to walk, scratching through dry leaves for food."
+   },
+   "personality": "Careful"
+  },
+  "capybara": {
+   "name": "Capybara",
+   "facts": {
+    "0": "The capybara is the biggest rodent in the world.",
+    "1": "Capybara toes are webbed, so they swim very well.",
+    "2": "Capybaras can hold their breath underwater for about 5 minutes.",
+    "3": "Capybaras are so gentle that birds and many other animals sit on their backs.",
+    "4": "A capybara's eyes, ears and nose sit high on its head so it can see and breathe while swimming."
+   },
+   "personality": "Relaxed"
+  },
+  "alpaca": {
+   "name": "Alpaca",
+   "facts": {
+    "0": "Alpacas are camel relatives that live in the high Andes of South America.",
+    "1": "Alpaca wool is soft and very warm, used to weave sweaters.",
+    "2": "Alpacas often hum softly as if singing to themselves.",
+    "3": "When annoyed, alpacas can spit, though usually at each other.",
+    "4": "A whole herd of alpacas often uses the same spot as a toilet."
+   },
+   "personality": "Level-headed"
+  },
+  "lemur": {
+   "name": "Ring-tailed lemur",
+   "facts": {
+    "0": "Lemurs live naturally only on the island of Madagascar, near Africa.",
+    "1": "A ring-tailed lemur's tail has alternating black and white rings and is longer than its body.",
+    "2": "In the morning, lemurs often sit with arms spread to sunbathe.",
+    "3": "In a ring-tailed lemur troop, the females are the leaders.",
+    "4": "Male lemurs have \"stink fights\", rubbing scent on their tail and waving it at rivals."
+   },
+   "personality": "Eager"
+  },
+  "snow_leopard": {
+   "name": "Snow leopard",
+   "facts": {
+    "0": "Snow leopards live in cold, high mountain ranges in Asia such as the Himalayas.",
+    "1": "A snow leopard wraps its long, fluffy tail around itself like a scarf to stay warm.",
+    "2": "Big, furry paws let snow leopards walk on snow as if wearing snowshoes.",
+    "3": "Snow leopards can't roar like lions: they only hiss and growl.",
+    "4": "Snow leopards are called the \"ghosts of the snow mountains\" because their spotted grey fur hides them among rock and snow.",
+    "5": "Snow leopards are listed as Vulnerable because of poaching and loss of prey."
+   },
+   "personality": "Quiet"
+  },
+  "reindeer": {
+   "name": "Reindeer",
+   "facts": {
+    "0": "Reindeer are the only deer in which both males and females have antlers.",
+    "1": "In winter, reindeer dig through snow with their hooves to find lichen underneath.",
+    "2": "When a reindeer walks, its leg joints click so the whole herd can hear each other.",
+    "3": "A reindeer's eyes are golden in summer and turn blue in winter.",
+    "4": "Some reindeer herds migrate thousands of kilometres every year."
+   },
+   "personality": "Hard-working"
+  },
+  "narwhal": {
+   "name": "Narwhal",
+   "facts": {
+    "0": "The narwhal's long \"horn\" is really a tooth that grows through its lip.",
+    "1": "A narwhal's tusk can grow about 3 metres long.",
+    "2": "Narwhals live in the cold seas around the Arctic.",
+    "3": "Narwhals and belugas are close relatives.",
+    "4": "Narwhals are great divers, going deeper than 1,000 metres to hunt fish."
+   },
+   "personality": "Enigmatic"
+  },
+  "axolotl": {
+   "name": "Axolotl",
+   "facts": {
+    "0": "Axolotls can regrow a lost leg or tail.",
+    "1": "Axolotls stay \"babies\" all their lives, with feathery gills like crowns round their heads.",
+    "2": "Axolotls live naturally in lakes and canals near Mexico City.",
+    "3": "The axolotl is also called the Mexican salamander; though often called a \"fish\", it's an amphibian like frogs.",
+    "4": "Wild axolotls are brownish-grey, and pink ones are usually kept in tanks."
+   },
+   "personality": "Bewildered"
+  },
+  "platypus": {
+   "name": "Platypus",
+   "facts": {
+    "0": "The platypus is a mammal that lays eggs.",
+    "1": "A platypus's bill can sense the tiny electric currents given off by prey in the water.",
+    "2": "When diving, a platypus closes its eyes, ears and nose.",
+    "3": "Male platypuses have a venomous spur on the hind leg.",
+    "4": "Platypuses live only in streams and rivers of eastern Australia."
+   },
+   "personality": "Unique"
+  },
+  "kiwi": {
+   "name": "Kiwi",
+   "facts": {
+    "0": "Kiwis can't fly: their wings are tiny and hidden in their feathers.",
+    "1": "The kiwi is the only bird with nostrils at the very tip of its beak.",
+    "2": "Kiwis forage at night, sniffing out worms underground with their long beak.",
+    "3": "A kiwi egg is huge, weighing about a fifth of the mother's body.",
+    "4": "The kiwi is a symbol of New Zealand."
+   },
+   "personality": "Shy"
+  },
+  "cow": {
+   "name": "Dairy cow",
+   "facts": {
+    "0": "A cow's stomach has four chambers to digest grass.",
+    "1": "No two dairy cows have the same spots.",
+    "2": "Cows chew the cud: they bring grass back up from the stomach to chew again.",
+    "3": "A mother cow only has milk after she's had a calf.",
+    "4": "Cows can make best friends and get sad when separated."
+   },
+   "personality": "Gentle"
+  },
+  "pig": {
+   "name": "Pig",
+   "facts": {
+    "0": "Pigs wallow in mud to cool off because they barely sweat.",
+    "1": "A pig's nose is very sharp and can sniff out food under the ground.",
+    "2": "Pigs are smart, learning games and remembering their own names.",
+    "3": "Piglets a few days old find their own usual spot to nurse.",
+    "4": "Pigs are clean animals: given enough room, they don't use their sleeping area as a toilet."
+   },
+   "personality": "Cheerful"
+  },
+  "sheep": {
+   "name": "Sheep",
+   "facts": {
+    "0": "Sheep wool keeps growing, so it has to be shorn, usually once a year.",
+    "1": "Sheep can remember the faces of at least fifty other sheep.",
+    "2": "Sheep love to live in flocks and panic when lost alone.",
+    "3": "A sheep's pupil is a horizontal bar, giving a very wide view.",
+    "4": "Sheep wool contains grease that helps rain run off."
+   },
+   "personality": "Timid"
+  },
+  "goat": {
+   "name": "Goat",
+   "facts": {
+    "0": "Goats are great climbers, and some even climb trees to eat leaves.",
+    "1": "Goats were among the first animals people domesticated.",
+    "2": "Baby goats can stand and run and jump just hours after birth.",
+    "3": "Goats explore things by tasting them with their sensitive lips.",
+    "4": "Both male and female goats can have horns and beards."
+   },
+   "personality": "Curious"
+  },
+  "chicken": {
+   "name": "Chicken",
+   "facts": {
+    "0": "Chickens take dust baths to clean their feathers and get rid of mites.",
+    "1": "Chicken eggs hatch after about twenty-one days of incubation.",
+    "2": "A mother hen talks to her chicks while they're still in the egg.",
+    "3": "Chickens are distant relatives of dinosaurs.",
+    "4": "Chickens swallow small pebbles to grind food in the gizzard."
+   },
+   "personality": "Noisy"
+  },
+  "duck": {
+   "name": "Duck",
+   "facts": {
+    "0": "Duck feathers are coated with oil so water runs right off.",
+    "1": "A duck's feet are webbed like paddles.",
+    "2": "Ducklings follow the first moving thing they see after hatching.",
+    "3": "Ducks can sleep with one eye open to keep watch.",
+    "4": "Ducks' feet feel little cold, so they can swim in very cold water."
+   },
+   "personality": "Cheerful"
+  },
+  "horse": {
+   "name": "Horse",
+   "facts": {
+    "0": "Horses can sleep standing up by locking their leg joints.",
+    "1": "A horse's eyes are among the largest of any land mammal.",
+    "2": "A foal can stand just an hour or two after birth.",
+    "3": "A horse can swivel its ears to listen and to show its mood.",
+    "4": "Horse hooves are as hard as human fingernails and keep growing."
+   },
+   "personality": "Proud"
+  },
+  "pygmy_hippo": {
+   "name": "Pygmy hippo",
+   "facts": {
+    "0": "A pygmy hippo is only about 75–100 cm tall, much smaller than a regular hippo.",
+    "1": "Pygmy hippos live in dense forests and swamps in West Africa, mostly in Liberia.",
+    "2": "Pygmy hippos are listed as Endangered: an estimated 2,000–2,500 are left.",
+    "3": "Pygmy hippo skin secretes an oily layer that keeps it moist and protects from the sun.",
+    "4": "Pygmy hippos like to live alone and eat leaves and fallen fruit at night."
+   },
+   "personality": "Meek"
+  },
+  "tasmanian_devil": {
+   "name": "Tasmanian devil",
+   "facts": {
+    "0": "Tasmanian devils now live in the wild only on the Australian island of Tasmania.",
+    "1": "The Tasmanian devil is the largest living carnivorous marsupial on Earth.",
+    "2": "A contagious facial tumour disease has cut Tasmanian devil numbers by over 60% since 1998.",
+    "3": "Tasmanian devils scream loudly when fighting over food, which is how they got the name \"devil\".",
+    "4": "A Tasmanian devil's jaw is so strong it can chew bone."
+   },
+   "personality": "Grumpy"
+  },
+  "komodo": {
+   "name": "Komodo dragon",
+   "facts": {
+    "0": "The Komodo dragon is the biggest lizard in the world, up to about 3 metres long.",
+    "1": "Komodo dragons live only on a few Indonesian islands such as Komodo, Rinca and Flores.",
+    "2": "In 2021 the Komodo dragon was moved up to Endangered because rising seas could take at least 30% of its habitat.",
+    "3": "A Komodo dragon flicks its forked tongue to \"smell\" the air.",
+    "4": "Baby Komodo dragons climb trees to live safely."
+   },
+   "personality": "Aloof"
+  },
+  "golden_tamarin": {
+   "name": "Golden lion tamarin",
+   "facts": {
+    "0": "The golden lion tamarin has an orange-gold mane of fur round its face like a lion's.",
+    "1": "Golden lion tamarins live only in Brazil's coastal Atlantic Forest.",
+    "2": "At one point only a few hundred golden lion tamarins were left; thanks to protection there are now a few thousand, but they're still Endangered.",
+    "3": "Golden lion tamarin dads often carry the babies on their back so mum can rest.",
+    "4": "A golden lion tamarin uses its long, slender fingers to hook insects out of bark crevices."
+   },
+   "personality": "Quick-witted"
+  },
+  "wild_dog": {
+   "name": "African wild dog",
+   "facts": {
+    "0": "Each African wild dog's coat of yellow, black and white patches is unique.",
+    "1": "African wild dogs live and hunt in packs and coordinate superbly.",
+    "2": "Only about 6,600 wild dogs are left in all of Africa, of which about 1,400 are breeding adults.",
+    "3": "African wild dogs have big, round ears like Mickey Mouse's.",
+    "4": "After a hunt, the whole pack lets the pups and the sick eat first."
+   },
+   "personality": "United"
+  },
+  "pygmy_elephant": {
+   "name": "Pygmy elephant",
+   "facts": {
+    "0": "Bornean pygmy elephants are the smallest elephants in the world.",
+    "1": "Bornean pygmy elephants live mainly in Sabah, the Malaysian part of Borneo.",
+    "2": "In 2024 Bornean elephants were listed as Endangered: only about 1,000 are left.",
+    "3": "Bornean pygmy elephants have big ears, a long tail and a baby-round face.",
+    "4": "Forest cleared for palm oil is taking away the Bornean pygmy elephant's feeding grounds."
+   },
+   "personality": "Gentle"
+  },
+  "proboscis_monkey": {
+   "name": "Proboscis monkey",
+   "facts": {
+    "0": "A male proboscis monkey has a big, long nose that droops down, sometimes over 10 cm long.",
+    "1": "Proboscis monkeys live only on Borneo, in mangroves and riverside forest.",
+    "2": "Proboscis monkeys swim very well thanks to webbing between their toes.",
+    "3": "The round belly of a proboscis monkey is packed with leaves being digested.",
+    "4": "Proboscis monkeys are listed as Endangered because riverside forest is cleared for palm oil."
+   },
+   "personality": "Funny"
+  },
+  "orangutan": {
+   "name": "Sumatran orangutan",
+   "facts": {
+    "0": "Sumatran orangutans live only in the north of Indonesia's island of Sumatra.",
+    "1": "The orangutan is the largest animal that lives almost its whole life in trees.",
+    "2": "Every evening an orangutan builds a fresh nest of branches and leaves in a tree to sleep.",
+    "3": "The Sumatran orangutan is Critically Endangered: only about 14,000 are left, and its forest is burned and cleared for palm oil.",
+    "4": "A male orangutan's arm span can reach about 2 metres."
+   },
+   "personality": "Thoughtful"
+  },
+  "aye_aye": {
+   "name": "Aye-aye",
+   "facts": {
+    "0": "Aye-ayes live only on the island of Madagascar.",
+    "1": "An aye-aye taps its long, thin middle finger on branches and listens for the echo to find grubs inside.",
+    "2": "The aye-aye is the largest nocturnal primate in the world.",
+    "3": "An aye-aye's front teeth never stop growing, like a rat's.",
+    "4": "Aye-ayes are listed as Endangered because of forest loss and because they're killed out of superstition that they're bad luck."
+   },
+   "personality": "Mysterious"
+  },
+  "gharial": {
+   "name": "Gharial",
+   "facts": {
+    "0": "The gharial has a very long, thin snout built for snapping up fish.",
+    "1": "The male has a round bump on the end of its snout called a \"ghara\", meaning clay pot.",
+    "2": "Today gharials live only in a few rivers of India and Nepal.",
+    "3": "The gharial is Critically Endangered: only about 300–900 adults are left in the wild.",
+    "4": "A gharial's legs are weak and it only slides on its belly on land, so it lives almost entirely in the river."
+   },
+   "personality": "Patient"
+  },
+  "okapi": {
+   "name": "Okapi",
+   "facts": {
+    "0": "The okapi has zebra-striped legs but is the giraffe's only living close relative.",
+    "1": "Okapis live only in the dense forests of the Democratic Republic of the Congo.",
+    "2": "Scientists only learned of this animal in 1901.",
+    "3": "The okapi has a long tongue for stripping leaves, like the giraffe.",
+    "4": "The okapi is Endangered: numbers fell by about half in just around 20 years because of hunting and deforestation."
+   },
+   "personality": "Bashful"
+  },
+  "whooping_crane": {
+   "name": "Whooping crane",
+   "facts": {
+    "0": "The whooping crane is North America's tallest bird, standing about 1.5 metres.",
+    "1": "In 1941 the wild migrating flock of whooping cranes was down to only 15–16 birds.",
+    "2": "Thanks to protection there are now a few hundred whooping cranes in the wild, but they're still Endangered.",
+    "3": "The whooping crane's call carries very far, which is why it's called \"whooping\".",
+    "4": "People once dressed up as cranes and flew ultralight aircraft to teach young cranes their migration route."
+   },
+   "personality": "Proud"
+  },
+  "javan_rhino": {
+   "name": "Javan rhino",
+   "facts": {
+    "0": "Javan rhinos survive only in Ujung Kulon National Park on Java, Indonesia.",
+    "1": "At the end of 2024 it was estimated that only about 50 Javan rhinos remained in the world.",
+    "2": "The Javan rhino has just one small horn, and females sometimes have none.",
+    "3": "Javan rhino skin has many folds that look like armour.",
+    "4": "The last Javan rhino in Vietnam was killed by poachers in Cat Tien in 2010."
+   },
+   "personality": "Secluded"
+  },
+  "amur_leopard": {
+   "name": "Amur leopard",
+   "facts": {
+    "0": "The Amur leopard is the northernmost leopard, living on the Russia–China border.",
+    "1": "In winter, an Amur leopard's coat grows thick and long to withstand temperatures many degrees below zero.",
+    "2": "The Amur leopard is Critically Endangered: just over 100 are left in the wild.",
+    "3": "Most Amur leopards live in the \"Land of the Leopard\" national park in Russia.",
+    "4": "The Amur leopard can run nearly 60 km/h and leap over 5 metres."
+   },
+   "personality": "Quiet"
+  },
+  "kakapo": {
+   "name": "Kakapo",
+   "facts": {
+    "0": "The kakapo is the only flightless parrot in the world, found only in New Zealand.",
+    "1": "The kakapo is the heaviest parrot in the world, males weighing about 2–4 kg.",
+    "2": "Kakapos forage at night and smell sweet like honey.",
+    "3": "Only a few hundred kakapos are left in the world, and every one has its own name.",
+    "4": "Kakapos only lay eggs in years when the rimu trees fruit heavily."
+   },
+   "personality": "Naive"
+  },
+  "philippine_eagle": {
+   "name": "Philippine eagle",
+   "facts": {
+    "0": "The Philippine eagle is one of the biggest eagles in the world, with a wingspan of about 2 metres.",
+    "1": "The Philippine eagle has been the Philippines' national bird since 1995.",
+    "2": "Only about 400 pairs of Philippine eagles are left in the world, because forests are cut and the birds are hunted.",
+    "3": "The Philippine eagle has a long crest of feathers standing on its head like a lion's mane.",
+    "4": "A pair of Philippine eagles raises only one chick in two years."
+   },
+   "personality": "Dignified"
+  }
+ }
+}

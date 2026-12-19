@@ -1,0 +1,22 @@
+{
+  "shopTitle": "Cửa hàng Zoo",
+  "shopCoins": "Xu: {n}",
+  "shopBuy": "Mua",
+  "shopFav": "Yêu thích",
+  "owning": "Đang có {n}",
+  "age.other": "{n} tuổi",
+  "missing": "Còn thiếu 🪙 {n}",
+  "buy": "Mua 🪙 {n}",
+  "flULevel": "Lên cấp {n}",
+  "flULevelNow": "Lên cấp {n} (bạn đang cấp {now})",
+  "flUBest": "Thân thiết {max} với {n} loài",
+  "flUStreak": "Đăng nhập {n} ngày liền",
+  "flULeague": "Lên {name}",
+  "flULeagueN": "giải {n}",
+  "flUAch": "Thành tích \"{name}\"",
+  "flUInvites": "🎫 Có được khi mời {n} bạn chơi thật (Bạn bè › Mời bạn)",
+  "flOrUnlock": "hoặc tự mở: {how}",
+  "flUnlock": "Tự mở: {how}",
+  "cpBestOf": "Bạn thân của {name}",
+  "shopTileTitle": "{name}{note} · giá {price} xu · bấm để mua"
+}

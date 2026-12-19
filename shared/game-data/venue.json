@@ -1,0 +1,14 @@
+{
+  "venue": {
+    "name": "Sân Khấu Bất Ổn",
+    "utcOffsetMin": 420,
+    "reserveBeforeSec": 600,
+    "schedule": [
+      { "id": "concert_evening", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "19:00", "durationMin": 6, "night": true, "days": [1, 2, 3, 4, 5] },
+      { "id": "concert_night", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "20:30", "durationMin": 6, "night": true, "days": [1, 2, 3, 4, 5] },
+      { "id": "concert_noon", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "11:30", "durationMin": 6, "night": true, "days": [6, 7] },
+      { "id": "concert", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "16:00", "durationMin": 6, "night": true, "days": [6, 7] },
+      { "id": "concert_late", "kind": "concert", "name": "Đêm Nhạc Ban Nhạc Thú", "icon": "🎵", "at": "22:00", "durationMin": 6, "night": true, "days": [6, 7] }
+    ]
+  }
+}

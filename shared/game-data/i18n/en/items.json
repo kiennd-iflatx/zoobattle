@@ -1,0 +1,421 @@
+{
+ "items": {
+  "apple": {
+   "name": "Apple"
+  },
+  "carrot": {
+   "name": "Carrot"
+  },
+  "fish": {
+   "name": "Fish"
+  },
+  "meat": {
+   "name": "Meat"
+  },
+  "bamboo": {
+   "name": "Bamboo"
+  },
+  "insect": {
+   "name": "Bugs"
+  },
+  "shrimp": {
+   "name": "Shrimp"
+  },
+  "squid": {
+   "name": "Squid"
+  },
+  "plankton": {
+   "name": "Plankton"
+  },
+  "corn": {
+   "name": "Corn"
+  },
+  "wheat": {
+   "name": "Wheat"
+  },
+  "grain": {
+   "name": "Grain"
+  },
+  "sunflower": {
+   "name": "Sunflower seeds"
+  },
+  "cabbage": {
+   "name": "Cabbage"
+  },
+  "pumpkin": {
+   "name": "Pumpkin"
+  },
+  "beet": {
+   "name": "Beetroot"
+  },
+  "orange": {
+   "name": "Orange"
+  },
+  "lemon": {
+   "name": "Lemon"
+  },
+  "premium_feed": {
+   "name": "Premium Feed"
+  },
+  "hen_egg": {
+   "name": "Hen's Egg"
+  },
+  "cow_milk": {
+   "name": "Cow's Milk"
+  },
+  "linh_cake": {
+   "name": "Honey Cake for Beasts"
+  },
+  "linh_jelly": {
+   "name": "Fruit Jelly"
+  },
+  "hat_safari": {
+   "name": "Safari Hat"
+  },
+  "shirt_ranger": {
+   "name": "Ranger Shirt"
+  },
+  "hat_golden": {
+   "name": "Golden Crown"
+  },
+  "glasses_star": {
+   "name": "Star Glasses"
+  },
+  "hat_panda": {
+   "name": "Panda Hat"
+  },
+  "cape_royal": {
+   "name": "Royal Cape"
+  },
+  "hat_gold_top": {
+   "name": "Solid Gold Top Hat"
+  },
+  "glasses_diamond": {
+   "name": "Diamond Glasses"
+  },
+  "suit_platinum": {
+   "name": "Platinum Suit"
+  },
+  "binoculars": {
+   "name": "Binoculars"
+  },
+  "diving_mask": {
+   "name": "Diving Mask"
+  },
+  "hat_fox": {
+   "name": "Fox Hat"
+  },
+  "tee_boss": {
+   "name": "Boss slayer tee"
+  },
+  "cap_boss": {
+   "name": "Region Champion Cap"
+  },
+  "pants_boss": {
+   "name": "Region Champion Pants"
+  },
+  "tee_wild": {
+   "name": "Wild Beast Stripes Tee"
+  },
+  "cap_nemesis": {
+   "name": "Nemesis Cap"
+  },
+  "cap_scout": {
+   "name": "Scout Cap"
+  },
+  "bag_gold": {
+   "name": "Golden Backpack"
+  },
+  "tee_star": {
+   "name": "Star Tee"
+  },
+  "pants_night": {
+   "name": "Starry Night Pants"
+  },
+  "hoodie_legend": {
+   "name": "Legend Hoodie"
+  },
+  "cap_caller": {
+   "name": "Caller Cap"
+  },
+  "tee_myth": {
+   "name": "Myth Keeper Tee"
+  },
+  "pants_five": {
+   "name": "Five Elements Pants"
+  },
+  "cap_cloud": {
+   "name": "Cloud Racing Star Cap"
+  },
+  "tee_speed": {
+   "name": "Speed King Tee"
+  },
+  "bag_friends": {
+   "name": "Recruiter Backpack"
+  },
+  "tee_ambassador": {
+   "name": "Zoo Ambassador Tee"
+  },
+  "cap_week": {
+   "name": "Steady Hand Cap"
+  },
+  "pants_month": {
+   "name": "Diligent Pants"
+  },
+  "tee_herd": {
+   "name": "Herd Keeper Tee"
+  },
+  "cap_herd": {
+   "name": "Herd Chief Cap"
+  },
+  "shirt_tiger": {
+   "name": "Tiger Stripe Shirt"
+  },
+  "mane_lion": {
+   "name": "Lion Mane"
+  },
+  "horn_unicorn": {
+   "name": "Unicorn Horn"
+  },
+  "cap_red": {
+   "name": "Red Cap"
+  },
+  "cap_yellow": {
+   "name": "Yellow Cap"
+  },
+  "cap_blue": {
+   "name": "Blue Cap"
+  },
+  "beanie": {
+   "name": "Beanie"
+  },
+  "tee_red": {
+   "name": "Red T-shirt"
+  },
+  "tee_yellow": {
+   "name": "Yellow T-shirt"
+  },
+  "tee_sky": {
+   "name": "Sky Blue T-shirt"
+  },
+  "tee_green": {
+   "name": "Green T-shirt"
+  },
+  "tee_white": {
+   "name": "White T-shirt"
+  },
+  "shirt_sailor": {
+   "name": "Sailor Shirt"
+  },
+  "hoodie_bear": {
+   "name": "Bear Hoodie"
+  },
+  "jeans": {
+   "name": "Jeans"
+  },
+  "pants_khaki": {
+   "name": "Khaki Pants"
+  },
+  "pants_black": {
+   "name": "Black Pants"
+  },
+  "overalls": {
+   "name": "Overalls"
+  },
+  "sunglasses": {
+   "name": "Sunglasses"
+  },
+  "bag_green": {
+   "name": "Green Backpack"
+  },
+  "bag_red": {
+   "name": "Red Backpack"
+  },
+  "bag_bear": {
+   "name": "Bear Backpack"
+  },
+  "hat_papercrown": {
+   "name": "Paper Crown"
+  },
+  "hat_chef": {
+   "name": "Chef Hat"
+  },
+  "hat_cowboy": {
+   "name": "Cowboy Hat"
+  },
+  "hat_witch": {
+   "name": "Witch Hat"
+  },
+  "hat_pirate": {
+   "name": "Pirate Hat"
+  },
+  "hat_laurel": {
+   "name": "Laurel Wreath"
+  },
+  "face_mustache": {
+   "name": "Fancy Moustache"
+  },
+  "face_clownnose": {
+   "name": "Clown Nose"
+  },
+  "eyepatch": {
+   "name": "Eye Patch"
+  },
+  "monocle": {
+   "name": "Monocle"
+  },
+  "goggles": {
+   "name": "Flight Goggles"
+  },
+  "shirt_hawaii": {
+   "name": "Hawaiian Shirt"
+  },
+  "hoodie_cat": {
+   "name": "Cat Hoodie"
+  },
+  "tuxedo": {
+   "name": "Tuxedo"
+  },
+  "armor_knight": {
+   "name": "Knight Armour"
+  },
+  "shirt_champion": {
+   "name": "Champion Shirt"
+  },
+  "shorts_beach": {
+   "name": "Beach Shorts"
+  },
+  "tutu": {
+   "name": "Tutu"
+  },
+  "pants_cargo": {
+   "name": "Cargo Pants"
+  },
+  "bag_duck": {
+   "name": "Duck Backpack"
+  },
+  "bag_ladybug": {
+   "name": "Ladybug Backpack"
+  },
+  "bag_guitar": {
+   "name": "Guitar"
+  },
+  "cape_hero": {
+   "name": "Hero Cape"
+  },
+  "bag_trophy": {
+   "name": "Trophy Backpack"
+  },
+  "wings_butterfly": {
+   "name": "Butterfly Wings"
+  },
+  "hotdog_ticket": {
+   "name": "Hot Dog Voucher",
+   "desc": "Use it anywhere: a hot dog drops on your head and you eat it. If you're hungry, ×2 XP for 5 minutes."
+  },
+  "charm_luck": {
+   "name": "Lucky Charm",
+   "desc": "Coin rewards ×1.2 for 10 minutes. Using more adds time (up to 60 minutes). Leaving the game ends it."
+  },
+  "cake_fed": {
+   "name": "Stuffed Cake",
+   "desc": "XP ×2 for 5 minutes. Using more adds time (up to 30 minutes). Leaving the game ends it."
+  },
+  "map_fragment": {
+   "name": "Map Fragment"
+  },
+  "animal_encyclopedia": {
+   "name": "Animal Encyclopedia"
+  },
+  "rename_card": {
+   "name": "Rename Card"
+  },
+  "character_card": {
+   "name": "Character Card"
+  },
+  "pearl": {
+   "name": "Pearl"
+  },
+  "coral_fragment": {
+   "name": "Coral Fragment"
+  },
+  "seashell_spiral": {
+   "name": "Spiral Shell"
+  },
+  "seashell_scallop": {
+   "name": "Scallop Shell"
+  },
+  "seashell_conch": {
+   "name": "Conch Shell"
+  },
+  "seashell_cowrie": {
+   "name": "Cowrie Shell"
+  },
+  "seashell_clam": {
+   "name": "Clam Shell"
+  },
+  "lucky_clover": {
+   "name": "Four-Leaf Clover"
+  },
+  "old_ticket": {
+   "name": "Old Ticket"
+  },
+  "fossil": {
+   "name": "Fossil"
+  },
+  "golden_feather": {
+   "name": "Golden Feather"
+  },
+  "acorn": {
+   "name": "Acorn"
+  },
+  "rare_mushroom": {
+   "name": "Rare Mushroom"
+  },
+  "ice_crystal": {
+   "name": "Ice Crystal"
+  },
+  "snow_globe": {
+   "name": "Snow Globe"
+  },
+  "toucan_feather": {
+   "name": "Bright Bird Feather"
+  },
+  "moonstone": {
+   "name": "Moonstone"
+  },
+  "glow_stone": {
+   "name": "Glow Stone"
+  },
+  "pine_cone": {
+   "name": "Pine Cone"
+  },
+  "chestnut": {
+   "name": "Chestnut"
+  },
+  "snail_shell": {
+   "name": "Snail Shell"
+  },
+  "farm_egg": {
+   "name": "Chicken Egg"
+  },
+  "wool_ball": {
+   "name": "Ball of Wool"
+  }
+ },
+ "shop": {
+  "streakToken": {
+   "name": "Streak Saver"
+  }
+ },
+ "snacks": {
+  "items": {
+   "hotdog": {
+    "name": "hot dog"
+   },
+   "icecream": {
+    "name": "ice cream"
+   }
+  }
+ }
+}

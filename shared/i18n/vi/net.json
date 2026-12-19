@@ -1,0 +1,18 @@
+{
+  "reconnecting": "Đang kết nối lại...",
+  "matchEnded_duel": "Trận đấu đã dừng khi tải lại trang, không mất gì.",
+  "matchEnded_race": "Cuộc đua đã dừng khi tải lại trang.",
+  "lostServer": "Mất kết nối với server...",
+  "reconnected": "Đã kết nối lại",
+  "reconnectedMoved": "Đã kết nối lại, nhân vật được đưa về chỗ đã lưu",
+  "failedReload": "Không kết nối lại được với server, hãy tải lại trang",
+  "error": "Lỗi kết nối",
+  "kicked": "Đã bị kick: {reason}",
+  "cardTitle": "Mất kết nối · đang nối lại…",
+  "cardNote": "Những gì làm lúc này chưa được lưu.",
+  "cardStillTitle": "Vẫn chưa nối lại được",
+  "cardStillNote": "Kiểm tra mạng rồi bấm Tải lại trang.",
+  "reload": "Tải lại trang",
+  "newVersion": "Có bản mới — tải lại",
+  "reloadNow": "Tải lại"
+}

@@ -1,0 +1,20 @@
+/* Resets the new components need. Scoped to ui- roots so unlayered game CSS is untouched.
+   Colour, border, font and background of those controls live in the pack look. */
+@layer ui-base {
+  html { height: 100%; }
+
+  :where(.ui-panel, .ui-card, .ui-anchor, .ui-label, .ui-gallery),
+  :where(.ui-panel, .ui-card, .ui-anchor, .ui-label, .ui-gallery) * {
+    box-sizing: border-box;
+  }
+
+  :where(.ui-panel, .ui-card, .ui-list, .ui-anchor) :where(h1, h2, h3, h4, p) {
+    margin: 0;
+  }
+
+  :where(.ui-panel, .ui-card, .ui-anchor, .ui-gallery) :where(button, input, select, textarea) {
+    margin: 0;
+    padding: 0;
+    touch-action: manipulation;
+  }
+}

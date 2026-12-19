@@ -1,0 +1,23 @@
+/** Main HUD (01) names. Each name is `one` (exactly one on screen) or `many`. */
+export const names = {
+  hud: 'one',
+  'hud-tl': 'one',
+  'hud-tr': 'one',
+  'hud-card': 'one',
+  'hud-coins': 'one',
+  'hud-quest': 'one',
+  'hud-quest-tap': 'one',
+  'hud-quest-panel': 'one',
+  'hud-quest-chip': 'one',
+  'hud-lobby-start': 'one',
+  'hud-lobby-bar': 'one',
+  'hud-row': 'one',
+  'hud-btn-bag': 'one',
+  'hud-btn-mybeasts': 'one',
+  'hud-btn-friends': 'one',
+  'hud-btn-system': 'one',
+  'hud-btn-zoomap': 'one',
+  'hud-btn-home': 'one',
+  'hud-btn-visithome': 'one',
+  'hud-btn-games': 'one',
+};

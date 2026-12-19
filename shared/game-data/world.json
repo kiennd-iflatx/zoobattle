@@ -1,0 +1,2106 @@
+{
+  "zones": [
+    {
+      "id": "plaza",
+      "name": "Quảng trường",
+      "mapIcon": "fountain",
+      "ground": "0x66983a",
+      "light": {
+        "hemi": 0.62,
+        "sun": 0.95,
+        "bg": "0xdce5ef"
+      },
+      "rects": [
+        [
+          49,
+          69,
+          36,
+          49
+        ]
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Sân Khấu Bất Ổn",
+      "mapIcon": "stage",
+      "ground": "0x6f9e3c",
+      "light": {
+        "hemi": 0.62,
+        "sun": 0.95,
+        "bg": "0xdce5ef"
+      },
+      "rects": [
+        [
+          49,
+          33,
+          36,
+          36
+        ]
+      ]
+    },
+    {
+      "id": "temperate",
+      "name": "Rừng ôn đới",
+      "mapIcon": "round_tree",
+      "ground": "0x6f9a44",
+      "light": {
+        "hemi": 0.56,
+        "sun": 0.85,
+        "bg": "0xd6e2c8"
+      },
+      "rects": [
+        [
+          2,
+          23,
+          44,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "arctic",
+      "name": "Vùng băng giá",
+      "mapIcon": "penguin",
+      "ground": "0xaec4d4",
+      "light": {
+        "hemi": 0.58,
+        "sun": 0.72,
+        "bg": "0xe4eef7"
+      },
+      "rects": [
+        [
+          49,
+          2,
+          36,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "forest",
+      "name": "Rừng châu Á",
+      "mapIcon": "panda",
+      "ground": "0x4f8f3c",
+      "light": {
+        "hemi": 0.5,
+        "sun": 0.72,
+        "bg": "0xc9dcc4"
+      },
+      "rects": [
+        [
+          88,
+          92,
+          39,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "nocturnal",
+      "name": "Nhà thú đêm",
+      "mapIcon": "owl",
+      "ground": "0x6f695f",
+      "light": {
+        "hemi": 0.3,
+        "sun": 0.16,
+        "bg": "0x14101c",
+        "tint": "0x5a1f24"
+      },
+      "rects": [
+        [
+          2,
+          2,
+          30,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "savanna",
+      "name": "Đồng cỏ Savanna",
+      "mapIcon": "lion",
+      "ground": "0xc49a45",
+      "light": {
+        "hemi": 0.66,
+        "sun": 1.05,
+        "bg": "0xf0e4c8"
+      },
+      "rects": [
+        [
+          2,
+          50,
+          44,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "Nông trại",
+      "mapIcon": "barn",
+      "ground": "0x86b44e",
+      "light": {
+        "hemi": 0.64,
+        "sun": 1.02,
+        "bg": "0xe8eecb"
+      },
+      "rects": [
+        [
+          2,
+          95,
+          44,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "tropical",
+      "name": "Khu chim & nhiệt đới",
+      "mapIcon": "toucan",
+      "ground": "0x2f8a48",
+      "light": {
+        "hemi": 0.62,
+        "sun": 1,
+        "bg": "0xd6f0dc"
+      },
+      "rects": [
+        [
+          88,
+          53,
+          39,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "wetland",
+      "name": "Đầm lầy",
+      "mapIcon": "frog",
+      "ground": "0x5f8450",
+      "light": {
+        "hemi": 0.56,
+        "sun": 0.8,
+        "bg": "0xcfddcf"
+      },
+      "rects": [
+        [
+          88,
+          25,
+          39,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "aquarium",
+      "name": "Thủy cung",
+      "mapIcon": "item:fish",
+      "ground": "0x5a8a34",
+      "light": {
+        "hemi": 0.6,
+        "sun": 0.8,
+        "bg": "0xcfe6f2",
+        "tint": "0x9fc4e6"
+      },
+      "rects": [
+        [
+          91,
+          2,
+          36,
+          18
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "spawn": [
+      66,
+      112
+    ],
+    "paths": [
+      [
+        46,
+        10,
+        3,
+        108
+      ],
+      [
+        85,
+        8,
+        3,
+        110
+      ],
+      [
+        46,
+        30,
+        42,
+        3
+      ],
+      [
+        49,
+        15,
+        36,
+        2
+      ],
+      [
+        63,
+        17,
+        2,
+        13
+      ],
+      [
+        14,
+        10,
+        32,
+        2
+      ],
+      [
+        16,
+        12,
+        2,
+        36
+      ],
+      [
+        2,
+        21,
+        44,
+        2
+      ],
+      [
+        16,
+        35,
+        30,
+        2
+      ],
+      [
+        2,
+        48,
+        44,
+        2
+      ],
+      [
+        20,
+        63,
+        26,
+        2
+      ],
+      [
+        20,
+        63,
+        2,
+        17
+      ],
+      [
+        20,
+        78,
+        26,
+        2
+      ],
+      [
+        2,
+        93,
+        44,
+        2
+      ],
+      [
+        2,
+        107,
+        44,
+        2
+      ],
+      [
+        31,
+        95,
+        2,
+        12
+      ],
+      [
+        49,
+        49,
+        3,
+        2
+      ],
+      [
+        82,
+        49,
+        3,
+        2
+      ],
+      [
+        66,
+        33,
+        2,
+        2
+      ],
+      [
+        52,
+        65,
+        30,
+        4
+      ],
+      [
+        65,
+        69,
+        3,
+        4
+      ],
+      [
+        56,
+        73,
+        22,
+        18
+      ],
+      [
+        49,
+        80,
+        7,
+        3
+      ],
+      [
+        78,
+        80,
+        7,
+        3
+      ],
+      [
+        65,
+        91,
+        3,
+        32
+      ],
+      [
+        57,
+        106,
+        18,
+        12
+      ],
+      [
+        49,
+        111,
+        8,
+        3
+      ],
+      [
+        75,
+        111,
+        10,
+        3
+      ],
+      [
+        88,
+        22,
+        39,
+        3
+      ],
+      [
+        88,
+        8,
+        33,
+        3
+      ],
+      [
+        100,
+        11,
+        3,
+        11
+      ],
+      [
+        109,
+        11,
+        3,
+        11
+      ],
+      [
+        118,
+        11,
+        3,
+        11
+      ],
+      [
+        106,
+        25,
+        2,
+        26
+      ],
+      [
+        88,
+        51,
+        39,
+        2
+      ],
+      [
+        88,
+        65,
+        39,
+        2
+      ],
+      [
+        103,
+        53,
+        2,
+        12
+      ],
+      [
+        124,
+        67,
+        2,
+        23
+      ],
+      [
+        88,
+        90,
+        39,
+        2
+      ],
+      [
+        88,
+        105,
+        39,
+        2
+      ],
+      [
+        116,
+        92,
+        2,
+        13
+      ]
+    ],
+    "ringZones": {
+      "savanna": 3
+    },
+    "enclosure": [
+      0,
+      0,
+      129,
+      120
+    ],
+    "river": [
+      [
+        89,
+        11,
+        2,
+        11
+      ],
+      [
+        89,
+        25,
+        2,
+        26
+      ],
+      [
+        92,
+        35,
+        11,
+        2
+      ],
+      [
+        91,
+        37,
+        13,
+        9
+      ],
+      [
+        92,
+        46,
+        11,
+        2
+      ],
+      [
+        89,
+        53,
+        2,
+        12
+      ],
+      [
+        89,
+        67,
+        2,
+        16
+      ],
+      [
+        89,
+        83,
+        6,
+        5
+      ]
+    ],
+    "bridges": [
+      [
+        89,
+        22,
+        2,
+        3
+      ],
+      [
+        89,
+        51,
+        2,
+        2
+      ],
+      [
+        89,
+        65,
+        2,
+        2
+      ]
+    ],
+    "walls": [
+      [
+        3,
+        2,
+        28,
+        1,
+        "rock_wall"
+      ],
+      [
+        3,
+        3,
+        1,
+        16,
+        "rock_wall"
+      ],
+      [
+        30,
+        3,
+        1,
+        6,
+        "rock_wall"
+      ],
+      [
+        30,
+        13,
+        1,
+        6,
+        "rock_wall"
+      ],
+      [
+        3,
+        19,
+        13,
+        1,
+        "stone_wall"
+      ],
+      [
+        18,
+        19,
+        13,
+        1,
+        "stone_wall"
+      ]
+    ],
+    "props": [
+      {
+        "tool": "gate",
+        "gx": 64,
+        "gz": 119,
+        "w": 5,
+        "h": 1,
+        "yaw": 3.1416
+      },
+      {
+        "tool": "ticket_booth",
+        "gx": 62,
+        "gz": 115,
+        "w": 2,
+        "h": 3,
+        "yaw": 1.5708
+      },
+      {
+        "tool": "shop_stall",
+        "gx": 58,
+        "gz": 107,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "tool": "sign",
+        "gx": 69,
+        "gz": 103,
+        "w": 2,
+        "h": 1,
+        "label": "BẢN ĐỒ"
+      },
+      {
+        "tool": "show_stage",
+        "gx": 52,
+        "gz": 35,
+        "w": 30,
+        "h": 30
+      },
+      {
+        "tool": "snack",
+        "gx": 113,
+        "gz": 20,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "fountain",
+        "gx": 54,
+        "gz": 78,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "tool": "bench_round",
+        "gx": 65,
+        "gz": 81,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "tool": "game_booth",
+        "gx": 57,
+        "gz": 74,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "snack",
+        "gx": 57,
+        "gz": 87,
+        "w": 2,
+        "h": 3,
+        "yaw": 1.5708
+      },
+      {
+        "tool": "bench_long",
+        "gx": 62,
+        "gz": 89,
+        "w": 2,
+        "h": 1,
+        "yaw": 3.1416
+      },
+      {
+        "tool": "bench_long",
+        "gx": 69,
+        "gz": 89,
+        "w": 2,
+        "h": 1,
+        "yaw": 3.1416
+      },
+      {
+        "tool": "kiosk_red",
+        "gx": 37,
+        "gz": 13,
+        "w": 3,
+        "h": 2,
+        "yaw": 3.1416
+      },
+      {
+        "tool": "icecream",
+        "gx": 43,
+        "gz": 85,
+        "w": 2,
+        "h": 3,
+        "yaw": 1.5708
+      },
+      {
+        "tool": "snack",
+        "gx": 117,
+        "gz": 87,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "info_board",
+        "gx": 12,
+        "gz": 10,
+        "w": 1,
+        "h": 2,
+        "yaw": 1.5708
+      },
+      {
+        "tool": "aq_door",
+        "gx": 88,
+        "gz": 8,
+        "w": 3,
+        "h": 3,
+        "yaw": 1.5708
+      },
+      {
+        "tool": "aq_door",
+        "gx": 100,
+        "gz": 20,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "aq_door",
+        "gx": 109,
+        "gz": 20,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "aq_door",
+        "gx": 118,
+        "gz": 20,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "tool": "sign",
+        "gx": 62,
+        "gz": 95,
+        "w": 2,
+        "h": 1,
+        "label": "↑ QUẢNG TRƯỜNG"
+      },
+      {
+        "tool": "sign",
+        "gx": 50,
+        "gz": 108,
+        "w": 2,
+        "h": 1,
+        "label": "← NÔNG TRẠI"
+      },
+      {
+        "tool": "sign",
+        "gx": 82,
+        "gz": 108,
+        "w": 2,
+        "h": 1,
+        "label": "RỪNG CHÂU Á →"
+      },
+      {
+        "tool": "sign",
+        "gx": 50,
+        "gz": 84,
+        "w": 2,
+        "h": 1,
+        "label": "← SAVANNA"
+      },
+      {
+        "tool": "sign",
+        "gx": 82,
+        "gz": 84,
+        "w": 2,
+        "h": 1,
+        "label": "NHIỆT ĐỚI →"
+      },
+      {
+        "tool": "sign",
+        "gx": 62,
+        "gz": 71,
+        "w": 2,
+        "h": 1,
+        "label": "↑ SÂN KHẤU"
+      },
+      {
+        "tool": "sign",
+        "gx": 42,
+        "gz": 8,
+        "w": 2,
+        "h": 1,
+        "label": "← THÚ ĐÊM"
+      },
+      {
+        "tool": "sign",
+        "gx": 82,
+        "gz": 34,
+        "w": 2,
+        "h": 1,
+        "label": "ĐẦM LẦY →"
+      },
+      {
+        "tool": "sign",
+        "gx": 43,
+        "gz": 34,
+        "w": 2,
+        "h": 1,
+        "label": "← RỪNG ÔN ĐỚI"
+      },
+      {
+        "tool": "sign",
+        "gx": 65,
+        "gz": 28,
+        "w": 2,
+        "h": 1,
+        "label": "↑ VÙNG BĂNG"
+      },
+      {
+        "tool": "sign",
+        "gx": 82,
+        "gz": 6,
+        "w": 2,
+        "h": 1,
+        "label": "THỦY CUNG →"
+      }
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "forest_wolves",
+      "zone": "temperate",
+      "gx": 4,
+      "gz": 25,
+      "w": 10,
+      "h": 8,
+      "species": [
+        "wolf",
+        "wolf",
+        "wolf"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree_pine",
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "temperate_bison",
+      "zone": "temperate",
+      "gx": 20,
+      "gz": 25,
+      "w": 12,
+      "h": 8,
+      "species": [
+        "bison",
+        "bison",
+        "bison"
+      ],
+      "water": "pond",
+      "nature": [
+        "tree",
+        "rock",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "temperate_eagles",
+      "zone": "temperate",
+      "gx": 37,
+      "gz": 39,
+      "w": 6,
+      "h": 7,
+      "species": [
+        "eagle",
+        "eagle"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "rock",
+        "rock"
+      ]
+    },
+    {
+      "id": "temperate_deer",
+      "zone": "temperate",
+      "gx": 4,
+      "gz": 39,
+      "w": 10,
+      "h": 7,
+      "species": [
+        "deer",
+        "deer",
+        "deer"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree_pine",
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "temperate_foxes",
+      "zone": "temperate",
+      "gx": 35,
+      "gz": 25,
+      "w": 8,
+      "h": 7,
+      "species": [
+        "fox",
+        "fox"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree_pine",
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "forest_critters",
+      "zone": "temperate",
+      "gx": 20,
+      "gz": 39,
+      "w": 10,
+      "h": 7,
+      "species": [
+        "squirrel",
+        "squirrel",
+        "squirrel",
+        "raccoon",
+        "raccoon"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "stump",
+        "mushroom",
+        "fern"
+      ]
+    },
+    {
+      "id": "arctic_foxes",
+      "zone": "arctic",
+      "gx": 52,
+      "gz": 4,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "arctic_fox",
+        "arctic_fox"
+      ],
+      "water": "trough",
+      "nature": [
+        "ice_block",
+        "ice_block",
+        "snow_pile",
+        "snow_pile",
+        "rock"
+      ]
+    },
+    {
+      "id": "arctic_bears",
+      "zone": "arctic",
+      "gx": 67,
+      "gz": 4,
+      "w": 14,
+      "h": 9,
+      "species": [
+        "polar_bear",
+        "polar_bear"
+      ],
+      "water": "ice_pool",
+      "nature": [
+        "ice_block",
+        "ice_block",
+        "snow_pile",
+        "snow_pile",
+        "rock"
+      ]
+    },
+    {
+      "id": "arctic_penguins",
+      "zone": "arctic",
+      "gx": 51,
+      "gz": 19,
+      "w": 10,
+      "h": 9,
+      "species": [
+        "penguin",
+        "penguin",
+        "penguin",
+        "penguin",
+        "penguin"
+      ],
+      "water": "ice_pool",
+      "nature": [
+        "ice_block",
+        "ice_block",
+        "snow_pile",
+        "snow_pile",
+        "rock"
+      ]
+    },
+    {
+      "id": "arctic_marine",
+      "zone": "arctic",
+      "gx": 67,
+      "gz": 19,
+      "w": 12,
+      "h": 9,
+      "species": [
+        "seal",
+        "seal",
+        "walrus"
+      ],
+      "water": "ice_pool",
+      "nature": [
+        "ice_block",
+        "ice_block",
+        "snow_pile",
+        "snow_pile",
+        "rock"
+      ]
+    },
+    {
+      "id": "forest_bears",
+      "zone": "forest",
+      "gx": 90,
+      "gz": 109,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "bear",
+        "bear"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree_pine",
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "forest_pandas",
+      "zone": "forest",
+      "gx": 104,
+      "gz": 109,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "panda",
+        "panda"
+      ],
+      "water": "trough",
+      "nature": [
+        "bamboo",
+        "bamboo",
+        "bamboo",
+        "rock",
+        "fern"
+      ]
+    },
+    {
+      "id": "forest_red_pandas",
+      "zone": "forest",
+      "gx": 118,
+      "gz": 109,
+      "w": 9,
+      "h": 8,
+      "species": [
+        "red_panda",
+        "red_panda"
+      ],
+      "water": "trough",
+      "nature": [
+        "bamboo",
+        "tree",
+        "fern"
+      ]
+    },
+    {
+      "id": "forest_tigers",
+      "zone": "forest",
+      "gx": 90,
+      "gz": 94,
+      "w": 11,
+      "h": 9,
+      "species": [
+        "tiger",
+        "tiger"
+      ],
+      "water": "pond",
+      "nature": [
+        "bamboo",
+        "bamboo",
+        "rock",
+        "fern"
+      ]
+    },
+    {
+      "id": "forest_leopards",
+      "zone": "forest",
+      "gx": 104,
+      "gz": 94,
+      "w": 10,
+      "h": 9,
+      "species": [
+        "leopard",
+        "leopard"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "nocturnal_koalas",
+      "zone": "forest",
+      "gx": 120,
+      "gz": 95,
+      "w": 7,
+      "h": 5,
+      "species": [
+        "koala",
+        "koala"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "dead_tree"
+      ]
+    },
+    {
+      "id": "nocturnal_bats",
+      "zone": "nocturnal",
+      "gx": 5,
+      "gz": 4,
+      "w": 9,
+      "h": 5,
+      "species": [
+        "bat",
+        "bat",
+        "bat",
+        "bat"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "stalagmite",
+        "stalagmite",
+        "rock"
+      ]
+    },
+    {
+      "id": "nocturnal_owls",
+      "zone": "nocturnal",
+      "gx": 18,
+      "gz": 4,
+      "w": 10,
+      "h": 5,
+      "species": [
+        "owl",
+        "owl"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "stalagmite",
+        "stalagmite",
+        "rock"
+      ]
+    },
+    {
+      "id": "nocturnal_fireflies",
+      "zone": "nocturnal",
+      "gx": 5,
+      "gz": 13,
+      "w": 9,
+      "h": 5,
+      "species": [
+        "firefly",
+        "firefly",
+        "firefly",
+        "firefly",
+        "firefly",
+        "firefly"
+      ],
+      "water": "trough",
+      "nature": [
+        "glow_mushroom",
+        "glow_mushroom",
+        "glow_mushroom",
+        "stalagmite"
+      ]
+    },
+    {
+      "id": "nocturnal_hedgehogs",
+      "zone": "nocturnal",
+      "gx": 18,
+      "gz": 13,
+      "w": 10,
+      "h": 5,
+      "species": [
+        "hedgehog",
+        "hedgehog",
+        "hedgehog"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "stalagmite",
+        "stalagmite",
+        "rock"
+      ]
+    },
+    {
+      "id": "savanna_lions",
+      "zone": "savanna",
+      "gx": 22,
+      "gz": 53,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "lion",
+        "lion",
+        "cub"
+      ],
+      "water": "trough",
+      "nature": [
+        "acacia_tree",
+        "acacia_tree",
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_elephants",
+      "zone": "savanna",
+      "gx": 5,
+      "gz": 53,
+      "w": 14,
+      "h": 8,
+      "species": [
+        "elephant",
+        "elephant",
+        "baby"
+      ],
+      "water": "pond",
+      "nature": [
+        "acacia_tree",
+        "acacia_tree",
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_giraffes",
+      "zone": "savanna",
+      "gx": 5,
+      "gz": 67,
+      "w": 13,
+      "h": 9,
+      "species": [
+        "giraffe",
+        "giraffe",
+        "zebra",
+        "zebra",
+        "antelope",
+        "antelope",
+        "ostrich",
+        "ostrich",
+        "ostrich"
+      ],
+      "water": "trough",
+      "nature": [
+        "acacia_tree",
+        "acacia_tree",
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_rhinos",
+      "zone": "savanna",
+      "gx": 5,
+      "gz": 82,
+      "w": 12,
+      "h": 8,
+      "species": [
+        "rhino",
+        "rhino",
+        "warthog",
+        "warthog"
+      ],
+      "water": "pond",
+      "nature": [
+        "acacia_tree",
+        "acacia_tree",
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_cheetahs",
+      "zone": "savanna",
+      "gx": 20,
+      "gz": 82,
+      "w": 11,
+      "h": 6,
+      "species": [
+        "cheetah",
+        "cheetah"
+      ],
+      "water": "trough",
+      "nature": [
+        "acacia_tree",
+        "acacia_tree",
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_camels",
+      "zone": "savanna",
+      "gx": 24,
+      "gz": 67,
+      "w": 9,
+      "h": 7,
+      "species": [
+        "camel",
+        "camel",
+        "camel"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "rock",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_kangaroos",
+      "zone": "savanna",
+      "gx": 36,
+      "gz": 67,
+      "w": 7,
+      "h": 7,
+      "species": [
+        "kangaroo",
+        "kangaroo",
+        "kangaroo",
+        "kangaroo"
+      ],
+      "water": "trough",
+      "nature": [
+        "acacia_tree",
+        "rock",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "savanna_meerkats",
+      "zone": "savanna",
+      "gx": 36,
+      "gz": 54,
+      "w": 7,
+      "h": 5,
+      "species": [
+        "meerkat",
+        "meerkat",
+        "meerkat",
+        "meerkat",
+        "meerkat"
+      ],
+      "water": "trough",
+      "nature": [
+        "rock",
+        "rock",
+        "stump"
+      ]
+    },
+    {
+      "id": "farm_cows",
+      "zone": "farm",
+      "gx": 4,
+      "gz": 97,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "cow",
+        "cow",
+        "cow"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "stump",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "farm_sheep",
+      "zone": "farm",
+      "gx": 18,
+      "gz": 97,
+      "w": 11,
+      "h": 8,
+      "species": [
+        "sheep",
+        "sheep",
+        "sheep",
+        "goat",
+        "goat"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "stump",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "farm_pigs",
+      "zone": "farm",
+      "gx": 35,
+      "gz": 97,
+      "w": 8,
+      "h": 7,
+      "species": [
+        "pig",
+        "pig",
+        "pig"
+      ],
+      "water": "trough",
+      "nature": [
+        "stump"
+      ]
+    },
+    {
+      "id": "farm_poultry",
+      "zone": "farm",
+      "gx": 16,
+      "gz": 111,
+      "w": 9,
+      "h": 6,
+      "species": [
+        "chicken",
+        "chicken",
+        "chicken",
+        "duck",
+        "duck"
+      ],
+      "water": "pond",
+      "nature": []
+    },
+    {
+      "id": "farm_rabbits",
+      "zone": "farm",
+      "gx": 28,
+      "gz": 111,
+      "w": 6,
+      "h": 6,
+      "species": [
+        "rabbit",
+        "rabbit",
+        "rabbit"
+      ],
+      "water": "trough",
+      "nature": [
+        "stump",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "farm_horses",
+      "zone": "farm",
+      "gx": 4,
+      "gz": 111,
+      "w": 9,
+      "h": 6,
+      "species": [
+        "horse",
+        "horse"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "tropical_parrots",
+      "zone": "tropical",
+      "gx": 93,
+      "gz": 69,
+      "w": 7,
+      "h": 7,
+      "species": [
+        "parrot",
+        "parrot",
+        "parrot"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_toucans",
+      "zone": "tropical",
+      "gx": 103,
+      "gz": 69,
+      "w": 8,
+      "h": 8,
+      "species": [
+        "toucan",
+        "toucan"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_peacocks",
+      "zone": "tropical",
+      "gx": 98,
+      "gz": 80,
+      "w": 6,
+      "h": 7,
+      "species": [
+        "peacock",
+        "peacock"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_butterflies",
+      "zone": "tropical",
+      "gx": 107,
+      "gz": 80,
+      "w": 6,
+      "h": 8,
+      "species": [
+        "butterfly",
+        "butterfly",
+        "butterfly",
+        "bee",
+        "bee"
+      ],
+      "water": "trough",
+      "nature": [
+        "flower_bush",
+        "flower_bush",
+        "flower_bush",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_monkeys",
+      "zone": "tropical",
+      "gx": 93,
+      "gz": 55,
+      "w": 8,
+      "h": 8,
+      "species": [
+        "monkey",
+        "monkey",
+        "monkey"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_apes",
+      "zone": "tropical",
+      "gx": 107,
+      "gz": 55,
+      "w": 9,
+      "h": 8,
+      "species": [
+        "gorilla",
+        "gorilla"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_sloths",
+      "zone": "tropical",
+      "gx": 119,
+      "gz": 55,
+      "w": 7,
+      "h": 7,
+      "species": [
+        "sloth",
+        "sloth"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "tropical_chameleons",
+      "zone": "tropical",
+      "gx": 114,
+      "gz": 69,
+      "w": 7,
+      "h": 6,
+      "species": [
+        "chameleon",
+        "chameleon"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "savanna_hippos",
+      "zone": "wetland",
+      "gx": 110,
+      "gz": 38,
+      "w": 10,
+      "h": 8,
+      "species": [
+        "hippo",
+        "hippo"
+      ],
+      "water": "pond",
+      "nature": [
+        "rock",
+        "rock",
+        "tall_grass",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "tropical_swans",
+      "zone": "wetland",
+      "gx": 123,
+      "gz": 38,
+      "w": 4,
+      "h": 8,
+      "species": [
+        "swan",
+        "swan"
+      ],
+      "water": "pond",
+      "nature": [
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "wetland_crocodiles",
+      "zone": "wetland",
+      "gx": 110,
+      "gz": 27,
+      "w": 13,
+      "h": 8,
+      "species": [
+        "crocodile",
+        "crocodile"
+      ],
+      "water": "pond",
+      "nature": [
+        "stump",
+        "rock",
+        "tall_grass",
+        "fern"
+      ]
+    },
+    {
+      "id": "tropical_flamingos",
+      "zone": "wetland",
+      "gx": 91,
+      "gz": 27,
+      "w": 13,
+      "h": 6,
+      "species": [
+        "flamingo",
+        "flamingo",
+        "flamingo",
+        "flamingo"
+      ],
+      "water": "pond",
+      "nature": [
+        "big_leaf",
+        "flower_bush",
+        "tall_grass"
+      ]
+    },
+    {
+      "id": "aq_tank_endemic",
+      "zone": "aquarium",
+      "gx": 91,
+      "gz": 11,
+      "w": 9,
+      "h": 9,
+      "species": [
+        "shark",
+        "shark",
+        "manta_ray",
+        "octopus",
+        "octopus"
+      ],
+      "tank": true
+    },
+    {
+      "id": "aq_tank_jellyfish",
+      "zone": "aquarium",
+      "gx": 103,
+      "gz": 11,
+      "w": 6,
+      "h": 9,
+      "species": [
+        "jellyfish",
+        "jellyfish",
+        "jellyfish",
+        "jellyfish",
+        "jellyfish",
+        "jellyfish"
+      ],
+      "tank": true
+    },
+    {
+      "id": "aq_tank_reef",
+      "zone": "aquarium",
+      "gx": 112,
+      "gz": 11,
+      "w": 6,
+      "h": 9,
+      "species": [
+        "crab",
+        "starfish",
+        "seahorse",
+        "pufferfish",
+        "crab",
+        "starfish"
+      ],
+      "tank": true
+    },
+    {
+      "id": "aq_tank_lagoon",
+      "zone": "aquarium",
+      "gx": 91,
+      "gz": 2,
+      "w": 36,
+      "h": 6,
+      "wing": [
+        121,
+        8,
+        6,
+        12
+      ],
+      "species": [
+        "dolphin",
+        "sea_turtle",
+        "beluga",
+        "dolphin",
+        "sea_turtle",
+        "dolphin",
+        "sea_turtle",
+        "clownfish",
+        "clownfish",
+        "clownfish",
+        "clownfish",
+        "clownfish",
+        "clownfish",
+        "otter",
+        "otter"
+      ],
+      "tank": true
+    },
+    {
+      "id": "plaza_reindeer",
+      "zone": "temperate",
+      "gx": 32,
+      "gz": 13,
+      "w": 10,
+      "h": 7,
+      "species": [
+        "reindeer",
+        "reindeer",
+        "reindeer"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree_pine",
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "plaza_sun_bears",
+      "zone": "forest",
+      "gx": 42,
+      "gz": 3,
+      "w": 8,
+      "h": 6,
+      "species": [
+        "sun_bear",
+        "sun_bear"
+      ],
+      "water": "trough",
+      "nature": [
+        "bamboo",
+        "bamboo",
+        "rock",
+        "fern"
+      ]
+    },
+    {
+      "id": "plaza_pangolins",
+      "zone": "nocturnal",
+      "gx": 32,
+      "gz": 3,
+      "w": 8,
+      "h": 6,
+      "species": [
+        "pangolin",
+        "pangolin",
+        "pangolin"
+      ],
+      "water": "trough",
+      "nature": [
+        "dead_tree",
+        "stalagmite",
+        "stalagmite",
+        "rock"
+      ]
+    },
+    {
+      "id": "plaza_pheasants",
+      "zone": "temperate",
+      "gx": 35,
+      "gz": 81,
+      "w": 8,
+      "h": 7,
+      "species": [
+        "pheasant",
+        "pheasant",
+        "pheasant"
+      ],
+      "water": "trough",
+      "nature": [
+        "tree",
+        "rock",
+        "fern",
+        "stump"
+      ]
+    },
+    {
+      "id": "plaza_lemurs",
+      "zone": "tropical",
+      "gx": 114,
+      "gz": 76,
+      "w": 8,
+      "h": 6,
+      "species": [
+        "lemur",
+        "lemur",
+        "lemur"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "vine_tree",
+        "big_leaf",
+        "flower_bush"
+      ]
+    },
+    {
+      "id": "plaza_capybaras",
+      "zone": "tropical",
+      "gx": 114,
+      "gz": 84,
+      "w": 7,
+      "h": 5,
+      "species": [
+        "capybara",
+        "capybara",
+        "capybara"
+      ],
+      "water": "trough",
+      "nature": [
+        "palm",
+        "big_leaf",
+        "flower_bush"
+      ]
+    }
+  ],
+  "speciesSets": {
+    "core": [
+      "lion",
+      "zebra",
+      "giraffe",
+      "elephant",
+      "hippo",
+      "bear",
+      "panda",
+      "wolf",
+      "tiger",
+      "arctic_fox",
+      "polar_bear",
+      "penguin",
+      "bat",
+      "owl",
+      "firefly",
+      "koala",
+      "sea_turtle",
+      "dolphin",
+      "jellyfish",
+      "parrot",
+      "flamingo",
+      "toucan",
+      "monkey",
+      "peacock",
+      "chameleon",
+      "butterfly",
+      "deer",
+      "fox",
+      "camel",
+      "rhino",
+      "leopard",
+      "gorilla",
+      "kangaroo",
+      "sloth",
+      "raccoon",
+      "rabbit",
+      "seal",
+      "otter",
+      "crab",
+      "eagle",
+      "swan",
+      "bee",
+      "bison",
+      "warthog",
+      "cheetah",
+      "meerkat",
+      "crocodile",
+      "squirrel",
+      "hedgehog",
+      "walrus",
+      "seahorse",
+      "pufferfish",
+      "starfish",
+      "ostrich",
+      "cow",
+      "pig",
+      "sheep",
+      "goat",
+      "chicken",
+      "duck",
+      "horse",
+      "reindeer",
+      "sun_bear",
+      "pangolin",
+      "pheasant",
+      "lemur",
+      "capybara"
+    ],
+    "A": [
+      "shark",
+      "antelope",
+      "clownfish"
+    ],
+    "B": [
+      "beluga",
+      "cub",
+      "baby"
+    ],
+    "C": [
+      "manta_ray",
+      "octopus",
+      "red_panda"
+    ],
+    "all": [
+      "shark",
+      "antelope",
+      "clownfish",
+      "beluga",
+      "cub",
+      "baby",
+      "manta_ray",
+      "octopus",
+      "red_panda"
+    ],
+    "precious": [
+      "pygmy_hippo",
+      "tasmanian_devil",
+      "komodo",
+      "golden_tamarin",
+      "wild_dog",
+      "pygmy_elephant",
+      "proboscis_monkey",
+      "orangutan",
+      "aye_aye",
+      "gharial",
+      "okapi",
+      "whooping_crane",
+      "javan_rhino",
+      "amur_leopard",
+      "kakapo",
+      "philippine_eagle"
+    ]
+  },
+  "rooms": [
+    {
+      "key": "world",
+      "name": "MadZoo: Spirit Beast Duel",
+      "speciesSet": "all",
+      "highlight": [
+        "lion",
+        "shark",
+        "panda"
+      ]
+    }
+  ],
+  "zooWalkers": {
+    "_doc": "Khách dạo ảo quanh người chơi ở sở thú online (chỉ phía client, không gửi gì): có 1 người chơi thì max khách, mỗi người chơi thật thêm vào bớt fewerPerPlayer (đông thì tự hết); đồ họa thấp thì một nửa. Khách mới hiện ngoài tầm nhìn, cách người chơi spawnM m; ra khỏi tầm nhìn mà xa quá recycleM m thì biến mất. Ghế/quầy khách đang giữ được nhường khi người chơi tới gần giveWayM m. Khách chọn chỗ dạo trong vòng stayM m quanh người chơi và chỉ xét vật cản trong obstM m (danh sách này lấy lại khi người chơi đi quá areaMoveM m hoặc vài giây một lần): nhẹ hơn xét cả nghìn vật cản của sở thú. everySec: bao lâu kiểm tra một lần. Tắt hẳn: FEATURES.zooWalkers = false",
+    "max": 8,
+    "fewerPerPlayer": 1,
+    "spawnM": [14, 26],
+    "recycleM": 30,
+    "stayM": 20,
+    "obstM": 38,
+    "areaMoveM": 6,
+    "giveWayM": 2.2,
+    "everySec": 0.25
+  }
+}

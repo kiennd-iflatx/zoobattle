@@ -1,0 +1,39 @@
+/*
+ * The home's HUD (<html class="home-only">, ui/hud-home.js): the world stays free, everything keeps to the edges.
+ *
+ *   ┌ level · coins ┐                         ┌ bag ┐┌ clothes ┐┌ settings ┐   one row, --row high
+ *                                                                 ( Đi săn )   under the row, right edges aligned
+ *
+ *                        (toasts: bottom middle, above the corners on an upright phone)
+ *                                                                  ┌ what it does ┐
+ *   ( joystick, touch )                                      ( throw ) R  ( hand ) Space   the hand: --hm
+ *
+ * Every edge is --m away (safe areas added). One look: a wooden rim inside the dark edge, cream inside, a hard shadow;
+ * the main button is wood all over. The action and throw buttons (--hs) stand round the main one, only while there is
+ * something to do; their places are fixed. On top of the world and leaving again: the wishes over the animals and the
+ * names (world-anchored), panels (hub.css, bag.css, hunt.css), the telescope (scope.css: all this steps aside but the stick).
+ */
+/* Home metrics (--m, --cl-w, --cl-h, the row) live in home-metrics.css, one layer above the pack tokens. */
+
+/* A desk with a mouse (≥ 1180 px, tall): the same HUD one step bigger, icons about 32 px, so it reads against the wide scene */
+html.home-only.scr-desk { --row: 54px; --hd: 68px; --hm: 84px; --hs: 64px; --dock-w: 176px; --dock-up: 184px; }
+/* ── The rest ── */
+/* With a mouse nothing stands bottom left: the toasts keep to the middle */
+html.home-only.hud-mouse #layersBottom { left: 50%; right: auto; transform: translateX(-50%); align-items: center; bottom: var(--m); width: max-content; max-width: min(460px, calc(var(--vw, 100vw) - 2 * (var(--dock-w) + var(--gap)))); }
+html.home-only .scope-exit { right: calc(var(--m) + var(--ui-safe-right)); top: calc(var(--m) + var(--safe-top)); width: 44px; height: 44px; border: 3px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); box-shadow: inset 0 0 0 2px var(--hrim), 0 4px 0 var(--edge); color: var(--ink); }
+/* The panels on an upright phone: one place, under the top row, the same edges */
+html.home-only.scr-phone .gamePanel.sysPanel { top: calc(var(--topbar-bottom, 56px) + 12px); left: calc(var(--m) + var(--ui-safe-left)); right: calc(var(--m) + var(--ui-safe-right)); width: auto; transform: none; }
+html.home-only.scr-phone .gamePanel.sysPanel { bottom: auto; max-height: calc(100dvh - var(--topbar-bottom, 56px) - 12px - var(--m) - var(--ui-safe-bottom)); } /* (hugs its content: no empty space under a short list) */
+
+/* ── The home bag (ui/bag.js): a small panel hanging under the bag button, the middle of the screen stays free ── */
+.gamePanel.homeBag { width: min(376px, calc(var(--vw, 100vw) - 24px)); z-index: var(--ui-z-panel); --hang-max: 45vh; --hang-max: 45dvh; }
+/* A HUNG panel (bag, friends, flag list, trophies, Chuồng Linh Thú) hangs under the top bar at the right edge and keeps its whole frame (top bar, bottom border,
+ * shadow) in the window: ONE rule for all of them (a panel only sets --hang-max, its own ceiling). The selector is as specific as the hub band's
+ * (hub.css `html:not(.scr-phone):not(.scr-low) .gamePanel`: a centred panel) so the band's top and max-height never win by the order the CSS loads in:
+ * the production bundle loads game CSS before main.css, Vite dev the other way (that tie put the Chuồng panel in the middle of the window, cut at the bottom). */
+html:not(.scr-phone):not(.scr-low) .gamePanel.homeBag, html:is(.scr-phone, .scr-low) .gamePanel.homeBag {
+  top: calc(var(--topbar-bottom, 56px) + 8px); right: calc(12px + var(--ui-safe-right)); left: auto; bottom: auto; transform: none; box-sizing: border-box;
+  max-height: min(var(--hang-max, 9999px), calc(100vh - var(--topbar-bottom, 56px) - 32px)); max-height: min(var(--hang-max, 9999px), calc(100dvh - var(--topbar-bottom, 56px) - 32px)); }
+.gamePanel.homeBag header { padding: 0 var(--ui-space-1) 0 var(--ui-space-2h); min-height: var(--head-min, 48px); }
+.gamePanel.homeBag .gp-body { display: block; flex: 1 1 auto; min-height: 0; padding: var(--body-pad, 8px); }
+.hb-empty { margin: 0; padding: var(--ui-space-2) var(--ui-space-1); font: var(--ty-fw-bold) var(--ty-label-fs) var(--font); color: var(--muted); }

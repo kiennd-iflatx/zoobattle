@@ -1,0 +1,1336 @@
+{
+  "items": {
+    "apple": {
+      "name": "Táo",
+      "icon": "🍎",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "carrot": {
+      "name": "Cà rốt",
+      "icon": "🥕",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "fish": {
+      "name": "Cá",
+      "icon": "🐟",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 8000
+    },
+    "meat": {
+      "name": "Thịt",
+      "icon": "🍖",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 10000
+    },
+    "bamboo": {
+      "name": "Tre",
+      "icon": "🎋",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 8000
+    },
+    "insect": {
+      "name": "Côn trùng",
+      "icon": "🐛",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 6000
+    },
+    "shrimp": {
+      "name": "Tôm",
+      "icon": "🍤",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 8000
+    },
+    "squid": {
+      "name": "Mực",
+      "icon": "🦑",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 10000
+    },
+    "plankton": {
+      "name": "Phù du",
+      "icon": "🫧",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 6000
+    },
+    "corn": {
+      "name": "Bắp ngô",
+      "icon": "🌽",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "wheat": {
+      "name": "Lúa mì",
+      "icon": "🌾",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "grain": {
+      "name": "Ngũ cốc",
+      "icon": "🥣",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 6000
+    },
+    "sunflower": {
+      "name": "Hạt hướng dương",
+      "icon": "🌻",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 6000
+    },
+    "cabbage": {
+      "name": "Bắp cải",
+      "icon": "🥬",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "pumpkin": {
+      "name": "Bí ngô",
+      "icon": "🎃",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 6000
+    },
+    "beet": {
+      "name": "Củ dền",
+      "icon": "🍠",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "orange": {
+      "name": "Cam",
+      "icon": "🍊",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "lemon": {
+      "name": "Chanh",
+      "icon": "🍋",
+      "type": "consumable",
+      "food": true,
+      "stack": 20,
+      "price": 5000
+    },
+    "premium_feed": {
+      "name": "Thức ăn cao cấp",
+      "icon": "🍱",
+      "type": "consumable",
+      "food": true,
+      "stack": 10,
+      "price": 30000,
+      "universalFavorite": true
+    },
+    "hen_egg": {
+      "name": "Trứng gà",
+      "icon": "🥚",
+      "type": "consumable",
+      "linhFood": true,
+      "stack": 20
+    },
+    "cow_milk": {
+      "name": "Sữa bò",
+      "icon": "🥛",
+      "type": "consumable",
+      "linhFood": true,
+      "stack": 20
+    },
+    "linh_cake": {
+      "name": "Bánh Mật Linh Thú",
+      "icon": "🍯",
+      "type": "consumable",
+      "linhFood": true,
+      "stack": 20,
+      "price": 12000
+    },
+    "linh_jelly": {
+      "name": "Thạch Hoa Quả",
+      "icon": "🍮",
+      "type": "consumable",
+      "linhFood": true,
+      "stack": 20,
+      "price": 18000
+    },
+    "hat_safari": {
+      "name": "Mũ Safari",
+      "icon": "👒",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 150000
+    },
+    "shirt_ranger": {
+      "name": "Áo kiểm lâm",
+      "icon": "🦺",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 200000
+    },
+    "hat_golden": {
+      "name": "Vương miện vàng",
+      "icon": "👑",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 5000000
+    },
+    "glasses_star": {
+      "name": "Kính ngôi sao",
+      "icon": "🕶️",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 1500000
+    },
+    "hat_panda": {
+      "name": "Mũ gấu trúc",
+      "icon": "🎩",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 2500000
+    },
+    "cape_royal": {
+      "name": "Áo choàng hoàng gia",
+      "icon": "🧣",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 3500000
+    },
+    "hat_gold_top": {
+      "name": "Mũ Chóp Vàng Ròng",
+      "icon": "🎩",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 10000000,
+      "luxe": true
+    },
+    "glasses_diamond": {
+      "name": "Kính Kim Cương",
+      "icon": "💎",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 25000000,
+      "luxe": true
+    },
+    "suit_platinum": {
+      "name": "Vest Bạch Kim",
+      "icon": "🤵",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 60000000,
+      "luxe": true
+    },
+    "binoculars": {
+      "name": "Ống nhòm",
+      "icon": "🔭",
+      "type": "equipment",
+      "slot": "tool",
+      "stack": 1,
+      "price": 120000
+    },
+    "diving_mask": {
+      "name": "Mặt nạ lặn",
+      "icon": "🤿",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 250000
+    },
+    "hat_fox": {
+      "name": "Nón Cáo",
+      "icon": "🦊",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "league": 4
+    },
+    "shirt_tiger": {
+      "name": "Áo sọc Hổ",
+      "icon": "🐯",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "league": 5
+    },
+    "mane_lion": {
+      "name": "Bờm Sư Tử",
+      "icon": "🦁",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "league": 6
+    },
+    "horn_unicorn": {
+      "name": "Sừng Kỳ Lân",
+      "icon": "🦄",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "league": 7
+    },
+    "tee_boss": {
+      "name": "Áo Hạ Trùm",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#e0a81c"
+      }
+    },
+    "cap_boss": {
+      "name": "Nón Chiến Thắng Trùm",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#b32a2a"
+      }
+    },
+    "pants_boss": {
+      "name": "Quần Vô Địch Vùng",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "pants": "#8a5a1c"
+      }
+    },
+    "tee_wild": {
+      "name": "Áo Vằn Thú Hoang",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#d8832c"
+      }
+    },
+    "cap_nemesis": {
+      "name": "Nón Khắc Tinh",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#4a3560"
+      }
+    },
+    "cap_scout": {
+      "name": "Nón Thám Hiểm",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#3f9a4a"
+      }
+    },
+    "bag_gold": {
+      "name": "Ba Lô Vàng",
+      "icon": "🎒",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "backpack": "#e8b422"
+      }
+    },
+    "tee_star": {
+      "name": "Áo Ngôi Sao",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#f4d640"
+      }
+    },
+    "pants_night": {
+      "name": "Quần Đêm Sao",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "pants": "#2d3a6e"
+      }
+    },
+    "hoodie_legend": {
+      "name": "Áo Hoodie Huyền Thoại",
+      "icon": "🧥",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#7a3fc0"
+      }
+    },
+    "cap_caller": {
+      "name": "Nón Người Gọi Linh Thú",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#8fd66a"
+      }
+    },
+    "tee_myth": {
+      "name": "Áo Chủ Nhân Huyền Thoại",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#f08fb0"
+      }
+    },
+    "pants_five": {
+      "name": "Quần Ngũ Hành",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "pants": "#38b3a3"
+      }
+    },
+    "cap_cloud": {
+      "name": "Nón Ngôi Sao Đua Mây",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#7ec8e8"
+      }
+    },
+    "tee_speed": {
+      "name": "Áo Vua Tốc Độ",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#e8501e"
+      }
+    },
+    "bag_friends": {
+      "name": "Ba Lô Rủ Rê",
+      "icon": "🎒",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "backpack": "#e86e8f"
+      }
+    },
+    "tee_ambassador": {
+      "name": "Áo Đại Sứ Sở Thú",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#2f7fb8"
+      }
+    },
+    "cap_week": {
+      "name": "Nón Đều Tay",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#a9703f"
+      }
+    },
+    "tee_herd": {
+      "name": "Áo Người Giữ Bầy",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#3fae7a"
+      }
+    },
+    "cap_herd": {
+      "name": "Nón Chúa Bầy Thú",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "cap": "#e0b33a"
+      }
+    },
+    "pants_month": {
+      "name": "Quần Chăm Chỉ",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "pants": "#6aa83a"
+      }
+    },
+    "cap_red": {
+      "name": "Nón lưỡi trai đỏ",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 100000,
+      "wear": {
+        "cap": "#d8483c"
+      }
+    },
+    "cap_yellow": {
+      "name": "Nón lưỡi trai vàng",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 100000,
+      "wear": {
+        "cap": "#f0b23b"
+      }
+    },
+    "cap_blue": {
+      "name": "Nón lưỡi trai xanh",
+      "icon": "🧢",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 100000,
+      "wear": {
+        "cap": "#2f5ea8"
+      }
+    },
+    "beanie": {
+      "name": "Mũ len",
+      "icon": "🧶",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 250000
+    },
+    "tee_red": {
+      "name": "Áo thun đỏ",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "shirt": "#d8483c"
+      }
+    },
+    "tee_yellow": {
+      "name": "Áo thun vàng",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "shirt": "#f0b23b"
+      }
+    },
+    "tee_sky": {
+      "name": "Áo thun xanh trời",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "shirt": "#7aa3d6"
+      }
+    },
+    "tee_green": {
+      "name": "Áo thun xanh lá",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "shirt": "#58b05a"
+      }
+    },
+    "tee_white": {
+      "name": "Áo thun trắng",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "shirt": "#f2f2ee"
+      }
+    },
+    "shirt_sailor": {
+      "name": "Áo thủy thủ",
+      "icon": "👕",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 300000,
+      "wear": {
+        "shirt": "#f2f2ee"
+      }
+    },
+    "hoodie_bear": {
+      "name": "Áo hoodie gấu",
+      "icon": "🧥",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 700000,
+      "wear": {
+        "shirt": "#a9703f"
+      }
+    },
+    "jeans": {
+      "name": "Quần jean",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "pants": "#2f5ea8"
+      }
+    },
+    "pants_khaki": {
+      "name": "Quần kaki",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "pants": "#c9a86a"
+      }
+    },
+    "pants_black": {
+      "name": "Quần đen",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 120000,
+      "wear": {
+        "pants": "#2b2b33"
+      }
+    },
+    "overalls": {
+      "name": "Quần yếm",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 400000,
+      "wear": {
+        "pants": "#4a74b5"
+      }
+    },
+    "sunglasses": {
+      "name": "Kính râm",
+      "icon": "😎",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 200000
+    },
+    "bag_green": {
+      "name": "Ba lô xanh lá",
+      "icon": "🎒",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 150000,
+      "wear": {
+        "backpack": "#2f7d4a"
+      }
+    },
+    "bag_red": {
+      "name": "Ba lô đỏ",
+      "icon": "🎒",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 150000,
+      "wear": {
+        "backpack": "#c8322f"
+      }
+    },
+    "bag_bear": {
+      "name": "Ba lô gấu",
+      "icon": "🧸",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 600000,
+      "wear": {
+        "backpack": "#a9703f"
+      }
+    },
+    "wings_butterfly": {
+      "name": "Cánh bướm",
+      "icon": "🪽",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 1000000
+    },
+    "hat_papercrown": {
+      "name": "Vương miện giấy",
+      "icon": "👑",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 120000
+    },
+    "hat_chef": {
+      "name": "Mũ đầu bếp",
+      "icon": "👨‍🍳",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 180000
+    },
+    "hat_cowboy": {
+      "name": "Mũ cao bồi",
+      "icon": "🤠",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 450000
+    },
+    "hat_witch": {
+      "name": "Mũ phù thủy",
+      "icon": "🧙",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 900000
+    },
+    "hat_pirate": {
+      "name": "Mũ hải tặc",
+      "icon": "🏴‍☠️",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 1400000
+    },
+    "hat_laurel": {
+      "name": "Vòng nguyệt quế",
+      "icon": "🏅",
+      "type": "equipment",
+      "slot": "hat",
+      "stack": 1,
+      "price": 0
+    },
+    "face_mustache": {
+      "name": "Ria mép",
+      "icon": "🥸",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 150000
+    },
+    "face_clownnose": {
+      "name": "Mũi hề",
+      "icon": "🤡",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 100000
+    },
+    "eyepatch": {
+      "name": "Bịt mắt",
+      "icon": "🏴‍☠️",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 250000
+    },
+    "monocle": {
+      "name": "Kính một tròng",
+      "icon": "🧐",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 600000
+    },
+    "goggles": {
+      "name": "Kính bay",
+      "icon": "🥽",
+      "type": "equipment",
+      "slot": "face",
+      "stack": 1,
+      "price": 900000
+    },
+    "shirt_hawaii": {
+      "name": "Áo hoa Hawaii",
+      "icon": "🌺",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 300000,
+      "wear": {
+        "shirt": "#2fb6a6"
+      }
+    },
+    "hoodie_cat": {
+      "name": "Áo mèo",
+      "icon": "🐱",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 800000,
+      "wear": {
+        "shirt": "#8e8e9a"
+      }
+    },
+    "tuxedo": {
+      "name": "Lễ phục",
+      "icon": "🤵",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 1600000,
+      "wear": {
+        "shirt": "#26262e"
+      }
+    },
+    "armor_knight": {
+      "name": "Giáp hiệp sĩ",
+      "icon": "🛡️",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 2400000,
+      "wear": {
+        "shirt": "#a4adb5"
+      }
+    },
+    "shirt_champion": {
+      "name": "Áo quán quân",
+      "icon": "🥇",
+      "type": "equipment",
+      "slot": "body",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "shirt": "#e0b020"
+      }
+    },
+    "shorts_beach": {
+      "name": "Quần đi biển",
+      "icon": "🩳",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 150000,
+      "wear": {
+        "pants": "#3bb0d8"
+      }
+    },
+    "tutu": {
+      "name": "Váy tutu",
+      "icon": "🩰",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 450000,
+      "wear": {
+        "pants": "#f08fb8"
+      }
+    },
+    "pants_cargo": {
+      "name": "Quần túi hộp",
+      "icon": "👖",
+      "type": "equipment",
+      "slot": "legs",
+      "stack": 1,
+      "price": 300000,
+      "wear": {
+        "pants": "#7a8a4a"
+      }
+    },
+    "bag_duck": {
+      "name": "Ba lô vịt",
+      "icon": "🦆",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 350000,
+      "wear": {
+        "backpack": "#f2c335"
+      }
+    },
+    "bag_ladybug": {
+      "name": "Ba lô bọ rùa",
+      "icon": "🐞",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 450000,
+      "wear": {
+        "backpack": "#d8483c"
+      }
+    },
+    "bag_guitar": {
+      "name": "Đàn guitar",
+      "icon": "🎸",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 700000
+    },
+    "cape_hero": {
+      "name": "Áo choàng anh hùng",
+      "icon": "🦸",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 1100000
+    },
+    "bag_trophy": {
+      "name": "Ba lô cúp vàng",
+      "icon": "🏆",
+      "type": "equipment",
+      "slot": "back",
+      "stack": 1,
+      "price": 0,
+      "wear": {
+        "backpack": "#e8b422"
+      }
+    },
+    "hotdog_ticket": {
+      "name": "Phiếu Hot Dog",
+      "icon": "🌭",
+      "type": "consumable",
+      "stack": 20,
+      "consume": { "snack": "hotdog" },
+      "desc": "Dùng ở đâu cũng được: hot dog rơi xuống đầu, ăn luôn. Đang đói thì ×2 XP 5 phút."
+    },
+    "charm_luck": {
+      "name": "Bùa Phúc Lành",
+      "icon": "🧧",
+      "type": "consumable",
+      "stack": 20,
+      "consume": { "buff": "luck", "sec": 600, "maxSec": 3600 },
+      "desc": "Xu thưởng ×1,2 trong 10 phút. Dùng thêm thì cộng giờ (tối đa 60 phút). Thoát game là hết."
+    },
+    "cake_fed": {
+      "name": "Bánh No Căng",
+      "icon": "🍰",
+      "type": "consumable",
+      "stack": 20,
+      "consume": { "buff": "fed", "sec": 300, "maxSec": 1800 },
+      "desc": "XP ×2 trong 5 phút. Dùng thêm thì cộng giờ (tối đa 30 phút). Thoát game là hết."
+    },
+    "map_fragment": {
+      "name": "Mảnh bản đồ",
+      "icon": "🗺️",
+      "type": "collectible",
+      "stack": 99
+    },
+    "animal_encyclopedia": {
+      "name": "Bách khoa thú",
+      "icon": "📘",
+      "type": "special",
+      "stack": 1
+    },
+    "rename_card": {
+      "name": "Thẻ đổi tên",
+      "icon": "🏷️",
+      "type": "special",
+      "use": "rename",
+      "stack": 5,
+      "price": 2000000
+    },
+    "character_card": {
+      "name": "Thẻ đổi nhân vật",
+      "icon": "🎭",
+      "type": "special",
+      "use": "character",
+      "stack": 5,
+      "price": 3000000
+    },
+    "pearl": {
+      "name": "Ngọc trai",
+      "icon": "⚪",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "coral_fragment": {
+      "name": "Mảnh san hô",
+      "icon": "🪸",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "seashell_spiral": {
+      "name": "Vỏ ốc xoắn",
+      "icon": "🐚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "seashell_scallop": {
+      "name": "Vỏ sò quạt",
+      "icon": "🐚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "seashell_conch": {
+      "name": "Vỏ ốc tù và",
+      "icon": "🐚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "seashell_cowrie": {
+      "name": "Vỏ ốc tiền",
+      "icon": "🐚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "seashell_clam": {
+      "name": "Vỏ trai",
+      "icon": "🐚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "aquarium"
+    },
+    "lucky_clover": {
+      "name": "Cỏ bốn lá",
+      "icon": "🍀",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "plaza"
+    },
+    "old_ticket": {
+      "name": "Vé cổ",
+      "icon": "🎟️",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "plaza"
+    },
+    "fossil": {
+      "name": "Hóa thạch",
+      "icon": "🦴",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "savanna"
+    },
+    "golden_feather": {
+      "name": "Lông vũ vàng",
+      "icon": "🪶",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "savanna"
+    },
+    "acorn": {
+      "name": "Hạt sồi",
+      "icon": "🌰",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "forest"
+    },
+    "rare_mushroom": {
+      "name": "Nấm hiếm",
+      "icon": "🍄",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "forest"
+    },
+    "ice_crystal": {
+      "name": "Tinh thể băng",
+      "icon": "❄️",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "arctic"
+    },
+    "snow_globe": {
+      "name": "Quả cầu tuyết",
+      "icon": "🔮",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "arctic"
+    },
+    "orchid": {
+      "name": "Hoa lan",
+      "icon": "🌺",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "tropical"
+    },
+    "toucan_feather": {
+      "name": "Lông chim rực",
+      "icon": "🪶",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "tropical"
+    },
+    "moonstone": {
+      "name": "Đá mặt trăng",
+      "icon": "🌙",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "nocturnal"
+    },
+    "glow_stone": {
+      "name": "Đá phát sáng",
+      "icon": "✨",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "nocturnal"
+    },
+    "pine_cone": {
+      "name": "Quả thông",
+      "icon": "🌲",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "temperate"
+    },
+    "chestnut": {
+      "name": "Hạt dẻ",
+      "icon": "🌰",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "temperate"
+    },
+    "lotus": {
+      "name": "Hoa sen",
+      "icon": "🪷",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "wetland"
+    },
+    "snail_shell": {
+      "name": "Vỏ ốc sên",
+      "icon": "🐌",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "wetland"
+    },
+    "farm_egg": {
+      "name": "Trứng gà",
+      "icon": "🥚",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "farm"
+    },
+    "wool_ball": {
+      "name": "Cuộn len",
+      "icon": "🧶",
+      "type": "collectible",
+      "stack": 99,
+      "collectZone": "farm"
+    }
+  },
+  "shop": {
+    "_about": "Cửa hàng Zoo (giá bán, không phải phần thưởng). items: món bán ở quầy, giá = items.<id>.price. quickMult: thức ăn cho thú (items.<id>.food) mua ngay tại chỗ (chạm Cho ăn lúc hết thức ăn), không cần tới cửa hàng, giá = làm tròn(price × quickMult); chỉ thức ăn mới mua ngay được",
+    "quickMult": 1.5,
+    "items": [
+      "apple",
+      "carrot",
+      "fish",
+      "meat",
+      "bamboo",
+      "insect",
+      "shrimp",
+      "squid",
+      "plankton",
+      "corn",
+      "wheat",
+      "grain",
+      "sunflower",
+      "cabbage",
+      "pumpkin",
+      "beet",
+      "orange",
+      "lemon",
+      "premium_feed",
+      "hat_safari",
+      "shirt_ranger",
+      "binoculars",
+      "diving_mask",
+      "glasses_star",
+      "hat_panda",
+      "cape_royal",
+      "cap_red",
+      "cap_yellow",
+      "cap_blue",
+      "beanie",
+      "tee_red",
+      "tee_yellow",
+      "tee_sky",
+      "tee_green",
+      "tee_white",
+      "shirt_sailor",
+      "hoodie_bear",
+      "jeans",
+      "pants_khaki",
+      "pants_black",
+      "overalls",
+      "sunglasses",
+      "bag_green",
+      "bag_red",
+      "bag_bear",
+      "wings_butterfly",
+      "hat_papercrown",
+      "hat_chef",
+      "hat_cowboy",
+      "hat_witch",
+      "hat_pirate",
+      "face_mustache",
+      "face_clownnose",
+      "eyepatch",
+      "monocle",
+      "goggles",
+      "shirt_hawaii",
+      "hoodie_cat",
+      "tuxedo",
+      "armor_knight",
+      "shorts_beach",
+      "tutu",
+      "pants_cargo",
+      "bag_duck",
+      "bag_ladybug",
+      "bag_guitar",
+      "cape_hero",
+      "hat_golden",
+      "hat_gold_top",
+      "glasses_diamond",
+      "suit_platinum",
+      "rename_card",
+      "character_card"
+    ],
+    "backpack": {
+      "price": 300000,
+      "slots": 5,
+      "maxUpgrades": 4
+    },
+    "streakToken": {
+      "name": "Vé Giữ Chuỗi",
+      "icon": "🎫",
+      "price": 150000,
+      "max": 2
+    }
+  },
+  "inventory": {
+    "baseSlots": 20
+  },
+  "snacks": {
+    "_about": "Món ăn ở quầy (giá bán, không phải phần thưởng). stalls: tool trên bản đồ → món quầy đó bán. grants: ăn lúc đói (độ no ≤ hunger.warnAt) thì được hiệu ứng rewards.buffs.<buff> trong sec giây. quickMult: mua ngay tại chỗ (chạm bong bóng đói), không cần tới quầy, giá = làm tròn(price × quickMult)",
+    "range": 4,
+    "quickMult": 1.5,
+    "items": {
+      "hotdog": {
+        "name": "hot dog",
+        "price": 8000,
+        "fullness": 100,
+        "grants": { "buff": "fed", "sec": 300 }
+      },
+      "icecream": {
+        "name": "kem",
+        "price": 5000,
+        "fullness": 50,
+        "grants": { "buff": "cool", "sec": 180 }
+      }
+    },
+    "stalls": {
+      "snack": "hotdog",
+      "kiosk_red": "hotdog",
+      "icecream": "icecream"
+    }
+  },
+  "collectibles": {
+    "perMap": 28,
+    "respawnMinutes": [
+      240,
+      1440
+    ],
+    "spawnGap": 4
+  },
+  "identityChange": {
+    "cooldownDays": 7
+  }
+}

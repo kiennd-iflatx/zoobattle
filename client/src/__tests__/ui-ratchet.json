@@ -1,0 +1,32 @@
+{
+  "fileBytes": {
+    "features/challenge.css": 3109,
+    "features/controls.css": 11762,
+    "features/duelend.css": 9265,
+    "features/duelhelp.css": 6417,
+    "features/duellose.css": 4783,
+    "features/flags.css": 1148,
+    "features/gamebooth.css": 6202,
+    "features/hud.css": 12134,
+    "features/hunt.css": 6179,
+    "features/huntmap.css": 21306,
+    "features/mybeasts.css": 9151,
+    "features/pen.css": 4741,
+    "features/playtogether.css": 6178,
+    "features/plazamap.css": 10057,
+    "features/quests.css": 533,
+    "features/racelobby.css": 4023,
+    "features/raceresult.css": 2948,
+    "features/startcard.css": 7550,
+    "features/tease.css": 1164,
+    "features/touchcard.css": 3115,
+    "features/wardrobe.css": 7349,
+    "features/friends.css": 599,
+    "features/invitefriend.css": 389
+  },
+  "scrClasses": 59,
+  "orientationMedia": 17,
+  "viewElFunctions": 0,
+  "tokensUsedAtMostOnce": 54,
+  "totalBytes": 187921
+}

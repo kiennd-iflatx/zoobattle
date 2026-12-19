@@ -1,0 +1,36 @@
+/* Sở Thú (game/plaza/zoo.js): nothing in the middle. The way home is a button of the HUD row (Về nhà, ui/hud-glue.js; the hunt
+   button steps aside here); the card of whoever was tapped lies on the bottom edge between the stick and the hand, above
+   them on a narrow screen; while it is there the toasts rise over it. */
+
+.pz-card { position: fixed; z-index: var(--z-dock); left: calc(var(--m) + var(--ui-safe-left)); top: calc(var(--m) + var(--safe-top) + var(--row, 44px) + 8px + 46px + 8px); box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-2) var(--ui-space-2); max-width: calc(var(--vw, 100vw) - 2 * var(--m) - 84px);
+  border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: inset 0 0 0 2px var(--hrim, var(--ui-wood)), 0 4px 0 var(--edge); color: var(--ink); }
+/* The tap card on a person (the view ui/touchcard-view.js): a box above the bottom controls, centred, as wide as the free
+   gap (a phone held upright: the whole width between the margins). The card inside takes the taps, the box none. */
+.pz-touch { position: fixed; z-index: var(--ui-z-card); left: 50%; bottom: calc(var(--dock-up, var(--ui-cluster-h)) + var(--ui-margin) + var(--ui-safe-bottom)); box-sizing: border-box; display: flex; justify-content: center; width: calc(100% - 2 * var(--ui-margin)); transform: translateX(-50%); pointer-events: none; }
+.pz-touch[hidden] { display: none; }
+.pz-touch > * { pointer-events: auto; }
+/* (a card sits under the quest line, at the top: never over the stick or the action buttons) */
+@media (max-width: 640px) { .pz-card { flex-wrap: wrap; justify-content: center; row-gap: var(--ui-space-2); width: calc(var(--vw, 100vw) - 2 * var(--m) - 84px); } } /* (a phone: who they are above) */
+.pz-who { display: flex; flex: none; align-items: center; gap: var(--ui-space-2); max-width: 100%; }
+.pz-words { display: flex; flex-direction: column; gap: var(--ui-space-0); min-width: 0; }
+.pz-nm { max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--font); }
+.pz-pet { max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--font); color: var(--ui-line-divider); }
+.pz-beast .pz-pic { flex: none; width: 40px; height: 40px; border-radius: var(--ui-radius-xs); object-fit: contain; image-rendering: auto; }
+.pz-beast .pz-pic.dark { filter: grayscale(1) brightness(.62) contrast(.9); border-radius: var(--ui-radius-xs); } /* (a beast I have not got: its painting, grey and dim; the painting is a full picture, so a black shape was a flat square) */
+.pz-beast { justify-content: flex-start; width: max-content; max-width: min(380px, calc(var(--vw, 100vw) - 2 * var(--m) - 84px)); padding: var(--ui-space-1) var(--ui-space-2h) var(--ui-space-1) var(--ui-space-1); } /* (a beast's card: painting left, words beside it, as wide as its words, never the full phone width) */
+@media (max-width: 640px) { .pz-card.pz-beast { flex-wrap: nowrap; justify-content: flex-start; width: max-content; } }
+.pz-beast .pz-who { gap: var(--ui-space-2h); align-items: center; }
+.pz-beast .pz-words { gap: var(--ui-space-1); align-items: flex-start; text-align: left; }
+.pz-beast .pz-nm { max-width: 100%; font-size: var(--ty-body-fs); line-height: 1.15; color: var(--ink); }
+.pz-beast .pz-pet { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--ty-badge-fs); line-height: 1.25; } /* (one slim line) */
+
+/* A person's squad: one compact card, a row a Linh Thú (picture, name, stars, rarity) */
+.pz-squad { flex-direction: column; align-items: flex-start; gap: var(--ui-space-1); }
+.pz-squad .pz-nm { font-size: var(--ty-label-fs); }
+.pz-squad-rows { display: flex; flex-direction: column; gap: var(--ui-space-0); width: 100%; }
+.pz-squad-row { display: flex; align-items: center; gap: var(--ui-space-2); min-width: 0; }
+.pz-squad-pic { flex: none; width: 26px; height: 26px; object-fit: contain; }
+.pz-squad-name { min-width: 0; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.2 var(--font); color: var(--ink); }
+.pz-squad-stars { flex: none; font: var(--ty-badge); color: var(--ui-rk-legendary); letter-spacing: -1px; }
+.pz-squad-rank { flex: none; margin-left: auto; padding-left: var(--ui-space-2); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--font); color: var(--ui-line-divider); }

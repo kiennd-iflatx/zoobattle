@@ -1,0 +1,25 @@
+/* The combos over the table (game/duel/glow.js). Opacity and scale only: cheap on a weak phone. */
+.gl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.gl-svg polygon, .gl-svg polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.gl-charge { stroke: var(--ui-sun); stroke-width: 9; animation: dp-glow var(--ui-dur-2xl) ease-in-out infinite alternate; }
+.gl-charge.ready { stroke: var(--ui-bubble-mine); stroke-width: 11; } .gl-charge.foe { stroke: var(--ui-roof); }
+.gl-line { stroke: var(--ui-bubble-mine); stroke-width: 6; stroke-dasharray: 2 13; opacity: .95; } .gl-line.foe { stroke: var(--ui-wood); opacity: .8; }
+.gl-svg .gl-slot { stroke: var(--ui-sun); stroke-width: 5; fill: color-mix(in srgb, var(--ui-sun) 28%, transparent); animation: dp-glow var(--ui-dur-slow) ease-in-out infinite alternate; }
+.gl-tags { position: absolute; inset: 0; pointer-events: none; }
+.gl-tag { position: absolute; display: flex; align-items: center; gap: var(--ui-space-1); padding: var(--ui-space-0) var(--ui-space-2) var(--ui-space-0) var(--ui-space-1); transform: translate(-50%, -50%) scale(var(--u)); border: 2px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--ui-seg-top); color: var(--ink); font: var(--ty-fw-black) var(--ty-label-fs)/1.2 var(--font); white-space: nowrap; }
+.gl-tag .cb-ic { width: 24px; height: 24px; } .gl-tag .cb-round { border-width: 2px; } .gl-tag .cb-small { display: none; }
+.gl-tag.one { flex-direction: column; gap: var(--ui-space-0); padding: var(--ui-space-1) var(--ui-space-2); background: var(--el, var(--ui-sun)); }
+.gl-tag.one .cb-ic { width: 32px; height: 32px; }
+.gl-tag.warn { padding-left: var(--ui-space-2); background: var(--ui-roof); border-color: var(--ui-gold-top); color: var(--ui-tip-ink); } .gl-tag.warn .cb-ic { margin-left: calc(var(--ui-space-1) * -1); }
+.gl-tag.mine { background: var(--ui-sun); }
+.gl-tag.mate { display: block; width: 26px; height: 26px; padding: 0; border-radius: 50%; overflow: hidden; background: var(--ui-st-3); opacity: .92; }
+.gl-mate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.8); }
+.gl-tag.safe { padding: 0; width: 40px; height: 40px; justify-content: center; border-radius: 50%; background: var(--ui-st-2); } .gl-tag.safe .pix { width: 26px; height: 26px; }
+/* what is ready is called */
+.gl-call { position: absolute; z-index: var(--ui-z-3); right: var(--right); height: 52px; padding: 0 var(--ui-space-2h) 0 var(--ui-space-2); border: 3px solid var(--edge); border-radius: var(--ui-radius); background: linear-gradient(var(--ui-x-ffe27a) 0 46%, var(--ui-x-ffc21f) 46%); color: var(--ui-wood-bevel); font: var(--ty-fw-black) var(--ty-button-fs)/1.08 var(--font); cursor: pointer; transform: translateY(-50%) scale(var(--u)); transform-origin: right center; box-shadow: 0 4px 0 var(--edge), 0 0 0 4px color-mix(in srgb, var(--ui-sun-soft) 85%, transparent), 0 0 22px 8px color-mix(in srgb, var(--ui-sun) 85%, transparent); animation: gl-beat var(--ui-dur-2xl) ease-in-out infinite alternate; }
+.gl-call.wide { top: auto; bottom: calc(var(--bottom) + 66px * var(--u)); transform: scale(var(--u)); transform-origin: right bottom; }
+.gl-call[hidden] { display: none; }
+.gl-in { display: flex; align-items: center; gap: var(--ui-space-2); pointer-events: none; } .gl-in b { max-width: 104px; text-align: left; } .gl-in .cb-ic { width: 40px; height: 40px; }
+@keyframes gl-beat { to { scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .gl-call, .gl-svg polygon { animation: none; } }
+.gl-tag.gl-say { z-index: var(--ui-z-4); display: block; max-width: 250px; padding: var(--ui-space-2) var(--ui-space-2h); text-align: center; white-space: normal; font-size: var(--ty-label-fs); line-height: 1.25; background: var(--ui-seg-top); box-shadow: 0 3px 0 color-mix(in srgb, var(--ui-tip-bg) 60%, transparent); pointer-events: none; }

@@ -1,0 +1,4 @@
+/* Bản đồ săn (game/duel/map.js): the screen itself is the ui2 view (ui/huntmap-view.js, pack features/huntmap.css); this is what the match's page needs of its dock. */
+.dm { z-index: calc(var(--ui-z-modal) + 2); inset: 0; padding: calc(var(--ui-margin) + var(--ui-safe-top)) calc(var(--ui-margin) + var(--ui-safe-right)) calc(var(--ui-margin) + var(--ui-safe-bottom)) calc(var(--ui-margin) + var(--ui-safe-left)); pointer-events: auto; }
+.dm.over { z-index: calc(var(--ui-z-modal) + 5); } /* (over the match's screen) */
+body.duel-on > .dm { visibility: visible !important; } /* (duel.css hides everything but the match while it is on) */

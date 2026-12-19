@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Xem thú — MadZoo: Spirit Beast Duel</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500..900&display=swap">
+</head>
+<body>
+  <header>
+    <b>Xem thú</b>
+    <span id="count"></span>
+    <span id="save"></span>
+    <button type="button" id="sortAudit">Xếp theo tự kiểm</button>
+    <button type="button" id="export">Xuất JSON</button>
+  </header>
+  <div id="app">
+    <aside id="listPane">
+      <input id="q" type="search" placeholder="Tìm tên…" autocomplete="off" enterkeyhint="search">
+      <div id="filters"></div>
+      <label class="fixonly"><input id="onlyFix" type="checkbox"> chỉ con cần sửa</label>
+      <div id="list"></div>
+    </aside>
+    <div id="main">
+      <select id="pick" aria-label="Chọn thú"></select>
+      <div id="stage"></div>
+      <div id="below">
+        <div id="step" class="row">
+          <button type="button" id="prevBeast">‹ Con trước</button>
+          <span id="rank"></span>
+          <button type="button" id="nextBeast">Con tiếp ›</button>
+        </div>
+        <p id="meta"></p>
+        <div id="audit"></div>
+        <div id="anims" class="row"></div>
+        <div id="acts" class="row"></div>
+        <div id="sounds" class="row"></div>
+        <div id="review"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/review-lab.js"></script>
+</body>
+</html>

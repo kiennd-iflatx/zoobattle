@@ -1,0 +1,527 @@
+@layer ui-features {
+  /* Hunting map (24) only: the map column (hints, board, foot bar), the regions, road, pins, chests, figure,
+     the picked home (bottom card in portrait, right column in landscape), the journey list (desktop).
+     Sizes are design px × --ui-u; frame, header, ✕ and button faces come from look.css. */
+
+  /* KEPT (kit has no equal): regions, road, pins, chests, figure, pop-up, detail card, journey tint/thumb; kit gaps: side/stack panel, tappable hint. */
+  .hm-root {
+    --hm-side-w: calc(236 * var(--ui-u));
+    --hm-pin: calc(44 * var(--ui-u));
+    --hm-boss: calc(56 * var(--ui-u));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-gap-1);
+    height: 100%;
+    min-height: 0;
+  }
+  .hm-root [hidden] { display: none; }
+  .hm-journey, .hm-side { display: none; }
+  .hm-ico {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .hm-ico > * { max-width: 100%; max-height: 100%; }
+
+  /* ---------- the map column ---------- */
+  .hm-col {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--ui-space-2);
+    width: 100%;
+    max-width: calc(560 * var(--ui-u));
+    min-width: 0;
+    min-height: 0;
+    justify-self: center;
+  }
+  .hm-hints { grid-row: 1; } .hm-map { grid-row: 2; } .hm-foot { grid-row: 3; } /* named rows: a hidden hint row must not shift the map */
+  .hm-hints {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    min-width: 0;
+  }
+  .hm-map {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-leaf-soft);
+    box-shadow: inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease);
+  }
+  .hm-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    container-type: inline-size;
+    scrollbar-width: thin;
+  }
+  /* region height = board width × 1.5 (150cqw); region r sits (count − 1 − r) heights from the top */
+  .hm-board {
+    position: relative;
+    height: calc(var(--hm-n) * 150cqw + calc(28 * var(--ui-u)));
+  }
+  .hm-region {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--hm-r) * 150cqw);
+    height: 150cqw;
+  }
+  /* THE JOIN of two regions (as the old map): a region's ground reaches --hm-ov past its top and bottom, and every region but the lowest
+     fades out over its last 2 x --hm-ov (a mask): the two paintings melt into each other, the trail runs straight across, no band between */
+  .hm-region { --hm-ov: 13.5cqw; }
+  .hm-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--hm-ov) * -1);
+    bottom: calc(var(--hm-ov) * -1);
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--hm-tint, var(--ui-leaf)) 24%, var(--ui-leaf-soft)) 0%,
+      color-mix(in srgb, var(--hm-tint, var(--ui-leaf)) 40%, var(--ui-paper)) 100%);
+  }
+  .hm-ground.hm-painted { background: var(--hm-bg) center / cover no-repeat, var(--ui-leaf-soft); }
+  .hm-last .hm-ground { bottom: 0; }
+  .hm-cap .hm-ground { top: 0; }
+  .hm-region:not(.hm-last) .hm-ground {
+    -webkit-mask-image: linear-gradient(var(--ui-ink) calc(100% - 2 * var(--hm-ov)), var(--ui-clear));
+    mask-image: linear-gradient(var(--ui-ink) calc(100% - 2 * var(--hm-ov)), var(--ui-clear));
+  }
+  .hm-reg-locked .hm-ground { opacity: 0.82; }
+  .hm-road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--ui-z-1);
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hm-road-edge { stroke: var(--ui-wood-dark); stroke-width: calc(17 * var(--ui-u) * var(--hm-g, 1)); }
+  .hm-road-way { stroke: var(--ui-btn-top); stroke-width: calc(12 * var(--ui-u) * var(--hm-g, 1)); }
+  .hm-road-dots {
+    stroke: var(--ui-wood);
+    stroke-width: calc(2 * var(--ui-u));
+    stroke-dasharray: calc(3 * var(--ui-u)) calc(7 * var(--ui-u));
+  }
+  .hm-layer { position: absolute; inset: 0; }
+
+  /* region name tab (kit tabs, ui-tabs-region): pinned to the region's top-right corner, never over a pin */
+  .hm-tab {
+    position: absolute;
+    z-index: var(--ui-z-3);
+    top: calc(10 * var(--ui-u));
+    right: calc(8 * var(--ui-u));
+    width: auto;
+    max-width: 46%;
+  }
+
+  /* ---------- pins ---------- */
+  .hm-pin {
+    position: absolute;
+    z-index: var(--ui-z-2);
+    left: calc(var(--hm-x) * 1%);
+    top: calc(var(--hm-y) * 1%);
+    width: var(--hm-pin);
+    height: var(--hm-pin);
+    padding: 0;
+    transform: translate(-50%, -50%);
+  }
+  .hm-face {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-lit);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-wood-dark);
+  }
+  .hm-face > * { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .hm-letter { display: grid; place-items: center; color: var(--ui-muted); font: var(--ty-fw-black) var(--ty-body-fs)/1 var(--ui-font); }
+  .hm-num {
+    position: absolute;
+    left: calc(-6 * var(--ui-u));
+    top: calc(-4 * var(--ui-u));
+    min-width: calc(18 * var(--ui-u));
+    height: calc(18 * var(--ui-u));
+    padding: 0 calc(3 * var(--ui-u));
+    border: var(--ui-border-hair) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    font: var(--ty-fw-black) var(--ty-caption-fs)/calc(16 * var(--ui-u)) var(--ui-font);
+    text-align: center;
+  }
+  .hm-pstars {
+    position: absolute;
+    left: 50%;
+    bottom: calc(-9 * var(--ui-u));
+    display: flex;
+    transform: translateX(-50%);
+  }
+  .hm-pstar {
+    display: grid;
+    place-items: center;
+    width: calc(12 * var(--ui-u));
+    height: calc(12 * var(--ui-u));
+    opacity: 0;
+  }
+  .hm-pstar > * { max-width: 100%; max-height: 100%; }
+  .hm-pstar.hm-got { opacity: 1; }
+  .hm-lock {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .hm-lock > * { width: 46%; height: 46%; }
+  .hm-pin-done .hm-face { border-color: var(--ui-wood); }
+  .hm-pin-now .hm-face {
+    border-color: var(--ui-sun);
+    box-shadow: 0 0 0 var(--ui-border-thin) var(--ui-sun-d), 0 0 calc(10 * var(--ui-u)) var(--ui-sun);
+    animation: hm-bob var(--ui-dur-long) ease-in-out infinite;
+  }
+  .hm-pin-locked .hm-face { border-color: var(--ui-poor-d); opacity: 0.6; }
+  .hm-pin.hm-sel .hm-face { box-shadow: 0 0 0 var(--ui-line-3d) var(--ui-leaf), 0 var(--ui-press) 0 var(--ui-wood-dark); }
+  .hm-pin:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-thin); border-radius: var(--ui-radius-pill); }
+  .hm-boss { width: var(--hm-boss); height: var(--hm-boss); }
+  .hm-boss .hm-face { border-color: var(--hm-tint, var(--ui-roof)); border-width: var(--ui-space-1); }
+  .hm-ribbon {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + calc(3 * var(--ui-u)));
+    max-width: calc(var(--hm-boss) * 1.9);
+    padding: calc(1 * var(--ui-u)) calc(6 * var(--ui-u));
+    overflow: hidden;
+    border: var(--ui-border-hair) solid var(--ui-roof-d);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-roof);
+    color: var(--ui-on-leaf);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.3 var(--ui-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  /* ---------- chests ---------- */
+  .hm-chest {
+    position: absolute;
+    z-index: var(--ui-z-2);
+    left: calc(var(--hm-x) * 1%);
+    top: calc(var(--hm-y) * 1%);
+    display: grid;
+    justify-items: center;
+    width: calc(40 * var(--ui-u));
+    min-height: calc(40 * var(--ui-u));
+    padding: 0;
+    transform: translate(-50%, -50%);
+  }
+  .hm-chest-ico {
+    display: grid;
+    place-items: center;
+    width: calc(34 * var(--ui-u));
+    height: calc(30 * var(--ui-u));
+    border: var(--ui-border-thin) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-xs);
+    background: linear-gradient(180deg, var(--ui-wood-light) 0%, var(--ui-wood) 100%);
+  }
+  .hm-chest-ico > * { width: 70%; height: 70%; }
+  .hm-need {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(1 * var(--ui-u));
+    margin-top: calc(-4 * var(--ui-u));
+    padding: 0 calc(4 * var(--ui-u));
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font);
+  }
+  .hm-ch-locked .hm-chest-ico { opacity: 0.6; }
+  .hm-ch-got { opacity: 0.45; }
+  .hm-ch-ready .hm-chest-ico {
+    background: linear-gradient(180deg, var(--ui-gold-top) 0%, var(--ui-gold-bot) 100%);
+    box-shadow: 0 0 calc(10 * var(--ui-u)) var(--ui-sun);
+    animation: hm-bob var(--ui-dur-slower) ease-in-out infinite;
+  }
+  .hm-chest.hm-look .hm-chest-ico { outline: var(--ui-line-3d) solid var(--ui-sun); animation: hm-pulse var(--ui-dur-slow) ease-in-out infinite alternate; }
+
+  /* ---------- the player's figure beside the "now" pin ---------- */
+  .hm-fig {
+    position: absolute;
+    z-index: var(--ui-z-2);
+    left: calc(var(--hm-x) * 1% + var(--hm-pin) * 0.55);
+    top: calc(var(--hm-y) * 1% - var(--hm-pin) * 1.15);
+    width: calc(34 * var(--ui-u));
+    height: calc(46 * var(--ui-u));
+    pointer-events: none;
+  }
+  .hm-fig.hm-fig-left { left: calc(var(--hm-x) * 1% - var(--hm-pin) * 0.55 - calc(34 * var(--ui-u))); }
+  .hm-fig > * { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+
+  /* ---------- stars chip, chest pop-up ---------- */
+  .hm-stars { position: absolute; z-index: var(--ui-z-4); top: calc(8 * var(--ui-u)); left: calc(8 * var(--ui-u)); }
+  .hm-pop {
+    position: absolute;
+    z-index: var(--ui-z-label);
+    left: 50%;
+    top: 50%;
+    display: grid;
+    justify-items: center;
+    gap: var(--ui-space-1);
+    min-width: calc(180 * var(--ui-u));
+    max-width: 90%;
+    padding: var(--ui-space-3);
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-paper-lit);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-wood-dark), 0 var(--ui-space-2) var(--ui-space-4) var(--ui-shadow-deep);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-body-fs)/1.3 var(--ui-font);
+    transform: translate(-50%, -50%);
+  }
+  .hm-pop-chest { display: grid; place-items: center; width: calc(48 * var(--ui-u)); height: calc(48 * var(--ui-u)); }
+  .hm-pop-chest > * { max-width: 100%; max-height: 100%; }
+  .hm-pop-beast { display: grid; justify-items: center; gap: var(--ui-space-1); font: var(--ty-caption); text-align: center; }
+  .hm-pop-pic { display: grid; place-items: center; width: calc(56 * var(--ui-u)); height: calc(56 * var(--ui-u)); }
+  .hm-pop-pic > * { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ---------- foot bar: Săn tự do · Đi săn! (+ next line) ---------- */
+  .hm-foot {
+    display: flex;
+    align-items: stretch;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+  .hm-free, .hm-hunt { flex: 0 1 auto; max-width: none; min-height: calc(40 * var(--ui-u)); }
+  .hm-foot { justify-content: center; }
+  .hm-hunt-line { display: block; font-size: var(--ty-caption-fs); font-weight: var(--ty-fw-bold); line-height: 1.2; }
+  .hm-hunt-line:empty { display: none; }
+
+  /* ---------- the picked home ---------- */
+  .hm-detail {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    padding: 0 var(--ui-space-3) var(--ui-space-3);
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-wood-dark), inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease);
+    color: var(--ui-ink);
+  }
+  .hm-dhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    margin-top: calc(-15 * var(--ui-u));
+  }
+  /* wood plaque with the place name (target 24: "NHÀ 6 - VÙNG 5" band) */
+  .hm-plaque {
+    max-width: 100%;
+    padding: calc(3 * var(--ui-u)) calc(16 * var(--ui-u));
+    overflow: hidden;
+    border: var(--ui-border-thin) solid var(--ui-wood-dark);
+    border-radius: var(--ui-radius-s);
+    background: linear-gradient(180deg, var(--ui-wood-light) 0%, var(--ui-wood) 55%, var(--ui-wood-end) 100%);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight);
+    color: var(--ui-paper-lit);
+    font: var(--ty-fw-black) var(--ty-label-fs)/1.3 var(--ui-font);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 var(--ui-border-hair) 0 var(--ui-wood-bevel);
+  }
+  .hm-dx { position: absolute; top: calc(4 * var(--ui-u)); right: calc(4 * var(--ui-u)); }
+  .hm-dscroll {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-2);
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .hm-host { display: none; }
+  .hm-dbody {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    min-width: 0;
+  }
+  .hm-dpic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(96 * var(--ui-u));
+    height: calc(96 * var(--ui-u));
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    box-shadow: inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease);
+  }
+  .hm-dpic > * { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+  .hm-dinfo { display: flex; flex-direction: column; gap: calc(2 * var(--ui-u)); min-width: 0; }
+  .hm-dlabel { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); }
+  .hm-dname { font: var(--ty-fw-black) var(--ty-row-fs)/1.2 var(--ui-font); overflow-wrap: anywhere; }
+  .hm-goals { display: flex; flex-direction: column; gap: calc(3 * var(--ui-u)); margin: var(--ui-space-1) 0 0; padding: 0; list-style: none; }
+  .hm-goal { display: flex; align-items: flex-start; gap: var(--ui-space-1); min-width: 0; }
+  .hm-gstar { display: grid; flex: none; place-items: center; width: 1.2em; height: 1.3em; filter: grayscale(1) brightness(0.55); font-size: var(--ty-label-fs); }
+  .hm-gstar > * { max-width: 100%; max-height: 100%; }
+  .hm-goal.hm-got .hm-gstar { filter: none; }
+  .hm-gtext { display: flex; flex-direction: column; min-width: 0; }
+  .hm-gmain {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font: var(--ty-fw-bold) var(--ty-label-fs)/1.3 var(--ui-font);
+  }
+  .hm-gtip { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font); }
+  .hm-go { justify-self: center; min-width: calc(180 * var(--ui-u)); min-height: calc(44 * var(--ui-u)); }
+  .hm-go > span { font-size: var(--ui-fs-action); font-weight: var(--ty-fw-black); }
+  .hm-dextra { display: none; }
+
+  /* Portrait: the card slides up over the foot bar, inside the map */
+  .hm-card {
+    position: absolute;
+    z-index: var(--ui-z-5);
+    left: var(--ui-space-1);
+    right: var(--ui-space-1);
+    bottom: var(--ui-space-1);
+    display: grid;
+    max-height: calc(100% - calc(72 * var(--ui-u)));
+    padding-top: calc(16 * var(--ui-u));
+    animation: hm-up var(--ui-dur-m) ease-out;
+  }
+  .hm-card > .hm-detail { max-height: 100%; }
+
+  /* Landscape (DECIDED: from 640 px): the picked home is a column at the right, no card, no ✕ */
+  @media (orientation: landscape) {
+    .hm-root { grid-template-columns: minmax(0, 1fr) var(--hm-side-w); }
+    .hm-side {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+      padding-top: calc(15 * var(--ui-u));
+    }
+    .hm-side .hm-dx { display: none; }
+    /* picture beside label + name, the goals under both, full width */
+    .hm-side .hm-dbody {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--ui-space-2);
+      align-items: start;
+    }
+    .hm-side .hm-dinfo { display: contents; }
+    .hm-side .hm-dpic { grid-column: 1; grid-row: 1 / 4; width: calc(80 * var(--ui-u)); height: calc(80 * var(--ui-u)); }
+    .hm-side .hm-dlabel { grid-column: 2; grid-row: 1; align-self: end; }
+    .hm-side .hm-dname { grid-column: 2; grid-row: 2; }
+    .hm-side .hm-goals { grid-column: 1 / 3; grid-row: 4; }
+    .hm-side .hm-gtip { display: none; }
+    .hm-side .hm-go { min-width: 0; width: 100%; }
+    .hm-side .hm-detail { align-self: start; align-content: start; grid-template-rows: auto minmax(0, auto) auto; padding-inline: var(--ui-space-2); }
+  }
+  .scr-low .hm-root { --hm-side-w: calc(232 * var(--ui-u)); }
+  .scr-low .hm-col { gap: var(--ui-space-1); }
+  .scr-low .hm-hint + .hm-hint { display: none; }
+  .scr-low .hm-side .hm-dpic { width: calc(56 * var(--ui-u)); height: calc(56 * var(--ui-u)); }
+  .scr-low .hm-free, .scr-low .hm-hunt { min-height: calc(40 * var(--ui-u)); }
+  .scr-low .hm-hunt > span { font-size: var(--ui-fs-control); }
+  .scr-low .hm-goals { gap: calc(1 * var(--ui-u)); }
+  .scr-low .hm-gmain { font-size: var(--ty-caption-fs); line-height: 1.25; }
+  .scr-low .hm-detail { gap: var(--ui-space-1); padding-bottom: var(--ui-space-2); }
+  .scr-low .hm-go { min-height: calc(38 * var(--ui-u)); }
+  .scr-tab .hm-root, .scr-desk .hm-root { --hm-side-w: calc(300 * var(--ui-u)); }
+
+  /* Desktop: journey list at the left; the right panel adds the host face, lacking Linh Thú and the set hints */
+  .scr-desk .hm-root { grid-template-columns: calc(220 * var(--ui-u)) minmax(0, 1fr) var(--hm-side-w); }
+  .scr-desk .hm-journey {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--ui-space-2);
+    min-height: 0;
+  }
+  .hm-jhead { display: flex; align-items: center; gap: var(--ui-space-2); margin: 0; font: var(--ty-fw-black) var(--ty-row-fs)/1.2 var(--ui-font); }
+  .hm-jico { display: grid; place-items: center; width: calc(32 * var(--ui-u)); height: calc(32 * var(--ui-u)); }
+  .hm-jico > * { max-width: 100%; max-height: 100%; }
+  .hm-jlist { position: relative; display: flex; flex-direction: column; gap: var(--ui-space-1); min-height: 0; overflow-y: auto; }
+  .hm-jrow {
+    display: grid;
+    grid-template-columns: calc(40 * var(--ui-u)) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: var(--ui-space-2);
+    align-items: center;
+    padding: var(--ui-space-1);
+    border-left: var(--ui-space-1) solid var(--hm-tint, var(--ui-wood));
+    text-align: left;
+  }
+  .hm-jrow.hm-seen { background: var(--ui-sun-soft); border-color: var(--ui-sun-d); border-left-color: var(--hm-tint, var(--ui-wood)); }
+  .hm-jthumb {
+    grid-row: 1 / 3;
+    width: calc(40 * var(--ui-u));
+    height: calc(40 * var(--ui-u));
+    overflow: hidden;
+    border-radius: var(--ui-radius-xs);
+    background: color-mix(in srgb, var(--hm-tint, var(--ui-leaf)) 35%, var(--ui-paper));
+  }
+  .hm-jthumb > img { width: 100%; height: 100%; object-fit: cover; }
+  .hm-jname { font: var(--ty-fw-heavy) var(--ty-label-fs)/1.2 var(--ui-font); overflow-wrap: anywhere; }
+  .hm-reg-locked > :is(.hm-jstars, .hm-jword) { display: none; }
+  .scr-desk .hm-side .hm-host {
+    display: block;
+    align-self: center;
+    width: calc(30 * var(--ui-u));
+    height: calc(30 * var(--ui-u));
+    overflow: hidden;
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-s);
+  }
+  .hm-host > * { width: 100%; height: 100%; object-fit: cover; }
+  .scr-desk .hm-side .hm-dextra { display: flex; flex-direction: column; gap: var(--ui-space-1); }
+  .scr-desk .hm-side .hm-dscroll { gap: var(--ui-space-1); }
+  .scr-desk .hm-side .hm-dsub { margin: 0; }
+  .scr-desk .hm-side .hm-dpic { width: calc(56 * var(--ui-u)); height: calc(56 * var(--ui-u)); }
+  .hm-dsub { margin: var(--ui-space-1) 0 0; font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--ui-font); }
+  .hm-dnone { margin: 0; color: var(--ui-muted); font: var(--ty-caption); }
+  .hm-lack { display: flex; flex-wrap: wrap; gap: var(--ui-space-1); }
+  .hm-lackpic {
+    display: grid;
+    place-items: center;
+    width: calc(24 * var(--ui-u));
+    height: calc(24 * var(--ui-u));
+    border: var(--ui-border-hair) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-xs);
+  }
+  .hm-lackpic > * { width: 100%; height: 100%; object-fit: contain; }
+  .hm-shints { display: flex; flex-direction: column; gap: var(--ui-space-1); }
+
+  @keyframes hm-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(calc(-4 * var(--ui-u))); }
+  }
+  @keyframes hm-pulse {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+  @keyframes hm-up {
+    from { opacity: 0; transform: translateY(calc(24 * var(--ui-u))); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hm-go.is-busy { animation: hm-pulse var(--ui-dur-slow) ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-pin-now .hm-face, .hm-ch-ready .hm-chest-ico, .hm-chest.hm-look .hm-chest-ico, .hm-card, .hm-go.is-busy { animation: none; }
+  }
+}

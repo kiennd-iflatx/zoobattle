@@ -1,0 +1,1157 @@
+@layer ui-components {
+  /* bare control reset; a hand-built old-screen .gp-btn / .gp-close keeps its face (the reset used to strip it) */
+  :where(.ui-panel, .ui-card, .ui-anchor, .ui-gallery) :where(button:not(.gp-btn, .gp-close), input, select, textarea) {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    appearance: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--ui-clear);
+  }
+
+  :where(.ui-panel, .ui-card, .ui-anchor, .ui-gallery) :where(button:disabled, input:disabled) {
+    cursor: default;
+  }
+
+  /* Buttons: tan gradient, dark-brown line, thicker bottom edge (the 3D lip), top highlight */
+  .ui-btn,
+  .ui-tab,
+  .ui-chip {
+    border: var(--ui-line-w) solid var(--ui-line);
+    border-bottom-width: var(--ui-line-3d);
+    border-radius: var(--ui-radius-s);
+    background: linear-gradient(180deg, var(--ui-btn-top) 0%, var(--ui-btn-bot) 100%);
+    color: var(--ui-ink);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight), 0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease, opacity var(--ui-dur-s) ease;
+  }
+
+  .ui-btn-in {
+    font: var(--ty-fw-heavy) var(--ui-btn-fs, var(--ui-fs-control))/1.2 var(--ui-font-display);
+  }
+
+  .ui-btn-primary,
+  .ui-tab[aria-selected="true"],
+  .ui-tab[aria-pressed="true"],
+  .ui-chip[aria-pressed="true"] {
+    background: linear-gradient(180deg, var(--ui-btn-on-top) 0%, var(--ui-btn-on-bot) 100%);
+    color: var(--ui-ink);
+  }
+
+  .ui-btn-secondary {
+    background: linear-gradient(180deg, var(--ui-btn-top) 0%, var(--ui-btn-bot) 100%);
+  }
+
+  /* A reward to take */
+  .ui-btn-gold,
+  .ui-btn-price {
+    background: linear-gradient(180deg, var(--ui-gold-top) 0%, var(--ui-gold-bot) 100%);
+    color: var(--ui-ink);
+  }
+
+  .ui-btn-price .ui-btn-in { font: var(--ty-button); }
+
+  /* Go (start, join, open a lobby): green face, dark-green line, light text */
+  .ui-btn-leaf {
+    background: linear-gradient(180deg, var(--ui-leaf) 0%, var(--ui-leaf-d) 100%);
+    border-color: var(--ui-leaf-d);
+    color: var(--ui-on-leaf-btn);
+    text-shadow: 0 var(--ui-border-hair) 0 var(--ui-leaf-d), 0 0 var(--ui-border-thin) var(--ui-leaf-d);
+  }
+  .ui-btn-leaf .ui-btn-in { font-weight: var(--ty-fw-heavy); }
+  /* desk: a go / reward button in a full panel keeps its width */
+  .scr-desk .ui-panel[data-kind='full'] :is(.ui-btn-gold, .ui-btn-leaf, .ui-btn-price) { max-width: calc(260 * var(--ui-u)); }
+
+  .ui-btn-ghost {
+    background: var(--ui-clear);
+    border-color: var(--ui-clear);
+    box-shadow: none;
+  }
+
+  /* Tile (target 19 kinds): cream face in a wood frame, the word under the picture */
+  .ui-btn-tile {
+    border: var(--ui-line-3d) solid var(--ui-wood-light);
+    border-bottom-color: var(--ui-wood);
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    box-shadow:
+      0 0 0 var(--ui-line-w) var(--ui-line),
+      inset 0 0 0 var(--ui-line-w) var(--ui-wood-crease),
+      0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft);
+  }
+  .ui-btn-tile .ui-btn-in { font: var(--ty-fw-bold) var(--ty-label-fs)/1.15 var(--ui-font); }
+
+  /* Close and back: the same tan button, bold glyph */
+  .ui-btn.ui-x {
+    background: linear-gradient(180deg, var(--ui-btn-on-top) 0%, var(--ui-btn-on-bot) 100%);
+  }
+
+  .ui-btn.ui-x,
+  .ui-btn.ui-back {
+    border-radius: var(--ui-radius-s);
+    color: var(--ui-ink);
+    font: var(--ty-fw-black) var(--ui-x-glyph)/1 var(--ui-font);
+  }
+
+  .ui-btn.ui-x .ui-btn-in,
+  .ui-btn.ui-back .ui-btn-in {
+    font: var(--ty-fw-black) var(--ui-x-glyph)/1 var(--ui-font);
+  }
+
+  /* ‹: the font's ‹ is a small blob at this size, so the mark is drawn as a chevron, strokes as thick as
+     the ✕ glyph, about 7 × 14 like target 11; the glyph stays as the text, hidden (aria-label names the button) */
+  .ui-btn.ui-back .ui-btn-in {
+    font-size: 0;
+  }
+
+  .ui-btn.ui-back .ui-btn-in::before {
+    content: '';
+    width: calc(var(--ui-x-glyph) * 0.5);
+    height: calc(var(--ui-x-glyph) * 0.5);
+    margin-left: calc(var(--ui-x-glyph) * 0.25);
+    border-left: var(--ui-line-3d) solid currentColor;
+    border-bottom: var(--ui-line-3d) solid currentColor;
+    border-radius: var(--ui-border-hair);
+    transform: rotate(45deg);
+  }
+
+  .ui-panel-foot > .ui-btn {
+    min-height: var(--ui-action-h-lg);
+    font: var(--ty-fw-bold) var(--ui-fs-action)/1.2 var(--ui-font);
+  }
+
+  /* Done: green, a short "it worked" feedback (Copied ✓) */
+  .ui-btn.is-done {
+    background: linear-gradient(180deg, var(--ui-switch-on) 0%, var(--ui-leaf) 100%);
+    border-color: var(--ui-leaf-d);
+    color: var(--ui-on-leaf);
+  }
+
+  /* Text field: lighter paper well, thin rule line, control radius */
+  .ui-field {
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-body-fs)/1.2 var(--ui-font);
+    box-shadow: inset 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-inset-dark);
+    cursor: text;
+  }
+  .ui-field::placeholder { color: var(--ui-muted); opacity: 0.8; }
+  .ui-field[readonly] { box-shadow: none; }
+  .ui-field:focus-visible {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-border-hair);
+  }
+
+  .ui-btn.is-poor,
+  .ui-btn:disabled {
+    background: var(--ui-poor);
+    color: var(--ui-muted);
+    border-color: var(--ui-poor-d);
+    box-shadow: none;
+    opacity: 0.85;
+  }
+
+  .ui-btn:active:not(:disabled),
+  .ui-tab:active:not(:disabled),
+  .ui-chip:active:not(:disabled) {
+    transform: translateY(var(--ui-press));
+    background: linear-gradient(180deg, var(--ui-btn-on-top) 0%, var(--ui-btn-on-bot) 100%);
+  }
+
+  .ui-btn-leaf:active:not(:disabled) {
+    background: linear-gradient(180deg, var(--ui-leaf) 0%, var(--ui-leaf-d) 100%);
+  }
+
+  .ui-btn-leaf:disabled {
+    text-shadow: none;
+  }
+
+  .ui-btn:focus-visible,
+  .ui-tab:focus-visible,
+  .ui-chip:focus-visible {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-space-1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ui-btn:hover:not(:disabled):not(:active):not(.ui-btn-primary):not(.ui-btn-ghost):not(.ui-btn-gold):not(.ui-btn-leaf),
+    .ui-tab:hover:not([aria-selected="true"]):not([aria-pressed="true"]):not(:active),
+    .ui-chip:hover:not([aria-pressed="true"]):not(:active),
+    .ui-seg-btn:hover:not(.is-on):not(:active) {
+      background: linear-gradient(180deg, var(--ui-btn-hover-top) 0%, var(--ui-btn-hover-bot) 100%);
+    }
+  }
+
+  .ui-tab .ui-btn-in,
+  .ui-chip .ui-btn-in {
+    font: var(--ty-fw-semi) var(--ui-btn-fs, var(--ui-fs-control))/1.2 var(--ui-font);
+  }
+
+  /* Icon tabs (target 30): the word under the picture in the smallest text size */
+  .ui-tab.has-ico .ui-btn-in {
+    font: var(--ty-fw-bold) var(--ty-badge-fs)/1.1 var(--ui-font);
+  }
+
+  /* ONE join colour: the chosen tab = the paper it runs into (the box under the row, or the panel's paper as a heading) */
+  .ui-tabs-folder { --ui-join: var(--ui-join-box); box-shadow: inset 0 calc(var(--ui-border-hair) * -1.5) 0 var(--ui-panel-rule); }
+
+  .ui-tabs-body { background: var(--ui-join-box); border: solid var(--ui-panel-rule); border-width: 0 var(--ui-border-thin) var(--ui-border-thin); border-radius: 0 0 var(--ui-radius-m) var(--ui-radius-m); }
+
+  .ui-tabs-folder .ui-tab {
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-seg-edge);
+    border-bottom: 0;
+    border-radius: var(--ui-radius-m) var(--ui-radius-m) 0 0;
+    background: linear-gradient(180deg, var(--ui-seg-bot), var(--ui-seg-divider));
+    color: var(--ui-ink-2);
+  }
+
+  .ui-tabs-folder .ui-tab[aria-selected="true"],
+  .ui-tabs-folder .ui-tab[aria-pressed="true"] {
+    background: var(--ui-join);
+    border-color: var(--ui-panel-rule);
+    color: var(--ui-ink);
+    box-shadow: inset 0 calc(var(--ui-border-hair) * 3) 0 var(--ui-sun-d);
+  }
+
+  /* Folder tabs as a panel heading (target 25): the chosen one covers the header's rule */
+  .ui-panel-heading > .ui-tabs-folder { --ui-join: var(--ui-paper); box-shadow: none; }
+
+  /* Chip bar (design 25): small rounded chips, the chosen one filled */
+  .ui-chipbar > .ui-btn { border: var(--ui-border-thin) solid var(--ui-panel-rule); border-radius: var(--ui-radius-pill); background: var(--ui-paper-lit); color: var(--ui-ink-2); box-shadow: none; }
+  .ui-chipbar > .ui-btn .ui-btn-in { font: var(--ty-fw-semi) var(--ty-caption-fs)/1 var(--ui-font); }
+  .ui-chipbar > .ui-btn[aria-pressed="true"] { background: linear-gradient(180deg, var(--ui-seg-on-top), var(--ui-seg-on-bot)); border-color: var(--ui-sun-d); color: var(--ui-ink); }
+  .ui-chipbar > .ui-btn:active:not(:disabled) { transform: none; }
+
+  .ui-tabs-folder .ui-tab:active:not(:disabled) {
+    transform: none;
+    background: linear-gradient(180deg, var(--ui-btn-on-top) 0%, var(--ui-btn-on-bot) 100%);
+  }
+
+  /* Panel frame */
+  .ui-panel {
+    border: var(--ui-frame) solid var(--ui-clear);
+    border-radius: var(--ui-radius-l);
+    background:
+      linear-gradient(180deg, var(--ui-paper) 0%, var(--ui-paper-low) 100%) padding-box,
+      linear-gradient(180deg, var(--ui-wood-light) 0%, var(--ui-wood) 45%, var(--ui-wood-end) 100%) border-box;
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
+    font-size: var(--ty-body-fs);
+    box-shadow:
+      0 0 0 var(--ui-line-w) var(--ui-wood-dark),
+      0 var(--ui-space-2) var(--ui-space-4) var(--ui-shadow-deep),
+      inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease);
+  }
+
+  /* Flat screen (27/28) */
+  .ui-panel[data-flat] {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Hole (30): frame only */
+  .ui-panel[data-hole] {
+    border-color: var(--ui-wood-light) var(--ui-wood) var(--ui-wood-end);
+    background: none;
+  }
+
+  /* Plain (29) */
+  .ui-panel[data-plain] {
+    border-color: var(--ui-clear);
+    background: var(--ui-clear);
+    box-shadow: none;
+  }
+
+  /* The one scrollbar: a floating pill, no track, inset from the edges */
+  :where(*)::-webkit-scrollbar { width: var(--ui-scroll-w); height: var(--ui-scroll-w); }
+  :where(*)::-webkit-scrollbar-track { background: transparent; margin: var(--ui-scroll-gap); }
+  :where(*)::-webkit-scrollbar-thumb {
+    background: var(--ui-scroll-thumb);
+    border: var(--ui-scroll-edge) solid transparent;
+    border-radius: var(--ui-radius-pill);
+    background-clip: padding-box;
+    min-height: calc(var(--ui-scroll-w) * 3);
+  }
+  :where(*)::-webkit-scrollbar-thumb:hover, :where(*)::-webkit-scrollbar-thumb:active { background-color: var(--ui-scroll-thumb-hot); }
+  @supports not selector(::-webkit-scrollbar) {
+    :where(*) { scrollbar-width: thin; scrollbar-color: var(--ui-scroll-thumb) transparent; }
+  }
+
+  /* The crease runs round the band too */
+  .ui-panel-head {
+    background: var(--ui-panel-band);
+    border-bottom: var(--ui-line-w) solid var(--ui-panel-rule);
+    box-shadow:
+      inset 0 var(--ui-border-hair) 0 var(--ui-wood-crease),
+      inset var(--ui-border-hair) 0 0 var(--ui-wood-crease),
+      inset calc(var(--ui-border-hair) * -1) 0 0 var(--ui-wood-crease);
+  }
+
+  .ui-panel-title {
+    color: var(--ui-ink);
+    font: var(--ty-title);
+    letter-spacing: -0.01em;
+    text-shadow: 0 var(--ui-border-hair) 0 var(--ui-highlight);
+  }
+
+  /* A side panel is a column: its title is smaller than a full panel's */
+  .ui-panel[data-kind='side'] .ui-panel-title {
+    font: var(--ty-title-side);
+  }
+
+  .ui-panel-body {
+    background: var(--ui-clear);
+    color: var(--ui-ink);
+    font-size: var(--ty-body-fs);
+    line-height: 1.45;
+  }
+
+  .ui-scrollcue {
+    background: linear-gradient(to bottom, var(--ui-clear), var(--ui-shadow-soft));
+  }
+
+  .ui-panel-foot {
+    background: var(--ui-paper-2);
+    border-top: var(--ui-line-w) solid var(--ui-panel-rule);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight);
+  }
+
+  /* Section: a plain group, bold title; no rules between groups */
+  .ui-section {
+    background: var(--ui-clear);
+    border: 0;
+  }
+
+  .ui-section-title {
+    color: var(--ui-ink);
+    font: var(--ty-section);
+    text-shadow: 0 var(--ui-border-hair) 0 var(--ui-highlight);
+  }
+
+  .ui-section-body {
+    color: var(--ui-ink);
+    font: var(--ty-row);
+  }
+
+  @media (orientation: landscape) { .ui-side .ui-groups > .ui-section, .ui-side > .ui-section { border-left: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule); } }
+  .ui-groups > .ui-section + .ui-section { border-top: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule); }
+
+  .ui-line-label {
+    color: var(--ui-ink);
+    font: var(--ty-row);
+  }
+
+  /* a card inside a panel is flat: a thin line, no second wood frame */
+  .ui-panel:not([data-flat]) .ui-card { border: var(--ui-border-thin) solid var(--ui-panel-rule); box-shadow: none; }
+  .ui-card {
+    background: var(--ui-paper);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
+    border: var(--ui-border) solid var(--ui-wood);
+    border-radius: var(--ui-radius-m);
+    box-shadow:
+      0 0 0 var(--ui-border-hair) var(--ui-wood-dark),
+      inset 0 0 0 var(--ui-border-hair) var(--ui-cream-soft),
+      0 var(--ui-space-2) var(--ui-space-3) var(--ui-shadow-soft);
+  }
+
+  .ui-card-title {
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-label-fs)/1.25 var(--ui-font);
+  }
+
+  .ui-card-head {
+    border-bottom: var(--ui-line-w) solid var(--ui-panel-rule);
+    background: var(--ui-panel-band);
+  }
+  .ui-card-head > .ui-card-title { font: var(--ty-fw-heavy) var(--ty-row-fs)/1.2 var(--ui-font); }
+  .ui-card.is-band { overflow: hidden; }
+
+  .ui-card-body {
+    color: var(--ui-muted);
+    font: var(--ty-fw-bold) var(--ty-caption-fs)/1.4 var(--ui-font);
+  }
+
+  .scr-low .ui-card {
+    border-width: var(--ui-border-thin);
+    box-shadow: none;
+  }
+
+  .ui-card.is-section .ui-card-body {
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-body-fs)/1.45 var(--ui-font);
+  }
+
+  .scr-low .ui-card.is-section {
+    border-width: var(--ui-border);
+    box-shadow: 0 var(--ui-lift) 0 var(--ui-wood-dark);
+  }
+
+  /* Avatar, Bar, Timebar, Count, Dot, Label */
+  /* Screen faces share the most common frame. A plain gallery face keeps the pill. */
+  .ui-avatar {
+    background: var(--avatar-bg, var(--ui-paper-2));
+    border: var(--avatar-line, var(--ui-border-thin) solid var(--ui-wood));
+    border-radius: var(--avatar-radius, var(--ui-radius-s));
+  }
+  /* a drawn figure (a full-body canvas) shows head and shoulders: zoomed from the top, the frame clips the rest */
+  .ui-avatar > canvas { transform: scale(1.5); transform-origin: 50% 0; }
+  .ui-avatar:not([class*=" "]) {
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-label-fs)/1 var(--ui-font);
+    --avatar-radius: var(--ui-radius-pill);
+  }
+
+  /* Row looks: a card row (friend, flag, hunt step) and a list line (race result, quest). */
+  .ui-rowcard {
+    min-width: 0;
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+  }
+  .ui-rowline { min-width: 0; color: var(--ui-ink); }
+  .ui-rowline + .ui-rowline { border-top: var(--ui-border-hair) solid var(--ui-depth); }
+  /* is-airy rows (quests): air between them instead of lines, a one-line title, a framed picture, a readable note */
+  .ui-list.is-airy { gap: var(--ui-space-2); }
+  .ui-rowline.is-airy + .ui-rowline.is-airy { border-top: 0; }
+  .ui-progress.is-airy .ui-progress-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ty-fw-semi); }
+  .ui-progress.is-airy .ui-progress-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--ui-ink); }
+  .ui-progress.is-airy .ui-progress-ico { box-sizing: border-box; padding: var(--ui-pic-air); background: var(--ui-paper-lit); border: var(--ui-border-hair) solid var(--ui-depth); border-radius: var(--ui-radius-s); }
+
+  /* The status pill (game booth state, wardrobe filter). */
+  .ui-pill {
+    border: var(--ui-border-hair) solid var(--ui-seg-edge);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink-2);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--ui-font);
+  }
+
+  /* The two pay chips (duel end, duel lose) are the same cream pill. */
+  .ui-paychip {
+    border: var(--ui-border-thin) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-panel-band);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-row-fs)/1.1 var(--ui-font);
+  }
+
+  .ui-bar {
+    background: var(--ui-paper-2);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+  }
+
+  .ui-bar-fill {
+    background: var(--ui-leaf);
+    border-radius: var(--ui-radius-pill);
+  }
+
+  .ui-timebar-track {
+    box-sizing: border-box;
+    background: var(--ui-paper-low);
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: inset 0 var(--ui-border-thin) 0 var(--ui-inset-dark);
+  }
+
+  .ui-timebar-fill {
+    background: linear-gradient(90deg, var(--ui-time-warm), var(--ui-sun));
+    border-radius: var(--ui-radius-pill);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight);
+  }
+
+
+  .ui-count {
+    min-height: var(--ui-count);
+    background: var(--ui-paper);
+    color: var(--ui-ink);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-pill);
+    font: var(--ty-badge);
+    font-variant-numeric: proportional-nums lining-nums;
+    box-shadow: 0 var(--ui-border-hair) 0 var(--ui-wood-dark);
+    padding-block-start: 0.045em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .ui-floatpill {
+    border: var(--ui-line-w) solid var(--ui-line);
+    border-bottom-width: var(--ui-line-3d);
+    border-radius: var(--ui-radius-m);
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    color: var(--ui-ink);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight), 0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft);
+    font: var(--ty-fw-heavy) var(--ty-label-fs)/1.2 var(--ui-font);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease;
+  }
+  .ui-floatpill:active { transform: translateY(var(--ui-press)); }
+  .ui-floatpill:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-thin); }
+  .ui-floatpill-sub { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); }
+  .ui-floatpill-pic > img, .ui-floatpill-pic > canvas, .ui-floatpill-pic > svg, .ui-floatpill-ico > img, .ui-floatpill-ico > canvas, .ui-floatpill-ico > svg { image-rendering: pixelated; }
+  .ui-floatpill-pic { border-radius: var(--ui-radius-pill); background: var(--ui-pill-bg); }
+  .ui-purse { color: var(--ui-ink-2); font: var(--ty-fw-heavy) var(--ty-body-fs)/1.2 var(--ui-font); font-variant-numeric: lining-nums; }
+  .ui-purse-ico > img, .ui-purse-ico > canvas, .ui-purse-ico > svg { image-rendering: pixelated; }
+  .ui-dot {
+    background: var(--ui-roof);
+    border: var(--ui-border-hair) solid var(--ui-edge);
+    border-radius: var(--ui-radius-pill);
+  }
+
+  .ui-label {
+    background: var(--ui-paper);
+    color: var(--ui-ink);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-xs);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font);
+    box-shadow: 0 var(--ui-border-hair) 0 var(--ui-shadow-soft);
+  }
+
+  /* Nút tròn gỗ & nút icon HUD */
+  .ui-iconbtn {
+    min-width: var(--ui-touch);
+    min-height: var(--ui-touch);
+    color: var(--ui-ink);
+    border-radius: var(--ui-radius-sm);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease, opacity var(--ui-dur-s) ease;
+  }
+
+  .ui-iconbtn-face {
+    background: var(--ui-paper);
+    color: var(--ui-ink);
+    border: var(--ui-border-thin) solid var(--ui-wood);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-wood-dark), 0 var(--ui-lift) var(--ui-space-2) var(--ui-shadow-soft);
+  }
+
+  .ui-iconbtn-label {
+    color: var(--ui-ink);
+    background: var(--ui-paper);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-xs);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--ui-font);
+  }
+
+  .ui-iconbtn.is-pressed .ui-iconbtn-face {
+    transform: translateY(var(--ui-press));
+    background: var(--ui-cream-soft);
+    box-shadow: 0 0 0 var(--ui-wood-dark);
+  }
+
+  /* a pack picture (it has its own wood frame) is the whole face: no second frame, a soft shadow under it;
+     pressed / its panel open = a sun ring round the picture */
+  .ui-iconbtn.is-pic .ui-iconbtn-face {
+    background: none;
+    border: 0;
+    border-radius: 18%;
+    box-shadow: 0 var(--ui-border-thin) var(--ui-space-1) var(--ui-shadow-soft);
+  }
+
+  /* the cut pack pictures keep cream corners outside their rounded wood frame */
+  .ui-iconbtn.is-pic .ui-iconbtn-face > :first-child { border-radius: 18%; }
+
+  .ui-iconbtn.is-pic.is-pressed .ui-iconbtn-face {
+    background: none;
+    box-shadow: 0 0 0 var(--ui-line-w) var(--ui-sun), 0 0 0 calc(var(--ui-line-w) * 2) var(--ui-sun-d);
+  }
+
+  .ui-iconbtn:disabled {
+    opacity: 0.55;
+  }
+
+  .ui-iconbtn:disabled .ui-iconbtn-face {
+    background: var(--ui-poor);
+    border-color: var(--ui-poor-d);
+    box-shadow: none;
+  }
+
+  /* Round actions (target 02): a wood ring with a dark line, a cream face with the picture, a 4 px lip.
+     Pressed: pushed down onto the lip, the face turns wood (the press layer multiplies the picture).
+     Disabled and dim: the same colours, faded. */
+  .ui-roundbtn {
+    min-width: var(--ui-touch);
+    min-height: var(--ui-touch);
+    background: linear-gradient(to bottom, var(--ui-wood-light), var(--ui-wood));
+    color: var(--ui-ink);
+    border: var(--ui-line-w) solid var(--ui-line);
+    border-radius: var(--ui-radius-pill);
+    box-shadow: 0 var(--ui-space-1) 0 var(--ui-wood-dark), 0 var(--ui-space-2) var(--ui-space-2) var(--ui-shadow-soft);
+    transition: transform calc(var(--ui-dur-xs) * 1.33) ease, opacity var(--ui-dur-s) ease;
+  }
+
+  .ui-roundbtn-face {
+    background: var(--ui-paper);
+    border: var(--ui-line-w) solid var(--ui-line);
+    border-radius: var(--ui-radius-pill);
+  }
+  .ui-roundbtn-face::after {
+    border-radius: inherit;
+    box-shadow: inset 0 calc(-1 * var(--ui-press)) 0 var(--ui-inset-dark);
+  }
+  /* pack icons are framed tiles */
+  .ui-roundbtn-face > img { width: 134%; height: 134%; max-width: none; margin: -17%; }
+
+  .ui-roundbtn.is-pressed,
+  .ui-roundbtn:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--ui-wood-dark);
+  }
+  .ui-roundbtn.is-pressed .ui-roundbtn-face::after,
+  .ui-roundbtn:active:not(:disabled) .ui-roundbtn-face::after {
+    background: var(--ui-wood);
+    mix-blend-mode: multiply;
+  }
+
+  .ui-roundbtn:disabled,
+  .ui-roundbtn.is-dim {
+    background: linear-gradient(to bottom, var(--ui-paper-2), var(--ui-depth));
+    border-color: var(--ui-thumb-edge);
+    box-shadow: 0 var(--ui-press) 0 var(--ui-thumb-edge);
+  }
+  .ui-roundbtn:disabled .ui-roundbtn-face,
+  .ui-roundbtn.is-dim .ui-roundbtn-face { border-color: var(--ui-thumb-edge); }
+  .ui-roundbtn:disabled .ui-roundbtn-face > *,
+  .ui-roundbtn.is-dim .ui-roundbtn-face > * { opacity: 0.5; }
+  .ui-roundbtn:disabled > .ui-count,
+  .ui-roundbtn.is-dim > .ui-count { color: var(--ui-muted); border-color: var(--ui-thumb-edge); }
+
+  .ui-roundbtn:focus-visible,
+  .ui-iconbtn:focus-visible {
+    outline: var(--ui-border-thin) solid var(--ui-leaf);
+    outline-offset: var(--ui-space-1);
+  }
+
+  /* Tiles & List */
+  /* Screen tiles: one shared face */
+  .ui-tile {
+    background: var(--tile-bg, var(--ui-paper-lit));
+    border: var(--tile-line, calc(var(--ui-border-hair) * 1.5) solid var(--ui-depth));
+    border-radius: var(--tile-radius, var(--ui-radius-s));
+    box-shadow: var(--tile-shadow, inset 0 var(--ui-border-hair) 0 var(--ui-highlight), 0 var(--ui-border-hair) 0 var(--ui-shadow-soft));
+  }
+  .ui-tiles > .ui-tile {
+    --tile-bg: var(--ui-cream-soft);
+    --tile-line: var(--ui-border-hair) solid var(--ui-wood);
+    --tile-radius: var(--ui-radius-sm);
+    --tile-shadow: none;
+  }
+
+  .ui-tile-art {
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-sm);
+  }
+
+  .ui-swatch-1 { background: var(--ui-swatch-1); }
+  .ui-swatch-2 { background: var(--ui-swatch-2); }
+  .ui-swatch-3 { background: var(--ui-swatch-3); }
+  .ui-swatch-4 { background: var(--ui-swatch-4); }
+  .ui-swatch-5 { background: var(--ui-swatch-5); }
+  .ui-swatch-6 { background: var(--ui-swatch-6); }
+  .ui-swatch-7 { background: var(--ui-swatch-7); }
+  .ui-swatch-8 { background: var(--ui-swatch-8); }
+
+  .ui-tile.is-locked .ui-tile-art {
+    opacity: 0.45;
+  }
+
+  .ui-tile-name {
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ui-tile-name-fs)/1.3 var(--ui-font);
+  }
+
+  .ui-tile-price {
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-paper);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font);
+  }
+
+  .ui-tile.is-poor .ui-tile-price {
+    color: var(--ui-roof);
+  }
+
+  .ui-tile-ok,
+  .ui-tile-lock {
+    border-radius: var(--ui-radius-xs);
+    font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.1 var(--ui-font);
+  }
+
+  /* item tile: one face, no frame inside the frame; the picture is crisp, the count is dark over a light halo */
+  .ui-tile.has-pic > .ui-tile-art { border-color: var(--ui-clear); background: none; }
+  .ui-tile-pic { font-size: 60cqi; }
+  .ui-tile-pic > img, .ui-tile-pic > canvas, .ui-tile-pic > svg { image-rendering: pixelated; }
+  .ui-tile.has-pic.is-selected > .ui-tile-art { border-color: var(--ui-clear); }
+  .ui-tile.is-poor .ui-tile-buy { opacity: 0.6; }
+  .ui-tile.is-row .ui-tile-pic { font-size: calc(var(--ui-tile-row-pic) * 0.62); }
+  /* row tile (target 15): the picture sits in its own small light box with a wood line */
+  .ui-tile.is-row.has-pic > .ui-tile-art {
+    border: var(--ui-line-w) solid var(--ui-wood);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-cream-soft);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight), 0 var(--ui-border-hair) 0 var(--ui-shadow-soft);
+  }
+  .ui-tile-sub { margin: 0; color: var(--ui-ink-2); font: var(--ty-fw-bold) var(--ty-body-fs)/1.25 var(--ui-font); }
+  .ui-tile.is-fav { border-color: var(--ui-sun-d); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-sun-d), 0 0 var(--ui-space-1) var(--ui-sun); }
+  .ui-tile-fav { background: var(--ui-roof); }
+  .ui-tile-flag {
+    border: var(--ui-border-hair) solid var(--ui-sun-d);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-sun-soft);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.3 var(--ui-font);
+  }
+
+  .ui-tile-ok {
+    background: var(--ui-leaf);
+    color: var(--ui-on-leaf);
+  }
+
+  .ui-tile-lock {
+    background: var(--ui-wood-dark);
+    color: var(--ui-paper);
+  }
+
+  @container (max-width: 280px) {
+    .ui-tile-name {
+      font-size: var(--ty-caption-fs);
+    }
+  }
+
+  .ui-list-empty {
+    color: var(--ui-muted);
+    font: var(--ty-fw-heavy) var(--ty-body-fs)/1.4 var(--ui-font);
+  }
+
+  .ui-row {
+    min-height: var(--ui-row-h);
+    font-size: var(--ty-body-fs);
+    border-bottom: var(--ui-border-hair) solid var(--ui-depth);
+  }
+
+  .ui-row-name {
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-label-fs)/1.3 var(--ui-font);
+  }
+
+  .ui-row-sub {
+    color: var(--ui-muted);
+    font: var(--ty-caption);
+  }
+
+  .ui-price-amt {
+    font: var(--ty-num);
+  }
+
+  .ui-price-short {
+    color: var(--ui-roof);
+    font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font);
+  }
+
+  /* Switch: grey off, green on, cream knob */
+  .ui-switch,
+  .ui-switch input {
+    cursor: pointer;
+  }
+
+  .ui-switch-track {
+    border: var(--ui-line-w) solid var(--ui-switch-off-d);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-switch-off);
+    box-shadow: inset 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-inset-dark);
+    transition: background-color var(--ui-dur-m) ease, border-color var(--ui-dur-m) ease;
+  }
+
+  .ui-switch-track::after {
+    border: var(--ui-border-hair) solid var(--ui-thumb-edge);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-thumb-white);
+    box-shadow: 0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft);
+    transition: transform var(--ui-dur-m) ease;
+  }
+
+  .ui-switch input:checked + .ui-switch-track {
+    background: var(--ui-switch-on);
+    border-color: var(--ui-switch-on-d);
+  }
+
+  .ui-switch input:focus-visible + .ui-switch-track {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-space-1);
+  }
+
+  .ui-switch input:disabled + .ui-switch-track {
+    background: var(--ui-poor);
+    border-color: var(--ui-poor-d);
+    opacity: 0.7;
+  }
+
+  /* Segmented strip */
+  .ui-seg {
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-seg-edge);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-pill-bg);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight), 0 var(--ui-press) var(--ui-space-1) var(--ui-shadow-soft);
+  }
+
+  .ui-seg-btn {
+    background: linear-gradient(180deg, var(--ui-seg-top) 0%, var(--ui-seg-bot) 100%);
+    color: var(--ui-ink);
+    font: var(--ty-button);
+    border-radius: 0;
+  }
+
+  .ui-seg-btn + .ui-seg-btn {
+    border-left: calc(var(--ui-border-hair) * 1.5) solid var(--ui-seg-divider);
+  }
+
+  .ui-seg-btn.is-on,
+  .ui-seg-btn[aria-checked="true"] {
+    background: linear-gradient(180deg, var(--ui-seg-on-top) 0%, var(--ui-seg-on-bot) 100%);
+    color: var(--ui-ink);
+    font-weight: var(--ty-fw-bold);
+    box-shadow: inset 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-inset-on);
+  }
+
+  .ui-seg-btn:focus-visible {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: calc(var(--ui-line-w) * -2);
+  }
+
+  /* Slider: dark-wood fill on a tan rail, round cream knob */
+  .ui-slider {
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-row-fs)/1.3 var(--ui-font);
+  }
+
+  .ui-slider-label {
+    color: var(--ui-ink);
+    font: var(--ty-row);
+  }
+
+  .ui-slider-val {
+    color: var(--ui-muted);
+    font: var(--ty-fw-bold) var(--ty-label-fs)/1.2 var(--ui-font);
+  }
+
+  .ui-slider input[type="range"] {
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  /* Target 07: the filled part is a light-orange bar with a brown edge, the rest a thin grey line */
+  .ui-slider input[type="range"]::-webkit-slider-runnable-track {
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background:
+      linear-gradient(var(--ui-slider-fill), var(--ui-slider-fill)) var(--ui-border-hair) center / calc(var(--ui-val, 40%) - var(--ui-border-hair) * 2) calc(100% - var(--ui-border-hair) * 3) no-repeat,
+      linear-gradient(var(--ui-slider-edge), var(--ui-slider-edge)) left center / var(--ui-val, 40%) 100% no-repeat,
+      linear-gradient(var(--ui-slider-rest), var(--ui-slider-rest)) right center / 100% var(--ui-slider-rest-h) no-repeat;
+    box-shadow: none;
+  }
+
+  .ui-slider input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    margin-top: calc((var(--ui-slider-h) - var(--ui-thumb)) / 2);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-slider-thumb);
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-thumb-edge);
+    box-shadow: 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-shadow-soft);
+  }
+
+  .ui-slider input[type="range"]::-moz-range-track {
+    height: var(--ui-slider-rest-h);
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-slider-rest);
+  }
+
+  .ui-slider input[type="range"]::-moz-range-progress {
+    border: var(--ui-border-hair) solid var(--ui-slider-edge);
+    border-radius: var(--ui-radius-pill) 0 0 var(--ui-radius-pill);
+    background: var(--ui-slider-fill);
+  }
+
+  .ui-slider input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-slider-thumb);
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-thumb-edge);
+    box-shadow: 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-shadow-soft);
+  }
+
+  .ui-slider input[type="range"]:focus-visible {
+    outline: var(--ui-line-w) solid var(--ui-leaf);
+    outline-offset: var(--ui-space-1);
+  }
+
+  .ui-slider input[type="range"]:disabled {
+    opacity: 0.55;
+  }
+
+  /* The i mark: a ring in a 40 px tap box; help in a dark bubble */
+  .ui-info-btn {
+    position: relative;
+    min-width: var(--ui-info);
+    min-height: var(--ui-info);
+    padding: calc((var(--ui-info) - var(--ui-info-ring)) / 2);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--ui-info-ink);
+  }
+
+  .ui-info-btn::before {
+    content: '';
+    display: block;
+    width: var(--ui-info-ring);
+    height: var(--ui-info-ring);
+    border-radius: var(--ui-radius-pill);
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-info-edge);
+    background: var(--ui-info-bg);
+  }
+
+  .ui-info-btn .ui-btn-in {
+    position: absolute;
+    inset: 0.12em -0.056em -0.12em 0.056em;
+    display: grid;
+    place-items: center;
+    color: var(--ui-info-ink);
+    font: var(--ty-fw-semi) calc(var(--ui-info-ring) * 0.86)/1 var(--ui-font-mark);
+  }
+
+  .ui-info-btn[aria-expanded="true"]::before,
+  .ui-info-btn:focus-visible::before {
+    background: var(--ui-btn-on-top);
+  }
+
+  .ui-info-text {
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-tip-bg);
+    color: var(--ui-tip-ink);
+    font: var(--ty-hint);
+  }
+
+  /* Notices (target 06): a cream pill in a small wood frame (dark outline, wood band, crease), dark words.
+     Enters by rising and fading in, leaves by fading out (is-leaving); no motion when the OS asks for less. */
+  .ui-notice {
+    background: linear-gradient(180deg, var(--ui-paper-lit) 0%, var(--ui-paper) 100%);
+    color: var(--ui-ink);
+    border: var(--ui-line-3d) solid var(--ui-wood);
+    border-radius: var(--ui-radius-s);
+    box-shadow:
+      0 0 0 var(--ui-border-hair) var(--ui-wood-dark),
+      inset 0 0 0 var(--ui-border-hair) var(--ui-wood-crease),
+      0 var(--ui-border-thin) 0 var(--ui-border-hair) var(--ui-shadow-soft);
+    font: var(--ty-body);
+    animation: ui-notice-in var(--ui-notice-in) ease-out backwards;
+    transition: opacity var(--ui-notice-out) ease;
+  }
+  .ui-notice.is-leaving { opacity: 0; }
+
+  .ui-notice-icon {
+    padding: var(--ui-space-1);
+    border: var(--ui-border-thin) solid var(--ui-wood-light);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-paper-2);
+    color: var(--ui-wood-dark);
+    font: var(--ty-fw-black) var(--ty-body-fs)/1 var(--ui-font);
+  }
+
+  .ui-notice-count {
+    padding: 0 var(--ui-space-1);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-panel-band);
+    color: var(--ui-muted);
+    font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.4 var(--ui-font);
+  }
+
+  @keyframes ui-notice-in {
+    from { opacity: 0; transform: translateY(var(--ui-notice-rise)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-notice { animation: none; transition: none; }
+  }
+}
+
+@layer ui-components {
+  /* Kit marks */
+  .ui-star { color: var(--ui-poor-d); }
+  .ui-stars.is-sm { font-size: 0.8em; }
+  .ui-star.is-on { color: var(--ui-sun-d); text-shadow: 0 var(--ui-border-hair) 0 var(--ui-highlight); }
+  .ui-stars.is-ring { border-radius: var(--ui-radius-pill); background: var(--ui-paper-lit); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-star-silver); }
+  .ui-stars[data-tier="3"] { box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-sun-d), 0 0 var(--ui-space-1) var(--ui-sun); }
+  .ui-stars[data-tier="4"] { box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-rk-epic), 0 0 var(--ui-space-1) var(--ui-rk-epic); }
+  .ui-stars[data-tier="5"] {
+    background: linear-gradient(90deg, var(--ui-el-hoa-soft), var(--ui-el-kim-soft), var(--ui-el-moc-soft), var(--ui-el-thuy-soft), var(--ui-trick-bait-soft));
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-rk-legendary), 0 0 var(--ui-space-1) var(--ui-sun);
+  }
+
+  .ui-hint { color: var(--ui-muted); font: var(--ty-fw-regular) var(--ty-caption-fs)/1.35 var(--ui-font); }
+  .ui-empty { color: var(--ui-muted); }
+  .ui-empty-title { color: var(--ui-ink-2); font: var(--ty-fw-heavy) var(--ty-row-fs)/1.3 var(--ui-font); }
+  .ui-empty-text { font: var(--ty-fw-regular) var(--ty-body-fs)/1.4 var(--ui-font); }
+
+  .ui-lockmark { color: var(--ui-muted); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font); }
+  .is-locked > .ui-lockmark { color: var(--ui-wood-dark); }
+
+  .ui-reward {
+    border: var(--ui-border-thin) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-panel-band);
+    box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-highlight);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-label-fs)/1.2 var(--ui-font);
+  }
+  .ui-reward.is-coin { background: var(--ui-paper-lit); border-color: var(--ui-sun-d); }
+  .ui-reward.is-xp { background: var(--ui-paper-lit); border-color: var(--ui-leaf-d); color: var(--ui-leaf-d); }
+  .ui-reward.is-ok { background: var(--ui-leaf); border-color: var(--ui-leaf-d); color: var(--ui-on-leaf); }
+  .ui-reward.is-short { color: var(--ui-roof); border-color: var(--ui-roof); }
+
+  .ui-tab.has-meta .ui-btn-in { font: var(--ty-fw-bold) var(--ty-label-fs)/1.2 var(--ui-font); }
+  .ui-tab-meta { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); }
+  .ui-tab.is-locked .ui-tab-meta { color: var(--ui-wood-dark); }
+  .ui-tabs-region .ui-tab {
+    background: var(--ui-paper-lit);
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+    border-bottom-width: calc(var(--ui-border-hair) * 1.5);
+    box-shadow: 0 var(--ui-border-hair) 0 var(--ui-shadow-soft);
+    text-align: left;
+  }
+  .ui-tabs-region .ui-tab[aria-selected="true"] { border-color: var(--ui-sun-d); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-sun-d), 0 0 var(--ui-space-1) var(--ui-sun); }
+  .ui-tabs-region .ui-tab.is-locked { opacity: 0.8; }
+
+  .ui-tile-tag, .ui-tile-plus {
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-paper);
+    border: var(--ui-border-hair) solid var(--ui-wood);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.1 var(--ui-font);
+  }
+  .ui-tile-plus { background: var(--ui-leaf); border-color: var(--ui-leaf-d); color: var(--ui-on-leaf); border-radius: var(--ui-radius-pill); }
+  .ui-tile.is-selected { box-shadow: 0 0 0 calc(var(--ui-border-hair) * 2) var(--ui-sun-d), 0 0 var(--ui-space-1) var(--ui-sun); }
+  .ui-tile.is-selected > .ui-tile-art { border-color: var(--ui-sun-d); }
+
+  .ui-timebar-text, .ui-timebar-sec { color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1 var(--ui-font); text-shadow: 0 var(--ui-border-hair) 0 var(--ui-highlight); }
+
+  /* ---- kit parts of batch 1: live line, progress row, day strip, rank row, face marks, code, QR, chat ---- */
+  .ui-liveline-text { color: var(--ui-ink); font: var(--ty-fw-bold) var(--ty-label-fs)/1.3 var(--ui-font); }
+  .ui-liveline.is-ok .ui-liveline-text { color: var(--ui-leaf-d); }
+  .ui-liveline.is-bad .ui-liveline-text { color: var(--ui-roof); }
+
+  .ui-progress-title { color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--ui-font); }
+  .ui-progress-note { color: var(--ui-muted); font: var(--ty-caption); }
+  .ui-meter-text { color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1 var(--ui-font); }
+  .ui-meter .ui-bar { background: var(--ui-paper-2); border-color: var(--ui-seg-edge); }
+  .ui-meter .ui-bar-fill { background: var(--ui-btn-on-top); box-shadow: inset 0 0 0 var(--ui-border-hair) var(--ui-wood-dark); }
+  .ui-progress.is-ready { background: var(--ui-sun-soft); box-shadow: inset 0 0 0 calc(var(--ui-border-hair) * 1.5) var(--ui-sun-d); }
+  .ui-progress.is-done { opacity: 0.62; }
+  .ui-progress.is-wait { opacity: 0.7; background: var(--ui-paper-2); }
+
+  .ui-day {
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-depth);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-paper-lit);
+  }
+  .ui-day-num { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-badge-fs)/1 var(--ui-font); }
+  .ui-day-text { color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.1 var(--ui-font); }
+  .ui-day.is-done { border-color: var(--ui-leaf-edge); background: var(--ui-leaf-soft); }
+  .ui-day.is-today { border: var(--ui-line-w) solid var(--ui-line); background: var(--ui-sun-soft); }
+
+  .ui-ranks-empty { color: var(--ui-muted); font: var(--ty-caption); }
+  .ui-rank { border-radius: var(--ui-radius-xs); color: var(--ui-ink); font: var(--ty-fw-bold) var(--ty-label-fs)/1.2 var(--ui-font); }
+  .ui-rank + .ui-rank { box-shadow: inset 0 var(--ui-border-hair) 0 var(--ui-depth); }
+  .ui-rank-pos { font-weight: var(--ty-fw-heavy); }
+  .ui-rank-score { color: var(--ui-muted); }
+  .ui-rank.is-me { background: var(--ui-sun-soft); box-shadow: inset 0 0 0 calc(var(--ui-border-hair) * 1.5) var(--ui-sun-d); }
+
+  .ui-facepin-on { border: var(--ui-border-hair) solid var(--ui-paper-lit); border-radius: var(--ui-radius-pill); background: var(--ui-poor); }
+  .ui-facepin-on.is-on { background: var(--ui-leaf); }
+  .ui-facepin-badge { border: var(--ui-border-hair) solid var(--ui-wood); border-radius: var(--ui-radius-xs); background: var(--ui-paper-lit); }
+
+  .ui-bigcode-label { color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--ui-font); }
+  .ui-bigcode-text {
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) calc(var(--ty-title-fs) * 1.35)/1.1 var(--ui-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .ui-qr { border: var(--ui-border-hair) solid var(--ui-wood); border-radius: var(--ui-radius-sm); background: var(--ui-paper-lit); }
+  .ui-qr-empty { color: var(--ui-muted); font: var(--ty-caption); }
+
+  .ui-hint.is-ok { color: var(--ui-leaf-d); }
+  .ui-hint.is-bad { color: var(--ui-roof); }
+
+  .ui-bubble {
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border: var(--ui-border-hair) solid var(--ui-bubble-their-edge);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-bubble-their);
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-label-fs)/1.3 var(--ui-font);
+  }
+  .ui-msg.is-mine > .ui-bubble { border-color: var(--ui-bubble-mine-edge); background: var(--ui-bubble-mine); }
+  .ui-bubble-name { color: var(--ui-muted); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--ui-font); }
+  .ui-bubble.has-tail::after { border: var(--ui-space-1) solid var(--ui-clear); }
+  .ui-msg:not(.is-mine) > .ui-bubble.has-tail::after { border-right-color: var(--ui-bubble-their); border-bottom-color: var(--ui-bubble-their); }
+  .ui-msg.is-mine > .ui-bubble.has-tail::after { border-left-color: var(--ui-bubble-mine); border-bottom-color: var(--ui-bubble-mine); }
+
+  /* Beast card: rarity frame, element tint, tag, gem, numbers, states */
+  .ui-bc-face {
+    border: var(--ui-line-3d) solid var(--ui-wood-light);
+    border-radius: var(--ui-radius-xs);
+    background: var(--ui-paper-lit);
+    color: var(--ui-ink);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-wood-dark), 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-shadow-soft);
+    font-family: var(--ui-font);
+    font-weight: var(--ty-fw-heavy);
+    line-height: 1.1;
+  }
+  .ui-bc[data-rarity='common'] { --bc-rk: var(--ui-rk-common); }
+  .ui-bc[data-rarity='uncommon'] { --bc-rk: var(--ui-rk-uncommon); }
+  .ui-bc[data-rarity='rare'] { --bc-rk: var(--ui-rk-rare); }
+  .ui-bc[data-rarity='epic'] { --bc-rk: var(--ui-rk-epic); }
+  .ui-bc[data-rarity='legendary'] { --bc-rk: var(--ui-rk-legendary); }
+  .ui-bc[data-size='md'][data-rarity]:not([data-rarity='common']) > .ui-bc-face { border-color: var(--bc-rk); } /* small cards: rarity is the gem, never a heavy border */
+  .ui-bc[data-el='hoa'] { --bc-tint: var(--ui-el-hoa-soft); }
+  .ui-bc[data-el='thuy'] { --bc-tint: var(--ui-el-thuy-soft); }
+  .ui-bc[data-el='moc'] { --bc-tint: var(--ui-el-moc-soft); }
+  .ui-bc[data-el='kim'] { --bc-tint: var(--ui-el-kim-soft); }
+  .ui-bc[data-el='tho'] { --bc-tint: var(--ui-el-tho-soft); }
+  .ui-bc[data-el] > .ui-bc-face { background: linear-gradient(180deg, var(--ui-paper-lit) 30%, var(--bc-tint) 100%); }
+  /* every inner size follows the card's width */
+  .ui-bc-face, .ui-bc-tick { font-size: 13cqi; }
+  .ui-bc[data-size='xs'] .ui-bc-face { font-size: 16cqi; }
+  .ui-bc-stars { font-size: 0.85em; }
+  .ui-bc-art > img, .ui-bc-art > canvas, .ui-bc-art > svg { image-rendering: pixelated; }
+  .ui-bc-tag { border-radius: 0 0 var(--ui-radius-xs) 0; background: var(--ui-wood-dark); color: var(--ui-on-leaf); font-size: 0.85em; }
+  .ui-bc-badge { border-radius: var(--ui-radius-pill); background: var(--ui-cream-soft); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-panel-rule); }
+  .ui-bc-gem { background: var(--bc-rk); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-edge); }
+  .ui-bc-nums { border-top: var(--ui-border-hair) solid var(--ui-panel-rule); background: var(--ui-pill-bg); font-size: 0.9em; letter-spacing: -0.04em; }
+  .ui-bc[data-state='selected'] > .ui-bc-face { background: var(--ui-cream-soft); box-shadow: 0 0 0 var(--ui-line-w) var(--ui-wood-dark), 0 0 0 calc(var(--ui-line-w) * 2.5) var(--ui-sun); }
+  .ui-bc[data-state='picked'] > .ui-bc-face { border-color: var(--ui-leaf); box-shadow: 0 0 0 var(--ui-line-w) var(--ui-leaf-d), 0 0 var(--ui-space-1) var(--ui-leaf); }
+  .ui-bc[data-plate] .ui-bc-art { border-bottom: var(--ui-border-hair) solid var(--ui-wood-dark); background: var(--bc-tint, var(--ui-paper-2)); }
+  .ui-bc[data-plate] .ui-bc-name { background: var(--ui-cream-soft); color: var(--ui-ink); font-size: 0.95em; }
+  .ui-bc[data-plate] .ui-bc-nums { border-top: 0; }
+  .ui-bc[data-plate][data-state='locked'] .ui-bc-name { background: var(--ui-card-locked); color: var(--ui-on-leaf); }
+  .ui-bc[data-plate][data-state='empty'] .ui-bc-art { display: none; }
+  .ui-bc[data-plate][data-state='empty'] .ui-bc-name { background: none; }
+  .ui-bc-tag-ico > img, .ui-bc-tag-ico > canvas, .ui-bc-tag-ico > svg { image-rendering: pixelated; }
+  .ui-bc-plus { border-radius: var(--ui-radius-pill); background: var(--ui-leaf); color: var(--ui-on-leaf-btn); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-leaf-d); font: var(--ty-fw-black) 1em/1 var(--ui-font); }
+  .ui-bc[data-state='empty'] .ui-bc-plus { background: none; box-shadow: none; color: var(--ui-muted); font-size: 2em; }
+  .ui-bc-dot { border-radius: var(--ui-radius-pill); background: var(--ui-roof); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-edge); }
+  .ui-bc[data-state='locked'] > .ui-bc-face { background: var(--ui-card-locked); border-color: var(--ui-card-locked); color: var(--ui-on-leaf); }
+  .ui-bc[data-state='empty'] > .ui-bc-face { border: calc(var(--ui-border-hair) * 2) dashed var(--ui-panel-rule); background: var(--ui-paper-2); box-shadow: none; color: var(--ui-muted); text-align: center; }
+  .ui-bc-tick { border-radius: var(--ui-radius-pill); background: var(--ui-leaf); color: var(--ui-on-leaf-btn); box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-leaf-d); font-weight: var(--ty-fw-black); }
+}

@@ -1,0 +1,32 @@
+/* The lesson over the table (game/duel/lesson.js), the soft pulse of a match (nudge.js). */
+.ls { position: absolute; inset: 0; z-index: var(--ui-z-2); pointer-events: none; touch-action: none; }
+.ls.look { pointer-events: auto; cursor: pointer; }
+.ls-dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--ui-dur-l) ease; }
+.ls.on .ls-dim { opacity: 1; }
+.ls-line { position: absolute; left: 50%; top: 50%; width: max-content; max-width: 92%; box-sizing: border-box; padding: var(--ui-space-2h) var(--ui-space-3); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: 0 4px 0 var(--edge); transform: translate(-50%, -50%); color: var(--ink); font: var(--ty-fw-black) var(--ty-section-fs)/1.2 var(--font); text-align: center; animation: ls-in var(--ui-dur-l) cubic-bezier(.3, 1.5, .5, 1); }
+.ls-line[hidden], .ls-hand[hidden], .ls-more[hidden] { display: none; }
+.ls-more { display: block; margin-top: var(--ui-space-0); font-size: var(--ty-caption-fs); line-height: 1; animation: ls-more var(--ui-dur-slow) ease-in-out infinite alternate; }
+@keyframes ls-more { to { transform: translateY(3px); } }
+@keyframes ls-in { from { transform: translate(-50%, -50%) scale(.7); opacity: 0; } }
+.ls-hand { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translate(var(--x1), var(--y1)); }
+.ls-hand::before { content: ''; position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(color-mix(in srgb, var(--ui-bubble-mine) 95%, transparent), color-mix(in srgb, var(--ui-gold-top) 0%, transparent) 70%); animation: ls-ping var(--ui-dur-slower) ease-out infinite; }
+.ls-hand svg { position: absolute; left: -20px; top: -8px; width: 58px; height: 68px; filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--ui-ink) 50%, transparent)); animation: ls-tap var(--ui-dur-slower) ease-in-out infinite; }
+.ls-hand.above svg { top: -62px; scale: 1 -1; } /* (low on the screen: it comes from above) */
+.ls-hand.drag { animation: ls-drag calc(var(--ui-dur-epic) * 0.73) ease-in-out infinite; }
+.ls-hand.drag svg { animation: none; }
+@keyframes ls-ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes ls-tap { 50% { transform: translate(6px, 9px); } }
+@keyframes ls-drag { 0% { transform: translate(var(--x0), var(--y0)) scale(1.25); opacity: 0; } 12% { opacity: 1; } 24% { transform: translate(var(--x0), var(--y0)) scale(.92); } 70% { transform: translate(var(--x1), var(--y1)) scale(.92); } 84% { transform: translate(var(--x1), var(--y1)) scale(1.2); opacity: 1; } 100% { transform: translate(var(--x1), var(--y1)) scale(1.2); opacity: 0; } }
+.ls-skip { position: absolute; z-index: var(--ui-z-4); right: var(--right); top: calc(var(--top) + 150px * var(--u)); /* (below the SPIRIT DUEL banner, which runs under the keys and pips) */ min-height: 40px; padding: 0 var(--ui-space-3); border: 2px solid var(--ui-wood-crease); border-radius: var(--ui-radius-s); background: color-mix(in srgb, var(--ui-tip-bg) 90%, transparent); color: var(--ui-seg-top); font: var(--ty-fw-heavy) var(--ty-body-fs)/1 var(--font); cursor: pointer; transform: scale(var(--u)); transform-origin: right top; }
+.ls-skip::after { content: ''; position: absolute; inset: -4px; }
+.duel.lesson .du-keys { z-index: var(--ui-z-4); }
+.duel.fighting .ls, .duel.fighting .ls-skip, .duel.ended .ls, .duel.ended .ls-skip { display: none; }
+@media (min-width: 700px) and (min-height: 600px) { .ls-line { font-size: var(--ty-title-fs); padding: var(--ui-space-3) var(--ui-space-4); } .ls-hand svg { width: 78px; height: 92px; left: -27px; top: -11px; } .ls-hand.above svg { top: -84px; } }
+@media (max-height: 500px) { .ls-line { font-size: var(--ty-button-fs); padding: var(--ui-space-2) var(--ui-space-2h); } }
+/* the soft pulse */
+.ls-pulse { position: absolute; z-index: var(--ui-z-2); border-radius: 50%; pointer-events: none; background: radial-gradient(color-mix(in srgb, var(--ui-bubble-mine) 90%, transparent), color-mix(in srgb, var(--ui-gold-top) 0%, transparent) 68%); animation: ls-pulse var(--ui-dur-long) ease-in-out both; }
+@keyframes ls-pulse { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .ls-hand.drag, .ls-more, .ls-line { animation: none; } }
+/* The call step: the line keeps to the left, the big button stands in the strip's right end. */
+/* The Summon button lies under the lesson layer while the lesson runs (its lit cut-out keeps it bright, taps pass through): the hand that points at it is drawn on top, never under it */
+.duel.lesson .gl-call { z-index: var(--ui-z-1); }

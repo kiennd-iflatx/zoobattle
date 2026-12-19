@@ -1,0 +1,69 @@
+{
+  "moment": {
+    "_doc": "Khoảnh khắc Sở Thú (server/src/moment, client/src/game/moment): cứ intervalSec một khoảnh khắc ngắn khi có ít nhất minHumans người thật ở Sở Thú, hợp ngày/đêm (night: true chỉ ban đêm, false chỉ ban ngày). Ai dự (đứng đủ gần đủ lâu, xem từng loại) được thưởng rewards.moment, không ai mất gì. weight = độ hay gặp; không bốc lại loại vừa xong. bots = người máy đang rảnh trong radiusM quanh chỗ diễn ra: tối đa watch người tới xem/theo, reactSec cứ chừng ấy giây dặn lại chỗ đứng. Số của từng loại ở kinds.<id>.",
+    "open": true,
+    "intervalSec": [
+      360,
+      480
+    ],
+    "firstDelaySec": [
+      40,
+      90
+    ],
+    "minHumans": 1,
+    "sendHz": 4,
+    "bots": {
+      "watch": 4,
+      "radiusM": 40,
+      "reactSec": 1.5,
+      "cheerSec": [
+        1.5,
+        3
+      ]
+    },
+    "kinds": {
+      "penguin": {
+        "night": false,
+        "weight": 3,
+        "durationSec": 60,
+        "penguins": 6,
+        "speed": 3,
+        "gapM": 1.8,
+        "followM": 6,
+        "followSec": 6,
+        "legs": 3,
+        "legMinM": 18
+      },
+      "banana": {
+        "night": false,
+        "weight": 1,
+        "durationSec": 60,
+        "monkeys": 3,
+        "peels": 8,
+        "speed": 2.2,
+        "dropSec": 4,
+        "pickM": 1.5,
+        "pickSec": 0
+      },
+      "elephant": {
+        "night": false,
+        "weight": 1,
+        "durationSec": 45,
+        "nearM": 4,
+        "wetSec": 1.5,
+        "showMax": 6
+      },
+      "fireflies": {
+        "night": true,
+        "weight": 2,
+        "durationSec": 90,
+        "spots": 8,
+        "stepM": [
+          10,
+          16
+        ],
+        "pickM": 2.5
+      }
+    }
+  }
+}

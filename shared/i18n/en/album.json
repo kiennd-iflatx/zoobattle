@@ -1,0 +1,15 @@
+{
+  "title": "Photo album",
+  "login": "Log in to keep photos in the album",
+  "empty": "No photos yet. Take a photo with a friend and it lands here.",
+  "loading": "Opening the album…",
+  "failed": "The album did not open",
+  "retry": "Try again",
+  "count.one": "{n} photo",
+  "count.other": "{n} photos",
+  "more": "Show {n} more",
+  "loadingMore": "Loading…",
+  "delete": "Delete photo",
+  "deleteSure": "Tap again to delete",
+  "photoAlt": "Memory photo"
+}

@@ -1,0 +1,30 @@
+{
+  "telemetry": {
+    "_doc": "Dấu vết người chơi (server/src/telemetry.js, scripts/player-trail.js): mỗi sự kiện chơi trên EventBus thành một dòng kind 'ev:<sự kiện>'. Máy chủ-only, không gửi cho máy khách. capPerKindDay: tối đa dòng mỗi người mỗi loại mỗi ngày, phần dư gộp một dòng 'overflow'. count: sự kiện ồn, chỉ đếm trong phiên rồi ghi MỘT dòng lúc hết phiên. skip: sự kiện bị bỏ (trùng). fields: các trường đưa vào tóm tắt (không có thì lấy các trường số/chữ ngắn). numbers: trường nào là con số chính. keepDays: dòng 'ev:' và 'client_error' cũ hơn chừng ấy ngày bị xoá; pruneHourUtc/batchRows/pauseMs: giờ chạy, cỡ lô, nghỉ giữa các lô.",
+    "trail": {
+      "capPerKindDay": 150,
+      "keepDays": 30,
+      "summaryMax": 80,
+      "count": ["steps:walked", "duel:combo"],
+      "skip": ["plaza:duel"],
+      "fields": {
+        "duel:won": ["rank"],
+        "duel:over": ["won", "left", "rank"],
+        "duel:caught": ["species", "fresh", "stars"],
+        "wildBeast:fought": ["species", "won", "tier", "rank"],
+        "wildBeast:caught": ["species", "fresh"],
+        "race:finished": ["rank", "humans", "mount", "away"],
+        "cloud:finished": ["rank", "racers", "lane"],
+        "achievement:unlocked": ["achievementId"],
+        "quest:claimed": ["questId"],
+        "trophy:given": ["id"],
+        "collect:gift": ["kind"]
+      },
+      "numbers": ["coins", "rank", "total", "length", "count", "stars", "n"],
+      "pruneHourUtc": 8,
+      "batchRows": 2000,
+      "pauseMs": 500,
+      "maxBatchesPerRun": 200
+    }
+  }
+}

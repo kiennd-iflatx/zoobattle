@@ -1,0 +1,31 @@
+/* ── Hide and seek (game/hide-seek/panel.js) ───────────────────────────── */
+.hideLobby .hl-desc { margin: 0; font: var(--ty-fw-semi) var(--ty-badge-fs)/1.35 var(--font); color: var(--muted); }
+/* Games card (🎮 / the game booth): one block per game. It can grow taller than a phone or a
+   short window (race courses + mounts), so it scrolls inside instead of running off the screen */
+.hideLobby { max-height: calc(100vh - var(--topbar-bottom, 73px) - 24px - var(--ui-safe-bottom)); max-height: calc(100dvh - var(--topbar-bottom, 73px) - 24px - var(--ui-safe-bottom));
+  max-height: calc(100dvh - var(--topbar-bottom, 73px) - 24px - var(--ui-safe-bottom));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--depth) transparent; }
+/* The 🎮 card itself (picker, game screens): games-card.css */
+/*
+ * Opening a panel or a game card: a small drop and grow with the separate scale/translate properties,
+ * never `transform` (bubblePop), which a centred panel uses for translate(-50%, -50%): animating it
+ * drew the panel off to the bottom right and then snapped it to the middle. A tall card in the toast
+ * column grows from its top edge, only a little, so it does not zoom out of nowhere.
+ */
+@keyframes panelPop { from { opacity: 0; scale: .96; translate: 0 -6px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.inviteCard.raceLobby, .inviteCard.hideLobby { animation: panelPop var(--ui-dur-m) ease-out; transform-origin: 50% 0; }
+.hideLobby .gl-game { display: grid; gap: var(--ui-space-2); padding: var(--ui-space-2) var(--ui-space-2h); border: 2px solid var(--depth); border-radius: var(--ui-radius-s); background: var(--paper-2); }
+.hideLobby .gl-game.soon { opacity: .6; }
+.hideLobby .gl-game .gp-btn { justify-self: end; }
+.hideLobby .gl-why { margin: 0; font: var(--ty-fw-bold) var(--ty-badge-fs)/1.35 var(--font); color: var(--roof-d, var(--ui-roof-d)); }
+.hideBar { pointer-events: auto; display: grid; gap: var(--ui-space-2); max-width: min(460px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: var(--ui-space-2) var(--ui-space-2h); background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); box-shadow: 0 4px 0 var(--edge); color: var(--ink); }
+.hideBar[hidden] { display: none; }
+.hb-actions { display: flex; gap: var(--ui-space-2); justify-content: flex-end; flex-wrap: wrap; }
+/* Hide and seek focus (game/hide-seek/index.js): the room's event banner stays off a player's screen during a round */
+/* A wrong "Tìm" (game/hide-seek/index.js wrongFx): the screen edge flashes red once; off with Giảm chuyển động */
+/* Touch screens: a game's main button (open a lobby, join) stays on the card's bottom edge while its "Cách chơi"
+   and animals scroll above it; it sat under the fold of a phone's card with nothing saying it was there */
+.hud-touch .hideLobby .gl-game > .gp-btn:last-child:not(.ghost) { position: sticky; bottom: -14px; z-index: var(--ui-z-2); justify-self: stretch;
+  box-shadow: 0 3px 0 var(--edge), 0 -10px 12px -2px var(--paper-2); }
+.hud-touch .hideLobby .gl-game > .gp-btn:last-child:not(.ghost):active { box-shadow: 0 0 0 var(--edge), 0 -10px 12px -2px var(--paper-2); }

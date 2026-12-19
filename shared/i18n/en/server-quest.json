@@ -1,0 +1,9 @@
+{
+  "notFound": "Quest not found",
+  "missing": "That quest doesn't exist",
+  "claimed": "Reward already claimed",
+  "notDone": "This quest isn't finished yet",
+  "goalNotFound": "Goal not found",
+  "noGoal": "That goal doesn't exist",
+  "goalNotDone": "This goal isn't done yet"
+}

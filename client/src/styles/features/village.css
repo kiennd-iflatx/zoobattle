@@ -1,0 +1,11 @@
+/* Confirm popup (confirmDialog in ui/dom.js): a yes/no card over a dim backdrop. */
+.confirm-overlay { position: fixed; inset: 0; z-index: var(--ui-z-veil); display: grid; place-items: center; padding: var(--ui-space-3);
+  background: color-mix(in srgb, var(--ui-tip-bg) 45%, transparent); }
+.confirm-card { background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-m);
+  box-shadow: 0 5px 0 var(--edge), 0 14px 22px color-mix(in srgb, var(--ui-on-sun) 28%, transparent); padding: var(--ui-space-3) var(--ui-space-3) var(--ui-space-3);
+  max-width: min(420px, 92vw); text-align: center; font: var(--ty-fw-bold) var(--ty-body-fs) var(--font); }
+.confirm-title { display: block; font: var(--ty-fw-heavy) var(--ty-button-fs) var(--font); color: var(--ink); margin-bottom: var(--ui-space-2); }
+.confirm-msg { margin: 0 0 var(--ui-space-3); color: var(--muted); font-weight: var(--ty-fw-bold); line-height: 1.4; }
+.confirm-row { display: flex; gap: var(--ui-space-2h); justify-content: center; }
+.confirm-row .gp-btn { min-width: 100px; }
+.confirm-row .gp-btn:not(.danger) { background: var(--paper-2); color: var(--ink); box-shadow: 0 3px 0 var(--depth); }

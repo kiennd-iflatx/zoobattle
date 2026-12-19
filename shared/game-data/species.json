@@ -1,0 +1,2117 @@
+{
+  "species": {
+    "lion": {
+      "rarity": "legendary",
+      "name": "Sư tử",
+      "zone": "savanna",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Oai vệ",
+      "age": [
+        3,
+        12
+      ],
+      "facts": [
+        "Sư tử là loài mèo lớn duy nhất sống thành bầy đàn.",
+        "Tiếng gầm của sư tử có thể nghe thấy từ xa khoảng 8 km.",
+        "Sư tử có thể ngủ tới 20 giờ mỗi ngày.",
+        "Chỉ sư tử đực mới có bờm.",
+        "Trong bầy, sư tử cái là những thợ săn chính."
+      ]
+    },
+    "cub": {
+      "rarity": "rare",
+      "name": "Sư tử con",
+      "zone": "savanna",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Nghịch ngợm",
+      "age": [
+        0,
+        1
+      ],
+      "facts": [
+        "Sư tử con sinh ra đã có những đốm mờ trên lông.",
+        "Các sư tử cái trong bầy thường cùng nhau nuôi con.",
+        "Sư tử con tập săn mồi qua những trò vật lộn.",
+        "Sư tử con mới sinh chưa mở mắt, khoảng một tuần sau mới nhìn được.",
+        "Sư tử con bú sữa mẹ khoảng 6 tháng."
+      ]
+    },
+    "zebra": {
+      "rarity": "common",
+      "name": "Ngựa vằn",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Cảnh giác",
+      "age": [
+        2,
+        15
+      ],
+      "facts": [
+        "Sọc của mỗi con ngựa vằn là duy nhất, như vân tay.",
+        "Ngựa vằn con đứng được chỉ ít phút sau khi sinh.",
+        "Sọc vằn giúp xua đuổi ruồi cắn.",
+        "Ngựa vằn có thể chạy nhanh khoảng 60 km/h.",
+        "Dưới lớp lông, da ngựa vằn màu đen."
+      ]
+    },
+    "giraffe": {
+      "rarity": "uncommon",
+      "name": "Hươu cao cổ",
+      "zone": "savanna",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Hiền lành",
+      "age": [
+        3,
+        18
+      ],
+      "facts": [
+        "Hươu cao cổ là loài động vật trên cạn cao nhất thế giới.",
+        "Cổ hươu cao cổ chỉ có 7 đốt sống, bằng cổ người.",
+        "Lưỡi của chúng dài khoảng 45 cm.",
+        "Tim hươu cao cổ nặng khoảng 11 kg để bơm máu lên tận đầu.",
+        "Hươu cao cổ ngủ rất ít, mỗi lần chỉ chợp mắt vài phút."
+      ]
+    },
+    "elephant": {
+      "rarity": "rare",
+      "name": "Voi",
+      "zone": "savanna",
+      "favorite": [
+        "apple",
+        "bamboo"
+      ],
+      "personality": "Trầm tĩnh",
+      "age": [
+        5,
+        40
+      ],
+      "facts": [
+        "Voi là loài động vật trên cạn lớn nhất hiện nay.",
+        "Vòi voi có khoảng 40.000 bó cơ.",
+        "Voi có thể nhận ra bản thân trong gương.",
+        "Đôi tai to giúp voi tỏa bớt nhiệt cho mát.",
+        "Voi uống nước bằng cách hút vào vòi rồi phun vào miệng."
+      ]
+    },
+    "hippo": {
+      "rarity": "uncommon",
+      "name": "Hà mã",
+      "zone": "wetland",
+      "favorite": [
+        "carrot"
+      ],
+      "personality": "Ham ngủ",
+      "age": [
+        3,
+        30
+      ],
+      "facts": [
+        "Hà mã dành phần lớn ban ngày ngâm mình dưới nước.",
+        "Da hà mã tiết ra chất lỏng đỏ giúp chống nắng.",
+        "Hà mã có thể nín thở khoảng 5 phút.",
+        "Hà mã lên bờ ăn cỏ vào ban đêm.",
+        "Hà mã không bơi thật sự mà đi và nhún nhảy dưới đáy nước."
+      ]
+    },
+    "bear": {
+      "rarity": "rare",
+      "name": "Gấu nâu",
+      "zone": "forest",
+      "favorite": [
+        "fish",
+        "apple"
+      ],
+      "personality": "Điềm đạm",
+      "age": [
+        3,
+        20
+      ],
+      "facts": [
+        "Gấu nâu là loài ăn tạp, từ quả mọng đến cá hồi.",
+        "Gấu tăng cân rất nhanh trước mùa ngủ đông.",
+        "Khứu giác của gấu nhạy hơn chó nhiều lần.",
+        "Gấu nâu có thể chạy nhanh khoảng 50 km/h.",
+        "Gấu nâu con chào đời trong hang khi gấu mẹ đang ngủ đông."
+      ]
+    },
+    "panda": {
+      "rarity": "legendary",
+      "name": "Gấu trúc",
+      "zone": "forest",
+      "favorite": [
+        "bamboo"
+      ],
+      "personality": "Lười biếng",
+      "age": [
+        3,
+        20
+      ],
+      "facts": [
+        "Gấu trúc ăn tre gần như suốt ngày.",
+        "Gấu trúc có một \"ngón cái giả\" để cầm tre.",
+        "Gấu trúc con mới sinh chỉ nặng khoảng 100 g.",
+        "Mỗi ngày gấu trúc ăn hàng chục ký tre.",
+        "Gấu trúc con mới sinh có màu hồng, gần như chưa có lông, vài tuần sau mới có vệt đen trắng."
+      ]
+    },
+    "red_panda": {
+      "rarity": "uncommon",
+      "name": "Gấu trúc đỏ",
+      "zone": "forest",
+      "favorite": [
+        "bamboo",
+        "apple"
+      ],
+      "personality": "Nhút nhát",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Gấu trúc đỏ không có họ hàng gần với gấu trúc lớn.",
+        "Chúng dùng đuôi như một chiếc chăn ấm khi ngủ.",
+        "Gấu trúc đỏ dành hầu hết thời gian trên cây.",
+        "Gấu trúc đỏ cũng có \"ngón cái giả\" giúp cầm tre.",
+        "Gấu trúc đỏ leo xuống cây với đầu chúi xuống trước.",
+        "Gấu trúc đỏ được xếp hạng Nguy cấp: ngoài tự nhiên còn chưa tới 10.000 con."
+      ]
+    },
+    "wolf": {
+      "rarity": "rare",
+      "name": "Sói",
+      "zone": "temperate",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Trung thành",
+      "age": [
+        2,
+        10
+      ],
+      "facts": [
+        "Sói sống và săn mồi theo đàn có thứ bậc.",
+        "Tiếng hú giúp đàn sói liên lạc từ xa.",
+        "Sói là tổ tiên của chó nhà.",
+        "Sói có thể đi hàng chục ki-lô-mét mỗi ngày để tìm mồi.",
+        "Sói con mới sinh chưa mở mắt, khoảng hai tuần sau mới nhìn được."
+      ]
+    },
+    "koala": {
+      "rarity": "uncommon",
+      "name": "Gấu túi",
+      "zone": "forest",
+      "favorite": [
+        "bamboo"
+      ],
+      "personality": "Buồn ngủ",
+      "age": [
+        2,
+        13
+      ],
+      "facts": [
+        "Koala ngủ tới khoảng 20 giờ mỗi ngày.",
+        "Koala không phải gấu mà là thú có túi.",
+        "Thức ăn chính của koala là lá bạch đàn.",
+        "Koala con sống trong túi của mẹ khoảng 6 tháng.",
+        "Koala hầu như không cần uống nước vì lá bạch đàn đã chứa nhiều nước."
+      ]
+    },
+    "penguin": {
+      "rarity": "common",
+      "name": "Cánh cụt",
+      "zone": "arctic",
+      "favorite": [
+        "fish",
+        "shrimp"
+      ],
+      "personality": "Vui vẻ",
+      "age": [
+        1,
+        15
+      ],
+      "facts": [
+        "Cánh cụt không bay được nhưng bơi rất giỏi.",
+        "Chim bố cánh cụt hoàng đế ấp trứng suốt mùa đông.",
+        "Bộ lông đen trắng giúp chúng ngụy trang dưới nước.",
+        "Cánh cụt sống ở Nam bán cầu, còn gấu Bắc Cực ở phương Bắc, nên ngoài tự nhiên chúng không gặp nhau.",
+        "Cánh cụt hoàng đế có thể lặn sâu hơn 500 mét."
+      ]
+    },
+    "polar_bear": {
+      "rarity": "legendary",
+      "name": "Gấu Bắc Cực",
+      "zone": "arctic",
+      "favorite": [
+        "fish",
+        "meat"
+      ],
+      "personality": "Mạnh mẽ",
+      "age": [
+        3,
+        20
+      ],
+      "facts": [
+        "Da gấu Bắc Cực màu đen, dưới lớp lông trong suốt.",
+        "Gấu Bắc Cực bơi được rất xa giữa các tảng băng.",
+        "Hải cẩu là con mồi chính của chúng.",
+        "Lớp mỡ dày dưới da giúp gấu Bắc Cực giữ ấm.",
+        "Gấu Bắc Cực là loài thú ăn thịt lớn nhất trên cạn."
+      ]
+    },
+    "arctic_fox": {
+      "rarity": "rare",
+      "name": "Cáo tuyết",
+      "zone": "arctic",
+      "favorite": [
+        "meat",
+        "fish"
+      ],
+      "personality": "Lanh lợi",
+      "age": [
+        1,
+        6
+      ],
+      "facts": [
+        "Lông cáo tuyết đổi màu theo mùa.",
+        "Cáo tuyết chịu được cái lạnh rất khắc nghiệt nhờ bộ lông dày.",
+        "Chúng dùng đuôi rậm để giữ ấm khi ngủ.",
+        "Tai cáo tuyết nhỏ và tròn để đỡ mất nhiệt.",
+        "Cáo tuyết nghe được con mồi di chuyển dưới lớp tuyết rồi nhảy vồ xuống."
+      ]
+    },
+    "flamingo": {
+      "rarity": "common",
+      "name": "Hồng hạc",
+      "zone": "wetland",
+      "favorite": [
+        "shrimp"
+      ],
+      "personality": "Duyên dáng",
+      "age": [
+        2,
+        25
+      ],
+      "facts": [
+        "Hồng hạc có màu hồng nhờ sắc tố trong thức ăn.",
+        "Hồng hạc thường đứng một chân khi nghỉ.",
+        "Chúng lọc thức ăn bằng chiếc mỏ cong đặc biệt.",
+        "Hồng hạc con mới nở có lông màu xám trắng, lớn lên mới hồng dần.",
+        "Khi kiếm ăn, hồng hạc lộn ngược đầu xuống nước."
+      ]
+    },
+    "parrot": {
+      "rarity": "common",
+      "name": "Vẹt",
+      "zone": "tropical",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Lắm lời",
+      "age": [
+        2,
+        40
+      ],
+      "facts": [
+        "Nhiều loài vẹt bắt chước được tiếng người.",
+        "Vẹt dùng chân để cầm thức ăn đưa lên mỏ.",
+        "Một số loài vẹt sống được nhiều chục năm.",
+        "Chân vẹt có hai ngón hướng ra trước và hai ngón hướng ra sau.",
+        "Mỏ vẹt cong và rất khỏe, bẻ được cả hạt cứng."
+      ]
+    },
+    "monkey": {
+      "rarity": "common",
+      "name": "Khỉ",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Tinh nghịch",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Khỉ giao tiếp bằng tiếng kêu và nét mặt.",
+        "Bầy khỉ thường chải lông cho nhau để gắn kết.",
+        "Nhiều loài khỉ biết dùng đuôi để giữ thăng bằng.",
+        "Một số loài khỉ biết dùng đá để đập vỡ vỏ hạt.",
+        "Khỉ có vân tay giống như con người."
+      ]
+    },
+    "chameleon": {
+      "rarity": "rare",
+      "name": "Tắc kè hoa",
+      "zone": "tropical",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "Kín đáo",
+      "age": [
+        1,
+        6
+      ],
+      "facts": [
+        "Tắc kè hoa đổi màu chủ yếu để giao tiếp và điều hòa thân nhiệt.",
+        "Hai mắt của chúng cử động độc lập với nhau.",
+        "Lưỡi tắc kè hoa phóng ra cực nhanh để bắt mồi.",
+        "Lưỡi tắc kè hoa có thể dài gần gấp đôi cơ thể.",
+        "Ngón chân tắc kè hoa chụm lại như cái kẹp để bám chặt cành cây."
+      ]
+    },
+    "butterfly": {
+      "rarity": "common",
+      "name": "Bướm",
+      "zone": "tropical",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Mơ màng",
+      "age": [
+        0,
+        1
+      ],
+      "facts": [
+        "Bướm nếm vị bằng cơ quan ở chân.",
+        "Bướm trải qua bốn giai đoạn biến thái.",
+        "Cánh bướm được phủ bởi vô số vảy nhỏ.",
+        "Bướm hút mật hoa bằng chiếc vòi dài cuộn tròn.",
+        "Bướm cần nắng ấm để làm nóng cơ thể trước khi bay."
+      ]
+    },
+    "dolphin": {
+      "rarity": "rare",
+      "name": "Cá heo",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "fish",
+        "squid"
+      ],
+      "personality": "Thông minh",
+      "age": [
+        3,
+        30
+      ],
+      "facts": [
+        "Cá heo là động vật có vú và phải ngoi lên thở.",
+        "Cá heo định vị bằng sóng âm.",
+        "Mỗi con cá heo có tiếng huýt riêng như một cái tên.",
+        "Khi ngủ, cá heo chỉ cho một nửa bộ não nghỉ.",
+        "Cá heo có thể bơi nhanh khoảng 30 km/h, có lúc còn nhanh hơn."
+      ]
+    },
+    "shark": {
+      "rarity": "legendary",
+      "name": "Cá mập",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "fish",
+        "squid"
+      ],
+      "personality": "Lạnh lùng",
+      "age": [
+        3,
+        30
+      ],
+      "facts": [
+        "Bộ xương cá mập làm từ sụn, không phải xương.",
+        "Cá mập liên tục thay răng suốt đời.",
+        "Cá mập đã tồn tại từ trước thời khủng long.",
+        "Cá mập cảm nhận được dòng điện rất yếu phát ra từ con mồi.",
+        "Cá mập voi là loài cá lớn nhất thế giới nhưng chỉ ăn sinh vật phù du."
+      ]
+    },
+    "sea_turtle": {
+      "rarity": "uncommon",
+      "name": "Rùa biển",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton",
+        "squid"
+      ],
+      "personality": "Thong thả",
+      "age": [
+        5,
+        60
+      ],
+      "facts": [
+        "Rùa biển thường quay về bãi biển nơi chúng sinh ra để đẻ trứng.",
+        "Rùa biển không thể rụt đầu vào mai.",
+        "Rùa biển đã sống trên Trái Đất hơn 100 triệu năm.",
+        "Nhiệt độ của cát quyết định rùa con nở ra là đực hay cái.",
+        "Rùa biển có thể nhầm túi ni lông với sứa và ăn phải."
+      ]
+    },
+    "jellyfish": {
+      "rarity": "uncommon",
+      "name": "Sứa",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton"
+      ],
+      "personality": "Trôi dạt",
+      "age": [
+        0,
+        2
+      ],
+      "facts": [
+        "Sứa không có não, tim hay xương.",
+        "Cơ thể sứa chứa khoảng 95% nước.",
+        "Một số loài sứa tự phát sáng trong bóng tối.",
+        "Sứa đã có mặt trong đại dương hơn 500 triệu năm, lâu hơn cả khủng long.",
+        "Có một loài sứa nhỏ có thể quay ngược về giai đoạn non, được gọi là \"sứa bất tử\"."
+      ]
+    },
+    "manta_ray": {
+      "rarity": "rare",
+      "name": "Cá đuối manta",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton"
+      ],
+      "personality": "Bao dung",
+      "age": [
+        3,
+        40
+      ],
+      "facts": [
+        "Cá đuối manta có sải vây có thể tới vài mét.",
+        "Chúng ăn sinh vật phù du bằng cách lọc nước.",
+        "Cá đuối manta có bộ não lớn trong số các loài cá.",
+        "Cá đuối manta không có gai độc ở đuôi như nhiều loài cá đuối khác.",
+        "Cá đuối manta đôi khi nhảy vọt hẳn lên khỏi mặt nước."
+      ]
+    },
+    "octopus": {
+      "rarity": "uncommon",
+      "name": "Bạch tuộc",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "shrimp"
+      ],
+      "personality": "Khôn ngoan",
+      "age": [
+        1,
+        4
+      ],
+      "facts": [
+        "Bạch tuộc có ba quả tim.",
+        "Máu bạch tuộc có màu xanh lam.",
+        "Bạch tuộc đổi màu da chỉ trong tích tắc.",
+        "Mỗi xúc tu của bạch tuộc có hàng trăm giác hút.",
+        "Bạch tuộc phun mực để trốn kẻ thù."
+      ]
+    },
+    "clownfish": {
+      "rarity": "common",
+      "name": "Cá hề",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton",
+        "shrimp"
+      ],
+      "personality": "Rụt rè",
+      "age": [
+        1,
+        8
+      ],
+      "facts": [
+        "Cá hề sống cộng sinh với hải quỳ.",
+        "Lớp nhầy giúp cá hề không bị hải quỳ chích.",
+        "Cá hề đều sinh ra là cá đực và có thể đổi thành cá cái.",
+        "Cá hề bố canh giữ và quạt nước cho trứng đến khi nở.",
+        "Cá hề hiếm khi bơi xa khỏi hải quỳ nhà của chúng."
+      ]
+    },
+    "beluga": {
+      "rarity": "legendary",
+      "name": "Cá voi trắng",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "fish",
+        "squid"
+      ],
+      "personality": "Thân thiện",
+      "age": [
+        5,
+        40
+      ],
+      "facts": [
+        "Cá voi trắng được gọi là \"chim hoàng yến của biển\" vì hay kêu.",
+        "Cổ cá voi trắng có thể cử động linh hoạt.",
+        "Cá voi trắng con mới sinh có màu xám.",
+        "Cá voi trắng sống ở vùng biển lạnh gần Bắc Cực.",
+        "Cá voi trắng không có vây lưng, giúp chúng bơi dễ dàng dưới lớp băng."
+      ]
+    },
+    "owl": {
+      "rarity": "rare",
+      "name": "Cú",
+      "zone": "nocturnal",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Thông thái",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Cú có thể xoay đầu khoảng 270 độ.",
+        "Lông cú giúp chúng bay gần như không tiếng động.",
+        "Mắt cú cố định trong hốc nên phải xoay đầu để nhìn.",
+        "Cú nuốt chửng con mồi rồi nhả ra phần xương và lông thành viên nhỏ.",
+        "Tai của nhiều loài cú nằm lệch nhau giúp biết chính xác tiếng động từ đâu."
+      ]
+    },
+    "bat": {
+      "rarity": "uncommon",
+      "name": "Dơi",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        1,
+        20
+      ],
+      "facts": [
+        "Dơi là loài thú duy nhất bay thực sự.",
+        "Nhiều loài dơi định vị bằng tiếng vang.",
+        "Dơi ngủ trong tư thế treo ngược.",
+        "Nhiều loài dơi ăn côn trùng, mỗi đêm có thể bắt hàng trăm con muỗi.",
+        "Dơi ăn quả giúp phát tán hạt và thụ phấn cho cây."
+      ]
+    },
+    "firefly": {
+      "rarity": "common",
+      "name": "Đom đóm",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "Lung linh",
+      "age": [
+        0,
+        1
+      ],
+      "facts": [
+        "Đom đóm phát sáng nhờ phản ứng hóa học.",
+        "Mỗi loài đom đóm có kiểu nhấp nháy riêng.",
+        "Ánh sáng đom đóm gần như không tỏa nhiệt.",
+        "Đom đóm thật ra là một loài bọ cánh cứng.",
+        "Đom đóm nhấp nháy để tìm bạn đời."
+      ]
+    },
+    "baby": {
+      "rarity": "rare",
+      "name": "Voi con",
+      "zone": "savanna",
+      "favorite": [
+        "apple",
+        "bamboo"
+      ],
+      "personality": "Tò mò",
+      "age": [
+        0,
+        4
+      ],
+      "facts": [
+        "Voi con nặng khoảng 100 kg khi mới sinh.",
+        "Voi con mút vòi giống như em bé mút tay.",
+        "Cả đàn voi cùng nhau chăm sóc voi con.",
+        "Voi con mới sinh chưa biết dùng vòi, phải tập nhiều tháng.",
+        "Voi con bú sữa mẹ bằng miệng, không phải bằng vòi."
+      ]
+    },
+    "tiger": {
+      "rarity": "legendary",
+      "name": "Hổ",
+      "zone": "forest",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Lặng lẽ",
+      "age": [
+        3,
+        15
+      ],
+      "facts": [
+        "Sọc của mỗi con hổ là duy nhất, không con nào giống con nào.",
+        "Hổ là loài mèo lớn nhất thế giới.",
+        "Khác với nhiều loài mèo, hổ rất thích bơi.",
+        "Không chỉ bộ lông, da hổ bên dưới cũng có sọc.",
+        "Hổ thường sống và săn mồi một mình."
+      ]
+    },
+    "antelope": {
+      "rarity": "common",
+      "name": "Linh dương",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Nhanh nhẹn",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Linh dương thường gặm cỏ chung đàn với ngựa vằn.",
+        "Linh dương có thể bật nhảy cao hơn 2 mét.",
+        "Sừng linh dương không bao giờ rụng.",
+        "Linh dương có thể chạy nhanh khoảng 80 km/h để thoát kẻ săn mồi.",
+        "Mắt linh dương nằm hai bên đầu nên nhìn được rất rộng để canh chừng kẻ săn mồi."
+      ]
+    },
+    "deer": {
+      "rarity": "common",
+      "name": "Nai",
+      "zone": "temperate",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Hiền lành",
+      "age": [
+        1,
+        15
+      ],
+      "facts": [
+        "Nai đực mọc gạc mới mỗi năm rồi tự rụng đi.",
+        "Nai con có đốm trắng để nguỵ trang trong bụi cỏ.",
+        "Nai chạy rất nhanh để tránh thú săn mồi.",
+        "Nai có thể xoay tai về nhiều hướng để nghe tiếng động.",
+        "Nai là loài ăn cỏ, lá non và quả rừng."
+      ]
+    },
+    "fox": {
+      "rarity": "uncommon",
+      "name": "Cáo",
+      "zone": "temperate",
+      "favorite": [
+        "meat",
+        "fish"
+      ],
+      "personality": "Tinh ranh",
+      "age": [
+        2,
+        10
+      ],
+      "facts": [
+        "Cáo nghe được tiếng con mồi chạy dưới lớp tuyết.",
+        "Đuôi xù giúp cáo giữ ấm và giữ thăng bằng.",
+        "Cáo là họ hàng gần của chó và sói.",
+        "Cáo thường đi săn một mình vào lúc chạng vạng.",
+        "Cáo rất tinh ranh và biết giả chết để đánh lừa."
+      ]
+    },
+    "camel": {
+      "rarity": "uncommon",
+      "name": "Lạc đà",
+      "zone": "savanna",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Bền bỉ",
+      "age": [
+        5,
+        30
+      ],
+      "facts": [
+        "Bướu lạc đà chứa mỡ chứ không phải nước.",
+        "Lạc đà có thể nhịn uống nước nhiều ngày trên sa mạc.",
+        "Lông mi dài giúp lạc đà chắn cát bay vào mắt.",
+        "Bàn chân to bè giúp lạc đà đi trên cát không bị lún.",
+        "Lạc đà uống được rất nhiều nước một lần để dự trữ."
+      ]
+    },
+    "rhino": {
+      "rarity": "rare",
+      "name": "Tê giác",
+      "zone": "savanna",
+      "favorite": [
+        "carrot"
+      ],
+      "personality": "Gan lì",
+      "age": [
+        5,
+        40
+      ],
+      "facts": [
+        "Sừng tê giác làm từ keratin, giống móng tay người.",
+        "Tê giác thích đằm bùn để chống nắng và côn trùng.",
+        "Tê giác nhìn kém nhưng tai và mũi rất thính.",
+        "Tê giác là một trong những loài thú trên cạn nặng nhất.",
+        "Chim nhỏ thường đậu trên lưng tê giác bắt côn trùng."
+      ]
+    },
+    "leopard": {
+      "rarity": "rare",
+      "name": "Báo đốm",
+      "zone": "forest",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Lạnh lùng",
+      "age": [
+        8,
+        17
+      ],
+      "facts": [
+        "Báo đốm hay tha con mồi lên cây để ăn một mình.",
+        "Mỗi con báo có hoa văn đốm riêng, không con nào giống con nào.",
+        "Báo đốm leo cây và bơi đều rất giỏi.",
+        "Báo đốm săn mồi chủ yếu vào ban đêm.",
+        "Báo đốm rất khoẻ, kéo được con mồi nặng hơn mình lên cây."
+      ]
+    },
+    "gorilla": {
+      "rarity": "rare",
+      "name": "Khỉ đột",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Điềm đạm",
+      "age": [
+        12,
+        40
+      ],
+      "facts": [
+        "Khỉ đột đấm ngực để ra hiệu chứ không phải vì tức giận.",
+        "Khỉ đột chung ADN tới 98% với con người.",
+        "Mỗi tối khỉ đột lại tự xếp một chiếc tổ lá mới để ngủ.",
+        "Khỉ đột sống thành đàn do một con đực lưng bạc dẫn đầu.",
+        "Khỉ đột ăn chủ yếu là lá, chồi và quả cây."
+      ]
+    },
+    "kangaroo": {
+      "rarity": "uncommon",
+      "name": "Kangaroo",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        6,
+        25
+      ],
+      "facts": [
+        "Kangaroo không thể đi lùi vì đuôi và chân sau quá to.",
+        "Kangaroo con sống trong túi mẹ nhiều tháng đầu đời.",
+        "Một cú nhảy của kangaroo có thể xa tới 9 mét.",
+        "Kangaroo dùng đuôi to làm điểm tựa khi đứng.",
+        "Kangaroo là loài thú có túi sống ở Úc."
+      ]
+    },
+    "sloth": {
+      "rarity": "rare",
+      "name": "Lười",
+      "zone": "tropical",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Lười biếng",
+      "age": [
+        15,
+        30
+      ],
+      "facts": [
+        "Lười ngủ gần 15 giờ mỗi ngày trên cành cây.",
+        "Lười di chuyển chậm đến mức rêu xanh mọc được trên lông.",
+        "Mỗi tuần lười mới trèo xuống đất một lần.",
+        "Lười bơi khá giỏi dù trên cạn rất chậm.",
+        "Móng vuốt dài giúp lười treo mình chắc trên cành."
+      ]
+    },
+    "raccoon": {
+      "rarity": "common",
+      "name": "Gấu mèo",
+      "zone": "temperate",
+      "favorite": [
+        "apple",
+        "fish"
+      ],
+      "personality": "Tinh ranh",
+      "age": [
+        2,
+        16
+      ],
+      "facts": [
+        "Gấu mèo hay nhúng thức ăn vào nước trước khi ăn.",
+        "Vòng đen quanh mắt giúp gấu mèo nhìn rõ hơn ban đêm.",
+        "Bàn tay gấu mèo rất khéo, mở được cả nắp hộp.",
+        "Gấu mèo ăn tạp, cái gì cũng ăn được.",
+        "Gấu mèo thường kiếm ăn vào ban đêm."
+      ]
+    },
+    "rabbit": {
+      "rarity": "common",
+      "name": "Thỏ",
+      "zone": "farm",
+      "favorite": [
+        "carrot",
+        "cabbage",
+        "apple"
+      ],
+      "personality": "Nhút nhát",
+      "age": [
+        1,
+        10
+      ],
+      "facts": [
+        "Răng thỏ mọc dài ra suốt đời nên phải gặm liên tục.",
+        "Thỏ nhìn được gần như toàn bộ phía sau mà không cần quay đầu.",
+        "Thỏ vui thì nhảy xoay người trên không, gọi là cú 'binky'.",
+        "Tai dài giúp thỏ nghe xa và toả bớt nhiệt.",
+        "Thỏ chạy theo đường zích zắc để tránh kẻ săn mồi."
+      ]
+    },
+    "seal": {
+      "rarity": "uncommon",
+      "name": "Hải cẩu",
+      "zone": "arctic",
+      "favorite": [
+        "fish"
+      ],
+      "personality": "Vui vẻ",
+      "age": [
+        10,
+        30
+      ],
+      "facts": [
+        "Hải cẩu có thể ngủ ngay dưới nước khi lặn.",
+        "Lớp mỡ dày giúp hải cẩu giữ ấm trong nước lạnh buốt.",
+        "Ria mép giúp hải cẩu dò tìm cá trong nước đục.",
+        "Hải cẩu bơi rất nhanh nhưng trên cạn thì trườn chậm.",
+        "Hải cẩu có thể nín thở lặn sâu để bắt cá."
+      ]
+    },
+    "otter": {
+      "rarity": "uncommon",
+      "name": "Rái cá",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "fish",
+        "shrimp"
+      ],
+      "personality": "Nghịch ngợm",
+      "age": [
+        8,
+        20
+      ],
+      "facts": [
+        "Rái cá ngủ nổi và nắm tay nhau để khỏi trôi đi.",
+        "Rái cá giữ một hòn đá yêu thích trong túi da dưới nách.",
+        "Lông rái cá dày nhất trong các loài thú.",
+        "Rái cá dùng đá đập vỡ vỏ sò để ăn.",
+        "Rái cá rất thích chơi đùa, hay trượt bùn và lặn ngụp."
+      ]
+    },
+    "crab": {
+      "rarity": "common",
+      "name": "Cua",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "shrimp",
+        "plankton"
+      ],
+      "personality": "Cảnh giác",
+      "age": [
+        3,
+        15
+      ],
+      "facts": [
+        "Cua đi ngang vì khớp chân chỉ gập được sang hai bên.",
+        "Cua lớn lên bằng cách lột bỏ lớp vỏ cũ chật chội.",
+        "Càng cua gãy rồi vẫn mọc lại được.",
+        "Mắt cua nằm trên hai cuống nhỏ nhô cao.",
+        "Cua có thể sống cả dưới nước lẫn trên bờ ẩm."
+      ]
+    },
+    "eagle": {
+      "rarity": "rare",
+      "name": "Đại bàng",
+      "zone": "temperate",
+      "favorite": [
+        "meat",
+        "fish"
+      ],
+      "personality": "Oai vệ",
+      "age": [
+        15,
+        30
+      ],
+      "facts": [
+        "Mắt đại bàng nhìn xa gấp nhiều lần mắt người.",
+        "Đại bàng có thể bay cao hơn cả những đám mây.",
+        "Tổ đại bàng dùng lại nhiều năm, có tổ nặng cả tấn.",
+        "Móng vuốt đại bàng rất khoẻ để quắp con mồi.",
+        "Đại bàng lượn trên luồng khí nóng mà ít phải vỗ cánh."
+      ]
+    },
+    "swan": {
+      "rarity": "uncommon",
+      "name": "Thiên nga",
+      "zone": "wetland",
+      "favorite": [
+        "plankton",
+        "insect"
+      ],
+      "personality": "Duyên dáng",
+      "age": [
+        10,
+        25
+      ],
+      "facts": [
+        "Thiên nga thường kết đôi và ở bên nhau rất lâu.",
+        "Khi cúi đầu vào nhau, cổ hai con thiên nga tạo thành hình trái tim.",
+        "Thiên nga có nhiều lông vũ hơn hầu hết các loài chim.",
+        "Thiên nga con có lông xám, lớn lên mới trắng muốt.",
+        "Thiên nga dùng cổ dài thọc xuống nước tìm rong để ăn."
+      ]
+    },
+    "bee": {
+      "rarity": "common",
+      "name": "Ong",
+      "zone": "tropical",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        1,
+        3
+      ],
+      "facts": [
+        "Ong nhảy múa để chỉ cho bạn biết chỗ có hoa.",
+        "Một thìa mật ong là công sức cả đời của nhiều con ong thợ.",
+        "Ong giúp thụ phấn cho phần lớn cây trái ta ăn.",
+        "Cả tổ ong có một ong chúa đẻ trứng và rất nhiều ong thợ.",
+        "Ong thợ hút mật hoa rồi mang về tổ làm thành mật ong."
+      ]
+    },
+    "bison": {
+      "rarity": "uncommon",
+      "name": "Bò rừng",
+      "zone": "temperate",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Điềm đạm",
+      "age": [
+        10,
+        20
+      ],
+      "facts": [
+        "Bò rừng là loài thú trên cạn nặng nhất Bắc Mỹ.",
+        "Dù to lớn, bò rừng chạy nhanh tới 55 km/h.",
+        "Bò rừng lăn mình trong bụi đất để đuổi côn trùng.",
+        "Bò rừng sống thành đàn lớn để bảo vệ nhau.",
+        "Lớp lông dày giúp bò rừng chịu được mùa đông băng giá."
+      ]
+    },
+    "warthog": {
+      "rarity": "common",
+      "name": "Lợn rừng",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        7,
+        18
+      ],
+      "facts": [
+        "Lợn rừng quỳ hai chân trước để gặm cỏ sát đất.",
+        "Khi chạy trốn, lợn rừng dựng đứng cái đuôi như lá cờ.",
+        "Lợn rừng hay ngủ nhờ trong hang bỏ không của thú khác.",
+        "Cặp nanh cong của lợn rừng dùng để tự vệ.",
+        "Lợn rừng chịu nóng giỏi và thích đằm bùn cho mát."
+      ]
+    },
+    "cheetah": {
+      "rarity": "rare",
+      "name": "Báo săn",
+      "zone": "savanna",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Nhanh nhẹn",
+      "age": [
+        8,
+        15
+      ],
+      "facts": [
+        "Báo săn là loài thú chạy nhanh nhất, tới 110 km/h.",
+        "Vệt đen dưới mắt báo săn giúp chống chói nắng.",
+        "Báo săn không gầm được mà kêu chíp chíp như chim.",
+        "Báo săn chỉ chạy nhanh được trong quãng ngắn rồi phải nghỉ.",
+        "Đuôi dài giúp báo săn giữ thăng bằng khi đổi hướng gấp."
+      ]
+    },
+    "meerkat": {
+      "rarity": "common",
+      "name": "Cầy vằn",
+      "zone": "savanna",
+      "favorite": [
+        "insect",
+        "carrot"
+      ],
+      "personality": "Cảnh giác",
+      "age": [
+        5,
+        12
+      ],
+      "facts": [
+        "Luôn có một con cầy vằn đứng gác để canh kẻ thù.",
+        "Cầy vằn sống thành đàn lớn dưới những hang ngầm.",
+        "Quầng mắt thâm giúp cầy vằn nhìn rõ dưới nắng gắt.",
+        "Cầy vằn thường đứng thẳng bằng hai chân sau để quan sát.",
+        "Cả đàn cầy vằn cùng nhau chăm sóc đàn con."
+      ]
+    },
+    "crocodile": {
+      "rarity": "rare",
+      "name": "Cá sấu",
+      "zone": "wetland",
+      "favorite": [
+        "meat",
+        "fish"
+      ],
+      "personality": "Kín đáo",
+      "age": [
+        20,
+        70
+      ],
+      "facts": [
+        "Cá sấu thay răng mới liên tục suốt cả đời.",
+        "Cá sấu mẹ nhẹ nhàng cõng con trong miệng xuống nước.",
+        "Cá sấu có thể nín thở dưới nước cả tiếng đồng hồ.",
+        "Cá sấu phơi nắng há miệng để điều hoà thân nhiệt.",
+        "Cá sấu rình mồi gần như bất động rồi tung đòn chớp nhoáng."
+      ]
+    },
+    "squirrel": {
+      "rarity": "common",
+      "name": "Sóc",
+      "zone": "temperate",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Nhanh nhẹn",
+      "age": [
+        2,
+        10
+      ],
+      "facts": [
+        "Sóc giấu hạt khắp nơi rồi quên, nhờ vậy cây mọc thành rừng.",
+        "Đuôi xù giúp sóc giữ thăng bằng khi chuyền cành.",
+        "Răng cửa của sóc không ngừng mọc dài ra.",
+        "Sóc có thể nhảy xa giữa các cành cây.",
+        "Sóc tích trữ thức ăn cho mùa đông lạnh giá."
+      ]
+    },
+    "hedgehog": {
+      "rarity": "common",
+      "name": "Nhím",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "Rụt rè",
+      "age": [
+        3,
+        8
+      ],
+      "facts": [
+        "Khi sợ, nhím cuộn tròn thành một quả bóng gai.",
+        "Một con nhím có tới vài nghìn chiếc gai nhọn.",
+        "Nhím đi ăn đêm và ngủ suốt cả ngày.",
+        "Nhím ăn sâu bọ, giun và côn trùng là chính.",
+        "Nhím có thể ngủ đông khi trời quá lạnh."
+      ]
+    },
+    "walrus": {
+      "rarity": "uncommon",
+      "name": "Hải mã",
+      "zone": "arctic",
+      "favorite": [
+        "fish",
+        "shrimp"
+      ],
+      "personality": "Thong thả",
+      "age": [
+        20,
+        40
+      ],
+      "facts": [
+        "Hải mã dùng cặp ngà dài để trèo lên tảng băng.",
+        "Ria mép nhạy giúp hải mã dò tìm sò dưới đáy biển.",
+        "Khi lạnh, da hải mã chuyển sang màu trắng nhợt.",
+        "Hải mã rất to lớn, nặng cả tấn.",
+        "Lớp mỡ dày giúp hải mã giữ ấm ở vùng biển băng giá."
+      ]
+    },
+    "seahorse": {
+      "rarity": "common",
+      "name": "Cá ngựa",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton",
+        "shrimp"
+      ],
+      "personality": "Trôi dạt",
+      "age": [
+        1,
+        5
+      ],
+      "facts": [
+        "Ở loài cá ngựa, chính con bố mang thai và sinh con.",
+        "Cá ngựa cuốn đuôi vào rong để khỏi bị dòng nước cuốn đi.",
+        "Mắt cá ngựa đảo được hai bên độc lập với nhau.",
+        "Cá ngựa bơi đứng thẳng, rất chậm.",
+        "Cá ngựa ăn bằng cách hút sinh vật nhỏ qua cái mõm dài."
+      ]
+    },
+    "pufferfish": {
+      "rarity": "common",
+      "name": "Cá nóc",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton",
+        "shrimp"
+      ],
+      "personality": "Cảnh giác",
+      "age": [
+        3,
+        10
+      ],
+      "facts": [
+        "Khi gặp nguy, cá nóc hút nước phồng to như quả bóng gai.",
+        "Cá nóc bơi khá chậm nên phải dựa vào mẹo phồng mình.",
+        "Răng cá nóc dính liền thành cái mỏ chắc khỏe.",
+        "Nhiều loài cá nóc có độc để tự vệ.",
+        "Khi hết nguy hiểm, cá nóc xả nước xẹp lại bình thường."
+      ]
+    },
+    "starfish": {
+      "rarity": "common",
+      "name": "Sao biển",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "plankton"
+      ],
+      "personality": "Lặng lẽ",
+      "age": [
+        5,
+        35
+      ],
+      "facts": [
+        "Sao biển mọc lại được cánh tay bị đứt.",
+        "Sao biển không có não mà vẫn cảm nhận được ánh sáng.",
+        "Sao biển đi lại bằng hàng trăm chân ống tí hon dưới bụng.",
+        "Sao biển thường có năm cánh tay toả đều.",
+        "Sao biển có thể lật mình lại khi bị úp ngược."
+      ]
+    },
+    "ostrich": {
+      "rarity": "uncommon",
+      "name": "Đà điểu",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        30,
+        45
+      ],
+      "facts": [
+        "Đà điểu là loài chim lớn nhất nhưng không biết bay.",
+        "Đà điểu chạy nhanh nhất trong các loài chim, tới 70 km/h.",
+        "Quả trứng đà điểu to bằng hai mươi bốn quả trứng gà.",
+        "Đà điểu có đôi chân rất khoẻ, cú đá mạnh để tự vệ.",
+        "Đà điểu dùng đôi cánh để giữ thăng bằng khi chạy."
+      ]
+    },
+    "toucan": {
+      "rarity": "uncommon",
+      "name": "Toucan",
+      "zone": "tropical",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Ồn ào",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Mỏ toucan to nhưng rất nhẹ vì rỗng bên trong.",
+        "Toucan dùng mỏ để tỏa nhiệt cho cơ thể.",
+        "Toucan ngủ bằng cách gập mỏ lên lưng.",
+        "Toucan thường ngủ trong hốc cây.",
+        "Toucan tung quả lên rồi ngửa cổ đớp để nuốt."
+      ]
+    },
+    "peacock": {
+      "rarity": "uncommon",
+      "name": "Công",
+      "zone": "tropical",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Kiêu hãnh",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Chỉ công trống mới có bộ đuôi sặc sỡ.",
+        "Đuôi công có thể dài hơn 1,5 mét.",
+        "Công xòe đuôi để thu hút công mái.",
+        "Công biết bay và thường ngủ trên cành cây cao.",
+        "Những \"con mắt\" trên đuôi công thật ra là hoa văn trên lông vũ."
+      ]
+    },
+    "saola": {
+      "rarity": "legendary",
+      "name": "Sao la",
+      "zone": "forest",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Bí ẩn",
+      "age": [
+        2,
+        10
+      ],
+      "facts": [
+        "Sao la được các nhà khoa học phát hiện năm 1992 ở Vũ Quang, Hà Tĩnh.",
+        "Sao la chỉ sống trong rừng núi Trường Sơn của Việt Nam và Lào.",
+        "Cả sao la đực và sao la cái đều có hai chiếc sừng dài, thẳng và nhọn.",
+        "Sao la được gọi là \"kỳ lân châu Á\" vì rất hiếm người được thấy tận mắt.",
+        "Hiện nay không có vườn thú nào trên thế giới nuôi sao la.",
+        "Sao la Cực kỳ nguy cấp vì bẫy thú giăng khắp rừng Trường Sơn; chưa ai đếm được còn bao nhiêu con."
+      ]
+    },
+    "douc": {
+      "rarity": "rare",
+      "name": "Voọc chà vá chân nâu",
+      "zone": "tropical",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Duyên dáng",
+      "age": [
+        3,
+        25
+      ],
+      "facts": [
+        "Voọc chà vá chân nâu được gọi là \"nữ hoàng linh trưởng\" nhờ bộ lông nhiều màu rất đẹp.",
+        "Cẳng chân của voọc chà vá chân nâu màu nâu đỏ, còn khuôn mặt màu vàng cam.",
+        "Bán đảo Sơn Trà ở Đà Nẵng là nhà của hơn một nghìn con voọc chà vá chân nâu.",
+        "Voọc ăn lá cây là chính, chiếc dạ dày nhiều ngăn giúp chúng tiêu hoá lá.",
+        "Voọc chà vá sống theo đàn và thích chuyền cành trên những tán cây cao."
+      ]
+    },
+    "sun_bear": {
+      "rarity": "uncommon",
+      "name": "Gấu chó",
+      "zone": "forest",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Tò mò",
+      "age": [
+        3,
+        25
+      ],
+      "facts": [
+        "Gấu chó là loài gấu nhỏ nhất thế giới.",
+        "Mảng lông vàng hình chữ U trên ngực gấu chó mỗi con một kiểu, không con nào giống con nào.",
+        "Gấu chó có chiếc lưỡi rất dài để liếm mật ong và mối trong tổ.",
+        "Móng vuốt dài và cong giúp gấu chó leo cây rất giỏi.",
+        "Gấu chó còn được gọi là gấu mặt trời vì mảng lông vàng trên ngực giống mặt trời mọc."
+      ]
+    },
+    "pangolin": {
+      "rarity": "uncommon",
+      "name": "Tê tê",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "Nhút nhát",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Tê tê là loài thú duy nhất có vảy phủ kín khắp người.",
+        "Vảy tê tê được làm từ keratin, giống chất làm nên móng tay của chúng ta.",
+        "Khi gặp nguy hiểm, tê tê cuộn tròn lại như một quả bóng.",
+        "Tê tê không có răng, nó dùng chiếc lưỡi dài và dính để bắt kiến, mối.",
+        "Tê tê thường đi kiếm ăn vào ban đêm.",
+        "Tê tê Sunda Cực kỳ nguy cấp và là loài thú bị buôn lậu nhiều nhất thế giới."
+      ]
+    },
+    "tam_dao_newt": {
+      "rarity": "uncommon",
+      "name": "Cá cóc Tam Đảo",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "insect",
+        "shrimp"
+      ],
+      "personality": "Trầm lặng",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Tuy tên là \"cá\" nhưng cá cóc Tam Đảo là loài lưỡng cư, họ hàng với ếch nhái.",
+        "Cá cóc Tam Đảo chỉ có ở Việt Nam, nổi tiếng nhất ở vùng núi Tam Đảo.",
+        "Lưng cá cóc Tam Đảo màu nâu đen sần sùi, còn bụng màu cam đỏ có chấm đen.",
+        "Cá cóc Tam Đảo thích sống ở những con suối nước mát và trong.",
+        "Con non của cá cóc sống dưới nước và thở bằng mang giống như cá."
+      ]
+    },
+    "pheasant": {
+      "rarity": "uncommon",
+      "name": "Gà lôi lam mào trắng",
+      "zone": "forest",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Cẩn thận",
+      "age": [
+        1,
+        15
+      ],
+      "facts": [
+        "Gà lôi lam mào trắng là loài chim chỉ có ở miền Trung Việt Nam.",
+        "Gà lôi trống có bộ lông xanh lam óng ánh, mào trắng và mảng da mặt màu đỏ.",
+        "Gà lôi mái có lông màu nâu để dễ ẩn nấp khi ấp trứng.",
+        "Đã nhiều năm không ai thấy gà lôi lam mào trắng ngoài tự nhiên, các vườn thú đang nhân giống để thả chúng về rừng.",
+        "Gà lôi biết bay nhưng thích đi bộ, bới lá khô tìm thức ăn trên mặt đất."
+      ]
+    },
+    "capybara": {
+      "rarity": "common",
+      "name": "Chuột lang nước",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "orange",
+        "pumpkin"
+      ],
+      "personality": "Thư thái",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Chuột lang nước là loài gặm nhấm to nhất thế giới.",
+        "Chân chuột lang nước có màng giữa các ngón nên bơi rất giỏi.",
+        "Chuột lang nước có thể nín thở dưới nước tới khoảng 5 phút.",
+        "Chuột lang nước rất hiền, chim và nhiều loài thú khác hay ngồi lên lưng nó.",
+        "Mắt, tai và mũi chuột lang nước nằm cao trên đầu nên khi bơi nó vẫn nhìn và thở được."
+      ]
+    },
+    "alpaca": {
+      "rarity": "common",
+      "name": "Lạc đà alpaca",
+      "zone": "savanna",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Điềm tĩnh",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Lạc đà alpaca là họ hàng của lạc đà, sống trên núi cao Andes ở Nam Mỹ.",
+        "Lông alpaca mềm và rất ấm, được dùng để dệt áo len.",
+        "Alpaca hay kêu \"ư ử\" khe khẽ như đang ngân nga.",
+        "Khi bực mình, alpaca có thể phun nước bọt, nhưng thường là phun vào nhau.",
+        "Cả đàn alpaca thường đi vệ sinh chung ở một chỗ."
+      ]
+    },
+    "lemur": {
+      "rarity": "uncommon",
+      "name": "Vượn cáo đuôi vòng",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "insect"
+      ],
+      "personality": "Nhanh nhảu",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Vượn cáo chỉ sống tự nhiên trên đảo Madagascar, gần châu Phi.",
+        "Đuôi vượn cáo đuôi vòng có khoang trắng đen xen kẽ và dài hơn cả thân.",
+        "Buổi sáng, vượn cáo hay ngồi dang tay sưởi nắng.",
+        "Trong đàn vượn cáo đuôi vòng, con cái làm thủ lĩnh.",
+        "Vượn cáo đực \"đấu mùi\" bằng cách xoa mùi lên đuôi rồi vẫy về phía đối thủ."
+      ]
+    },
+    "snow_leopard": {
+      "rarity": "rare",
+      "name": "Báo tuyết",
+      "zone": "arctic",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Lặng lẽ",
+      "age": [
+        2,
+        18
+      ],
+      "facts": [
+        "Báo tuyết sống trên những dãy núi cao lạnh giá ở châu Á như Himalaya.",
+        "Báo tuyết quấn chiếc đuôi dài và xù quanh người như khăn quàng cho ấm.",
+        "Bàn chân to, nhiều lông giúp báo tuyết đi trên tuyết như mang giày tuyết.",
+        "Báo tuyết không gầm được như sư tử, nó chỉ kêu phì phì và gừ gừ.",
+        "Báo tuyết được gọi là \"bóng ma núi tuyết\" vì bộ lông xám đốm giúp nó ẩn mình giữa đá và tuyết.",
+        "Báo tuyết được xếp hạng Sắp nguy cấp vì bị săn trộm và mất dần con mồi."
+      ]
+    },
+    "reindeer": {
+      "rarity": "uncommon",
+      "name": "Tuần lộc",
+      "zone": "arctic",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Chăm chỉ",
+      "age": [
+        2,
+        15
+      ],
+      "facts": [
+        "Tuần lộc là loài hươu duy nhất mà cả con đực và con cái đều có gạc.",
+        "Mùa đông, tuần lộc dùng móng đào tuyết để tìm địa y mọc bên dưới.",
+        "Khi tuần lộc đi, khớp chân của nó kêu lách cách giúp cả đàn nghe thấy nhau.",
+        "Mắt tuần lộc có màu vàng vào mùa hè và chuyển sang xanh vào mùa đông.",
+        "Có những đàn tuần lộc di cư hàng nghìn kilômét mỗi năm."
+      ]
+    },
+    "narwhal": {
+      "rarity": "legendary",
+      "name": "Kỳ lân biển",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "fish",
+        "squid"
+      ],
+      "personality": "Huyền bí",
+      "age": [
+        5,
+        50
+      ],
+      "facts": [
+        "Chiếc \"sừng\" dài của kỳ lân biển thật ra là một chiếc răng mọc xuyên qua môi.",
+        "Ngà của kỳ lân biển có thể dài tới khoảng 3 mét.",
+        "Kỳ lân biển sống ở vùng biển lạnh giá quanh Bắc Cực.",
+        "Kỳ lân biển và cá voi trắng là họ hàng gần của nhau.",
+        "Kỳ lân biển lặn rất giỏi, có thể xuống sâu hơn 1.000 mét để săn cá."
+      ]
+    },
+    "axolotl": {
+      "rarity": "rare",
+      "name": "Axolotl",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "insect",
+        "shrimp"
+      ],
+      "personality": "Ngơ ngác",
+      "age": [
+        2,
+        15
+      ],
+      "facts": [
+        "Axolotl có thể tự mọc lại chân hay đuôi bị mất.",
+        "Axolotl giữ dáng \"em bé\" suốt đời, với những chiếc mang xù như vương miện quanh đầu.",
+        "Axolotl sống tự nhiên ở hồ và kênh gần thành phố Mexico.",
+        "Axolotl còn gọi là kỳ giông Mexico, tuy hay bị gọi là \"cá\" nhưng nó là loài lưỡng cư như ếch.",
+        "Axolotl ngoài tự nhiên có màu nâu xám, còn những con màu hồng thường được nuôi trong bể."
+      ]
+    },
+    "platypus": {
+      "rarity": "uncommon",
+      "name": "Thú mỏ vịt",
+      "zone": "aquarium",
+      "aquatic": true,
+      "favorite": [
+        "insect",
+        "shrimp"
+      ],
+      "personality": "Độc đáo",
+      "age": [
+        2,
+        17
+      ],
+      "facts": [
+        "Thú mỏ vịt là loài thú nhưng lại đẻ trứng.",
+        "Mỏ thú mỏ vịt cảm nhận được dòng điện rất nhỏ phát ra từ con mồi dưới nước.",
+        "Khi lặn, thú mỏ vịt nhắm mắt và đóng kín cả tai lẫn mũi.",
+        "Thú mỏ vịt đực có cựa chứa nọc độc ở chân sau.",
+        "Thú mỏ vịt chỉ sống ở sông suối miền đông nước Úc."
+      ]
+    },
+    "kiwi": {
+      "rarity": "uncommon",
+      "name": "Chim kiwi",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect"
+      ],
+      "personality": "E thẹn",
+      "age": [
+        2,
+        40
+      ],
+      "facts": [
+        "Chim kiwi không biết bay, đôi cánh của nó nhỏ xíu và giấu trong lông.",
+        "Kiwi là loài chim duy nhất có lỗ mũi ở tận đầu mỏ.",
+        "Kiwi đi kiếm ăn ban đêm, dùng chiếc mỏ dài đánh hơi giun dưới đất.",
+        "Trứng kiwi rất to, nặng bằng khoảng 1/5 cơ thể chim mẹ.",
+        "Chim kiwi là biểu tượng của nước New Zealand."
+      ]
+    },
+    "cow": {
+      "rarity": "common",
+      "name": "Bò sữa",
+      "zone": "farm",
+      "favorite": [
+        "corn",
+        "wheat",
+        "apple"
+      ],
+      "personality": "Hiền lành",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Dạ dày bò sữa có bốn ngăn để tiêu hoá cỏ.",
+        "Đốm của mỗi con bò sữa không con nào giống con nào.",
+        "Bò nhai lại: ợ cỏ từ dạ dày lên miệng để nhai thêm lần nữa.",
+        "Bò mẹ chỉ có sữa sau khi sinh bê con.",
+        "Bò có thể kết bạn thân và buồn khi phải xa bạn."
+      ]
+    },
+    "pig": {
+      "rarity": "common",
+      "name": "Heo",
+      "zone": "farm",
+      "favorite": [
+        "pumpkin",
+        "beet",
+        "apple"
+      ],
+      "personality": "Vui vẻ",
+      "age": [
+        1,
+        12
+      ],
+      "facts": [
+        "Heo lăn bùn để làm mát vì gần như không toát mồ hôi.",
+        "Mũi heo rất thính, đánh hơi được thức ăn nằm dưới đất.",
+        "Heo thông minh, học được trò chơi và nhớ tên của mình.",
+        "Heo con mới đẻ ít ngày đã tìm đúng chỗ bú quen của mình.",
+        "Heo là loài sạch sẽ: nếu đủ chỗ, chúng không đi vệ sinh nơi ngủ."
+      ]
+    },
+    "sheep": {
+      "rarity": "common",
+      "name": "Cừu",
+      "zone": "farm",
+      "favorite": [
+        "cabbage",
+        "wheat",
+        "carrot"
+      ],
+      "personality": "Nhút nhát",
+      "age": [
+        2,
+        12
+      ],
+      "facts": [
+        "Lông cừu mọc dài mãi nên phải cạo, thường mỗi năm một lần.",
+        "Cừu nhớ được mặt của ít nhất năm mươi con cừu khác.",
+        "Cừu thích sống thành đàn và hoảng sợ khi bị lạc một mình.",
+        "Con ngươi của cừu là một vạch ngang giúp nhìn được rất rộng.",
+        "Lông cừu có chất béo giúp mưa trôi đi bớt."
+      ]
+    },
+    "goat": {
+      "rarity": "common",
+      "name": "Dê",
+      "zone": "farm",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Tò mò",
+      "age": [
+        2,
+        15
+      ],
+      "facts": [
+        "Dê leo trèo rất giỏi, có con trèo cả lên cây để ăn lá.",
+        "Dê là một trong những loài đầu tiên được con người nuôi.",
+        "Dê con biết đứng và chạy nhảy chỉ vài giờ sau khi sinh.",
+        "Dê khám phá đồ vật bằng cách nếm thử với đôi môi nhạy.",
+        "Cả dê đực và dê cái đều có thể có sừng và râu."
+      ]
+    },
+    "chicken": {
+      "rarity": "common",
+      "name": "Gà",
+      "zone": "farm",
+      "favorite": [
+        "corn",
+        "grain",
+        "sunflower"
+      ],
+      "personality": "Ồn ào",
+      "age": [
+        1,
+        8
+      ],
+      "facts": [
+        "Gà tắm cát để làm sạch lông và đuổi rận.",
+        "Trứng gà nở sau khoảng hai mươi mốt ngày được ấp.",
+        "Gà mẹ trò chuyện với gà con từ khi chúng còn trong trứng.",
+        "Gà có họ hàng xa với khủng long.",
+        "Gà nuốt sỏi nhỏ để nghiền thức ăn trong mề."
+      ]
+    },
+    "duck": {
+      "rarity": "common",
+      "name": "Vịt",
+      "zone": "farm",
+      "favorite": [
+        "corn",
+        "grain"
+      ],
+      "personality": "Vui vẻ",
+      "age": [
+        1,
+        10
+      ],
+      "facts": [
+        "Lông vịt phủ một lớp dầu nên nước trôi tuột đi.",
+        "Chân vịt có màng như mái chèo.",
+        "Vịt con mới nở đi theo vật chuyển động đầu tiên mà nó thấy.",
+        "Vịt ngủ được với một mắt mở để canh chừng.",
+        "Chân vịt ít thấy lạnh nên bơi được trong nước rất lạnh."
+      ]
+    },
+    "horse": {
+      "rarity": "uncommon",
+      "name": "Ngựa",
+      "zone": "farm",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Kiêu hãnh",
+      "age": [
+        3,
+        25
+      ],
+      "facts": [
+        "Ngựa có thể ngủ đứng nhờ khoá được khớp chân.",
+        "Mắt ngựa thuộc loại to nhất trong các loài thú trên cạn.",
+        "Ngựa con đứng được chỉ một hai giờ sau khi sinh.",
+        "Đôi tai ngựa xoay được để nghe và tỏ tâm trạng.",
+        "Móng ngựa cứng như móng tay người và mọc dài mãi."
+      ]
+    },
+    "pygmy_hippo": {
+      "rarity": "uncommon",
+      "name": "Hà mã lùn",
+      "zone": "wetland",
+      "favorite": [
+        "carrot",
+        "apple"
+      ],
+      "personality": "Hiền khô",
+      "age": [
+        1,
+        20
+      ],
+      "facts": [
+        "Hà mã lùn chỉ cao khoảng 75–100 cm, nhỏ hơn hà mã thường rất nhiều.",
+        "Hà mã lùn sống trong rừng rậm và đầm lầy ở Tây Phi, nhiều nhất là ở Liberia.",
+        "Hà mã lùn được xếp hạng Nguy cấp: người ta ước tính chỉ còn khoảng 2.000–2.500 con.",
+        "Da hà mã lùn tiết ra một lớp nhờn giúp giữ ẩm và chống nắng.",
+        "Hà mã lùn thích sống một mình và đi ăn lá cây, quả rụng vào ban đêm."
+      ]
+    },
+    "tasmanian_devil": {
+      "rarity": "uncommon",
+      "name": "Quỷ Tasmania",
+      "zone": "nocturnal",
+      "favorite": [
+        "meat",
+        "fish"
+      ],
+      "personality": "Cáu bẳn",
+      "age": [
+        1,
+        6
+      ],
+      "facts": [
+        "Quỷ Tasmania chỉ còn sống hoang dã trên đảo Tasmania của Úc.",
+        "Quỷ Tasmania là loài thú có túi ăn thịt lớn nhất còn sống trên Trái Đất.",
+        "Một bệnh u mặt lây lan đã làm số quỷ Tasmania giảm hơn 60% kể từ năm 1998.",
+        "Quỷ Tasmania gào rít rất to khi tranh nhau thức ăn, nên mới bị gọi là \"quỷ\".",
+        "Hàm của quỷ Tasmania rất khỏe, nhai được cả xương."
+      ]
+    },
+    "komodo": {
+      "rarity": "uncommon",
+      "name": "Rồng Komodo",
+      "zone": "savanna",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Lạnh lùng",
+      "age": [
+        5,
+        30
+      ],
+      "facts": [
+        "Rồng Komodo là loài thằn lằn lớn nhất thế giới, dài tới khoảng 3 mét.",
+        "Rồng Komodo chỉ sống trên vài hòn đảo của Indonesia như Komodo, Rinca và Flores.",
+        "Năm 2021 rồng Komodo bị xếp lên mức Nguy cấp vì nước biển dâng có thể làm mất ít nhất 30% nơi sống của chúng.",
+        "Rồng Komodo thè chiếc lưỡi chẻ đôi để \"ngửi\" mùi trong không khí.",
+        "Rồng Komodo con mới nở leo lên sống trên cây cho an toàn."
+      ]
+    },
+    "golden_tamarin": {
+      "rarity": "uncommon",
+      "name": "Khỉ sư tử vàng",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "insect"
+      ],
+      "personality": "Lanh lợi",
+      "age": [
+        1,
+        15
+      ],
+      "facts": [
+        "Khỉ sư tử vàng có bờm lông vàng cam óng ánh quanh mặt như bờm sư tử.",
+        "Khỉ sư tử vàng chỉ sống trong rừng Đại Tây Dương ven biển của Brazil.",
+        "Có lúc chỉ còn vài trăm con khỉ sư tử vàng; nhờ được bảo vệ, nay đã có vài nghìn con nhưng vẫn Nguy cấp.",
+        "Khỉ sư tử vàng bố hay cõng con nhỏ trên lưng để khỉ mẹ được nghỉ.",
+        "Khỉ sư tử vàng dùng ngón tay dài, mảnh để móc côn trùng trong kẽ vỏ cây."
+      ]
+    },
+    "wild_dog": {
+      "rarity": "uncommon",
+      "name": "Chó hoang châu Phi",
+      "zone": "savanna",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Đoàn kết",
+      "age": [
+        1,
+        11
+      ],
+      "facts": [
+        "Bộ lông loang vàng, đen, trắng của mỗi con chó hoang châu Phi là độc nhất, không con nào giống con nào.",
+        "Chó hoang châu Phi sống và đi săn theo bầy, phối hợp rất giỏi.",
+        "Cả châu Phi chỉ còn khoảng 6.600 con chó hoang, trong đó chừng 1.400 con trưởng thành sinh sản được.",
+        "Chó hoang châu Phi có đôi tai to và tròn như tai chuột Mickey.",
+        "Sau khi đi săn, cả bầy nhường thức ăn cho con non và con ốm ăn trước."
+      ]
+    },
+    "pygmy_elephant": {
+      "rarity": "uncommon",
+      "name": "Voi lùn Borneo",
+      "zone": "forest",
+      "favorite": [
+        "bamboo",
+        "apple"
+      ],
+      "personality": "Hiền lành",
+      "age": [
+        3,
+        60
+      ],
+      "facts": [
+        "Voi lùn Borneo là những con voi nhỏ nhất thế giới.",
+        "Voi lùn Borneo sống chủ yếu ở bang Sabah trên đảo Borneo của Malaysia.",
+        "Năm 2024, voi Borneo được xếp hạng Nguy cấp: chỉ còn khoảng 1.000 con.",
+        "Voi lùn Borneo có tai to, đuôi dài và khuôn mặt tròn như em bé.",
+        "Rừng bị chặt để trồng cọ dầu khiến voi lùn Borneo mất dần chỗ kiếm ăn."
+      ]
+    },
+    "proboscis_monkey": {
+      "rarity": "uncommon",
+      "name": "Khỉ vòi",
+      "zone": "wetland",
+      "favorite": [
+        "apple"
+      ],
+      "personality": "Hài hước",
+      "age": [
+        3,
+        20
+      ],
+      "facts": [
+        "Khỉ vòi đực có chiếc mũi to, dài thõng xuống, có khi dài hơn 10 cm.",
+        "Khỉ vòi chỉ sống trên đảo Borneo, trong rừng ngập mặn và rừng ven sông.",
+        "Khỉ vòi bơi rất giỏi nhờ có màng giữa các ngón chân.",
+        "Chiếc bụng tròn xoe của khỉ vòi chứa đầy lá cây đang tiêu hóa.",
+        "Khỉ vòi được xếp hạng Nguy cấp vì rừng ven sông bị chặt để trồng cọ dầu."
+      ]
+    },
+    "orangutan": {
+      "rarity": "rare",
+      "name": "Đười ươi Sumatra",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "insect"
+      ],
+      "personality": "Trầm ngâm",
+      "age": [
+        5,
+        45
+      ],
+      "facts": [
+        "Đười ươi Sumatra chỉ sống ở phía bắc đảo Sumatra của Indonesia.",
+        "Đười ươi là loài thú lớn nhất sống gần như cả đời trên cây.",
+        "Mỗi tối, đười ươi làm một chiếc tổ mới bằng cành lá trên cây để ngủ.",
+        "Đười ươi Sumatra Cực kỳ nguy cấp: chỉ còn khoảng 14.000 con, rừng của chúng bị đốt và chặt để trồng cọ dầu.",
+        "Sải tay của đười ươi đực có thể dài tới khoảng 2 mét."
+      ]
+    },
+    "aye_aye": {
+      "rarity": "rare",
+      "name": "Vượn cáo aye-aye",
+      "zone": "nocturnal",
+      "favorite": [
+        "insect",
+        "apple"
+      ],
+      "personality": "Bí ẩn",
+      "age": [
+        2,
+        20
+      ],
+      "facts": [
+        "Aye-aye chỉ sống trên đảo Madagascar.",
+        "Aye-aye gõ ngón tay giữa dài, mảnh lên cành cây rồi nghe tiếng vọng để tìm sâu bên trong.",
+        "Aye-aye là loài linh trưởng lớn nhất thế giới đi kiếm ăn vào ban đêm.",
+        "Răng cửa của aye-aye mọc dài mãi, giống răng của chuột.",
+        "Aye-aye bị xếp hạng Nguy cấp vì mất rừng và vì bị giết do mê tín cho là điềm xui."
+      ]
+    },
+    "gharial": {
+      "rarity": "rare",
+      "name": "Cá sấu mõm dài",
+      "zone": "wetland",
+      "favorite": [
+        "fish"
+      ],
+      "personality": "Kiên nhẫn",
+      "age": [
+        5,
+        50
+      ],
+      "facts": [
+        "Cá sấu mõm dài (gharial) có chiếc mõm rất dài và mảnh, chuyên để đớp cá.",
+        "Con đực có một cục u tròn ở đầu mõm gọi là \"ghara\", nghĩa là cái nồi đất.",
+        "Ngày nay cá sấu mõm dài chỉ còn sống ở vài con sông của Ấn Độ và Nepal.",
+        "Cá sấu mõm dài Cực kỳ nguy cấp: ngoài tự nhiên chỉ còn khoảng 300–900 con trưởng thành.",
+        "Chân cá sấu mõm dài yếu, lên cạn chỉ trườn bằng bụng nên hầu như sống dưới sông."
+      ]
+    },
+    "okapi": {
+      "rarity": "rare",
+      "name": "Hươu đùi vằn",
+      "zone": "forest",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Rụt rè",
+      "age": [
+        3,
+        25
+      ],
+      "facts": [
+        "Hươu đùi vằn (okapi) có chân sọc như ngựa vằn nhưng lại là họ hàng gần duy nhất còn sống của hươu cao cổ.",
+        "Hươu đùi vằn chỉ sống trong rừng rậm của Cộng hòa Dân chủ Congo.",
+        "Mãi đến năm 1901 các nhà khoa học mới biết đến loài vật này.",
+        "Hươu đùi vằn có chiếc lưỡi dài để tuốt lá cây, giống hươu cao cổ.",
+        "Hươu đùi vằn Nguy cấp: số lượng giảm khoảng một nửa chỉ trong chừng 20 năm vì săn bắt và phá rừng."
+      ]
+    },
+    "whooping_crane": {
+      "rarity": "rare",
+      "name": "Sếu trắng Bắc Mỹ",
+      "zone": "wetland",
+      "favorite": [
+        "shrimp",
+        "insect"
+      ],
+      "personality": "Kiêu hãnh",
+      "age": [
+        3,
+        30
+      ],
+      "facts": [
+        "Sếu trắng Bắc Mỹ là loài chim cao nhất Bắc Mỹ, đứng cao khoảng 1,5 mét.",
+        "Năm 1941, đàn sếu trắng di cư hoang dã chỉ còn khoảng 15–16 con.",
+        "Nhờ được bảo vệ, ngày nay đã có vài trăm con sếu trắng sống ngoài tự nhiên, nhưng chúng vẫn Nguy cấp.",
+        "Tiếng kêu của sếu trắng vang rất xa, nên tiếng Anh gọi nó là \"sếu hú\" (whooping crane).",
+        "Người ta từng mặc đồ giả làm sếu và lái máy bay siêu nhẹ để dạy sếu con đường bay di cư."
+      ]
+    },
+    "javan_rhino": {
+      "rarity": "legendary",
+      "name": "Tê giác Java",
+      "zone": "tropical",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Ẩn dật",
+      "age": [
+        5,
+        40
+      ],
+      "facts": [
+        "Tê giác Java chỉ còn sống ở Vườn quốc gia Ujung Kulon trên đảo Java, Indonesia.",
+        "Cuối năm 2024, người ta ước tính chỉ còn khoảng 50 con tê giác Java trên cả thế giới.",
+        "Tê giác Java chỉ có một sừng nhỏ, con cái có khi không có sừng.",
+        "Da tê giác Java có nhiều nếp gấp trông như đang mặc áo giáp.",
+        "Con tê giác Java cuối cùng ở Việt Nam bị săn trộm giết ở Cát Tiên năm 2010."
+      ]
+    },
+    "amur_leopard": {
+      "rarity": "legendary",
+      "name": "Báo Amur",
+      "zone": "temperate",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Lặng lẽ",
+      "age": [
+        3,
+        15
+      ],
+      "facts": [
+        "Báo Amur là loài báo sống xa về phương bắc nhất, ở vùng biên giới Nga và Trung Quốc.",
+        "Mùa đông, bộ lông báo Amur mọc dày và dài để chịu cái lạnh âm mấy chục độ.",
+        "Báo Amur Cực kỳ nguy cấp: ngoài tự nhiên chỉ còn khoảng hơn 100 con.",
+        "Phần lớn báo Amur sống trong khu bảo tồn \"Vùng đất của Báo\" ở Nga.",
+        "Báo Amur chạy nhanh gần 60 km/giờ và nhảy xa hơn 5 mét."
+      ]
+    },
+    "kakapo": {
+      "rarity": "legendary",
+      "name": "Vẹt kakapo",
+      "zone": "nocturnal",
+      "favorite": [
+        "apple",
+        "carrot"
+      ],
+      "personality": "Ngây ngô",
+      "age": [
+        3,
+        60
+      ],
+      "facts": [
+        "Kakapo là loài vẹt duy nhất trên thế giới không biết bay, chỉ sống ở New Zealand.",
+        "Kakapo là loài vẹt nặng nhất thế giới, con đực nặng tới khoảng 2–4 kg.",
+        "Kakapo đi kiếm ăn vào ban đêm và có mùi thơm ngòn ngọt như mật ong.",
+        "Cả thế giới chỉ còn vài trăm con kakapo, và con nào cũng được đặt một cái tên riêng.",
+        "Kakapo chỉ đẻ trứng vào những năm cây rimu ra thật nhiều quả."
+      ]
+    },
+    "philippine_eagle": {
+      "rarity": "legendary",
+      "name": "Đại bàng Philippines",
+      "zone": "tropical",
+      "favorite": [
+        "meat"
+      ],
+      "personality": "Uy nghi",
+      "age": [
+        5,
+        40
+      ],
+      "facts": [
+        "Đại bàng Philippines là một trong những loài đại bàng lớn nhất thế giới, sải cánh khoảng 2 mét.",
+        "Đại bàng Philippines là quốc điểu (chim biểu tượng) của Philippines từ năm 1995.",
+        "Cả thế giới chỉ còn khoảng 400 cặp đại bàng Philippines, vì rừng bị chặt và bị săn bắn.",
+        "Đại bàng Philippines có chòm lông dài dựng trên đầu như bờm sư tử.",
+        "Một cặp đại bàng Philippines chỉ nuôi một con non trong hai năm."
+      ]
+    }
+  }
+}

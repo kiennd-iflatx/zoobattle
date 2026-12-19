@@ -1,0 +1,2759 @@
+{
+  "skills": {
+    "_about": "Kho Chiêu (shared/skill-lib): MỘT kho chiêu cho mọi thú và mọi trò. Chiêu sinh từ các phần: hệ (elements) × hình (shapes) × gói hiệu ứng (effects) × bậc 1..3 (grid chọn gói nào cho hình nào của hệ nào; names = tên gốc, tierNames = cách gọi bậc). Thêm: signature = chiêu đặc trưng viết tay, race (tùy chọn, trong một chiêu) = cách chiêu chạy trên đường Đua Mây làn, arenaTags = 12 chiêu của thú đấu trường (số lấy nguyên từ arena.species). Mỗi chiêu có giá theo điểm sức mạnh đấu trường (arena.power.cost); budget = khoảng giá theo bậc (lệch chỉ cảnh báo). Đấu trường và Đua Mây chỉ có bộ chuyển (arenaSkill / lane-race skillUse).",
+    "elements": {
+      "fire": {
+        "hanh": "hoa",
+        "word": "PHỪNG!",
+        "name": "Lửa",
+        "sfx": "skill_hoa"
+      },
+      "ice": {
+        "hanh": "thuy",
+        "word": "RẮC!",
+        "name": "Băng",
+        "sfx": "skill_thuy"
+      },
+      "water": {
+        "hanh": "thuy",
+        "word": "ÀO!",
+        "name": "Nước",
+        "sfx": "skill_thuy"
+      },
+      "bolt": {
+        "hanh": "kim",
+        "word": "XẸT!",
+        "name": "Sét",
+        "sfx": "skill_kim"
+      },
+      "wind": {
+        "hanh": "moc",
+        "word": "VÙ!",
+        "name": "Gió",
+        "sfx": "skill_wind"
+      },
+      "rock": {
+        "hanh": "tho",
+        "word": "ẦM!",
+        "name": "Đá",
+        "sfx": "skill_tho"
+      },
+      "wood": {
+        "hanh": "moc",
+        "word": "VÚT!",
+        "name": "Cây",
+        "sfx": "skill_moc"
+      },
+      "metal": {
+        "hanh": "kim",
+        "word": "KENG!",
+        "name": "Kim",
+        "sfx": "skill_kim"
+      },
+      "flash": {
+        "hanh": "kim",
+        "word": "LÓE!",
+        "name": "Sáng",
+        "sfx": "skill_kim"
+      }
+    },
+    "fromHanh": {
+      "hoa": "fire",
+      "thuy": "water",
+      "kim": "metal",
+      "moc": "wood",
+      "tho": "rock"
+    },
+    "shapes": {
+      "_about": "Hình của một chiêu trong Kho Chiêu: kích thước theo bậc (×dimMult[bậc−1]), w = giây gồng (báo trước), cd = giây hồi, anim = động tác + tiếng ở đấu trường (skill_<anim>), vfx = công thức hiệu ứng (client game/skill-fx)",
+      "projectile": {
+        "dims": {
+          "len": 12,
+          "wid": 1.4,
+          "speed": 26
+        },
+        "w": 0.3,
+        "cd": 6,
+        "anim": "roar",
+        "vfx": "projectile"
+      },
+      "strike": {
+        "dims": {
+          "range": 9,
+          "r": 2.2
+        },
+        "w": 0.45,
+        "cd": 8,
+        "anim": "roar",
+        "vfx": "strike"
+      },
+      "sector": {
+        "dims": {
+          "r": 4.2,
+          "arcRad": 1.6
+        },
+        "w": 0.3,
+        "cd": 7,
+        "anim": "maul",
+        "vfx": "cone"
+      },
+      "circle": {
+        "dims": {
+          "r": 4
+        },
+        "w": 0.4,
+        "cd": 9,
+        "anim": "stomp",
+        "vfx": "ring"
+      },
+      "zone": {
+        "dims": {
+          "r": 3.2,
+          "sec": 4
+        },
+        "w": 0.4,
+        "cd": 10,
+        "anim": "stomp",
+        "vfx": "zone"
+      },
+      "dash": {
+        "dims": {
+          "len": 10,
+          "wid": 2,
+          "v": 22
+        },
+        "w": 0.3,
+        "cd": 8,
+        "anim": "charge",
+        "vfx": "dash"
+      },
+      "orbit": {
+        "dims": {
+          "r": 1.6,
+          "n": 3
+        },
+        "w": 0,
+        "cd": 12,
+        "anim": "bamboo",
+        "vfx": "orbit"
+      },
+      "self": {
+        "dims": {},
+        "w": 0,
+        "cd": 9,
+        "anim": "roar",
+        "vfx": "cast"
+      }
+    },
+    "dimMult": [
+      1,
+      1.15,
+      1.3
+    ],
+    "effects": {
+      "_about": "Gói hiệu ứng theo bậc [bậc 1, 2, 3]: foe = lên địch (dmg, knock, stun, slow, weak, freeze, toss, shock, blind giây; burn/bleed {dps, sec}), self = lên mình (heal {hps, sec}, shield {hp, sec}, haste/boost/guard giây). Giá: arena.power.cost",
+      "blast": {
+        "foe": {
+          "dmg": [
+            24,
+            33,
+            45
+          ],
+          "knock": [
+            6,
+            9,
+            12
+          ]
+        }
+      },
+      "burn": {
+        "foe": {
+          "dmg": [
+            15,
+            21,
+            28
+          ],
+          "burn": {
+            "dps": [
+              5,
+              7,
+              10
+            ],
+            "sec": 3
+          }
+        }
+      },
+      "freeze": {
+        "foe": {
+          "dmg": [
+            12,
+            17,
+            22
+          ],
+          "freeze": [
+            0.6,
+            0.8,
+            1
+          ]
+        }
+      },
+      "chill": {
+        "foe": {
+          "dmg": [
+            14,
+            20,
+            27
+          ],
+          "slow": [
+            2.5,
+            3,
+            3.5
+          ]
+        }
+      },
+      "soak": {
+        "foe": {
+          "dmg": [
+            8,
+            11,
+            15
+          ],
+          "knock": [
+            12,
+            15,
+            19
+          ],
+          "slow": [
+            2,
+            2.5,
+            3
+          ]
+        }
+      },
+      "toss": {
+        "foe": {
+          "dmg": [
+            12,
+            17,
+            22
+          ],
+          "toss": [
+            0.6,
+            0.8,
+            1
+          ]
+        }
+      },
+      "shock": {
+        "foe": {
+          "dmg": [
+            18,
+            24,
+            32
+          ],
+          "shock": [
+            1.2,
+            1.6,
+            2
+          ]
+        }
+      },
+      "zap": {
+        "foe": {
+          "dmg": [
+            19,
+            26,
+            35
+          ],
+          "stun": [
+            0.45,
+            0.6,
+            0.8
+          ]
+        }
+      },
+      "gust": {
+        "foe": {
+          "dmg": [
+            11,
+            15,
+            20
+          ],
+          "knock": [
+            16,
+            20,
+            25
+          ],
+          "slow": [
+            1,
+            1.2,
+            1.5
+          ]
+        }
+      },
+      "crush": {
+        "foe": {
+          "dmg": [
+            27,
+            37,
+            50
+          ],
+          "stun": [
+            0.3,
+            0.4,
+            0.55
+          ]
+        }
+      },
+      "quake": {
+        "foe": {
+          "dmg": [
+            18,
+            25,
+            34
+          ],
+          "knock": [
+            6,
+            7,
+            8
+          ],
+          "stun": [
+            0.55,
+            0.75,
+            0.95
+          ]
+        }
+      },
+      "mire": {
+        "foe": {
+          "dmg": [
+            6,
+            9,
+            12
+          ],
+          "slow": [
+            3,
+            3.6,
+            4.2
+          ]
+        }
+      },
+      "root": {
+        "foe": {
+          "dmg": [
+            12,
+            17,
+            23
+          ],
+          "slow": [
+            3,
+            3.6,
+            4.2
+          ],
+          "weak": [
+            1,
+            1.5,
+            2
+          ]
+        }
+      },
+      "thorn": {
+        "foe": {
+          "dmg": [
+            12,
+            17,
+            22
+          ],
+          "bleed": {
+            "dps": [
+              4,
+              6,
+              7
+            ],
+            "sec": 3
+          }
+        }
+      },
+      "bleed": {
+        "foe": {
+          "dmg": [
+            18,
+            24,
+            32
+          ],
+          "bleed": {
+            "dps": [
+              4,
+              6,
+              7
+            ],
+            "sec": 3
+          }
+        }
+      },
+      "blind": {
+        "foe": {
+          "dmg": [
+            6,
+            8,
+            11
+          ],
+          "blind": [
+            2.4,
+            3,
+            3.6
+          ]
+        }
+      },
+      "glare": {
+        "foe": {
+          "dmg": [
+            12,
+            17,
+            22
+          ],
+          "blind": [
+            1.8,
+            2.4,
+            3
+          ]
+        }
+      },
+      "heal": {
+        "self": {
+          "heal": {
+            "hps": [
+              8,
+              11,
+              15
+            ],
+            "sec": 3
+          },
+          "guard": [
+            1,
+            1.5,
+            2
+          ]
+        }
+      },
+      "shield": {
+        "self": {
+          "shield": {
+            "hp": [
+              25,
+              38,
+              52
+            ],
+            "sec": 5
+          }
+        }
+      },
+      "boost": {
+        "self": {
+          "boost": [
+            3,
+            4,
+            5
+          ],
+          "shield": {
+            "hp": [
+              10,
+              15,
+              20
+            ],
+            "sec": 3
+          }
+        }
+      },
+      "guard": {
+        "self": {
+          "guard": [
+            3,
+            4,
+            5
+          ],
+          "heal": {
+            "hps": [
+              4,
+              6,
+              8
+            ],
+            "sec": 3
+          }
+        }
+      }
+    },
+    "grid": {
+      "fire": {
+        "projectile": [
+          "burn",
+          "blast"
+        ],
+        "strike": [
+          "blast",
+          "burn"
+        ],
+        "sector": [
+          "burn",
+          "blast"
+        ],
+        "circle": [
+          "blast"
+        ],
+        "zone": [
+          "burn"
+        ],
+        "dash": [
+          "burn"
+        ],
+        "self": [
+          "boost"
+        ]
+      },
+      "ice": {
+        "projectile": [
+          "freeze",
+          "chill"
+        ],
+        "strike": [
+          "freeze"
+        ],
+        "sector": [
+          "chill"
+        ],
+        "circle": [
+          "freeze"
+        ],
+        "zone": [
+          "chill"
+        ],
+        "dash": [
+          "freeze"
+        ],
+        "orbit": [
+          "shield"
+        ]
+      },
+      "water": {
+        "projectile": [
+          "soak"
+        ],
+        "strike": [
+          "toss"
+        ],
+        "sector": [
+          "soak"
+        ],
+        "circle": [
+          "soak",
+          "toss"
+        ],
+        "zone": [
+          "mire"
+        ],
+        "dash": [
+          "soak"
+        ],
+        "self": [
+          "heal"
+        ]
+      },
+      "bolt": {
+        "projectile": [
+          "shock"
+        ],
+        "strike": [
+          "shock",
+          "zap"
+        ],
+        "sector": [
+          "shock"
+        ],
+        "circle": [
+          "zap"
+        ],
+        "zone": [
+          "shock"
+        ],
+        "dash": [
+          "shock"
+        ],
+        "self": [
+          "boost"
+        ]
+      },
+      "wind": {
+        "projectile": [
+          "toss",
+          "gust"
+        ],
+        "sector": [
+          "gust"
+        ],
+        "circle": [
+          "toss"
+        ],
+        "zone": [
+          "toss"
+        ],
+        "dash": [
+          "gust"
+        ],
+        "self": [
+          "boost"
+        ]
+      },
+      "rock": {
+        "projectile": [
+          "crush"
+        ],
+        "strike": [
+          "crush"
+        ],
+        "circle": [
+          "quake",
+          "crush"
+        ],
+        "zone": [
+          "mire"
+        ],
+        "dash": [
+          "quake"
+        ],
+        "orbit": [
+          "shield"
+        ],
+        "self": [
+          "guard"
+        ]
+      },
+      "wood": {
+        "projectile": [
+          "thorn"
+        ],
+        "strike": [
+          "root"
+        ],
+        "sector": [
+          "root"
+        ],
+        "circle": [
+          "root"
+        ],
+        "zone": [
+          "thorn",
+          "root"
+        ],
+        "orbit": [
+          "shield"
+        ],
+        "self": [
+          "heal"
+        ]
+      },
+      "metal": {
+        "projectile": [
+          "bleed",
+          "crush"
+        ],
+        "strike": [
+          "crush"
+        ],
+        "sector": [
+          "bleed"
+        ],
+        "circle": [
+          "bleed"
+        ],
+        "dash": [
+          "crush"
+        ],
+        "orbit": [
+          "shield"
+        ],
+        "self": [
+          "guard"
+        ]
+      },
+      "flash": {
+        "projectile": [
+          "glare"
+        ],
+        "sector": [
+          "blind"
+        ],
+        "circle": [
+          "blind",
+          "glare"
+        ],
+        "zone": [
+          "blind"
+        ],
+        "self": [
+          "boost"
+        ]
+      }
+    },
+    "names": {
+      "fire": {
+        "projectile": [
+          "Hỏa Cầu",
+          "Cầu Lửa Nổ"
+        ],
+        "strike": [
+          "Thiên Hỏa Giáng",
+          "Mưa Lửa"
+        ],
+        "sector": [
+          "Phun Lửa",
+          "Hỏa Diệm Trảm"
+        ],
+        "circle": [
+          "Hỏa Luân Bạo"
+        ],
+        "zone": [
+          "Biển Lửa"
+        ],
+        "dash": [
+          "Hỏa Tốc Xung"
+        ],
+        "self": [
+          "Hỏa Thần Tốc"
+        ]
+      },
+      "ice": {
+        "projectile": [
+          "Băng Tiễn",
+          "Mũi Băng"
+        ],
+        "strike": [
+          "Giáo Băng Rơi"
+        ],
+        "sector": [
+          "Hơi Thở Băng"
+        ],
+        "circle": [
+          "Băng Phong Hoàn"
+        ],
+        "zone": [
+          "Mặt Băng Trơn"
+        ],
+        "dash": [
+          "Băng Lướt"
+        ],
+        "orbit": [
+          "Khiên Băng Xoay"
+        ]
+      },
+      "water": {
+        "projectile": [
+          "Thủy Cầu"
+        ],
+        "strike": [
+          "Mưa Thác"
+        ],
+        "sector": [
+          "Tia Nước Xiết"
+        ],
+        "circle": [
+          "Sóng Vỗ",
+          "Cột Nước Phun"
+        ],
+        "zone": [
+          "Vũng Xoáy"
+        ],
+        "dash": [
+          "Lướt Sóng"
+        ],
+        "self": [
+          "Suối Mát"
+        ]
+      },
+      "bolt": {
+        "projectile": [
+          "Lôi Cầu"
+        ],
+        "strike": [
+          "Sét Đánh",
+          "Thiên Lôi"
+        ],
+        "sector": [
+          "Lưới Điện"
+        ],
+        "circle": [
+          "Lôi Bạo"
+        ],
+        "zone": [
+          "Bãi Sấm"
+        ],
+        "dash": [
+          "Tia Chớp Lướt"
+        ],
+        "self": [
+          "Lôi Tốc"
+        ]
+      },
+      "wind": {
+        "projectile": [
+          "Phong Nhận",
+          "Đạn Gió"
+        ],
+        "sector": [
+          "Cuồng Phong"
+        ],
+        "circle": [
+          "Lốc Xoáy"
+        ],
+        "zone": [
+          "Vòi Rồng"
+        ],
+        "dash": [
+          "Phong Hành"
+        ],
+        "self": [
+          "Thuận Gió"
+        ]
+      },
+      "rock": {
+        "projectile": [
+          "Ném Đá Tảng"
+        ],
+        "strike": [
+          "Thiên Thạch"
+        ],
+        "circle": [
+          "Rung Chuyển",
+          "Đất Nứt"
+        ],
+        "zone": [
+          "Bãi Lầy"
+        ],
+        "dash": [
+          "Húc Núi"
+        ],
+        "orbit": [
+          "Khiên Đá Xoay"
+        ],
+        "self": [
+          "Da Đá"
+        ]
+      },
+      "wood": {
+        "projectile": [
+          "Gai Bay"
+        ],
+        "strike": [
+          "Rễ Trồi"
+        ],
+        "sector": [
+          "Dây Leo Quấn"
+        ],
+        "circle": [
+          "Vòng Rễ Trói"
+        ],
+        "zone": [
+          "Bụi Gai",
+          "Thảm Rêu"
+        ],
+        "orbit": [
+          "Khiên Lá Xoay"
+        ],
+        "self": [
+          "Hồi Xuân"
+        ]
+      },
+      "metal": {
+        "projectile": [
+          "Phi Đao",
+          "Chùy Bay"
+        ],
+        "strike": [
+          "Kiếm Giáng"
+        ],
+        "sector": [
+          "Kiếm Khí"
+        ],
+        "circle": [
+          "Kiếm Luân"
+        ],
+        "dash": [
+          "Thiết Xung"
+        ],
+        "orbit": [
+          "Kiếm Trận Hộ Thân"
+        ],
+        "self": [
+          "Thiết Bố Sam"
+        ]
+      },
+      "flash": {
+        "projectile": [
+          "Quang Tiễn"
+        ],
+        "sector": [
+          "Chói Lòa"
+        ],
+        "circle": [
+          "Lóe Sáng",
+          "Hào Quang Nổ"
+        ],
+        "zone": [
+          "Màn Sáng"
+        ],
+        "self": [
+          "Quang Tốc"
+        ]
+      }
+    },
+    "vfxOf": {
+      "flash.circle": "flash",
+      "flash.sector": "flash",
+      "flash.zone": "flash",
+      "wind.zone": "tornado",
+      "wind.circle": "tornado",
+      "wood.zone": "snare",
+      "wood.strike": "snare",
+      "wood.circle": "snare",
+      "water.dash": "surf"
+    },
+    "tierNames": {
+      "_about": "Tên theo bậc: {n} = tên gốc; theo hình, không có thì default",
+      "default": {
+        "1": "{n}",
+        "2": "{n} Cường Hóa",
+        "3": "{n} Tối Thượng"
+      },
+      "projectile": {
+        "1": "{n}",
+        "2": "{n} Liên Hoàn",
+        "3": "{n} Tối Thượng"
+      },
+      "strike": {
+        "1": "{n}",
+        "2": "{n} Liên Hoàn",
+        "3": "{n} Tối Thượng"
+      }
+    },
+    "budget": {
+      "1": [
+        10,
+        45
+      ],
+      "2": [
+        16,
+        65
+      ],
+      "3": [
+        24,
+        95
+      ],
+      "_about": "Giá một lần dùng (điểm sát thương quy đổi ở đấu trường, arena-card skillValue per) theo bậc: ngoài khoảng thì cảnh báo"
+    },
+    "signature": {
+      "long_hoa": {
+        "name": "Long Hỏa",
+        "desc": "Phun lửa rồng hình quạt phía trước 6 m: 11 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 6,
+          "arcRad": 1.2
+        },
+        "cd": 12,
+        "w": 0.5,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 11,
+          "burn": {
+            "dps": 4,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "zone",
+          "range": 22,
+          "wid": 6,
+          "burnItems": true,
+          "hit": "singe"
+        }
+      },
+      "song_than": {
+        "name": "Sóng Thần",
+        "desc": "Cưỡi sóng lao tới 12 m: 16 sát thương, hất văng mạnh, làm chậm 2,5 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 12,
+          "wid": 3,
+          "v": 20
+        },
+        "cd": 9,
+        "w": 0.35,
+        "vfx": "surf",
+        "foe": {
+          "dmg": 16,
+          "knock": 14,
+          "slow": 2.5
+        },
+        "race": {
+          "act": "dash",
+          "sec": 1.4,
+          "r": 2.4,
+          "hit": "spin"
+        }
+      },
+      "kim_quang_kiem": {
+        "name": "Kim Quang Kiếm",
+        "desc": "Phóng kiếm vàng thẳng 14 m: 32 sát thương, chảy máu 3 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 14,
+          "wid": 1.6,
+          "speed": 34
+        },
+        "cd": 8,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 32,
+          "bleed": {
+            "dps": 6,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "shot",
+          "shot": "blade",
+          "count": 3,
+          "fan": 2.4,
+          "speed": 36,
+          "life": 2.8,
+          "r": 1.4,
+          "pierce": true,
+          "hit": "spin"
+        }
+      },
+      "day_leo_troi": {
+        "name": "Dây Leo Trói",
+        "desc": "Dây leo trồi lên chỗ cách 9 m: 18 sát thương, trói chân 4 giây, làm yếu 2 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 9,
+          "r": 2.6
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "snare",
+        "foe": {
+          "dmg": 18,
+          "slow": 4,
+          "weak": 2
+        },
+        "race": {
+          "act": "strike",
+          "shot": "vine",
+          "targets": "ahead1",
+          "warnSec": 0.4,
+          "r": 2,
+          "hit": "slow"
+        }
+      },
+      "dia_chan": {
+        "name": "Địa Chấn",
+        "desc": "Dậm đất quanh mình 5,5 m: 22 sát thương, đẩy lùi, choáng 1 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 5.5
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 22,
+          "knock": 6,
+          "stun": 1
+        },
+        "race": {
+          "act": "zone",
+          "r": 7,
+          "hit": "toss"
+        }
+      },
+      "phuong_hoang_lua": {
+        "name": "Phượng Hoàng Lửa",
+        "desc": "Hóa phượng lửa lao tới 12 m: 28 sát thương, cháy 3 giây, rồi chạy nhanh 2 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 12,
+          "wid": 2.4,
+          "v": 24
+        },
+        "cd": 10,
+        "w": 0.3,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 28,
+          "burn": {
+            "dps": 5,
+            "sec": 3
+          }
+        },
+        "self": {
+          "boost": 2
+        },
+        "race": {
+          "act": "dash",
+          "hit": "singe"
+        }
+      },
+      "bang_long_pha": {
+        "name": "Băng Long Phá",
+        "desc": "Hơi thở rồng băng phía trước 5,5 m: 12 sát thương, đóng băng 1 giây",
+        "element": "ice",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 5.5,
+          "arcRad": 1.3
+        },
+        "cd": 11,
+        "w": 0.4,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 12,
+          "freeze": 1
+        },
+        "race": {
+          "act": "cone",
+          "hit": "freeze"
+        }
+      },
+      "loi_than_chuong": {
+        "name": "Lôi Thần Chưởng",
+        "desc": "Chưởng sét nổ quanh mình 4,5 m: 31 sát thương, tê liệt 1,6 giây, đẩy lùi",
+        "element": "bolt",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 4.5
+        },
+        "cd": 10,
+        "w": 0.4,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 31,
+          "shock": 1.6,
+          "knock": 6
+        },
+        "race": {
+          "act": "ring",
+          "hit": "shock"
+        }
+      },
+      "loi_dinh_van_quan": {
+        "name": "Lôi Đình Vạn Quân",
+        "desc": "Sét giáng xuống chỗ cách 10 m: 40 sát thương, choáng 0,8 giây",
+        "element": "bolt",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 10,
+          "r": 3
+        },
+        "cd": 9,
+        "w": 0.5,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 40,
+          "stun": 0.8
+        },
+        "race": {
+          "act": "strike",
+          "hit": "toss"
+        }
+      },
+      "phong_than_cuoc": {
+        "name": "Phong Thần Cước",
+        "desc": "Cú đá gió quét rộng phía trước 3,6 m: 24 sát thương, hất tung",
+        "element": "wind",
+        "tier": 3,
+        "anim": "kick",
+        "shape": {
+          "type": "sector",
+          "r": 3.6,
+          "arcRad": 2
+        },
+        "cd": 8,
+        "w": 0.28,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 24,
+          "toss": 0.8
+        },
+        "race": {
+          "act": "dash",
+          "hit": "toss"
+        }
+      },
+      "cuong_phong_loc_xoay": {
+        "name": "Cuồng Phong Lốc Xoáy",
+        "desc": "Lốc xoáy quanh mình 4 m: 12 sát thương, hất tung",
+        "element": "wind",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "tornado",
+        "foe": {
+          "dmg": 12,
+          "toss": 0.9
+        },
+        "race": {
+          "act": "shot",
+          "shot": "tornado",
+          "count": 2,
+          "spreadM": 3.5,
+          "speed": 22,
+          "life": 3.5,
+          "r": 1.7,
+          "hit": "toss"
+        }
+      },
+      "hai_khieu": {
+        "name": "Hải Khiếu",
+        "desc": "Sóng thần cuộn quanh mình 6 m: 10 sát thương, hất văng thật xa, làm chậm 2,5 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 6
+        },
+        "cd": 14,
+        "w": 0.45,
+        "vfx": "surf",
+        "foe": {
+          "dmg": 10,
+          "knock": 15,
+          "slow": 2.5
+        },
+        "race": {
+          "act": "ring",
+          "hit": "bump"
+        }
+      },
+      "thach_bich": {
+        "name": "Thạch Bích",
+        "desc": "Bốn tảng đá xoay quanh làm khiên: đỡ 50 máu trong 6 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "bamboo",
+        "shape": {
+          "type": "orbit",
+          "r": 1.8,
+          "n": 4
+        },
+        "cd": 12,
+        "w": 0,
+        "vfx": "wall",
+        "self": {
+          "shield": {
+            "hp": 50,
+            "sec": 6
+          }
+        }
+      },
+      "son_bang": {
+        "name": "Sơn Băng",
+        "desc": "Húc tới như núi lở 11 m: 18 sát thương, đẩy lùi, choáng 0,5 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 11,
+          "wid": 2.8,
+          "v": 20
+        },
+        "cd": 11,
+        "w": 0.35,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 18,
+          "knock": 10,
+          "stun": 0.5
+        },
+        "race": {
+          "act": "dash",
+          "hit": "bump"
+        }
+      },
+      "thai_duong_quang": {
+        "name": "Thái Dương Quang",
+        "desc": "Lóe sáng quanh mình 6 m: 16 sát thương, lóa mắt 2 giây",
+        "element": "flash",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "circle",
+          "r": 6
+        },
+        "cd": 10,
+        "w": 0.4,
+        "vfx": "flash",
+        "foe": {
+          "dmg": 16,
+          "blind": 2
+        },
+        "race": {
+          "act": "zone",
+          "hit": "blind"
+        }
+      },
+      "quang_minh_tram": {
+        "name": "Quang Minh Trảm",
+        "desc": "Nhát chém sáng phía trước 4,5 m: 24 sát thương, lóa mắt 1,5 giây",
+        "element": "flash",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 4.5,
+          "arcRad": 1.6
+        },
+        "cd": 9,
+        "w": 0.32,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 24,
+          "blind": 1.5
+        },
+        "race": {
+          "act": "flash",
+          "hit": "blind"
+        }
+      },
+      "moc_linh_hoi_xuan": {
+        "name": "Mộc Linh Hồi Xuân",
+        "desc": "Hồi 12 máu mỗi giây trong 3 giây, đỡ đòn 2 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "bamboo",
+        "shape": {
+          "type": "self"
+        },
+        "cd": 12,
+        "w": 0,
+        "vfx": "cast",
+        "self": {
+          "heal": {
+            "hps": 12,
+            "sec": 3
+          },
+          "guard": 2
+        }
+      },
+      "van_moc_trien": {
+        "name": "Vạn Mộc Triền",
+        "desc": "Rễ cây quấn quanh mình 5 m: 12 sát thương, làm chậm 3,5 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 5
+        },
+        "cd": 10,
+        "w": 0.4,
+        "vfx": "snare",
+        "foe": {
+          "dmg": 12,
+          "slow": 3.5
+        },
+        "race": {
+          "act": "ring",
+          "hit": "slow"
+        }
+      },
+      "kim_cang_thuan": {
+        "name": "Kim Cang Thuẫn",
+        "desc": "Ba khiên kim loại xoay quanh: đỡ 40 máu trong 5 giây, đỡ đòn 2 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "bamboo",
+        "shape": {
+          "type": "orbit",
+          "r": 1.6,
+          "n": 3
+        },
+        "cd": 12,
+        "w": 0,
+        "vfx": "orbit",
+        "self": {
+          "shield": {
+            "hp": 40,
+            "sec": 5
+          },
+          "guard": 2
+        }
+      },
+      "hoa_long_quyen": {
+        "name": "Hỏa Long Quyển",
+        "desc": "Lốc lửa quanh mình 4 m: 14 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 14,
+          "burn": {
+            "dps": 7,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "shot",
+          "shot": "ball",
+          "count": 3,
+          "fan": 3.2,
+          "speed": 30,
+          "life": 2.8,
+          "r": 1.4,
+          "hit": "singe"
+        }
+      },
+      "vu_hac_phi_tien": {
+        "name": "Vũ Hạc Phi Tiễn",
+        "desc": "Bắn chùm lông hạc sắc như tên thẳng 12 m: 28 sát thương, làm chậm 2,5 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 12,
+          "wid": 1.4,
+          "speed": 32
+        },
+        "cd": 8,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 28,
+          "slow": 2.5
+        },
+        "race": {
+          "act": "shot",
+          "hit": "slow"
+        }
+      },
+      "luc_su_xung": {
+        "name": "Sư Xanh Xông Rừng",
+        "desc": "Lao vào như sư tử rừng 10 m: 11 sát thương, làm chậm 2 giây, làm yếu 2 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 10,
+          "wid": 2.6,
+          "v": 22
+        },
+        "cd": 12,
+        "w": 0.35,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 11,
+          "slow": 2,
+          "weak": 2
+        },
+        "race": {
+          "act": "dash",
+          "hit": "slow"
+        }
+      },
+      "xa_vu_quan": {
+        "name": "Xà Vũ Quấn",
+        "desc": "Rắn lông vũ bay vút thẳng 12 m: 14 sát thương, đẩy lùi, làm chậm 2,5 giây",
+        "element": "wind",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 12,
+          "wid": 1.6,
+          "speed": 26
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 14,
+          "knock": 10,
+          "slow": 2.5
+        },
+        "race": {
+          "act": "shot",
+          "hit": "stall"
+        }
+      },
+      "mua_lac_hong": {
+        "name": "Mưa Lạc Hồng",
+        "desc": "Mưa từ trống đồng rơi xuống chỗ cách 9 m: 26 sát thương, hất nhẹ, làm chậm 2 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 9,
+          "r": 2.8
+        },
+        "cd": 9,
+        "w": 0.45,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 26,
+          "toss": 0.6,
+          "slow": 2
+        },
+        "race": {
+          "act": "dash",
+          "hit": "blind"
+        }
+      },
+      "kim_quy_tran_thuy": {
+        "name": "Kim Quy Trấn Thủy",
+        "desc": "Mai rùa vàng dội sóng quanh mình 5 m: 14 sát thương, đẩy lùi, làm chậm 3 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 5
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 14,
+          "knock": 6,
+          "slow": 3
+        },
+        "race": {
+          "act": "zone",
+          "hit": "slow"
+        }
+      },
+      "thuy_ma_bot": {
+        "name": "Bọt Thủy Mã",
+        "desc": "Phun chùm bọt nước thẳng 12 m: 16 sát thương, đẩy lùi, làm chậm 2 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 12,
+          "wid": 1.6,
+          "speed": 28
+        },
+        "cd": 9,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 16,
+          "knock": 10,
+          "slow": 2
+        },
+        "race": {
+          "act": "strike",
+          "hit": "bump"
+        }
+      },
+      "chu_tuoc_hoa_vu": {
+        "name": "Chu Tước Hỏa Vũ",
+        "desc": "Mưa lông lửa rơi xuống chỗ cách 10 m: 32 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 10,
+          "r": 2.8
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 32,
+          "burn": {
+            "dps": 6,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "strike",
+          "hit": "singe"
+        }
+      },
+      "kim_o_ha_nhat": {
+        "name": "Kim Ô Hạ Nhật",
+        "desc": "Ném quả cầu mặt trời thẳng 14 m: 42 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 14,
+          "wid": 1.6,
+          "speed": 34
+        },
+        "cd": 7,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 42,
+          "burn": {
+            "dps": 5,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "strike",
+          "hit": "stall"
+        }
+      },
+      "hoa_than_tuon": {
+        "name": "Nham Thạch Tuôn",
+        "desc": "Dung nham tuôn quanh mình 4,5 m: 9 sát thương, đẩy lùi, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 4.5
+        },
+        "cd": 12,
+        "w": 0.55,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 9,
+          "knock": 6,
+          "burn": {
+            "dps": 3,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "ring",
+          "hit": "singe"
+        }
+      },
+      "ky_lan_giam_vang": {
+        "name": "Kỳ Lân Giẫm Vàng",
+        "desc": "Kỳ lân giẫm xuống chỗ cách 8 m: 26 sát thương, choáng 1 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "strike",
+          "range": 8,
+          "r": 3.2
+        },
+        "cd": 10,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 26,
+          "stun": 1
+        },
+        "race": {
+          "act": "zone",
+          "hit": "stall"
+        }
+      },
+      "nghe_nghien_da": {
+        "name": "Nghê Nghiến Đá",
+        "desc": "Nghê há miệng nghiến phía trước 4,2 m: 34 sát thương, choáng 0,6 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 4.2,
+          "arcRad": 1.7
+        },
+        "cd": 9,
+        "w": 0.32,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 34,
+          "stun": 0.6
+        },
+        "race": {
+          "act": "cone",
+          "hit": "stall"
+        }
+      },
+      "giai_trai_phan_xu": {
+        "name": "Giải Trãi Phán Xử",
+        "desc": "Mặt đất nứt thành vùng phán xử quanh mình 4 m: 12 sát thương, làm chậm 3 giây, làm yếu 2 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 12,
+          "slow": 3,
+          "weak": 2
+        },
+        "race": {
+          "act": "zone",
+          "hit": "bump"
+        }
+      },
+      "nhan_su_nem_da": {
+        "name": "Nhân Sư Ném Đá",
+        "desc": "Ném tảng đá thẳng 10 m: 22 sát thương, đẩy lùi, choáng 0,6 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 10,
+          "wid": 2.4,
+          "speed": 24
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 22,
+          "knock": 8,
+          "stun": 0.6
+        },
+        "race": {
+          "act": "shot",
+          "hit": "bump"
+        }
+      },
+      "thien_vuong_trao": {
+        "name": "Thiên Vương Giáng Trảo",
+        "desc": "Vồ từ trên trời xuống chỗ cách 10 m: 36 sát thương, chảy máu 3 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "strike",
+          "range": 10,
+          "r": 2.8
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 36,
+          "bleed": {
+            "dps": 5,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "strike",
+          "hit": "spin"
+        }
+      },
+      "thien_ma_lac_loi": {
+        "name": "Thiên Mã Lạc Lôi",
+        "desc": "Phi nước đại trong sấm sét 12 m: 24 sát thương, tê liệt 1,4 giây",
+        "element": "bolt",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 12,
+          "wid": 2.4,
+          "v": 25
+        },
+        "cd": 9,
+        "w": 0.3,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 24,
+          "shock": 1.4
+        },
+        "race": {
+          "act": "dash",
+          "hit": "shock"
+        }
+      },
+      "kim_giap_hong": {
+        "name": "Kim Giáp Sư Hống",
+        "desc": "Gầm vang trong bộ da vàng quanh mình 4,5 m: 20 sát thương, choáng 0,8 giây, đỡ đòn 2 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "circle",
+          "r": 4.5
+        },
+        "cd": 12,
+        "w": 0.4,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 20,
+          "stun": 0.8
+        },
+        "self": {
+          "guard": 2
+        },
+        "race": {
+          "act": "ring",
+          "hit": "spin"
+        }
+      },
+      "chieu_tai_than_quang": {
+        "name": "Chiêu Tài Thần Quang",
+        "desc": "Phun vàng ngọc chói lòa phía trước 4,5 m: 18 sát thương, lóa mắt 1,8 giây",
+        "element": "flash",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 4.5,
+          "arcRad": 1.6
+        },
+        "cd": 9,
+        "w": 0.35,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 18,
+          "blind": 1.8
+        },
+        "race": {
+          "act": "cone",
+          "hit": "blind"
+        }
+      },
+      "van_kiem_quy_tong": {
+        "name": "Vạn Kiếm Quy Tông",
+        "desc": "Cả rừng kiếm trên lưng phóng thẳng 14 m: 30 sát thương, chảy máu 3 giây",
+        "element": "metal",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 14,
+          "wid": 1.8,
+          "speed": 34
+        },
+        "cd": 8,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 30,
+          "bleed": {
+            "dps": 6,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "shot",
+          "hit": "spin"
+        }
+      },
+      "co_quan_lien_chau": {
+        "name": "Thần Cơ Liên Hoàn Pháo",
+        "desc": "Pháo hơi nước nổ liên hồi quanh mình 4 m: 18 sát thương, tê liệt 1,5 giây",
+        "element": "bolt",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 18,
+          "shock": 1.5
+        },
+        "race": {
+          "act": "zone",
+          "hit": "shock"
+        }
+      },
+      "sung_thanh_tay": {
+        "name": "Sừng Thánh Thanh Tẩy",
+        "desc": "Húc sừng ánh sáng xuyên rừng 11 m: 14 sát thương, làm yếu 2 giây, hồi 8 máu mỗi giây trong 2 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 11,
+          "wid": 2.4,
+          "v": 23
+        },
+        "cd": 11,
+        "w": 0.3,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 14,
+          "weak": 2
+        },
+        "self": {
+          "heal": {
+            "hps": 8,
+            "sec": 2
+          }
+        },
+        "race": {
+          "act": "dash",
+          "hit": "stall"
+        }
+      },
+      "cuu_sac_than_quang": {
+        "name": "Cửu Sắc Thần Quang",
+        "desc": "Chín vầng sáng tỏa ra quanh mình 5 m: 14 sát thương, lóa mắt 1,8 giây",
+        "element": "wind",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "circle",
+          "r": 5
+        },
+        "cd": 10,
+        "w": 0.4,
+        "vfx": "flash",
+        "foe": {
+          "dmg": 14,
+          "blind": 1.8
+        },
+        "race": {
+          "act": "zone",
+          "hit": "blind"
+        }
+      },
+      "ho_diep_mong": {
+        "name": "Hồ Điệp Mộng",
+        "desc": "Phấn bướm ru ngủ quanh mình 4,5 m: 12 sát thương, choáng 1 giây, làm chậm 2 giây",
+        "element": "wind",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4.5,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 12,
+          "stun": 1,
+          "slow": 2
+        },
+        "race": {
+          "act": "zone",
+          "hit": "spin"
+        }
+      },
+      "co_thu_giang_the": {
+        "name": "Cổ Thụ Giáng Thế",
+        "desc": "Cả cánh rừng trồi lên quanh mình 5 m: 15 sát thương, hất tung, làm chậm 2 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 5
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "snare",
+        "foe": {
+          "dmg": 15,
+          "toss": 0.7,
+          "slow": 2
+        },
+        "race": {
+          "act": "ring",
+          "hit": "toss"
+        }
+      },
+      "mat_than_athena": {
+        "name": "Mắt Thần Athena",
+        "desc": "Đôi mắt thần soi vào chỗ cách 10 m: 28 sát thương, lóa mắt 1,8 giây",
+        "element": "wind",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 10,
+          "r": 2.6
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 28,
+          "blind": 1.8
+        },
+        "race": {
+          "act": "flash",
+          "hit": "blind"
+        }
+      },
+      "chay_ngoc_nguyet_quang": {
+        "name": "Chày Ngọc Nguyệt Quang",
+        "desc": "Chày ngọc từ cung trăng giã xuống chỗ cách 8 m: 26 sát thương, choáng 0,8 giây",
+        "element": "wood",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "strike",
+          "range": 8,
+          "r": 2.8
+        },
+        "cd": 9,
+        "w": 0.45,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 26,
+          "stun": 0.8
+        },
+        "race": {
+          "act": "strike",
+          "hit": "toss"
+        }
+      },
+      "vuc_tham_xuc_tu": {
+        "name": "Vực Thẳm Xúc Tu",
+        "desc": "Xúc tu trồi lên quanh mình 4,5 m: 14 sát thương, hất tung, làm chậm 3 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "zone",
+          "r": 4.5,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 14,
+          "toss": 0.6,
+          "slow": 3
+        },
+        "race": {
+          "act": "zone",
+          "hit": "slow"
+        }
+      },
+      "long_quyen_hai_vuong": {
+        "name": "Long Quyển Hải Vương",
+        "desc": "Vòi rồng biển lao thẳng 12 m: 24 sát thương, hất tung",
+        "element": "water",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 12,
+          "wid": 2.2,
+          "speed": 26
+        },
+        "cd": 9,
+        "w": 0.35,
+        "vfx": "tornado",
+        "foe": {
+          "dmg": 24,
+          "toss": 0.8
+        },
+        "race": {
+          "act": "shot",
+          "hit": "toss"
+        }
+      },
+      "giao_long_dang_nuoc": {
+        "name": "Giao Long Dâng Nước",
+        "desc": "Nước sông dâng lên cuộn phía trước 5,5 m: 14 sát thương, đẩy lùi, làm chậm 2,5 giây",
+        "element": "water",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 5.5,
+          "arcRad": 1.5
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 14,
+          "knock": 12,
+          "slow": 2.5
+        },
+        "race": {
+          "act": "cone",
+          "hit": "slow"
+        }
+      },
+      "van_ly_con_bang": {
+        "name": "Vạn Lý Côn Bằng",
+        "desc": "Vỗ cánh lao qua sóng 13 m: 20 sát thương, hất tung",
+        "element": "water",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 13,
+          "wid": 3,
+          "v": 24
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "surf",
+        "foe": {
+          "dmg": 20,
+          "toss": 0.8
+        },
+        "race": {
+          "act": "dash",
+          "hit": "toss"
+        }
+      },
+      "tuyet_lo_himalaya": {
+        "name": "Tuyết Lở Himalaya",
+        "desc": "Đập đất cho tuyết lở xuống chỗ cách 8 m: 22 sát thương, đóng băng 0,9 giây",
+        "element": "ice",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "strike",
+          "range": 8,
+          "r": 3
+        },
+        "cd": 10,
+        "w": 0.45,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 22,
+          "freeze": 0.9
+        },
+        "race": {
+          "act": "strike",
+          "hit": "freeze"
+        }
+      },
+      "bang_vu_thien_ha": {
+        "name": "Băng Vũ Thiên Hạ",
+        "desc": "Lông băng bắn thẳng 13 m: 24 sát thương, đóng băng 0,8 giây",
+        "element": "ice",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 13,
+          "wid": 1.8,
+          "speed": 32
+        },
+        "cd": 9,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 24,
+          "freeze": 0.8
+        },
+        "race": {
+          "act": "shot",
+          "hit": "freeze"
+        }
+      },
+      "long_viem_diet_the": {
+        "name": "Long Viêm Diệt Thế",
+        "desc": "Biển lửa phun ra phía trước 6,5 m: 20 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 6.5,
+          "arcRad": 1.3
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 20,
+          "burn": {
+            "dps": 6,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "cone",
+          "hit": "singe"
+        }
+      },
+      "cuu_vi_ho_hoa": {
+        "name": "Cửu Vĩ Hồ Hỏa",
+        "desc": "Chín đốm lửa cáo bay thẳng 13 m: 22 sát thương, lóa mắt 1,2 giây, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 13,
+          "wid": 1.8,
+          "speed": 28
+        },
+        "cd": 9,
+        "w": 0.3,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 22,
+          "blind": 1.2,
+          "burn": {
+            "dps": 4,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "shot",
+          "hit": "blind"
+        }
+      },
+      "tam_dau_nguc_hoa": {
+        "name": "Tam Đầu Ngục Hỏa",
+        "desc": "Ba cái đầu cùng phun lửa xuống chỗ cách 9 m: 30 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "strike",
+          "range": 9,
+          "r": 3
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 30,
+          "burn": {
+            "dps": 6,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "strike",
+          "hit": "singe"
+        }
+      },
+      "phao_no_dau_xuan": {
+        "name": "Pháo Nổ Đầu Xuân",
+        "desc": "Pháo tết nổ giòn quanh mình 5 m: 16 sát thương, đẩy lùi, choáng 0,5 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 5
+        },
+        "cd": 11,
+        "w": 0.45,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 16,
+          "knock": 8,
+          "stun": 0.5
+        },
+        "race": {
+          "act": "ring",
+          "hit": "bump"
+        }
+      },
+      "tam_thu_lien_kich": {
+        "name": "Tam Thú Liên Kích",
+        "desc": "Sư tử cắn, dê húc, rắn mổ quanh mình 4 m: 16 sát thương, hất tung, cháy thêm 2 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "zone",
+          "r": 4,
+          "sec": 4
+        },
+        "cd": 11,
+        "w": 0.4,
+        "vfx": "zone",
+        "foe": {
+          "dmg": 16,
+          "toss": 0.7,
+          "burn": {
+            "dps": 4,
+            "sec": 2
+          }
+        },
+        "race": {
+          "act": "zone",
+          "hit": "toss"
+        }
+      },
+      "can_dau_van_hoa": {
+        "name": "Cân Đẩu Vân Hỏa",
+        "desc": "Lộn nhào trên mây lửa 13 m: 24 sát thương, cháy thêm 3 giây",
+        "element": "fire",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 13,
+          "wid": 2.2,
+          "v": 26
+        },
+        "cd": 9,
+        "w": 0.28,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 24,
+          "burn": {
+            "dps": 5,
+            "sec": 3
+          }
+        },
+        "race": {
+          "act": "dash",
+          "hit": "singe"
+        }
+      },
+      "me_cung_cuong_nguu": {
+        "name": "Mê Cung Cuồng Ngưu",
+        "desc": "Húc sập mọi bức tường 11 m: 20 sát thương, đẩy lùi, choáng 0,6 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "charge",
+        "shape": {
+          "type": "dash",
+          "len": 11,
+          "wid": 2.8,
+          "v": 22
+        },
+        "cd": 11,
+        "w": 0.35,
+        "vfx": "dash",
+        "foe": {
+          "dmg": 20,
+          "knock": 10,
+          "stun": 0.6
+        },
+        "race": {
+          "act": "dash",
+          "hit": "bump"
+        }
+      },
+      "thien_thach_quyen": {
+        "name": "Thiên Thạch Quyền",
+        "desc": "Nắm đấm đá bay thẳng 11 m: 24 sát thương, đẩy lùi",
+        "element": "rock",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "projectile",
+          "len": 11,
+          "wid": 2.4,
+          "speed": 26
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "projectile",
+        "foe": {
+          "dmg": 24,
+          "knock": 12
+        },
+        "race": {
+          "act": "shot",
+          "hit": "bump"
+        }
+      },
+      "coc_kien_troi": {
+        "name": "Cóc Kiện Trời",
+        "desc": "Nghiến răng gọi sấm xuống chỗ cách 9 m: 24 sát thương, tê liệt 1,3 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 9,
+          "r": 2.8
+        },
+        "cd": 10,
+        "w": 0.45,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 24,
+          "shock": 1.3
+        },
+        "race": {
+          "act": "strike",
+          "hit": "shock"
+        }
+      },
+      "cu_thu_dia_liet": {
+        "name": "Cự Thú Địa Liệt",
+        "desc": "Dậm nứt mặt đất quanh mình 6 m: 22 sát thương, choáng 0,9 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "stomp",
+        "shape": {
+          "type": "circle",
+          "r": 6
+        },
+        "cd": 12,
+        "w": 0.5,
+        "vfx": "ring",
+        "foe": {
+          "dmg": 22,
+          "stun": 0.9
+        },
+        "race": {
+          "act": "zone",
+          "hit": "stall"
+        }
+      },
+      "thao_thiet_nuot_troi": {
+        "name": "Thao Thiết Nuốt Trời",
+        "desc": "Há miệng nuốt cả phía trước 4,5 m: 28 sát thương, làm yếu 2 giây, hồi 8 máu mỗi giây trong 2 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "maul",
+        "shape": {
+          "type": "sector",
+          "r": 4.5,
+          "arcRad": 1.7
+        },
+        "cd": 10,
+        "w": 0.35,
+        "vfx": "cone",
+        "foe": {
+          "dmg": 28,
+          "weak": 2
+        },
+        "self": {
+          "heal": {
+            "hps": 8,
+            "sec": 2
+          }
+        },
+        "race": {
+          "act": "cone",
+          "hit": "stall"
+        }
+      },
+      "phan_quyet_linh_hon": {
+        "name": "Phán Quyết Linh Hồn",
+        "desc": "Cân trái tim kẻ địch ở chỗ cách 9 m: 22 sát thương, làm chậm 3 giây, làm yếu 2 giây",
+        "element": "rock",
+        "tier": 3,
+        "anim": "roar",
+        "shape": {
+          "type": "strike",
+          "range": 9,
+          "r": 2.8
+        },
+        "cd": 9,
+        "w": 0.4,
+        "vfx": "strike",
+        "foe": {
+          "dmg": 22,
+          "slow": 3,
+          "weak": 2
+        },
+        "race": {
+          "act": "strike",
+          "hit": "slow"
+        }
+      }
+    },
+    "arenaTags": {
+      "_about": "12 chiêu của thú đấu trường vào Kho Chiêu với số y nguyên (arena.species.<id>.skill), id arena_<loài>: chỉ thêm hệ, bậc, hiệu ứng",
+      "zebra": {
+        "element": "wind",
+        "tier": 2,
+        "vfx": "dash"
+      },
+      "lion": {
+        "element": "wind",
+        "tier": 2,
+        "vfx": "ring"
+      },
+      "bear": {
+        "element": "rock",
+        "tier": 2,
+        "vfx": "ring"
+      },
+      "tiger": {
+        "element": "metal",
+        "tier": 3,
+        "vfx": "dash"
+      },
+      "antelope": {
+        "element": "wind",
+        "tier": 1,
+        "vfx": "dash"
+      },
+      "wolf": {
+        "element": "metal",
+        "tier": 2,
+        "vfx": "summon"
+      },
+      "polar_bear": {
+        "element": "ice",
+        "tier": 3,
+        "vfx": "cone"
+      },
+      "hippo": {
+        "element": "water",
+        "tier": 3,
+        "vfx": "surf"
+      },
+      "panda": {
+        "element": "wood",
+        "tier": 2,
+        "vfx": "cast"
+      },
+      "giraffe": {
+        "element": "wind",
+        "tier": 2,
+        "vfx": "ring"
+      },
+      "elephant": {
+        "element": "rock",
+        "tier": 3,
+        "vfx": "ring"
+      },
+      "baby": {
+        "element": "rock",
+        "tier": 1,
+        "vfx": "ring"
+      }
+    },
+    "arenaSkills": {
+      "_doc": "Kỹ năng Đấu trường của Linh Thú, MỘT chiêu mỗi hệ (thẻ creatures.<id>.arena.skill ghi id ở đây), viết đúng dạng thẻ Đấu trường (arena-card) và ghép từ đúng mảnh kỹ năng của thú sở thú; element = hành để client vẽ hiệu ứng và phát tiếng skill_<hành>_*. Kho Chiêu liệt kê chúng là chiêu kind 'arena' qua arenaSkillTags; số không đổi.",
+      "spirit_kim": {
+        "id": "spirit_kim",
+        "name": "Chém Kim Quang",
+        "sfx": "XOẸT!",
+        "desc": "Một nhát chém vàng rộng phía trước: 40 sát thương, đẩy lùi",
+        "anim": "goldSlash",
+        "element": "kim",
+        "cd": 5,
+        "w": 0.28,
+        "shape": {
+          "type": "sector",
+          "r": 3.4,
+          "arcRad": 2.2,
+          "dir": "front"
+        },
+        "foe": {
+          "damage": 40,
+          "knock": 8
+        }
+      },
+      "spirit_moc": {
+        "id": "spirit_moc",
+        "name": "Rễ Trói",
+        "sfx": "RẮC RẮC!",
+        "desc": "Rễ cây trồi lên quanh mình 4,5 m: không mất máu nhưng địch bị trói chân (chậm) và yếu đi 3 giây",
+        "anim": "rootSnare",
+        "element": "moc",
+        "cd": 8,
+        "w": 0.32,
+        "shape": {
+          "type": "circle",
+          "r": 4.5
+        },
+        "foe": {
+          "weak": 3,
+          "slow": 3
+        }
+      },
+      "spirit_thuy": {
+        "id": "spirit_thuy",
+        "name": "Sóng Cuộn",
+        "sfx": "ÀO ÀO!",
+        "desc": "Sóng nước cuộn quanh mình 3,4 m: 30 sát thương, hất văng ra xa",
+        "anim": "waterRing",
+        "element": "thuy",
+        "cd": 5,
+        "w": 0.34,
+        "shape": {
+          "type": "circle",
+          "r": 3.4
+        },
+        "foe": {
+          "damage": 30,
+          "knock": 12
+        },
+        "backstab": false
+      },
+      "spirit_hoa": {
+        "id": "spirit_hoa",
+        "name": "Phun Lửa",
+        "sfx": "PHỪNG!",
+        "desc": "Phun lửa hình quạt phía trước: 26 sát thương và cháy thêm 3 giây (6 máu/giây)",
+        "anim": "fireFan",
+        "element": "hoa",
+        "cd": 5,
+        "w": 0.3,
+        "shape": {
+          "type": "sector",
+          "r": 4,
+          "arcRad": 2,
+          "dir": "front"
+        },
+        "foe": {
+          "damage": 26,
+          "bleed": {
+            "dps": 6,
+            "sec": 3
+          }
+        }
+      },
+      "spirit_tho": {
+        "id": "spirit_tho",
+        "name": "Địa Chấn",
+        "sfx": "ẦM!",
+        "desc": "Dậm đất quanh mình 3,8 m: 24 sát thương, choáng 1 giây",
+        "anim": "quake",
+        "element": "tho",
+        "cd": 7,
+        "w": 0.4,
+        "shape": {
+          "type": "circle",
+          "r": 3.8
+        },
+        "foe": {
+          "damage": 24,
+          "knock": 5,
+          "stun": 1
+        },
+        "backstab": false
+      }
+    },
+    "arenaSkillTags": {
+      "_about": "Hệ, bậc, kiểu hình của 5 chiêu Đấu trường theo hệ (arenaSkills) trong Kho Chiêu",
+      "spirit_kim": {
+        "element": "metal",
+        "tier": 2,
+        "vfx": "slash"
+      },
+      "spirit_moc": {
+        "element": "wood",
+        "tier": 2,
+        "vfx": "snare"
+      },
+      "spirit_thuy": {
+        "element": "water",
+        "tier": 2,
+        "vfx": "ring"
+      },
+      "spirit_hoa": {
+        "element": "fire",
+        "tier": 2,
+        "vfx": "cone"
+      },
+      "spirit_tho": {
+        "element": "rock",
+        "tier": 2,
+        "vfx": "ring"
+      }
+    },
+    "status": {
+      "_about": "Trạng thái lên địch: MỘT danh sách cho mọi chế độ. word = chữ người chơi thấy (đấu trường, khay chiêu, phòng chờ Đua Mây); lane = đòn nó gây ra ở Đua Mây làn (cloudRace.hits; null = không có đòn riêng, tính theo sát thương). Đấu trường chạy nó ở server/src/arena/brawl.js, Đua Mây ở shared/lane-race raceHitOf (thứ tự mạnh nhất trước: đóng băng, tê liệt, lóa, hất/choáng, đẩy, sát thương, cháy, chậm/yếu). Chiêu mới chỉ được dùng các trạng thái ở đây; thêm trạng thái = thêm dòng này + luật ở brawl.js + đòn ở raceHitOf.",
+      "dmg": {
+        "word": "Sát thương",
+        "lane": "spin"
+      },
+      "knock": {
+        "word": "Đẩy lùi",
+        "lane": "bump"
+      },
+      "stun": {
+        "word": "Choáng",
+        "lane": "toss"
+      },
+      "slow": {
+        "word": "Làm chậm",
+        "lane": "slow"
+      },
+      "weak": {
+        "word": "Làm yếu",
+        "lane": "slow"
+      },
+      "freeze": {
+        "word": "Đóng băng",
+        "lane": "freeze"
+      },
+      "toss": {
+        "word": "Hất tung",
+        "lane": "toss"
+      },
+      "shock": {
+        "word": "Tê liệt",
+        "lane": "shock"
+      },
+      "blind": {
+        "word": "Lóa mắt",
+        "lane": "blind"
+      },
+      "burn": {
+        "word": "Cháy",
+        "lane": "singe"
+      },
+      "bleed": {
+        "word": "Chảy máu",
+        "lane": null
+      }
+    }
+  }
+}

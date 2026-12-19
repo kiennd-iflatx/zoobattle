@@ -1,0 +1,39 @@
+/* ── Floating animal action icons ─────────────────────────────── */
+/* Above name tags (5) so the menu is never covered; below joystick (7), dock and panels */
+#animalIcons { position: fixed; inset: 0; pointer-events: none; z-index: var(--ui-z-label); overflow: hidden; }
+.ai-hint, .ai-menu { position: absolute; top: 0; left: 0; transform-origin: 50% 100%; will-change: transform;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ui-black) 30%, transparent)); }
+.ai-hint[hidden], .ai-menu[hidden] { display: none; }
+.ai-hint { display: flex; align-items: baseline; gap: var(--ui-space-1); padding: var(--ui-space-0) var(--ui-space-2h); border-radius: var(--ui-radius-pill);
+  background: color-mix(in srgb, var(--ui-white) 95%, transparent); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.4 var(--font); white-space: nowrap;
+  animation: ai-pop var(--ui-dur-m) ease-out; }
+.ai-hint b { color: var(--ui-sun-d); letter-spacing: 1px; }
+.ai-menu { display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-1); pointer-events: auto;
+  animation: ai-pop var(--ui-dur-m) ease-out; }
+.ai-menu-name { padding: var(--ui-space-0) var(--ui-space-2); border-radius: var(--ui-radius-pill); background: color-mix(in srgb, var(--ui-on-sun) 75%, transparent); color: var(--ui-white);
+  font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.4 var(--font); white-space: nowrap; }
+.ai-menu-row { display: flex; gap: var(--ui-space-2); }
+.ai-btn { width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ui-white) 90%, transparent);
+  font-size: var(--ty-section-fs); line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0; outline: none; transition: transform var(--ui-dur-s) ease, border-color var(--ui-dur-m), background var(--ui-dur-m); }
+.ai-btn { position: relative; }
+.ai-btn[hidden] { display: none; }
+.ai-feed-wrap { position: relative; display: flex; gap: var(--ui-space-1); align-items: stretch; }
+/* The food picker: a tab of its own beside the feed button (split button), full height, never over its corner;
+   greyed (not gone) with one kind of food, so the row never moves under the finger */
+.ai-food-row[hidden] { display: none; }
+.ai-food-row { display: flex; gap: var(--ui-space-1); padding: var(--ui-space-1) var(--ui-space-2); border-radius: var(--ui-radius-m); background: color-mix(in srgb, var(--ui-white) 92%, transparent); }
+.ai-btn:hover { transform: scale(1.15); border-color: var(--ui-sun); }
+.ai-btn:active { transform: scale(.88); }
+.ai-btn.empty { background: color-mix(in srgb, var(--ui-floor-dusk) 60%, transparent); filter: grayscale(1); opacity: .7; }
+@keyframes ai-pop { from { transform: scale(0); opacity: 0; } to { opacity: 1; } }
+/* Touch: just the 44 px tap minimum; the old 50 px buttons swallowed a phone screen */
+.touch .ai-btn { width: 44px; height: 44px; font-size: var(--ty-section-fs); }
+.touch .ai-food-row { gap: var(--ui-space-2); padding: var(--ui-space-2) var(--ui-space-2); }
+body.ai-hover #stage canvas { cursor: pointer; }
+/* Player rings + the name hint over a head (ui/player-icons.js); the card itself is the play-together view (ui/playtogether-view.js) */
+#playerIcons { position: fixed; inset: 0; pointer-events: none; z-index: var(--ui-z-label); overflow: hidden; }
+body.pi-hover #stage canvas { cursor: pointer; }
+/* the card has its own close button: the hand button shows no "Close" word while it is open */
+body.pi-card-open #promptLabel { visibility: hidden; }
+body.editor #animalIcons { display: none !important; }

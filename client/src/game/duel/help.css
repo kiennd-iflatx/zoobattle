@@ -1,0 +1,5 @@
+/* How a match goes (game/duel/help.js): the dim area round the page (the page is ui/duelhelp-view.js) and the paintings it is given. */
+.dg { position: fixed; inset: 0; z-index: calc(var(--ui-z-joy) + 1); background: color-mix(in srgb, var(--ui-ink) 66%, transparent); touch-action: manipulation; }
+.dg-art { position: relative; display: block; width: 100%; height: 100%; background: var(--el); }
+.dg-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.dg-img.letter { display: grid; place-items: center; font: var(--ty-fw-black) var(--ty-title-side-fs)/1 var(--font); color: var(--ui-tip-ink); }

@@ -1,0 +1,897 @@
+{
+  "bots": {
+    "worlds": {
+      "_about": "Thế giới của người chơi máy (bots/world-plan.js, play-home.js 'build'): mỗi bot một KẾ HOẠCH riêng sinh từ seed của nó (chủ đề × bố cục × gu × hướng × lật gương), rồi xây dần từng bước qua ZOO_PLACE / PLACE_MANY / PLACE_TEMPLATE / PEN / BUY_ANIMAL / LABEL như người, bằng xu của mình. tastes: tidy (~25%: nhà trưng bày, đồ đối xứng dọc lối) / normal / lazy; byPersona = trọng số [tidy, normal, lazy] theo tính cách; plots = số khu [min, max]; lineEvery / lightEvery = khoảng cách ô giữa các món cây / đèn dọc lối (0 = không); verge = lát viền cỏ hai bên lối; gate = xác suất có Cổng Chào; signs = số biển; animals = số thú mua cho mỗi chuồng [min, max]; focal = xác suất có quảng trường cuối lối (ring/square luôn có); benches = ghế dọc lối; accents = có món điểm nhấn dọc lối; maxTplPrice = mẫu đắt hơn không chọn; areas = khu không rào được chọn; perVisit = số bước tối đa mỗi lần về xây; layoutBias = trọng số bố cục. themes: biomes = loại chuồng ưa chuộng (mẫu pen), road / verge = gạch lối / viền, big / small = cây lớn / cây nhỏ dọc lối, light = đèn, accent = món điểm nhấn, names = tên thế giới ({n} = tên bot). headings = hướng lối chính so với ô xuất hiện (N lên, E phải, W trái; không đi về phía Chuồng Quý). Tiền: một kế hoạch tidy đầy đủ ≤ costCap.tidy xu (tests).",
+      "headings": { "0": 2, "1": 4, "3": 4 },
+      "layouts": { "avenue": 1, "ring": 1, "square": 1, "trail": 1, "block": 1 },
+      "costCap": { "tidy": 9500000, "normal": 6000000, "lazy": 2500000 },
+      "tastes": {
+        "tidy": {
+          "weightByPersona": { "stroller": 2, "builder": 5, "raider": 0.8, "collector": 3, "fighter": 1 },
+          "plots": [6, 8], "lineEvery": 3, "lightEvery": 6, "verge": true, "gate": 1, "signs": 2, "animals": [2, 2],
+          "focal": 1, "benches": true, "accents": 3, "perVisit": 5, "maxTplPrice": 1000000, "pensShare": 0.55,
+          "areas": ["flower_garden", "playground", "fish_pond", "food_street", "rest_corner"],
+          "layoutBias": { "avenue": 3, "ring": 3, "square": 3, "trail": 1, "block": 1 }
+        },
+        "normal": {
+          "weightByPersona": { "stroller": 5.5, "builder": 4, "raider": 5.2, "collector": 5.5, "fighter": 5 },
+          "plots": [4, 6], "lineEvery": 6, "lightEvery": 12, "verge": false, "gate": 0.5, "signs": 1, "animals": [1, 2],
+          "focal": 0.4, "benches": false, "accents": 1, "perVisit": 4, "maxTplPrice": 800000, "pensShare": 0.6,
+          "areas": ["rest_corner", "flower_garden", "fish_pond", "playground"],
+          "layoutBias": { "avenue": 2, "ring": 2, "square": 2, "trail": 2, "block": 2 }
+        },
+        "lazy": {
+          "weightByPersona": { "stroller": 2.5, "builder": 1, "raider": 4, "collector": 1.5, "fighter": 4 },
+          "plots": [3, 3], "lineEvery": 9, "lightEvery": 0, "verge": false, "gate": 0, "signs": 0, "animals": [1, 1],
+          "focal": 0, "benches": false, "accents": 0, "perVisit": 3, "maxTplPrice": 620000, "pensShare": 0.67,
+          "areas": ["rest_corner"],
+          "layoutBias": { "avenue": 3, "ring": 0, "square": 0, "trail": 3, "block": 1 }
+        }
+      },
+      "themes": {
+        "savanna": { "weight": 1, "biomes": ["savanna"], "road": "floor_gravel", "verge": "floor_sand", "big": ["acacia_tree"], "small": ["tall_grass", "rock", "bush"], "light": "lamp_garden", "accent": ["haystack", "rock"], "names": ["Thảo Nguyên {n}", "Sở thú Nắng Vàng của {n}", "Safari {n}"] },
+        "arctic": { "weight": 1, "biomes": ["arctic"], "road": "floor_white", "verge": "floor_snow", "big": ["tree_pine", "snow_tree"], "small": ["snow_pile", "rock"], "light": "ice_lantern", "accent": ["snowman", "snow_pile"], "names": ["Xứ Tuyết {n}", "Vườn Băng của {n}", "Bắc Cực {n}"] },
+        "tropical": { "weight": 1, "biomes": ["tropical"], "road": "floor_wood", "verge": "floor_grass", "big": ["palm"], "small": ["flower_bush", "big_leaf", "bamboo"], "light": "lantern_hoian", "accent": ["balloons", "flower_bush"], "names": ["Rừng Nhiệt Đới {n}", "Đảo Cọ của {n}", "Thảo cầm viên {n}"] },
+        "forest": { "weight": 1, "biomes": ["forest", "temperate"], "road": "floor_gravel", "verge": "floor_grass", "big": ["tree", "tree_pine"], "small": ["fern", "mushroom", "bush"], "light": "lamp_garden", "accent": ["birdhouse", "mushroom"], "names": ["Rừng Nhỏ {n}", "Khu Rừng của {n}", "Sở thú Xanh {n}"] },
+        "nocturnal": { "weight": 0.6, "biomes": ["nocturnal"], "road": "floor_stone", "verge": "floor_dirt", "big": ["dead_tree", "tree_pine"], "small": ["glow_mushroom", "stalagmite", "fern"], "light": "night_lamp", "accent": ["pumpkin", "glow_mushroom"], "names": ["Vườn Đêm {n}", "Sở thú Đêm của {n}", "Hang Đom Đóm {n}"] },
+        "temperate": { "weight": 1, "biomes": ["temperate", "forest"], "road": "floor_brick", "verge": "floor_grass", "big": ["tree", "tree_dao"], "small": ["flower_bush", "bush"], "light": "lamp_post", "accent": ["topiary_bunny", "birdhouse"], "names": ["Vườn Thú {n}", "Công Viên của {n}", "Sở thú {n}"] },
+        "wetland": { "weight": 0.8, "biomes": ["wetland"], "road": "floor_dock", "verge": "floor_grass", "big": ["tree", "bamboo"], "small": ["fern", "tall_grass", "flower_bush"], "light": "lamp_garden", "accent": ["birdhouse", "flower_bush"], "names": ["Đầm Sen {n}", "Bến Nước của {n}", "Vườn Đầm {n}"] },
+        "farm": { "weight": 1, "biomes": ["farm"], "road": "floor_dirt", "verge": "floor_grass", "big": ["tree"], "small": ["haystack", "flower_bush", "scarecrow"], "light": "lamp_garden", "accent": ["wheelbarrow", "scarecrow"], "names": ["Trang trại {n}", "Nông Trại Vui của {n}", "Vườn Quê {n}"] },
+        "mixed": { "weight": 1.2, "biomes": [], "road": null, "verge": null, "big": [], "small": [], "light": null, "accent": [], "names": ["Sở thú {n}", "Thế giới của {n}", "Khu Vui {n}", "{n} Zoo"] }
+      }
+    },
+    "_doc": "Người chơi máy (npm run bots, bots/). Lịch, tính cách, mức đông chỉ cho tiến trình bot. serverRules: luật server cho tài khoản is_bot (raid/house.js): một người thật bị bot trộm tối đa realVictimRaidsPerDay lần mỗi ngày (lượt bot trả thù tính trong đó); bot trộm bị ngỗng thấy xa hơn guardSightMult lần và phải đứng dụ lâu hơn lureHoldMult lần; bot trộm nhà người thật từ cấp realHouseMinLevel (cả bot và chủ nhà) và tài khoản chủ nhà từ realHouseMinAccountDays ngày (người thật vẫn theo raid.match); bot không có Hệ số Bậc và xu từ chơi lặp lại (rewards.bac.scaled, Hũ Xu, vét hũ) của bot tối đa repeatCoinsPerDay mỗi ngày UTC (≈ một người chăm chơi 90 phút/ngày); bot trả thù (một lần mỗi vụ người thật trộm nhà bot) được vào trong revengeHours giờ sau vụ, chờ hết Khiên Thú của nhà kia, và vụ trả thù của bot người kia trả thù lại được. houses = thế trận nhà bot, revenge = lịch trả thù.",
+    "serverRules": { "realVictimRaidsPerDay": 1, "guardSightMult": 1.35, "lureHoldMult": 1.4, "realHouseMinLevel": 5, "realHouseMinAccountDays": 1, "repeatCoinsPerDay": 6000000, "revengeHours": 48 },
+    "houses": {
+      "_about": "Nhà của người chơi máy (bots/play-home.js): mỗi bot một tính cách xây nhà (life.js chọn theo weight, cố định theo bot). items = đồ phòng thủ theo thứ tự ưu tiên, dx/dz = ô lệch từ tâm Chuồng Quý theo hướng chuồng (bots/house-plan.js: dz > 0 = phía sau chuồng, xa cổng vào; dx = sang ngang; chuồng 10×10 nên cần |dx| hoặc |dz| ≥ 8 mới ngoài vùng raid.pen.defenseClear); bot đặt lần lượt trong giới hạn cấp chuồng và tiền, qua đúng tin nhắn ZOO_PLACE như người. penLevelMax = cấp Chuồng Quý bot chịu nâng tới (Quái lên tới cấp có Ngỗng Đầu Đàn). minExposed = số thú quý ngoài Ổ Bảo Vệ bot luôn giữ (thiếu thì mua trứng Chợ Trứng, ấp; không Gộp Sao dưới số đó).",
+      "minExposed": 2,
+      "styles": {
+        "lazy": { "name": "Lười", "weight": 3, "penLevelMax": 3, "items": [
+          { "tool": "raid_goose", "dx": 0, "dz": 9 },
+          { "tool": "raid_banana", "dx": -3, "dz": 8 },
+          { "tool": "raid_banana", "dx": 3, "dz": 8 }
+        ] },
+        "smart": { "name": "Khôn", "weight": 4, "penLevelMax": 7, "items": [
+          { "tool": "raid_goose", "dx": 0, "dz": 9 },
+          { "tool": "raid_goose", "dx": 9, "dz": 3 },
+          { "tool": "raid_banana", "dx": -3, "dz": 8 },
+          { "tool": "raid_banana", "dx": 3, "dz": 8 },
+          { "tool": "raid_goose", "dx": -9, "dz": 3 },
+          { "tool": "raid_siren", "dx": -9, "dz": -3 },
+          { "tool": "raid_mud", "dx": 9, "dz": -4 },
+          { "tool": "raid_scarecrow", "dx": 0, "dz": -9 }
+        ] },
+        "nasty": { "name": "Quái", "weight": 2, "penLevelMax": 8, "items": [
+          { "tool": "raid_goose", "dx": 0, "dz": 9 },
+          { "tool": "raid_goose", "dx": 9, "dz": 3 },
+          { "tool": "raid_banana", "dx": -3, "dz": 8 },
+          { "tool": "raid_banana", "dx": 3, "dz": 8 },
+          { "tool": "raid_goose", "dx": -9, "dz": 3 },
+          { "tool": "raid_scarecrow", "dx": -6, "dz": 9 },
+          { "tool": "raid_dog", "dx": 6, "dz": 9 },
+          { "tool": "raid_siren", "dx": -9, "dz": -3 },
+          { "tool": "raid_net", "dx": 0, "dz": 11 },
+          { "tool": "raid_mud", "dx": 9, "dz": -4 },
+          { "tool": "raid_paint", "dx": -8, "dz": 7 },
+          { "tool": "raid_decoy", "dx": 8, "dz": 7 },
+          { "tool": "raid_monkey", "dx": 0, "dz": -9 },
+          { "tool": "raid_banana", "dx": -9, "dz": 0 }
+        ] }
+      }
+    },
+    "revenge": {
+      "_about": "Bot trả thù (bots/revenge.js, chạy trong runner): người thật trộm được thú nhà bot thì chính bot đó LUÔN đi trộm lại nhà người đó, một lần, vào lúc ngẫu nhiên delayMin phút (từ..tới) sau vụ trộm. Đến giờ mà nhà kia đang có Khiên Thú thì đợi hết khiên, mà người đó hôm nay đã bị bot trộm đủ serverRules.realVictimRaidsPerDay thì dời sang ngày UTC sau; mỗi lần dời cộng thêm retrySpreadMin phút ngẫu nhiên. Quá serverRules.revengeHours giờ thì thôi. skill = xác suất bot chơi khéo lượt đó theo cấp người bị trả thù ([cấp từ, xác suất]): khéo thì vòng ra sau chuồng, chọn đúng món, chạy cổng gần nhất; vụng thì đưa sai món vài lần, đi thẳng qua ngỗng, chạy cổng xa. Bot vẫn chịu đủ luật của bot trộm (serverRules). checkSec = nhịp runner xem việc. Cờ dev BOT_REVENGE_SCALE (vd 0.01) nhân delayMin để thử nhanh, không đổi số thật.",
+      "delayMin": [10, 480],
+      "retrySpreadMin": [5, 40],
+      "checkSec": 30,
+      "skill": [[1, 0.35], [5, 0.5], [10, 0.65]]
+    },
+    "dayOffsetMin": 420,
+    "roster": { "size": 500, "seed": 20261205, "epochDay": 20791, "joinSpreadDays": 10 },
+    "languages": {
+      "_about": "Ngôn ngữ của bot (bots/life.js languageOf / pickLanguage): mỗi bot có MỘT ngôn ngữ cố định theo hạt (roster = trọng số khi gieo các tài khoản; tên lấy từ hồ tên intlNames của ngôn ngữ đó, vi dùng bots.names). Phòng có người thật nói ngôn ngữ nào (ROOM_JOINED.langs, từ lang máy khách gửi ở ROOM_JOIN) thì bot vào phòng được chọn theo byRoomLang[ngôn ngữ người] cộng dồn theo số người; phòng chưa có người (hoặc ngôn ngữ lạ) dùng empty. Câu chat của bot là nhãn (sticker) + hạt: mỗi máy khách tự viết câu bằng ngôn ngữ của mình (social.chat + i18n/en/chat.json), nên bot không nói tiếng Việt trong phòng tiếng Anh. chatLang = ngôn ngữ câu chat theo ngôn ngữ bot (mặc định en).",
+      "roster": {
+        "en": 38,
+        "es": 11,
+        "pt": 12,
+        "tr": 8,
+        "pl": 6,
+        "de": 6,
+        "fr": 5,
+        "vi": 14
+      },
+      "byRoomLang": {
+        "vi": {
+          "vi": 88,
+          "en": 8,
+          "es": 1,
+          "pt": 1,
+          "tr": 1,
+          "pl": 1
+        },
+        "en": {
+          "en": 42,
+          "es": 12,
+          "pt": 14,
+          "tr": 9,
+          "pl": 7,
+          "de": 7,
+          "fr": 6,
+          "vi": 3
+        }
+      },
+      "empty": {
+        "en": 42,
+        "es": 12,
+        "pt": 14,
+        "tr": 9,
+        "pl": 7,
+        "de": 7,
+        "fr": 6,
+        "vi": 3
+      },
+      "chatLang": {
+        "vi": "vi",
+        "default": "en"
+      }
+    },
+    "intlNames": {
+      "_about": "Hồ tên quốc tế (bots/life.js intlName). styles = kiểu tên: given (Mateo), given_num (luna_22, Kaan07), given_tag (Zofia_pro), handle (tên có sẵn trong pools[lang].handles), compound (PixelPanda = adjectives × nouns, đôi khi thêm số), snake (pixel_panda). Tên dài quá PLAYER_NAME_MAX thì thử lại. Không dùng tên người nổi tiếng hay từ nhạy cảm (test kiểm).",
+      "styles": [
+        {
+          "kind": "given",
+          "weight": 18
+        },
+        {
+          "kind": "given_num",
+          "weight": 24
+        },
+        {
+          "kind": "given_tag",
+          "weight": 6
+        },
+        {
+          "kind": "handle",
+          "weight": 14
+        },
+        {
+          "kind": "compound",
+          "weight": 28
+        },
+        {
+          "kind": "snake",
+          "weight": 10
+        }
+      ],
+      "numberChance": 0.3,
+      "years": [
+        2004,
+        2013
+      ],
+      "adjectives": [
+        "Pixel",
+        "Lucky",
+        "Sunny",
+        "Turbo",
+        "Cosmic",
+        "Fuzzy",
+        "Happy",
+        "Mighty",
+        "Tiny",
+        "Sleepy",
+        "Cheeky",
+        "Fluffy",
+        "Neon",
+        "Cozy",
+        "Wild",
+        "Jolly",
+        "Swift",
+        "Crazy",
+        "Brave",
+        "Silly",
+        "Zippy",
+        "Moon",
+        "Star",
+        "Frosty",
+        "Mystic",
+        "Ninja",
+        "Epic",
+        "Funky",
+        "Mega",
+        "Zoo",
+        "Berry",
+        "Candy",
+        "Rocket",
+        "Snowy",
+        "Dizzy",
+        "Bouncy"
+      ],
+      "nouns": [
+        "Panda",
+        "Fox",
+        "Tiger",
+        "Koala",
+        "Penguin",
+        "Otter",
+        "Llama",
+        "Owl",
+        "Bunny",
+        "Wolf",
+        "Dragon",
+        "Gecko",
+        "Hippo",
+        "Zebra",
+        "Lion",
+        "King",
+        "Queen",
+        "Rider",
+        "Hero",
+        "Gamer",
+        "Wizard",
+        "Keeper",
+        "Cub",
+        "Turtle",
+        "Monkey",
+        "Giraffe",
+        "Raccoon",
+        "Hamster",
+        "Walrus",
+        "Badger",
+        "Moose"
+      ],
+      "tags": [
+        "zoo",
+        "pro",
+        "gg",
+        "xd",
+        "fx",
+        "play",
+        "hq",
+        "fan",
+        "yt"
+      ],
+      "pools": {
+        "en": {
+          "givens": {
+            "boy": [
+              "Jack",
+              "Liam",
+              "Noah",
+              "Ethan",
+              "Mason",
+              "Logan",
+              "Owen",
+              "Caleb",
+              "Jake",
+              "Ben",
+              "Sam",
+              "Max",
+              "Leo",
+              "Finn",
+              "Dylan",
+              "Tyler",
+              "Ryan",
+              "Nick",
+              "Connor",
+              "Aiden",
+              "Eli",
+              "Cole",
+              "Theo",
+              "Oliver"
+            ],
+            "girl": [
+              "Emma",
+              "Mia",
+              "Ava",
+              "Lily",
+              "Chloe",
+              "Ella",
+              "Grace",
+              "Zoe",
+              "Ruby",
+              "Nora",
+              "Lucy",
+              "Hannah",
+              "Amy",
+              "Ivy",
+              "Maya",
+              "Kate",
+              "Sophie",
+              "Alice",
+              "Layla",
+              "Piper"
+            ]
+          },
+          "handles": [
+            "mr_waffles",
+            "nova.exe",
+            "tinyTiger9",
+            "SleepyOtter",
+            "Bluebird_7",
+            "TacoTuesday",
+            "sunny_side",
+            "FoxyRoxy",
+            "ZooKing",
+            "PixelPanda",
+            "luna_22",
+            "jellybean99"
+          ]
+        },
+        "es": {
+          "givens": {
+            "boy": [
+              "Mateo",
+              "Santiago",
+              "Diego",
+              "Carlos",
+              "Javier",
+              "Pablo",
+              "Hugo",
+              "Lucas",
+              "Sergio",
+              "Adrián",
+              "Álvaro",
+              "Iván",
+              "Nico",
+              "Dani"
+            ],
+            "girl": [
+              "Sofía",
+              "Valentina",
+              "Camila",
+              "Lucía",
+              "Paula",
+              "Carla",
+              "Marta",
+              "Elena",
+              "Daniela",
+              "Andrea",
+              "Isabela",
+              "Julia",
+              "Vale",
+              "Mía"
+            ]
+          },
+          "handles": [
+            "el_gato_loco",
+            "pollito77",
+            "chuchi_09",
+            "lobito_azul",
+            "churro_king",
+            "mono_feliz",
+            "tortuga_ninja",
+            "luna_sol"
+          ]
+        },
+        "pt": {
+          "givens": {
+            "boy": [
+              "Gabriel",
+              "Pedro",
+              "Guilherme",
+              "Rafael",
+              "Thiago",
+              "Bruno",
+              "Lucas",
+              "Davi",
+              "Caio",
+              "Enzo",
+              "Vitor",
+              "Matheus",
+              "Gui",
+              "Dudu"
+            ],
+            "girl": [
+              "Beatriz",
+              "Ana",
+              "Julia",
+              "Larissa",
+              "Mariana",
+              "Isabela",
+              "Bianca",
+              "Luiza",
+              "Camila",
+              "Fernanda",
+              "Leticia",
+              "Gabi",
+              "Lari",
+              "Bia"
+            ]
+          },
+          "handles": [
+            "gatinho_10",
+            "bolinho_bro",
+            "brasa_gamer",
+            "pastel_de_nata",
+            "onca_pintada",
+            "macaquinho7",
+            "tucano_azul",
+            "pipoca_doce"
+          ]
+        },
+        "tr": {
+          "givens": {
+            "boy": [
+              "Kaan",
+              "Emre",
+              "Mert",
+              "Burak",
+              "Yusuf",
+              "Efe",
+              "Arda",
+              "Can",
+              "Deniz",
+              "Baran",
+              "Ege",
+              "Kerem",
+              "Berk",
+              "Onur"
+            ],
+            "girl": [
+              "Elif",
+              "Zeynep",
+              "Defne",
+              "Ecrin",
+              "Selin",
+              "Ceren",
+              "Melis",
+              "Naz",
+              "Duru",
+              "Ipek",
+              "Asya",
+              "Eylul",
+              "Yagmur",
+              "Buse"
+            ]
+          },
+          "handles": [
+            "kedicik_34",
+            "simit_boy",
+            "minik_aslan",
+            "pamuk_06",
+            "sevimli_ayi",
+            "tilki_kaan",
+            "cilek_tatli",
+            "06_panda"
+          ]
+        },
+        "pl": {
+          "givens": {
+            "boy": [
+              "Jakub",
+              "Kacper",
+              "Szymon",
+              "Filip",
+              "Mateusz",
+              "Michał",
+              "Antoni",
+              "Bartek",
+              "Wojtek",
+              "Kuba",
+              "Tomek",
+              "Piotr",
+              "Kamil",
+              "Olek"
+            ],
+            "girl": [
+              "Zofia",
+              "Julia",
+              "Maja",
+              "Hanna",
+              "Lena",
+              "Ola",
+              "Natalia",
+              "Kasia",
+              "Ania",
+              "Magda",
+              "Weronika",
+              "Gosia",
+              "Basia",
+              "Iga"
+            ]
+          },
+          "handles": [
+            "pierogi_pro",
+            "kotek_99",
+            "zubr_gamer",
+            "bartek_21",
+            "misiek_zoo",
+            "lisek_rudy",
+            "zaba_ola",
+            "paczek_king"
+          ]
+        },
+        "de": {
+          "givens": {
+            "boy": [
+              "Leon",
+              "Finn",
+              "Paul",
+              "Jonas",
+              "Felix",
+              "Luca",
+              "Moritz",
+              "Lukas",
+              "Tim",
+              "Niklas",
+              "Jan",
+              "Elias",
+              "Ben",
+              "Jannik"
+            ],
+            "girl": [
+              "Lena",
+              "Emilia",
+              "Mia",
+              "Hannah",
+              "Lea",
+              "Anna",
+              "Clara",
+              "Frieda",
+              "Nele",
+              "Greta",
+              "Marie",
+              "Sophie",
+              "Lina",
+              "Jule"
+            ]
+          },
+          "handles": [
+            "brezel_bob",
+            "fuchs_42",
+            "kleiner_baer",
+            "nudel_nick",
+            "wolke7",
+            "tiger_tom",
+            "pixel_pia",
+            "gummibaer_9"
+          ]
+        },
+        "fr": {
+          "givens": {
+            "boy": [
+              "Hugo",
+              "Louis",
+              "Jules",
+              "Léo",
+              "Nathan",
+              "Théo",
+              "Gabin",
+              "Enzo",
+              "Mathis",
+              "Tom",
+              "Maël",
+              "Adrien",
+              "Axel",
+              "Noé"
+            ],
+            "girl": [
+              "Camille",
+              "Chloé",
+              "Léa",
+              "Manon",
+              "Inès",
+              "Jade",
+              "Louise",
+              "Emma",
+              "Zoé",
+              "Lola",
+              "Margot",
+              "Alice",
+              "Lou",
+              "Nina"
+            ]
+          },
+          "handles": [
+            "croissant_kid",
+            "petit_loup",
+            "chaton_77",
+            "baguette_bob",
+            "renard_roux",
+            "lapin_bleu",
+            "panda_fou",
+            "mimi_05"
+          ]
+        }
+      }
+    },
+    "homes": {
+      "_about": "Nhà bot ghép từ khối (bots/homes/): mỗi bot một nhà không giống nhà nào (chủ đề + bảng vật liệu + một khối cho mỗi vùng: cổng vào, điểm nhấn, nhà, góc kể chuyện, chuồng, vườn, khu lớn), lớn dần theo 4 bậc (bậc sau chỉ thêm vòng ngoài). planner: homes = nhà ghép, procedural = kế hoạch cũ bots/world-plan.js (công tắc quay lại). similarityMax = độ giống tối đa giữa hai nhà bot (vân tay bố cục, bots/homes/fingerprint.js; nhà nhân bản đổi màu ≥ 0,9, nhà ngẫu nhiên khác hẳn ~0,25). tierWeights = tỉ lệ bậc theo tính cách [bậc 1..4]; extraMax = phần bậc kế đã xây sẵn tối đa (lớn không đều). penLevelByTier = cấp Chuồng Quý bot nâng tới ở mỗi bậc. perVisit / burstPerVisit = số bước xây mỗi lần về nhà (burst khi nhà còn thấp hơn bậc của bot: bot mới được gieo vốn xây ngay). seed = vốn khởi đầu theo bậc qua hàng admin (scripts/bot-seed.js; coinsByTier xu, levelByTier cấp, jitter ± phần lệch mỗi bot). difficultyBands = điểm khó Đột Nhập (0..100, đo bằng scripts/home-raid-sim.js) mỗi bậc phải nằm trong; simRuns = số vụ trộm thử mỗi nhà.",
+      "planner": "homes",
+      "similarityMax": 0.5,
+      "tierWeights": {
+        "default": [40, 32, 20, 8],
+        "stroller": [45, 32, 17, 6], "builder": [22, 30, 28, 20], "raider": [45, 33, 16, 6], "collector": [34, 33, 22, 11], "fighter": [45, 32, 17, 6]
+      },
+      "extraMax": 0.6,
+      "penLevelByTier": [1, 2, 3, 4],
+      "perVisit": 6,
+      "burstPerVisit": 40,
+      "seed": { "coinsByTier": { "1": 5000000, "2": 10000000, "3": 18000000, "4": 30000000 }, "levelByTier": { "1": 8, "2": 15, "3": 25, "4": 40 }, "jitter": 0.25 },
+      "difficultyBands": { "1": [5, 45], "2": [25, 60], "3": [40, 75], "4": [60, 88] },
+      "simRuns": 8
+    },
+    "director": {
+      "_doc": "Điều phối bot luôn bật (bots/crowd.js, bots/runner.js). Tổng bot online = kẹp(budget × hệ số giờ − số người thật, min, max × hệ số giờ): máy chịu ~budget người cùng lúc, người thật vào thì bot rút bớt, min luôn giữ. Số người thật đếm từ các phòng sở thú có bot (tổng người trong phòng − bot của runner). Mỗi phòng sở thú giữ tổng (người + bot) quanh targetMin..targetMax × hệ số giờ (đổi mỗi targetRerollMin phút), tối đa maxBotsPerRoom bot một phòng; bot thừa ở nhà mình (xây, ấp trứng, đi thăm/trộm). Phòng thừa bot (quá surplusTolerance) thì bot về nhà, ngắt hẳn chỉ khi cả đoàn quá tổng quá tolerance. Vào rải dần: cách nhau spawnGapSec giây (nhanh hơn khi thiếu nhiều), ra về cách nhau leaveGapSec. fillAfterSec/fillJitterSec: bot lấp phòng chờ trò mà người thật mở. Đua Thú ở Sở Thú: fillTarget = số bot một người đứng một mình có (bốc một lần mỗi phòng chờ, cả hai đầu); mỗi người thật thêm vào lấy một chỗ của phần bot (tổng người + bot giữ ở fillTarget + 1, không quá chỗ của phòng); fillGapSec = cách nhau giữa hai bot vào.",
+      "budget": 500,
+      "min": 10,
+      "max": 400,
+      "tolerance": 3,
+      "targetMin": 60,
+      "targetMax": 120,
+      "targetRerollMin": 20,
+      "surplusTolerance": 2,
+      "planEverySec": 1,
+      "spawnGapSec": [2, 6],
+      "leaveGapSec": [5, 15],
+      "maxBotsPerRoom": 120,
+      "hourFloor": 0.4,
+      "hourFactor": [0.25, 0.15, 0.1, 0.1, 0.1, 0.2, 0.35, 0.45, 0.5, 0.5, 0.55, 0.65, 0.8, 0.6, 0.5, 0.55, 0.65, 0.75, 0.9, 1, 1, 0.9, 0.6, 0.4],
+      "rejoinCooldownMin": 10,
+      "fillAfterSec": 15,
+      "fillTarget": [3, 5],
+      "fillGapSec": [1, 2.5],
+      "fillJitterSec": 3,
+      "form": [0.7, 1],
+      "race": {
+        "_doc": "How a bot rides the animal race. paceBot = its own skill, one draw per bot, as a share of its mount's speed (a person rides ~1.0 with the skill; the bot rides its own strongest Linh Thú like a person, a free zoo mount when it has none); formJitter = its day-to-day swing a race. (A bot does not trip, take a wide line or press a skill.)",
+        "paceBot": [0.78, 1.02],
+        "formJitter": 0.06
+      }
+    },
+    "space": {
+      "_doc": "Giữ khoảng cách giữa bot (bots/space.js): khi bot chọn điểm đến (đi tới chuồng, quầy trò, boss, đám đông…) điểm được lệch sang chỗ trống nếu đã có người đứng trong gap mét hoặc có bot khác đang đi tới đó (nhớ trong holdSec). Lệch không quá min(radius, snap của nơi gọi) nên hành động ở đó vẫn trong tầm. minSnap: điểm đến đòi chính xác hơn mức này thì giữ nguyên. crowdMount: quanh điểm đến có từ ngần này người trở lên thì bot đang cưỡi Linh Thú xuống cưỡi trước khi tới.",
+      "gap": 1.3,
+      "radius": 3,
+      "tries": 8,
+      "holdSec": 20,
+      "minSnap": 1,
+      "crowdMount": 4
+    },
+    "brain": {
+      "stuckGiveUp": 3,
+      "headingJitterRad": 0.12,
+      "confusedPauseSec": [0.6, 1.8]
+    },
+    "names": {
+      "_doc": "Tên bot (bots/life.js nameAt): giống người chơi thật, không đánh số. styles = kiểu tên và trọng số: given (Linh), middle_given (Bảo Ngọc), full (Trần Minh Khoa), pet (biệt danh ở nhà: Mít, Su Kem), given_adj (Nam Lầy), handle (viết liền không dấu: linhcute, vyvy, nam2k10, khoa.tran), english (Lucky Panda), baby (Bé Na). Tên theo giới của nhân vật (girlCharacters = nhân vật nữ): givens / middles / adjectives có boy, girl (adjectives thêm any cho cả hai). Trùng tên người khác thì bot thử tên kế tiếp của chính nó (nameAt k = 1, 2…), không thêm số.",
+      "surnames": ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý", "Đinh", "Trương", "Mai", "Cao", "Lâm", "Tạ", "Châu", "Quách"],
+      "middles": {
+        "boy": ["Minh", "Quốc", "Tuấn", "Hải", "Đức", "Hoàng", "Nhật", "Đăng", "Hữu", "Văn", "Gia", "Bảo", "Thanh", "Thiên", "Khánh", "Anh", "Công", "Trọng"],
+        "girl": ["Ngọc", "Thảo", "Mai", "Thùy", "Phương", "Thu", "Kim", "Diệu", "Như", "Trúc", "Bích", "Hà", "Khánh", "Gia", "Bảo", "Minh", "Thanh", "Anh", "Xuân", "Tường"]
+      },
+      "givens": {
+        "boy": ["An", "Bình", "Dũng", "Duy", "Hùng", "Huy", "Khoa", "Long", "Nam", "Phát", "Phúc", "Quân", "Sơn", "Trí", "Bin", "Bảo", "Đạt", "Đông", "Hiếu", "Khang", "Khải", "Kiên", "Lâm", "Lộc", "Nghĩa", "Nguyên", "Phong", "Quang", "Tài", "Thắng", "Thịnh", "Tiến", "Toàn", "Trung", "Tú", "Tùng", "Việt", "Vinh", "Vũ", "Khôi", "Minh", "Tín", "Kiệt", "Bách", "Danh", "Huân", "Luân", "Nhân", "Sang", "Thiện", "Tuấn", "Hậu", "Hòa", "Đức", "Tí", "Tèo"],
+        "girl": ["Anh", "Chi", "Hân", "Hoa", "Lan", "Linh", "Mai", "Nhi", "Thư", "Trang", "Vy", "Yến", "Na", "Su", "Châu", "Giang", "Hạnh", "Hương", "Ly", "My", "Ngân", "Ngọc", "Nhung", "Phương", "Quỳnh", "Tâm", "Thảo", "Thủy", "Trinh", "Uyên", "Vân", "Xuân", "Hà", "Tuệ", "Diệp", "Đan", "Ánh", "Hiền", "Loan", "Thơ", "Tiên", "Trâm", "Vi", "Hy", "Cốm", "Nga", "Thy"]
+      },
+      "pets": ["Mít", "Bơ", "Su Kem", "Bắp", "Cà Rốt", "Sóc Nâu", "Gấu Mập", "Mèo Ú", "Thỏ Ngọc", "Kẹo Ngọt", "Bánh Bao", "Tũn", "Bống", "Ốc", "Xoài", "Na Na", "Bông", "Cốm", "Sữa", "Bi", "Tôm", "Bột", "Mận", "Đậu", "Sún", "Ỉn", "Cam", "Bánh Gạo", "Trà Sữa", "Hạt Dẻ", "Mochi", "Nấm"],
+      "adjectives": {
+        "any": ["Ngố", "Lầy", "Kute", "Pro", "Mập", "Lùn", "Cute", "Hài", "Lém", "Ngầu", "Bựa", "Lười", "Vui Vẻ"],
+        "boy": ["Đẹp Trai", "Ròm"],
+        "girl": ["Xinh", "Dễ Thương", "Hiền"]
+      },
+      "handleTails": ["cute", "pro", "xinh", "vip", "kute", "123", "zz", "dz", "official", "gaming"],
+      "english": ["Lucky Panda", "ShadowFox", "PinkBunny", "Tiger Kid", "Mr Bean", "Kiwi", "Sunny", "Coco", "Daisy", "Snowy", "Panda Pro", "Captain Cat", "Lucky Star", "Moon Cake", "Honey Bear", "Ninja Duck", "Happy Hippo", "Banana Boy", "Milo", "Ruby"],
+      "styles": [
+        { "kind": "given", "weight": 3 },
+        { "kind": "middle_given", "weight": 4 },
+        { "kind": "full", "weight": 2 },
+        { "kind": "pet", "weight": 3 },
+        { "kind": "given_adj", "weight": 3 },
+        { "kind": "handle", "weight": 4 },
+        { "kind": "english", "weight": 1 },
+        { "kind": "baby", "weight": 1 }
+      ],
+      "babyPrefixes": ["Bé", "Cún", "Mèo", "Bo", "Út"],
+      "years": [
+        2008,
+        2015
+      ],
+      "girlCharacters": ["bluecoat", "violet", "pink", "redcap", "sunny", "guide"]
+    },
+    "looks": {
+      "characters": ["hero", "w1", "bluecoat", "violet", "grandpa", "dad", "kid", "hotdogfan", "pink", "redcap", "sunny", "guide"],
+      "hair": ["short", "long", "ponytail", "bob", "parted", "buzz", "bun", "curly", "afro", "bowl", "bedhead", "mullet"],
+      "face": ["plain", "sparkle", "happy", "blush", "smile", "brows", "freckles", "sleepy", "cool", "cat"],
+      "colour": ["espresso", "black", "chestnut", "walnut", "honey", "ginger", "blond", "rose"],
+      "overrideChance": 0.55,
+      "outfit": {
+        "_doc": "Gu ăn mặc riêng của mỗi bot (bots/life.js makeStyle, chọn có seed): xác suất tháo mũ / Phong cách khởi đầu bị giữ lại, xác suất có món ở mỗi ô, hạng mua rẻ (cheapMax = giá cao nhất của hạng đầu bảng), xác suất chọn món đắt trước, đổi dáng; changeRestSec = nghỉ giữa hai lần đổi đồ.",
+        "keepStarterHat": 0.1,
+        "keepStarterFlair": 0.1,
+        "slotChance": { "hat": 0.5, "body": 0.85, "legs": 0.65, "face": 0.4, "back": 0.4 },
+        "cheapMax": 300000,
+        "premiumFirst": 0.25,
+        "flairChance": 0.6,
+        "flairCount": 2,
+        "shapeChance": 0.5,
+        "changeRestSec": [900, 2400]
+      }
+    },
+    "hourProfiles": {
+      "student": [0, 0, 0, 0, 0, 0, 0.1, 0.1, 0, 0, 0, 0.1, 0.2, 0.2, 0.3, 0.5, 0.6, 0.7, 0.9, 1, 1, 0.8, 0.3, 0.05],
+      "evening": [0.05, 0, 0, 0, 0, 0, 0.1, 0.2, 0.2, 0.1, 0.1, 0.3, 0.5, 0.3, 0.2, 0.2, 0.3, 0.5, 0.8, 1, 1, 0.9, 0.5, 0.2],
+      "lunch": [0, 0, 0, 0, 0, 0.05, 0.2, 0.4, 0.4, 0.3, 0.4, 0.8, 1, 0.9, 0.4, 0.3, 0.3, 0.4, 0.6, 0.7, 0.6, 0.3, 0.1, 0],
+      "morning": [0, 0, 0, 0, 0, 0.2, 0.5, 0.8, 1, 0.7, 0.4, 0.3, 0.2, 0.2, 0.3, 0.4, 0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0, 0],
+      "night": [0.4, 0.5, 0.35, 0.2, 0.1, 0, 0, 0.05, 0.1, 0.1, 0.15, 0.2, 0.3, 0.25, 0.2, 0.3, 0.45, 0.6, 0.75, 0.9, 1, 1, 0.8, 0.6]
+    },
+    "returnCurve": [1, 0.85, 0.7, 0.6, 0.52, 0.45, 0.4, 0.34, 0.3, 0.27, 0.24, 0.22],
+    "personas": [
+      {
+        "id": "stroller",
+        "weight": 4,
+        "hours": "student",
+        "dayActiveScale": 0.9,
+        "speed": [0.6, 0.85],
+        "sessionsPerDay": [1, 2],
+        "sessionMinutes": { "median": 16, "sigma": 0.6, "min": 4, "max": 60 },
+        "watchChance": 0.7,
+        "watchSec": [8, 30],
+        "idleChance": 0.15,
+        "idleSec": [2, 8],
+        "wrongTurnChance": 0.08,
+        "spendKeep": 0.45,
+        "activities": {
+          "care": 5,
+          "wander": 4,
+          "snack": 2,
+          "chat": 2,
+          "quest": 2,
+          "collect": 1,
+          "shop": 1,
+          "concert": 2,
+          "chaos": 1,
+          "look": 1,
+          "box": 0.6,
+          "visit": 0.8,
+          "fight": 0.4,
+          "build": 0.4,
+          "raid": 0.2,
+          "tease": 0.5,
+          "spirit": 0.3,
+          "pen": 0.3
+        }
+      },
+      {
+        "id": "builder",
+        "weight": 3,
+        "hours": "lunch",
+        "dayActiveScale": 1,
+        "speed": [0.55, 0.8],
+        "sessionsPerDay": [1, 2],
+        "sessionMinutes": { "median": 22, "sigma": 0.5, "min": 6, "max": 70 },
+        "watchChance": 0.4,
+        "watchSec": [4, 12],
+        "idleChance": 0.12,
+        "idleSec": [2, 6],
+        "wrongTurnChance": 0.06,
+        "spendKeep": 0.2,
+        "activities": {
+          "build": 6,
+          "pen": 3,
+          "look": 2,
+          "visit": 2,
+          "care": 1.5,
+          "quest": 1.5,
+          "shop": 1,
+          "box": 1,
+          "spirit": 1,
+          "wander": 1,
+          "chat": 0.6,
+          "raid": 0.3,
+          "fight": 0.3,
+          "tease": 0.4,
+          "concert": 0.5,
+          "chaos": 0.6,
+          "collect": 0.8,
+          "snack": 0.8
+        }
+      },
+      {
+        "id": "raider",
+        "weight": 2,
+        "hours": "night",
+        "dayActiveScale": 0.85,
+        "speed": [0.75, 1],
+        "sessionsPerDay": [1, 2],
+        "sessionMinutes": { "median": 14, "sigma": 0.6, "min": 4, "max": 40 },
+        "watchChance": 0.2,
+        "watchSec": [2, 6],
+        "idleChance": 0.08,
+        "idleSec": [1, 4],
+        "wrongTurnChance": 0.12,
+        "spendKeep": 0.45,
+        "activities": {
+          "raid": 6,
+          "pen": 3,
+          "tease": 3,
+          "chaos": 1.5,
+          "care": 1,
+          "quest": 1,
+          "fight": 1,
+          "chat": 1,
+          "wander": 0.8,
+          "shop": 0.8,
+          "snack": 0.5,
+          "build": 0.6,
+          "visit": 1,
+          "look": 0.4,
+          "box": 0.5,
+          "spirit": 0.4,
+          "concert": 0.4,
+          "collect": 0.4
+        }
+      },
+      {
+        "id": "collector",
+        "weight": 3,
+        "hours": "evening",
+        "dayActiveScale": 0.9,
+        "speed": [0.65, 0.9],
+        "sessionsPerDay": [1, 3],
+        "sessionMinutes": { "median": 18, "sigma": 0.55, "min": 5, "max": 50 },
+        "watchChance": 0.45,
+        "watchSec": [4, 14],
+        "idleChance": 0.1,
+        "idleSec": [2, 6],
+        "wrongTurnChance": 0.07,
+        "spendKeep": 0.35,
+        "activities": {
+          "collect": 5,
+          "care": 3,
+          "box": 3,
+          "spirit": 3,
+          "quest": 2,
+          "shop": 1.5,
+          "look": 1.5,
+          "visit": 1.5,
+          "wander": 1,
+          "chat": 1,
+          "snack": 1,
+          "chaos": 1,
+          "concert": 0.6,
+          "fight": 0.5,
+          "build": 0.8,
+          "pen": 0.8,
+          "raid": 0.4,
+          "tease": 0.5
+        }
+      },
+      {
+        "id": "fighter",
+        "weight": 2,
+        "hours": "evening",
+        "dayActiveScale": 0.8,
+        "speed": [0.8, 1],
+        "sessionsPerDay": [1, 3],
+        "sessionMinutes": { "median": 12, "sigma": 0.65, "min": 3, "max": 40 },
+        "watchChance": 0.25,
+        "watchSec": [3, 8],
+        "idleChance": 0.1,
+        "idleSec": [1, 5],
+        "wrongTurnChance": 0.14,
+        "spendKeep": 0.4,
+        "activities": {
+          "fight": 6,
+          "tease": 2,
+          "chaos": 2,
+          "care": 1.5,
+          "quest": 1.5,
+          "concert": 1,
+          "chat": 1.2,
+          "wander": 1,
+          "look": 1,
+          "shop": 1,
+          "snack": 0.8,
+          "collect": 0.6,
+          "box": 0.6,
+          "spirit": 0.8,
+          "raid": 0.7,
+          "build": 0.3,
+          "pen": 0.4,
+          "visit": 0.5
+        }
+      }
+    ]
+  }
+}

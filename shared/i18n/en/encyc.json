@@ -1,0 +1,16 @@
+{
+  "prof_btnFind": "Find it",
+  "prof_btnPen": "Go to pen",
+  "prof_btnBoxes": "Open Gift Boxes",
+  "prof_btnMarket": "Open Animal Market",
+  "prof_btnAdopt": "Go home to adopt",
+  "prof_btnRaid": "Open Precious Pen",
+  "prof_inWorld.one": "In your world: {n}",
+  "prof_inWorld.other": "In your world: {n}",
+  "prof_inPen": "Precious Pen: {list}",
+  "prof_stampEnough": "Stamp ★{n}: enough to adopt {name}",
+  "prof_stampNeed": "Stamp ★{need} unlocks adopting {name} (you have {have})",
+  "prof_stampNone": "none",
+  "prof_lockMain": "Friendship {have}/{need}",
+  "prof_lockAlt": "or Stamp ★{n}"
+}

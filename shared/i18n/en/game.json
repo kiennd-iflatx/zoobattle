@@ -1,0 +1,15 @@
+{
+  "name": "MadZoo",
+  "sub": "Spirit Beast Duel",
+  "full": "MadZoo: Spirit Beast Duel",
+  "title": "MadZoo: Spirit Beast Duel – free online card duel game with Spirit Beasts",
+  "welcome": "Welcome to MadZoo: Spirit Beast Duel!",
+  "inviteShare": "Come play MadZoo: Spirit Beast Duel with me! Open the link to get a welcome gift 🎁 Invite code: {code}",
+  "photoShare": "A memory from MadZoo: Spirit Beast Duel",
+  "buildFailed": "Could not build the zoo — see the console",
+  "fpvExit": "Exit third-person view",
+  "fpvExitShort": "Exit",
+  "noWebgl": "Your browser could not start 3D graphics (WebGL). Turn on hardware acceleration, close some tabs and reload the page.",
+  "noWebgl": "Your browser could not start 3D graphics (WebGL). Turn on hardware acceleration, close some tabs and reload the page.",
+  "pawName": "Pet {name}"
+}

@@ -1,0 +1,8 @@
+/* Setup / 2D map editor */
+#setup {
+  position: fixed; inset: 0; z-index: var(--ui-z-max);
+  display: flex; flex-direction: column;
+  background: var(--ui-el-thuy-soft); color: var(--ink);
+}
+#setup.hidden { display: none; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

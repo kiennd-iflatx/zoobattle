@@ -1,0 +1,45 @@
+{
+  "characters": [
+    "nana",
+    "hero",
+    "w1",
+    "bluecoat",
+    "violet",
+    "grandpa",
+    "dad",
+    "kid",
+    "hotdogfan",
+    "pink",
+    "redcap",
+    "sunny",
+    "guide"
+  ],
+  "companion": {
+    "_care": "Tự cho ăn / vuốt ve thú đồng hành của mình (MSG.COMPANION_FEED / COMPANION_PET): chưa có thưởng, chỉ hồi chiêu (giây)",
+    "feedCooldownSec": 20,
+    "petCooldownSec": 4,
+    "nameMax": 12,
+    "names": [
+      "Bông",
+      "Mít",
+      "Na",
+      "Bơ",
+      "Su Su",
+      "Kem",
+      "Tí Nị",
+      "Đậu",
+      "Mochi",
+      "Bánh Bao",
+      "Sóc",
+      "Cốm",
+      "Nấm",
+      "Mây",
+      "Gấu Bông",
+      "Xoài",
+      "Bắp",
+      "Tôm",
+      "Lu Lu",
+      "Kẹo"
+    ]
+  }
+}

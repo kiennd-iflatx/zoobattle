@@ -1,0 +1,17 @@
+{
+  "noFoodFor": "Out of food for {name}",
+  "cappedNote": "No more rewards from this species today · still +❤️ friendship",
+  "stillBuy": "Buy anyway (+❤️ only)",
+  "feedLabel": "Feed:",
+  "buyNow": "Buy now:",
+  "feedPays": "Feed: +🪙{coins} +{xp} XP",
+  "cappedTitle": "Feeding {name} today only adds friendship, no coins or XP",
+  "buyTitle": "Buy 1 {item} and feed it right away",
+  "buyTitleFav": "Buy 1 {item} (a favourite) and feed it right away",
+  "noShopFood": "The shop doesn't sell food",
+  "goShop": "Go to the Zoo Shop",
+  "shopDist": "{d} m · normal price",
+  "shopCheaper": "The shop is cheaper; buying now saves the walk",
+  "buyThenFeed": "Buy now and feed right away",
+  "cappedToast": "{reason} · feeding only adds ❤️ friendship"
+}

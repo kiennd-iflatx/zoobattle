@@ -1,0 +1,308 @@
+/* The seconds left on a time bar: a whole number the browser animates (no timer); CSS prints it. */
+@property --ui-tb-s { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+@layer ui-components {
+  .ui-bar, .ui-timebar-track { overflow: hidden; }
+  .ui-bar { height: var(--ui-bar-h); }
+  .ui-timebar { display: flex; align-items: center; gap: var(--ui-gap-1); }
+  .ui-timebar-track { position: relative; flex: 1 1 auto; min-width: 0; height: var(--ui-timebar-h); box-sizing: border-box; }
+  .ui-timebar-ico { flex: none; display: block; width: calc(var(--ui-timebar-h) * 2); height: calc(var(--ui-timebar-h) * 2); }
+  .ui-timebar-ico > * { display: block; width: 100%; height: 100%; }
+  .ui-timebar-sec { flex: none; text-align: right; min-width: 3.2ch; counter-reset: tbs var(--ui-tb-s); }
+  .ui-timebar-sec::after { content: counter(tbs) 's'; }
+  .ui-bar-fill, .ui-timebar-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+  }
+
+  .ui-count {
+    display: inline-block;
+    min-width: var(--ui-count);
+    height: var(--ui-count);
+    padding: 0 var(--ui-space-1);
+    text-align: center;
+  }
+  .ui-floatpill { display: inline-flex; flex: none; align-items: center; gap: var(--ui-space-2); box-sizing: border-box; max-width: 100%; min-width: 0; margin: 0; padding: var(--ui-space-1) var(--ui-space-3); pointer-events: auto; text-align: left; }
+  .ui-floatpill[hidden] { display: none; }
+  .ui-floatpill-pic, .ui-floatpill-ico { display: grid; flex: none; place-items: center; width: 1.8em; height: 1.8em; overflow: hidden; }
+  .ui-floatpill-pic:empty, .ui-floatpill-ico:empty { display: none; }
+  .ui-floatpill-pic > *, .ui-floatpill-ico > * { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+  .ui-floatpill-text { display: flex; flex-direction: column; min-width: 0; }
+  .ui-floatpill-label, .ui-floatpill-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-floatpill-sub:empty { display: none; }
+  .ui-purse { display: inline-flex; align-items: center; gap: var(--ui-space-1); min-width: 0; white-space: nowrap; }
+  .ui-purse-ico { display: inline-grid; flex: none; place-items: center; width: 1.3em; height: 1.3em; }
+  .ui-purse-ico > * { width: 100%; height: 100%; }
+  .ui-dot {
+    display: inline-block;
+    width: var(--ui-dot);
+    height: var(--ui-dot);
+  }
+
+  /* no percent padding: it resolves against the PARENT's width, so in a wide chip it ate a 42 px frame down to a 5 px picture (race lobby). The picture of
+     ANY avatar (one class or more) fills the frame's own box instead. */
+  .ui-avatar { overflow: hidden; box-sizing: border-box; padding: 0; }
+  .ui-avatar > img { width: 100%; height: 100%; }
+  .ui-avatar > img, .ui-avatar > canvas, .ui-avatar > svg { object-fit: cover; object-position: center top; }
+  .ui-avatar:not([class*=" "]) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-avatar);
+    height: var(--ui-avatar);
+  }
+  .ui-avatar:not([class*=" "]) img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+  .ui-paychip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8 * var(--ui-u));
+    box-sizing: border-box;
+    min-width: calc(150 * var(--ui-u));
+    min-height: calc(46 * var(--ui-u));
+    padding: 0 calc(14 * var(--ui-u));
+    white-space: nowrap;
+  }
+
+  .ui-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-gap-1);
+    min-width: 0;
+    padding: var(--ui-space-1) 0;
+  }
+  .ui-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-gap-1);
+    min-width: 0;
+  }
+  .ui-section-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .ui-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-gap-1);
+    min-width: 0;
+  }
+  .scr-low .ui-section { gap: 0; padding: 0; }
+  .scr-low .ui-section-body { gap: 0; }
+
+  .ui-pill { max-width: 100%; padding: calc(var(--ui-space-1) / 2) var(--ui-space-2); white-space: nowrap; }
+
+  /* a row of controls that wraps */
+  .ui-hrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+
+  .ui-row {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-gap-1);
+    align-items: center;
+    min-width: 0;
+    min-height: var(--ui-touch);
+    padding-bottom: var(--ui-space-1);
+  }
+  .ui-row.has-avatar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ui-row-text { min-width: 0; }
+  .ui-row-name, .ui-row-sub {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ui-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-gap-1);
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  /* Settings-style row: label, control, optional help. Toggle rows keep one line; a wide control
+     (strip, button) sits beside the label when it fits and under it, full width, when the row is narrow. */
+  .ui-line {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--ui-gap-1);
+    row-gap: var(--ui-space-1);
+    min-width: 0;
+    min-height: var(--ui-row-h);
+  }
+  .ui-line-label { flex: 1 1 0; min-width: 3.5em; overflow-wrap: anywhere; }
+  .ui-line-ctrl { display: flex; flex: none; align-items: center; justify-content: flex-end; min-width: 0; max-width: 100%; }
+  .ui-line-ctrl > .ui-seg { flex: 0 1 auto; }
+  .ui-section-body > .ui-seg { flex: none; min-height: var(--ui-row-h); }
+  /* a button in a line is the compact size: as tall as a strip, so every row has one height */
+  .ui-line-ctrl > .ui-btn { min-height: calc(var(--ui-seg-h) + 2 * var(--ui-seg-pad)); height: calc(var(--ui-seg-h) + 2 * var(--ui-seg-pad)); }
+  .ui-line-ctrl > .ui-btn > .ui-btn-in { min-height: 0; height: 100%; }
+  .ui-line-ctrl.is-fill { display: grid; justify-content: stretch; flex: 0 1 max(65%, 10.5em); min-width: max-content; margin-left: auto; }
+  .ui-groups { display: flex; flex-direction: column; min-width: 0; }
+  .ui-groups > .ui-section + .ui-section { padding-top: var(--ui-space-2); margin-top: var(--ui-space-1); }
+
+  .ui-price .ui-btn-in { flex-direction: column; gap: 0; }
+  /* icon (coin) + amount on one line, the short-by line under them */
+  .ui-price-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .ui-price-top > * { flex: none; }
+
+  .ui-iconbtn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ui-space-1);
+    min-width: var(--ui-touch);
+    min-height: var(--ui-hud-row-h);
+    padding: 0;
+  }
+  .ui-iconbtn-face {
+    position: relative;
+    width: var(--ui-iconbtn);
+    height: var(--ui-iconbtn);
+  }
+  .ui-iconbtn-face { overflow: visible; }
+  .ui-iconbtn-face img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .ui-iconbtn-face .ui-dot { position: absolute; top: 0; right: 0; }
+  /* A small count on the frame's top-right corner (the same corner as the dot).
+     It grows left for x999. The shift is a fixed border, not a percent of the badge,
+     so a long count cannot climb onto the button above. content-box keeps the padding
+     outside the glyphs (a border-box width would cut them). */
+  .ui-iconbtn-face > .ui-count {
+    position: absolute;
+    z-index: var(--ui-z-1);
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    white-space: nowrap;
+    overflow: visible;
+    transform: translate(var(--ui-border-thin), calc(var(--ui-border-thin) * -1));
+  }
+  .ui-iconbtn-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ui-iconbtn.is-pressed, .ui-iconbtn:active:not(:disabled) { transform: translateY(var(--ui-press)); }
+  /* bare = no caption (the HUD row): the button is just its face. A picture node (is-pic) fills the face. */
+  .ui-iconbtn.is-bare { gap: 0; min-height: 0; }
+  .ui-iconbtn.is-pic .ui-iconbtn-face > :first-child {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .ui-roundbtn {
+    position: relative;
+    width: var(--ui-round);
+    height: var(--ui-round);
+    min-width: var(--ui-round);
+    min-height: var(--ui-round);
+    padding: var(--ui-round-ring);
+  }
+  .ui-roundbtn.is-lg {
+    width: var(--ui-round-lg);
+    height: var(--ui-round-lg);
+    min-width: var(--ui-round-lg);
+    min-height: var(--ui-round-lg);
+    padding: var(--ui-round-ring-lg);
+  }
+  /* the round face inside the ring: the picture is centred and clipped to the circle; ::after = the press layer */
+  .ui-roundbtn-face {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ui-roundbtn-face > * { grid-area: 1 / 1; }
+  .ui-roundbtn-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .ui-roundbtn-face > img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .ui-roundbtn .ui-count, .ui-roundbtn .ui-dot { position: absolute; top: 0; right: 0; }
+  /* the count badge on a round button: a round mark on the top-right rim (target 02) */
+  .ui-roundbtn > .ui-count { transform: translate(30%, -20%); }
+  .ui-roundbtn.is-pressed,
+  .ui-roundbtn:active:not(:disabled) { transform: translateY(var(--ui-space-1)); }
+
+  .ui-notices { display: flex; flex-direction: column; gap: var(--ui-gap-1); min-width: 0; }
+  /* the column never takes a tap (taps fall through to the world), lines are as wide as their text up to the column */
+  .ui-notices,
+  .ui-anchor > .ui-notices,
+  .ui-notices * { pointer-events: none; }
+  .ui-notices { align-items: flex-start; max-width: min(100%, var(--ui-notice-w)); }
+  .ui-notices:empty { display: none; }
+  /* under='line': fixed under the HUD quest line (top-left column: player card, quest line, notices), above panels */
+  .ui-notices[data-under='line'] {
+    position: fixed;
+    z-index: var(--ui-z-notice);
+    top: calc(var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1) + var(--ui-margin) + var(--ui-safe-top));
+    left: calc(var(--ui-margin) + var(--ui-safe-left));
+    max-width: min(calc(100% - 2 * var(--ui-margin)), var(--ui-notice-w));
+  }
+  .ui-notice {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--ui-gap-1);
+    max-width: 100%;
+    min-width: 0;
+    min-height: var(--ui-notice-h);
+    padding: var(--ui-space-1) calc(var(--ui-notice-pad-x) * 1.3) var(--ui-space-1) var(--ui-notice-pad-x);
+  }
+  .ui-notice-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-notice-icon);
+    height: var(--ui-notice-icon);
+  }
+  .ui-notice-icon > * { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .ui-notice-text {
+    display: -webkit-box;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ui-notice-lines);
+    line-clamp: var(--ui-notice-lines);
+  }
+  .ui-notice-count { flex: none; white-space: nowrap; }
+
+  .ui-narrow { max-width: var(--ui-narrow); }
+}

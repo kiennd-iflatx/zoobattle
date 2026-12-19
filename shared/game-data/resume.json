@@ -1,0 +1,8 @@
+{
+  "resume": {
+    "_doc": "F5 / mất mạng không mất gì (docs/claude/resume-design.md, server/src/seats.js). graceSec: người rớt mạng được giữ chỗ trong hoạt động chừng ấy giây (phải ≤ RECONNECT_GRACE_SEC, thời gian máy chủ giữ nhân vật); hết hạn thì hoạt động tính như đã rời (settle 'gone'). maxClaimSec: một chỗ không bao giờ trả sẽ bị gỡ sau chừng ấy giây (chống kẹt 'đang bận'). on: công tắc tạm theo từng hoạt động (false = như cũ, không giữ chỗ), gỡ khi hoạt động đã chạy ổn.",
+    "graceSec": 30,
+    "maxClaimSec": 900,
+    "on": { "race": true, "cloud": true, "wild": true, "moment": true, "duel": true }
+  }
+}

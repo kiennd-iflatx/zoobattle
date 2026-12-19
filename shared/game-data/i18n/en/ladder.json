@@ -1,0 +1,18 @@
+{
+ "ladder": {
+  "rungs": {
+   "0": {
+    "name": "Met"
+   },
+   "1": {
+    "name": "Friends"
+   },
+   "2": {
+    "name": "Owned"
+   },
+   "3": {
+    "name": "Precious"
+   }
+  }
+ }
+}

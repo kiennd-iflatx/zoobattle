@@ -1,0 +1,14 @@
+/*
+ * Portal build (CrazyGames): portal/crazygames.js puts .portal-cg on <html>. Players there are guests (device
+ * accounts) and nothing leaves the game: no sign-in, register, logout, Google button or link to our own site.
+ * The normal build never has the class, so none of this applies to it. (.portal-nochat: the portal turned chat off.)
+ */
+.portal-cg #localAuth { display: none !important; }
+.sys-build { display: block; padding: var(--ui-space-0) var(--ui-space-2h) var(--ui-space-2); text-align: center; font-size: var(--ty-badge-fs); opacity: .55; }
+.prt-wrap { position: fixed; inset: 0; z-index: calc(var(--ui-z-system) + 8500); display: flex; align-items: center; justify-content: center; padding: var(--ui-space-3); box-sizing: border-box; background: color-mix(in srgb, var(--ui-on-sun) 60%, transparent); }
+.prt-card { box-sizing: border-box; width: min(420px, 100%); padding: var(--ui-space-3) var(--ui-space-4); border-radius: var(--ui-radius); text-align: center; }
+.prt-card h3,
+.prt-card p { margin: 0 0 var(--ui-space-2h); }
+html.portal-cg:not(.scr-phone) .sysPanel > .hub-foot:not(:has(.gp-btn:not([hidden]):not(.sp-phone))) { display: none; }
+.prt-card .mc-btn { float: none; display: flex; width: fit-content; min-width: 180px; margin: var(--ui-space-1) auto 0; align-self: center; justify-self: center; justify-content: center; }
+.prt-card .mc-btn .pm-lbl { flex: 0 1 auto; }

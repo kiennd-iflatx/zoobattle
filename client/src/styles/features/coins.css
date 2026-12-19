@@ -1,0 +1,47 @@
+/* Coin juice (game/coin-juice.js, ui/coin-counter.js): pixel coins flying into the HUD counter, the counter's
+   bump and sparkle, the phone pill that shows the counter while coins move, the "MƯA VÀNG!" word.
+   Over everything, centre cards too (a claim from a card flies out of it); never clickable. */
+.coinLayer { position: fixed; inset: 0; width: var(--vw, 100vw); height: 100vh; height: 100dvh; z-index: calc(var(--z-cards) + 2); pointer-events: none; image-rendering: pixelated; }
+.coinLayer[hidden] { display: none; }
+.ph-coins { transform-origin: 70% 50%; }
+.ph-coins.cc-bump { animation: ccBump calc(var(--ui-dur-s) * 0.75) ease-out; }
+.ph-coins.cc-big { animation: ccBig var(--ui-dur-xl) cubic-bezier(.3, 1.6, .6, 1); }
+@keyframes ccBump { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes ccBig { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+.coinHud {
+  position: fixed; z-index: var(--z-zone); pointer-events: none;
+  padding: var(--ui-space-1) var(--ui-space-2h) var(--ui-space-1) var(--ui-space-2); background: var(--paper); border: 3px solid var(--edge); border-radius: var(--ui-radius-s);
+  box-shadow: 0 3px 0 var(--edge); font: var(--ty-fw-heavy) var(--ty-body-fs)/1 var(--font); color: var(--ink);
+  font-variant-numeric: tabular-nums; animation: ccPill var(--ui-dur-m) ease-out;
+}
+.coinHud[hidden] { display: none; }
+.coinHud .ph-coins .pix { width: 18px; height: 18px; }
+@keyframes ccPill { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ccStar {
+  position: fixed; z-index: calc(var(--z-cards) + 3); width: 6px; height: 6px; margin: calc(var(--ui-space-1) * -1) 0 0 calc(var(--ui-space-1) * -1); pointer-events: none;
+  background: var(--sun); box-shadow: 0 0 0 2px var(--edge); animation: ccStar var(--ui-dur-slow) ease-out forwards;
+}
+@keyframes ccStar {
+  0% { transform: translate(0, 0) scale(.4) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(1) rotate(90deg); opacity: 0; }
+}
+.goldRainWord {
+  position: fixed; left: 50%; top: 22%; z-index: calc(var(--z-cards) + 3); pointer-events: none; white-space: nowrap;
+  font: var(--ty-display-s); letter-spacing: .03em; color: var(--sun); text-shadow: ring(2px, var(--edge)), 0 4px 0 var(--edge);
+  transform: translate(-50%, 0); animation: goldWord var(--ui-dur-long) cubic-bezier(.3, 1.4, .6, 1) forwards;
+}
+.scr-phone .goldRainWord { font-size: var(--ty-title-fs); }
+@keyframes goldWord {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(.5) rotate(-6deg); }
+  14% { opacity: 1; transform: translate(-50%, 0) scale(1.08) rotate(-3deg); }
+  26% { transform: translate(-50%, 0) scale(1) rotate(-3deg); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -14px) scale(1) rotate(-3deg); }
+}
+.rewardPop.rp-s { font-size: var(--ty-button-fs); }
+.rewardPop.rp-xl { font-size: var(--ty-title-fs); }
+.scr-phone .rewardPop.rp-xl { font-size: var(--ty-title-side-fs); }
+body.reduce-motion .ccStar,
+body.reduce-motion .goldRainWord { animation-duration: calc(var(--ui-dur-xs) * 0.02); opacity: 0; }
+body.reduce-motion .ph-coins { animation: none !important; }

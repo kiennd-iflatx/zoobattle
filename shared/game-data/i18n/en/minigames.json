@@ -1,0 +1,535 @@
+{
+ "race": {
+  "stopPool": {
+   "0": {
+    "name": "Main Gate"
+   },
+   "1": {
+    "name": "Pig Pen"
+   },
+   "2": {
+    "name": "Dairy Cow Pen"
+   },
+   "3": {
+    "name": "Poultry Pen"
+   },
+   "4": {
+    "name": "Rhino Pen"
+   },
+   "5": {
+    "name": "Cheetah Pen"
+   },
+   "6": {
+    "name": "Elephant Pen"
+   },
+   "7": {
+    "name": "Lion Pen"
+   },
+   "8": {
+    "name": "Deer Pen"
+   },
+   "9": {
+    "name": "Squirrel Pen"
+   },
+   "10": {
+    "name": "Wolf Pen"
+   },
+   "11": {
+    "name": "Bison Pen"
+   },
+   "12": {
+    "name": "Night House"
+   },
+   "13": {
+    "name": "Arctic Fox Pen"
+   },
+   "14": {
+    "name": "Polar Bear Pen"
+   },
+   "15": {
+    "name": "Penguin Pen"
+   },
+   "16": {
+    "name": "Dolphin Tank"
+   },
+   "17": {
+    "name": "Shark Tank"
+   },
+   "18": {
+    "name": "Flamingo Pen"
+   },
+   "19": {
+    "name": "Crocodile Pen"
+   },
+   "20": {
+    "name": "Hippo Pen"
+   },
+   "21": {
+    "name": "Monkey Pen"
+   },
+   "22": {
+    "name": "Parrot Pen"
+   },
+   "23": {
+    "name": "Butterfly Garden"
+   },
+   "24": {
+    "name": "Leopard Pen"
+   },
+   "25": {
+    "name": "Panda Pen"
+   },
+   "26": {
+    "name": "Brown Bear Pen"
+   }
+  },
+  "sfx": {
+   "splash": "SPLASH!",
+   "roared": "AAH!",
+   "land": "THUD!",
+   "finish": "HOME!",
+   "noBamboo": "NO BAMBOO!",
+   "tired": "PANT PANT…",
+   "chase": "HUP!"
+  },
+  "traits": {
+   "timid": {
+    "name": "Timid",
+    "desc": "Slowed 50% when roared at"
+   },
+   "tired": {
+    "name": "Out of breath",
+    "desc": "After running 8 seconds non-stop, 15% slower until you stop for half a second"
+   },
+   "stamina": {
+    "name": "Stamina",
+    "desc": "Never out of breath"
+   },
+   "wade": {
+    "name": "River wader",
+    "desc": "Wades across rivers and lakes"
+   },
+   "swim": {
+    "name": "Good swimmer",
+    "desc": "Swims across rivers and lakes"
+   },
+   "compact": {
+    "name": "Compact",
+    "desc": "Not pushed aside by touching other racers"
+   },
+   "tall": {
+    "name": "Long neck",
+    "desc": "Can't be roared at"
+   },
+   "thick": {
+    "name": "Thick skin",
+    "desc": "Can't be roared at"
+   },
+   "chaser": {
+    "name": "Chaser",
+    "desc": "+15% speed in the back half of the field"
+   }
+  },
+  "mounts": {
+   "zebra": {
+    "skill": {
+     "name": "Gallop",
+     "sfx": "CLIP CLOP!",
+     "desc": "+40% speed for 1 second"
+    }
+   },
+   "lion": {
+    "skill": {
+     "name": "Roar",
+     "sfx": "ROAAR!",
+     "desc": "Racers within 6 m ahead are 30% slower for 1 second; the lion gets +20% speed for 1 second"
+    }
+   },
+   "bear": {
+    "skill": {
+     "name": "Charge",
+     "sfx": "HUH!",
+     "desc": "+60% speed for 1 second"
+    }
+   },
+   "tiger": {
+    "skill": {
+     "name": "Pounce",
+     "sfx": "POUNCE!",
+     "desc": "+50% speed for 1 second"
+    }
+   },
+   "antelope": {
+    "skill": {
+     "name": "Long Jump",
+     "sfx": "ZOOM!",
+     "desc": "Leap 3 m forward"
+    }
+   },
+   "wolf": {
+    "skill": {
+     "name": "Hunt",
+     "sfx": "AWOOO!",
+     "desc": "+40% speed for 1 second if a racer is within 10 m ahead, otherwise +20%"
+    }
+   },
+   "polar_bear": {
+    "skill": {
+     "name": "Ice Slide",
+     "sfx": "SWOOSH!",
+     "desc": "+80% speed for 1 second"
+    }
+   },
+   "hippo": {
+    "skill": {
+     "name": "Bulldoze",
+     "sfx": "BOOM!",
+     "desc": "+140% speed for 4 seconds"
+    }
+   },
+   "panda": {
+    "skill": {
+     "name": "Eat Bamboo",
+     "sfx": "CRUNCH!",
+     "desc": "Eat 1 Bamboo from your bag: +120% speed for 4 seconds, no cooldown"
+    }
+   },
+   "giraffe": {
+    "skill": {
+     "name": "Long Stride",
+     "sfx": "WHOOSH!",
+     "desc": "+50% speed for 1 second"
+    }
+   },
+   "elephant": {
+    "skill": {
+     "sfx": "STOMP STOMP!",
+     "desc": "+80% speed for 4 seconds"
+    }
+   },
+   "baby": {
+    "skill": {
+     "sfx": "TOOT TOOT!",
+     "desc": "+50% speed for 1 second"
+    }
+   }
+  },
+  "spiritMount": {
+   "skill": {
+    "name": "Dash",
+    "sfx": "ZOOM!",
+    "desc": "+40% speed for 1 second"
+   }
+  }
+ },
+ "arena": {
+  "sfx": {
+   "perfect": "PERFECT DODGE!",
+   "back": "BACKSTAB",
+   "empower": "COUNTER",
+   "ambush": "AMBUSH",
+   "sweet": "SWEET SPOT",
+   "miss": "MISS",
+   "stun": "STUNNED!",
+   "dead": "DOWN!",
+   "hit": "BAM!",
+   "hitBig": "BOOM!"
+  },
+  "bots": {
+   "nicknames": {
+    "0": "Sleepyhead",
+    "1": "Lost Sheep",
+    "2": "Forgetful",
+    "3": "Banana Fan",
+    "4": "Clumsy",
+    "5": "Sneezy",
+    "6": "Lazybones",
+    "7": "Daydreamer",
+    "8": "Shy One",
+    "9": "Snacker",
+    "10": "Giggler",
+    "11": "Crybaby"
+   }
+  },
+  "roles": {
+   "tank": {
+    "name": "Tank"
+   },
+   "bruiser": {
+    "name": "Brawler"
+   },
+   "hunter": {
+    "name": "Hunter"
+   },
+   "skirmisher": {
+    "name": "Skirmisher"
+   },
+   "control": {
+    "name": "Controller"
+   },
+   "pack": {
+    "name": "Pack"
+   },
+   "support": {
+    "name": "Support"
+   }
+  },
+  "assist": {
+   "families": {
+    "nibbler": {
+     "name": "Heel Nip",
+     "sfx": "CHOMP!",
+     "desc": "Runs up and nips the enemy's heel, slowing them for 3 seconds"
+    },
+    "trickster": {
+     "name": "Banana Peel",
+     "sfx": "SLIP!",
+     "desc": "Tosses a banana peel under the enemy: slips and stuns for half a second"
+    },
+    "screecher": {
+     "name": "Ear Screech",
+     "sfx": "SQUAWK!",
+     "desc": "Screeches round the enemy: nearby foes hit weaker for 2 seconds"
+    },
+    "shell": {
+     "sfx": "CLONK!",
+     "desc": "Jumps up to shield its owner: takes some of the damage for 2 seconds"
+    },
+    "bumper": {
+     "name": "Gentle Bump",
+     "sfx": "HUP!",
+     "desc": "A gentle bump that shoves the enemy back"
+    },
+    "scratcher": {
+     "name": "Scratch",
+     "sfx": "SWIPE!",
+     "desc": "One scratch: the enemy bleeds for 3 more seconds"
+    },
+    "splasher": {
+     "name": "Splash",
+     "sfx": "SPLOSH!",
+     "desc": "Splashes water around the enemy: nearby foes slowed for 2.5 seconds"
+    },
+    "buzzer": {
+     "name": "Honey",
+     "desc": "Brings honey to its owner: heals 10 health"
+    }
+   },
+   "species": {
+    "monkey": {
+     "name": "Banana Toss"
+    },
+    "parrot": {
+     "name": "Parrot Mimic",
+     "sfx": "HELLO HELLO!"
+    },
+    "chicken": {
+     "name": "Dawn Crow",
+     "sfx": "COCK-A-DOODLE!"
+    },
+    "octopus": {
+     "name": "Ink Spray",
+     "sfx": "SPLURT!"
+    },
+    "elephant": {
+     "name": "Trunk Whip",
+     "sfx": "WHUMP!"
+    },
+    "rabbit": {
+     "sfx": "THUMP!"
+    },
+    "panda": {
+     "name": "Bamboo Slap",
+     "sfx": "BAM!"
+    }
+   }
+  },
+  "mountPower": {
+   "layers": {
+    "base": {
+     "name": "Base",
+     "how": "Your own Spirit Beast: the higher its rank the stronger (already in its card's numbers)",
+     "rarityName": {
+      "rare": "Rare",
+      "epic": "Epic",
+      "legendary": "Legendary"
+     }
+    },
+    "care": {
+     "name": "Well cared for",
+     "how": "Feed and pet this species at the zoo every day"
+    },
+    "know": {
+     "name": "Know your animal",
+     "how": "Answer this species' pen quiz correctly"
+    },
+    "cards": {
+     "name": "Marks",
+     "how": "Open Gift Boxes: duplicate marks of this species add stars"
+    },
+    "gear": {
+     "name": "Gear",
+     "how": "Saddle, armour, claws and bells for animals (coming soon)"
+    }
+   }
+  },
+  "board": {
+   "brackets": {
+    "0": {
+     "name": "Bronze"
+    },
+    "1": {
+     "name": "Silver"
+    },
+    "2": {
+     "name": "Gold"
+    }
+   }
+  },
+  "species": {
+   "zebra": {
+    "skill": {
+     "name": "Hind Kick",
+     "sfx": "BAM!",
+     "desc": "Kicks backward while running: 32 damage, knocks chasers far back"
+    }
+   },
+   "lion": {
+    "blurb": "Hunter",
+    "skill": {
+     "name": "Intimidating Roar",
+     "sfx": "ROAAR!",
+     "desc": "Roars within 8 m: no damage but foes panic, hit 30% weaker and slow down for 3.5 seconds"
+    }
+   },
+   "bear": {
+    "skill": {
+     "name": "Spin Slap",
+     "sfx": "WHAP!",
+     "desc": "Spin-slaps 3.6 m around itself: 30 damage, stuns for 1 second"
+    }
+   },
+   "tiger": {
+    "blurb": "Ambusher",
+    "skill": {
+     "name": "Ambush Pounce",
+     "sfx": "POUNCE!",
+     "desc": "Pounces up to 9 m: the first foe hit loses 42 health and is stunned"
+    }
+   },
+   "antelope": {
+    "skill": {
+     "name": "Great Leap",
+     "sfx": "ZOOM!",
+     "desc": "Leaps toward the aim, immune to damage while leaping, runs faster for 3 seconds"
+    }
+   },
+   "wolf": {
+    "skill": {
+     "name": "Call the Pack",
+     "sfx": "AWOOO!",
+     "desc": "Calls 2 wolf pups to fight alongside for 12 seconds"
+    }
+   },
+   "polar_bear": {
+    "blurb": "Thick Blubber",
+    "skill": {
+     "name": "Heavenly Smash",
+     "sfx": "SLAM!",
+     "desc": "Smashes hard in front: 52 damage, knocks far back"
+    }
+   },
+   "hippo": {
+    "blurb": "Thick Hide",
+    "skill": {
+     "name": "Charge",
+     "sfx": "BOOM BOOM!",
+     "desc": "Charges 12 m: everyone on the path loses 26 health, knocked back and stunned"
+    }
+   },
+   "panda": {
+    "skill": {
+     "sfx": "CRUNCH",
+     "desc": "Chews bamboo for 3 seconds: heals 15 health/second, takes 30% less damage, moves slowly"
+    }
+   },
+   "giraffe": {
+    "skill": {
+     "name": "Neck Whip",
+     "sfx": "WHOOSH!",
+     "desc": "Whips its neck 4.6 m around itself: 26 damage, knocks far back"
+    }
+   },
+   "elephant": {
+    "skill": {
+     "name": "Ground Stomp",
+     "sfx": "BOOM!",
+     "desc": "Stomps 4.5 m around itself: 24 damage, stuns for 1.5 seconds"
+    }
+   },
+   "baby": {
+    "skill": {
+     "name": "Little Stomp",
+     "sfx": "THUMP!",
+     "desc": "Stomps 3.5 m around itself: 18 damage, stuns for 0.8 seconds"
+    }
+   }
+  },
+  "recap": {
+   "rules": {
+    "0": {
+     "lines": {
+      "0": "{name} took {n} hits and still stood like nothing happened",
+      "1": "{name} got hit {n} times and still yawned, what a thick hide"
+     }
+    },
+    "1": {
+     "lines": {
+      "0": "{name} missed {n} charges, maybe the eyesight is a bit off",
+      "1": "{name} hit thin air {n} times, and the air is hurting"
+     }
+    },
+    "2": {
+     "lines": {
+      "0": "{name} dodged perfectly {n} times, slippery as butter",
+      "1": "{name} dodged {n} times, foes only hit a shadow"
+     }
+    },
+    "3": {
+     "lines": {
+      "0": "{name} backstabbed {n} times, nobody taught fair play",
+      "1": "{name} kept sneaking behind backs, {n} times in all"
+     }
+    },
+    "4": {
+     "lines": {
+      "0": "{name} pulled off {n} combos, hands faster than brain",
+      "1": "{name} punched out {n} combos back to back"
+     }
+    },
+    "5": {
+     "lines": {
+      "0": "{name} was a punching bag {n} times, everyone wanted a go",
+      "1": "{name} took {n} hits before going down, pretty brave"
+     }
+    },
+    "6": {
+     "lines": {
+      "0": "{name} strolled the whole match, touching no one and touched by none",
+      "1": "{name} came to the arena for the view"
+     }
+    },
+    "7": {
+     "lines": {
+      "0": "{name} dealt {n} damage, everyone's scared today",
+      "1": "{name} dealt {n} damage and hasn't even broken a sweat"
+     }
+    }
+   },
+   "fallback": {
+    "0": "{name} played for fun, win or lose comes later",
+    "1": "{name} tried their best, you can tell"
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "ladder": {
+    "_about": "Thang bậc của một loài (Gặp, Kết thân, Sở hữu, Quý). Đợt 1: thân thiết hoặc Dấu ấn (thẻ thú của Hộp quà) mở quyền mua loài ở Chợ thú. own.need: theo độ hiếm, friendship = điểm thân thiết, marks = số sao Dấu ấn. friendship.dailyPerSpecies = trần điểm thân thiết nhận được mỗi loài mỗi ngày (cho ăn và vuốt ve vẫn ra xu sau trần). Tài khoản có từ trước giữ quyền mua mọi thứ từng mua được (profile.js, một lần).",
+    "rungs": [
+      { "id": "met", "name": "Gặp", "icon": "eye" },
+      { "id": "friend", "name": "Kết thân", "icon": "heart" },
+      { "id": "own", "name": "Sở hữu", "icon": "home" },
+      { "id": "quy", "name": "Quý", "icon": "gem" }
+    ],
+    "own": {
+      "need": {
+        "common": { "friendship": 10, "marks": 1 },
+        "uncommon": { "friendship": 30, "marks": 1 },
+        "rare": { "friendship": 60, "marks": 2 },
+        "legendary": { "friendship": 85, "marks": 3 }
+      }
+    },
+    "friendship": { "dailyPerSpecies": 25 }
+  }
+}

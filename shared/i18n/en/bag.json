@@ -1,0 +1,23 @@
+{
+  "shopTitle": "Zoo Shop",
+  "shopCoins": "Coins: {n}",
+  "shopBuy": "Buy",
+  "shopFav": "Favourite",
+  "owning": "Have {n}",
+  "age.other": "{n} years old",
+  "age.one": "{n} year old",
+  "missing": "Short by 🪙 {n}",
+  "buy": "Buy 🪙 {n}",
+  "flULevel": "Reach level {n}",
+  "flULevelNow": "Reach level {n} (you are level {now})",
+  "flUBest": "Friendship {max} with {n} species",
+  "flUStreak": "Log in {n} days in a row",
+  "flULeague": "Reach {name}",
+  "flULeagueN": "league {n}",
+  "flUAch": "Achievement \"{name}\"",
+  "flUInvites": "🎫 Earned by inviting {n} friends who really play (Friends › Invite)",
+  "flOrUnlock": "or unlock it: {how}",
+  "flUnlock": "Unlock: {how}",
+  "cpBestOf": "Best friend of {name}",
+  "shopTileTitle": "{name}{note} · {price} coins · tap to buy"
+}

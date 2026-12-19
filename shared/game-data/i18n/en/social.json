@@ -1,0 +1,95 @@
+{
+ "league": {
+  "tiers": {
+   "0": {
+    "name": "Ant League"
+   },
+   "1": {
+    "name": "Turtle League"
+   },
+   "2": {
+    "name": "Rabbit League"
+   },
+   "3": {
+    "name": "Fox League"
+   },
+   "4": {
+    "name": "Tiger League"
+   },
+   "5": {
+    "name": "Lion League"
+   },
+   "6": {
+    "name": "Unicorn League"
+   }
+  },
+  "sources": {
+   "hunt": {
+    "name": "Hunting"
+   }
+  }
+ },
+ "interact": {
+  "kinds": {
+   "handshake": {
+    "name": "Handshake"
+   },
+   "highfive": {
+    "name": "High five"
+   },
+   "hug": {
+    "name": "Hug"
+   },
+   "dance": {
+    "name": "Duo dance"
+   },
+   "photo": {
+    "name": "Group photo"
+   },
+   "animal_greet": {
+    "name": "Animal greeting"
+   },
+   "hold_hand": {
+    "name": "Lead by hand"
+   },
+   "piggyback": {
+    "name": "Piggyback"
+   },
+   "train": {
+    "name": "Train"
+   }
+  }
+ },
+ "referral": {
+  "steps": {
+   "0": {
+    "name": "Reach level 5"
+   },
+   "1": {
+    "name": "Play 3 days"
+   },
+   "2": {
+    "name": "Veteran friend"
+   }
+  }
+ },
+ "chat": {
+  "groups": [
+   {
+    "name": "Feelings"
+   },
+   {
+    "name": "Gestures"
+   },
+   {
+    "name": "Animals"
+   },
+   {
+    "name": "Food"
+   },
+   {
+    "name": "Other"
+   }
+  ]
+ }
+}

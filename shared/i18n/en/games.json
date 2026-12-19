@@ -1,0 +1,23 @@
+{
+  "title": "Games",
+  "howTo": "How to play",
+  "noBooth": "This world has no 🎮 Game Booth: the owner can place one (Build → Fun) to play with friends.",
+  "close": "Close",
+  "empty": "Nothing to play here yet. Head to the 🎮 Game Booth at the zoo plaza for animal races, the arena and hide and seek!",
+  "openOwn": "Want to start a game ({names})? {booth}",
+  "back": "Back to games",
+  "howTitle": "How to play · {name}",
+  "closeHow": "Close how to play",
+  "gotIt": "Got it",
+  "leave": "Leave game",
+  "skillHave": "The skill needs {what} in your bag: you have {n}",
+  "skillNeed": "You need {what} in your bag for the skill: you have none",
+  "skillNeedShop": "You need {what} in your bag for the skill: you have none, buy it at the Zoo Shop",
+  "live": "In play",
+  "mine": "You are playing",
+  "lobbyOpen.other": "Lobby open · {n} players",
+  "lobbyOpen.one": "Lobby open · {n} player",
+  "loginToOpen": "Log in to open",
+  "showSoon": "After the concert",
+  "needBooth": "Needs a Game Booth"
+}

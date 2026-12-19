@@ -1,0 +1,55 @@
+/* One card, big (game/duel/info.js). */
+.di { position: absolute; inset: 0; z-index: calc(var(--ui-z-panel) + 1); display: grid; place-items: center; padding: var(--ui-space-2h); background: color-mix(in srgb, var(--ui-ink) 66%, transparent); cursor: pointer; }
+.di-box { width: 270px; max-width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; border: 4px solid var(--edge); border-radius: var(--ui-radius); background: var(--paper); box-shadow: 0 6px 0 var(--ui-ink); color: var(--ink); text-align: center; animation: di-in var(--ui-dur-m) cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes di-in { from { transform: scale(.6); opacity: 0; } }
+.di-head { padding: var(--ui-space-2) var(--ui-space-2h); border-bottom: 4px solid var(--edge); background: var(--el, var(--ui-gold-bot)); font: var(--ty-fw-black) var(--ty-section-fs)/1.15 var(--font); }
+.di-pic { position: relative; height: 0; padding-top: 88%; border-bottom: 4px solid var(--edge); background: var(--el, var(--ui-gold-bot)); overflow: hidden; }
+.di-img, .di-pic > .pix { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.di-pic > .pix { left: 25%; top: 20%; width: 50%; height: 60%; }
+.di-img.letter { display: grid; place-items: center; font: var(--ty-display-l); color: var(--ui-tip-ink); }
+.di-pic .dh-stars { position: absolute; left: 8px; top: 8px; display: inline-flex; } .di-pic .dh-stars .pix { width: 26px; height: 26px; }
+.di-nums { display: flex; justify-content: space-around; padding: var(--ui-space-2h) var(--ui-space-2) var(--ui-space-1); }
+.di-n { display: block; min-width: 0; } .di-nt { display: flex; align-items: center; justify-content: center; gap: var(--ui-space-1); font: var(--ty-fw-black) var(--ty-section-fs)/1 var(--font); }
+.di-nt .pix, .di-nt svg { width: 20px; height: 20px; }
+.di-nums.up .di-n:nth-child(-n+2) b { color: var(--ui-leaf-d); } .di-nums.up .di-n:nth-child(-n+2) b::after { content: '\2191'; margin-left: var(--ui-space-0); font-size: .8em; }
+.di-n small { display: block; margin-top: var(--ui-space-1); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--font); white-space: nowrap; }
+.di-beats { display: flex; align-items: center; justify-content: center; gap: var(--ui-space-2); padding: var(--ui-space-2) var(--ui-space-2) 0; font: var(--ty-fw-heavy) var(--ty-body-fs)/1 var(--font); }
+.di-el { display: inline-flex; align-items: center; gap: var(--ui-space-1); padding: var(--ui-space-1) var(--ui-space-2) var(--ui-space-1) var(--ui-space-1); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--el); }
+.di-el .pix { width: 20px; height: 20px; }
+.di-say { margin: 0; padding: var(--ui-space-2h) var(--ui-space-3) var(--ui-space-3); font: var(--ty-fw-bold) var(--ty-num-fs)/1.35 var(--font); }
+.di-more { margin: calc(var(--ui-space-2) * -1) 0 0; padding: 0 var(--ui-space-3) var(--ui-space-3); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.3 var(--font); color: var(--ui-wood-crease); }
+.di-help { color: var(--ui-leaf-d); font-size: var(--ty-body-fs); }
+.di-rank { display: inline-block; margin-left: var(--ui-space-2); padding: var(--ui-space-0) var(--ui-space-2); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.2 var(--font); vertical-align: middle; } .di-rank.rare { background: var(--ui-el-thuy); } .di-rank.epic { background: var(--ui-st-2); } .di-rank.legendary { background: var(--ui-sun); } .di-rank.kind-trap { background: var(--ui-trick-bait-soft); } .di-rank.kind-bait { background: var(--ui-sun-soft); }
+.di-box.unknown .di-pic { background: var(--ui-ink); } .di-box.unknown .di-img { opacity: .32; } .di-box.unknown .di-nums, .di-box.unknown .di-skill { opacity: .5; filter: grayscale(1); }
+/* a low screen: the picture beside the words */
+@media (orientation: landscape) and (max-height: 500px) {
+  .di-box { width: 520px; display: grid; grid-template-columns: 210px 1fr; grid-template-rows: auto auto auto auto 1fr; }
+  .di-head { grid-column: 1 / -1; } .di-pic { grid-column: 1; grid-row: 2 / -1; height: auto; padding-top: 0; min-height: 210px; border-bottom: 0; border-right: 4px solid var(--edge); }
+  .di-nums, .di-beats, .di-say, .di-more { grid-column: 2; }
+}
+@media (min-width: 700px) and (min-height: 700px) { .di-nt { font-size: var(--ty-title-fs); gap: var(--ui-space-2); } .di-nt .pix, .di-nt svg { width: 27px; height: 27px; } .di-n small { font-size: var(--ty-label-fs); } .di-box { width: 360px; } .di-head { font-size: var(--ty-title-fs); } .di-say { font-size: var(--ty-row-fs); } }
+@media (prefers-reduced-motion: reduce) { .di-box { animation: none; } }
+/* a trick still to be earned: how, and how far */
+.di-box.locked .di-pic { background: var(--ui-ink); } .di-box.locked .di-img { opacity: .45; }
+.di-earn { display: grid; grid-template-columns: 22px auto; justify-content: center; align-items: center; gap: var(--ui-space-2) var(--ui-space-2); margin: calc(var(--ui-space-1) * -1) var(--ui-space-2h) var(--ui-space-2h); padding: var(--ui-space-2) var(--ui-space-2h); border: 2px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper-2); font: var(--ty-fw-heavy) var(--ty-body-fs)/1.25 var(--font); text-align: left; }
+.di-earn .pix { width: 20px; height: 20px; } .di-bar { grid-column: 1 / -1; position: relative; display: block; height: 18px; border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-muted); overflow: hidden; } .di-bar i { display: block; height: 100%; background: var(--sun); } .di-bar b { position: absolute; inset: 0; text-align: center; font: var(--ty-fw-black) var(--ty-caption-fs)/18px var(--font); color: var(--ui-white); text-shadow: 0 1px 0 var(--ui-tip-bg), 0 0 3px var(--ui-tip-bg); }
+@media (orientation: landscape) and (max-height: 500px) { .di-earn { grid-column: 2; margin: 0 var(--ui-space-2h) var(--ui-space-2h); } }
+
+/* browsing (a swipe, the arrows at its sides, n/N under it) */
+.di-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-2); max-width: 100%; max-height: 100%; }
+.di-slot { display: contents; }
+.di-wrap > .di-box { flex: 0 1 auto; min-height: 0; }
+.di-pos { flex: none; padding: var(--ui-space-1) var(--ui-space-2h); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--paper); color: var(--ink); font: var(--ty-fw-black) var(--ty-label-fs)/1.2 var(--font); font-variant-numeric: tabular-nums; }
+.di-nav { position: absolute; top: 42%; width: 40px; height: 52px; padding: 0 0 var(--ui-space-1); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: 0 3px 0 var(--edge); color: var(--ink); font: var(--ty-fw-black) var(--ty-title-fs)/1 var(--font); cursor: pointer; }
+.di-nav.prev { left: -46px; } .di-nav.next { right: -46px; }
+.di-nav:active { transform: translateY(3px); box-shadow: none; }
+.di-nav:disabled { opacity: .35; box-shadow: none; cursor: default; }
+@media (max-width: 380px) { .di-nav { width: 32px; } .di-nav.prev { left: -36px; } .di-nav.next { right: -36px; } }
+.di-skill { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ui-space-0) var(--ui-space-2); margin: var(--ui-space-2) var(--ui-space-2h) 0; padding: var(--ui-space-2) var(--ui-space-2h); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-seg-top); font: var(--ty-label); }
+.di-skill .pix { width: 18px; height: 18px; } .di-skill b { font-weight: var(--ty-fw-black); } .di-skill span { flex-basis: 100%; }
+.di-rank.spirit { background: var(--ui-bubble-mine); }
+.di-box.sp { box-shadow: 0 0 0 3px var(--ui-rk-legendary), 0 6px 0 var(--ui-ink); }
+@media (orientation: landscape) and (max-height: 500px) { .di-skill { grid-column: 2; } .di-wrap { max-width: 100%; } .di-box { max-height: calc(100vh - 56px); } }
+.di-pips { margin-left: var(--ui-space-2); }
+/* a card of mine laid face down: a small cream chip with a brown rim and a down arrow, on a line of its own under the name */
+.di-rank.di-down { display: block; width: fit-content; margin: var(--ui-space-1) auto 0; background: var(--ui-seg-top); color: var(--ui-line); border-color: var(--ui-line); } .di-rank.di-down::before { content: ''; display: inline-block; margin-right: var(--ui-space-1); border: 4px solid transparent; border-top: 6px solid var(--ui-line); border-bottom: 0; vertical-align: 1px; }

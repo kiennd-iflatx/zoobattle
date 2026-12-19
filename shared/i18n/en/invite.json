@@ -1,0 +1,21 @@
+{
+  "copied": "Copied ✓",
+  "copyFail": "Could not copy",
+  "copyLink": "Copy link",
+  "share": "Share",
+  "linkLabel": "Invite link",
+  "codeLabel": "Your invite code",
+  "copyCode": "Copy code",
+  "qrLabel": "Scan the QR code to join the game",
+  "giftTitle": "Invite gifts",
+  "gift": "When a friend joins, you get up to {coins} coins and your friend gets {friend} coins right away",
+  "countOf": "Invited: {n} / {max} friends",
+  "needLevel": "Reach level {level} to get your own invite code",
+  "enterTitle": "Enter your code",
+  "enterHint": "The code a friend gave you",
+  "enterGo": "Redeem",
+  "enterBad": "That code is not right, check it again",
+  "entered": "You are now friends with {name}! You get {coins} coins",
+  "askSent": "You are no longer a newcomer so there is no gift, but a friend request was sent",
+  "enterFail": "This code could not be used"
+}

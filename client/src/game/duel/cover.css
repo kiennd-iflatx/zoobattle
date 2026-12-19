@@ -1,0 +1,22 @@
+/* The VS screen from the tap (cover.js). Same look as the match's own (duel.css du-vs), kept here because that file loads with the match. */
+.dc-cover { position: fixed; inset: 0; z-index: var(--ui-z-top); display: grid; place-items: center; background: var(--ui-btn-bot) var(--vs-wide) center / cover no-repeat; transition: opacity var(--ui-dur-l) ease; }
+@media (orientation: portrait) { .dc-cover { background-image: var(--vs-tall); } }
+.dc-cover.out { opacity: 0; pointer-events: none; }
+.dc-vs { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-4) var(--ui-space-5); isolation: isolate; }
+.dc-vs::before { content: ''; position: absolute; inset: -6% -10%; z-index: var(--ui-z-under); background: radial-gradient(closest-side, color-mix(in srgb, var(--ui-ink) 50%, transparent), color-mix(in srgb, var(--ui-ink) 0%, transparent)); pointer-events: none; }
+@media (orientation: landscape) { .dc-vs { flex-direction: row; } }
+.dc-side { display: flex; align-items: center; gap: var(--ui-space-3); padding: var(--ui-space-2h) var(--ui-space-4) var(--ui-space-2h) var(--ui-space-2h); min-width: 230px; border: 4px solid var(--edge); border-radius: var(--ui-radius); background: var(--paper); box-shadow: 0 6px 0 var(--ui-ink); }
+.dc-side canvas { width: 78px; height: 92px; object-fit: cover; object-position: 50% 0; border-radius: var(--ui-radius-s); background: var(--ui-st-2); image-rendering: pixelated; }
+.dc-side.s1 canvas { background: var(--ui-panel-band); }
+.dc-side b { font: var(--ty-fw-black) var(--ty-section-fs)/1.2 var(--font); }
+.dc-side.s1 { animation: dc-left var(--ui-dur-2xl) cubic-bezier(.3, 1.4, .5, 1) both; } .dc-side.s0 { animation: dc-right var(--ui-dur-2xl) cubic-bezier(.3, 1.4, .5, 1) both; }
+.dc-word { font: var(--ty-display-m); color: var(--sun); -webkit-text-stroke: 5px var(--ui-ink); paint-order: stroke fill; animation: dc-punch var(--ui-dur-2xl) var(--ui-dur-xl) cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes dc-left { from { transform: translateX(-120vw) rotate(-8deg); } to { transform: none; } }
+@keyframes dc-right { from { transform: translateX(120vw) rotate(8deg); } to { transform: none; } }
+@keyframes dc-punch { from { transform: scale(3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* a long wait: after a moment a small calm ring under the two of them (the last frame stays) */
+.dc-ring { position: absolute; left: 50%; bottom: 9%; width: 26px; height: 26px; margin-left: calc(var(--ui-space-2h) * -1); box-sizing: border-box; border: 4px solid color-mix(in srgb, var(--ui-on-leaf) 35%, transparent); border-top-color: var(--ui-on-leaf); border-radius: 50%; opacity: 0; animation: dc-show var(--ui-dur-xl) var(--ui-dur-long) forwards, dc-spin var(--ui-dur-slower) linear infinite; }
+.dc-cover.calm .dc-ring { display: none; }
+@keyframes dc-show { to { opacity: 1; } }
+@keyframes dc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dc-side, .dc-word, .dc-ring { animation: none; } .dc-ring { opacity: 1; } }

@@ -1,0 +1,586 @@
+{
+ "skills": {
+  "elements": {
+   "fire": {
+    "word": "FWOOSH!",
+    "name": "Fire"
+   },
+   "ice": {
+    "word": "CRACK!",
+    "name": "Ice"
+   },
+   "water": {
+    "word": "SPLASH!",
+    "name": "Water"
+   },
+   "bolt": {
+    "word": "ZAP!",
+    "name": "Bolt"
+   },
+   "wind": {
+    "word": "WHOOSH!",
+    "name": "Wind"
+   },
+   "rock": {
+    "word": "BOOM!",
+    "name": "Rock"
+   },
+   "wood": {
+    "word": "THWIP!",
+    "name": "Wood"
+   },
+   "metal": {
+    "word": "CLANG!",
+    "name": "Metal"
+   },
+   "flash": {
+    "word": "FLASH!",
+    "name": "Light"
+   }
+  },
+  "names": {
+   "fire": {
+    "projectile": [
+     "Fireball",
+     "Bursting Fireball"
+    ],
+    "strike": [
+     "Skyfire",
+     "Fire Rain"
+    ],
+    "sector": [
+     "Fire Breath",
+     "Flame Slash"
+    ],
+    "circle": [
+     "Fire Wheel Burst"
+    ],
+    "zone": [
+     "Sea of Fire"
+    ],
+    "dash": [
+     "Blazing Rush"
+    ],
+    "self": [
+     "Fire Haste"
+    ]
+   },
+   "ice": {
+    "projectile": [
+     "Ice Arrow",
+     "Icicle"
+    ],
+    "strike": [
+     "Falling Ice Spear"
+    ],
+    "sector": [
+     "Frost Breath"
+    ],
+    "circle": [
+     "Frost Ring"
+    ],
+    "zone": [
+     "Slick Ice"
+    ],
+    "dash": [
+     "Ice Glide"
+    ],
+    "orbit": [
+     "Spinning Ice Shield"
+    ]
+   },
+   "water": {
+    "projectile": [
+     "Water Ball"
+    ],
+    "strike": [
+     "Waterfall Drop"
+    ],
+    "sector": [
+     "Torrent Jet"
+    ],
+    "circle": [
+     "Crashing Wave",
+     "Geyser"
+    ],
+    "zone": [
+     "Whirlpool"
+    ],
+    "dash": [
+     "Wave Ride"
+    ],
+    "self": [
+     "Cool Spring"
+    ]
+   },
+   "bolt": {
+    "projectile": [
+     "Thunder Ball"
+    ],
+    "strike": [
+     "Lightning Strike",
+     "Heaven Thunder"
+    ],
+    "sector": [
+     "Lightning Net"
+    ],
+    "circle": [
+     "Thunder Burst"
+    ],
+    "zone": [
+     "Thunder Field"
+    ],
+    "dash": [
+     "Flash Step"
+    ],
+    "self": [
+     "Thunder Speed"
+    ]
+   },
+   "wind": {
+    "projectile": [
+     "Wind Blade",
+     "Air Shot"
+    ],
+    "sector": [
+     "Gale"
+    ],
+    "circle": [
+     "Whirlwind"
+    ],
+    "zone": [
+     "Tornado"
+    ],
+    "dash": [
+     "Wind Walk"
+    ],
+    "self": [
+     "Tailwind"
+    ]
+   },
+   "rock": {
+    "projectile": [
+     "Boulder Throw"
+    ],
+    "strike": [
+     "Meteor"
+    ],
+    "circle": [
+     "Tremor",
+     "Ground Split"
+    ],
+    "zone": [
+     "Mire"
+    ],
+    "dash": [
+     "Mountain Ram"
+    ],
+    "orbit": [
+     "Orbiting Stones"
+    ],
+    "self": [
+     "Stone Skin"
+    ]
+   },
+   "wood": {
+    "projectile": [
+     "Flying Thorns"
+    ],
+    "strike": [
+     "Rising Roots"
+    ],
+    "sector": [
+     "Vine Lash"
+    ],
+    "circle": [
+     "Root Ring"
+    ],
+    "zone": [
+     "Bramble Patch",
+     "Moss Carpet"
+    ],
+    "orbit": [
+     "Leaf Shield"
+    ],
+    "self": [
+     "Spring Bloom"
+    ]
+   },
+   "metal": {
+    "projectile": [
+     "Flying Blade",
+     "Flying Mace"
+    ],
+    "strike": [
+     "Falling Sword"
+    ],
+    "sector": [
+     "Sword Wave"
+    ],
+    "circle": [
+     "Blade Wheel"
+    ],
+    "dash": [
+     "Iron Charge"
+    ],
+    "orbit": [
+     "Guarding Swords"
+    ],
+    "self": [
+     "Iron Shirt"
+    ]
+   },
+   "flash": {
+    "projectile": [
+     "Light Arrow"
+    ],
+    "sector": [
+     "Dazzle"
+    ],
+    "circle": [
+     "Flare",
+     "Halo Burst"
+    ],
+    "zone": [
+     "Light Veil"
+    ],
+    "self": [
+     "Light Speed"
+    ]
+   }
+  },
+  "tierNames": {
+   "default": {
+    "1": "{n}",
+    "2": "Empowered {n}",
+    "3": "Supreme {n}"
+   },
+   "projectile": {
+    "1": "{n}",
+    "2": "{n} Barrage",
+    "3": "Supreme {n}"
+   },
+   "strike": {
+    "1": "{n}",
+    "2": "{n} Barrage",
+    "3": "Supreme {n}"
+   }
+  },
+  "signature": {
+   "long_hoa": {
+    "name": "Dragon Fire",
+    "desc": "A dragon's fire fan in front, 6 m: 11 damage, burns 3 more seconds"
+   },
+   "song_than": {
+    "name": "Tsunami",
+    "desc": "Rides a wave 12 m ahead: 16 damage, a big knock-back, slows 2.5 s"
+   },
+   "kim_quang_kiem": {
+    "name": "Golden Light Sword",
+    "desc": "Throws a golden blade 14 m straight ahead: 32 damage, bleeding for 3 s"
+   },
+   "day_leo_troi": {
+    "name": "Binding Vines",
+    "desc": "Vines burst up 9 m ahead: 18 damage, roots for 4 s, weakens for 2 s"
+   },
+   "dia_chan": {
+    "name": "Earthquake",
+    "desc": "Stamps the ground round itself, 5.5 m: 22 damage, pushes back, stuns 1 s"
+   },
+   "phuong_hoang_lua": {
+    "name": "Fire Phoenix",
+    "desc": "Turns into a fire phoenix and dashes 12 m: 28 damage, burns 3 s, then runs faster for 2 s"
+   },
+   "bang_long_pha": {
+    "name": "Ice Dragon Break",
+    "desc": "Ice dragon breath in front, 5.5 m: 12 damage, freezes for 1 s"
+   },
+   "loi_than_chuong": {
+    "name": "Thunder God Palm",
+    "desc": "A thunder palm bursts round itself, 4.5 m: 31 damage, shocks 1.6 s, pushes back"
+   },
+   "loi_dinh_van_quan": {
+    "name": "Ten Thousand Thunders",
+    "desc": "Lightning strikes 10 m ahead: 40 damage, stuns 0.8 s"
+   },
+   "phong_than_cuoc": {
+    "name": "Wind God Kick",
+    "desc": "A wide wind kick in front, 3.6 m: 24 damage, tosses up"
+   },
+   "cuong_phong_loc_xoay": {
+    "name": "Raging Cyclone",
+    "desc": "A whirlwind round itself, 4 m: 12 damage, tosses up"
+   },
+   "hai_khieu": {
+    "name": "Tidal Roar",
+    "desc": "A tidal wave rolls round itself, 6 m: 10 damage, a huge knock-back, slows 2.5 s"
+   },
+   "thach_bich": {
+    "name": "Stone Wall",
+    "desc": "Four rocks circle as a shield: soaks 50 damage for 6 s"
+   },
+   "son_bang": {
+    "name": "Landslide",
+    "desc": "Charges 11 m like a landslide: 18 damage, pushes back, stuns 0.5 s"
+   },
+   "thai_duong_quang": {
+    "name": "Sun Blaze",
+    "desc": "A flash of light around you, 6 m: 16 damage, blinds 2 s"
+   },
+   "quang_minh_tram": {
+    "name": "Radiant Slash",
+    "desc": "A slash of light in front, 4.5 m: 24 damage, blinds for 1.5 s"
+   },
+   "moc_linh_hoi_xuan": {
+    "name": "Forest Spirit Bloom",
+    "desc": "Heals 12 per second for 3 s, guards for 2 s"
+   },
+   "van_moc_trien": {
+    "name": "Thousand Vines",
+    "desc": "Roots wind round itself, 5 m: 12 damage, slows 3.5 s"
+   },
+   "kim_cang_thuan": {
+    "name": "Diamond Guard",
+    "desc": "Three metal shields circle: soak 40 damage for 5 s, guard for 2 s"
+   },
+   "hoa_long_quyen": {
+    "name": "Fire Dragon Coil",
+    "desc": "A fire whirl round itself, 4 m: 14 damage, burns 3 more seconds"
+   },
+   "vu_hac_phi_tien": {
+    "name": "Crane Feather Arrows",
+    "desc": "Fires razor-sharp crane feathers 12 m straight ahead: 28 damage, slows 2.5 s"
+   },
+   "luc_su_xung": {
+    "name": "Green Lion Charge",
+    "desc": "Charges like a forest lion 10 m: 11 damage, slows 2 s, weakens 2 s"
+   },
+   "xa_vu_quan": {
+    "name": "Feathered Coil",
+    "desc": "A feathered serpent sweeps 12 m straight ahead: 14 damage, pushes back, slows 2.5 s"
+   },
+   "mua_lac_hong": {
+    "name": "Lac Hong Rain",
+    "desc": "Rain from a bronze drum falls 9 m ahead: 26 damage, a light toss, slows 2 s"
+   },
+   "kim_quy_tran_thuy": {
+    "name": "Golden Turtle Tide Seal",
+    "desc": "The golden shell sends a wave around you, 5 m: 14 damage, pushes back, slows 3 s"
+   },
+   "thuy_ma_bot": {
+    "name": "Seahorse Bubbles",
+    "desc": "Spits a stream of bubbles 12 m straight ahead: 16 damage, pushes back, slows 2 s"
+   },
+   "chu_tuoc_hoa_vu": {
+    "name": "Vermilion Fire Plumes",
+    "desc": "Fiery plumes fall 10 m ahead: 32 damage, burns 3 more seconds"
+   },
+   "kim_o_ha_nhat": {
+    "name": "Golden Crow Sunfall",
+    "desc": "Hurls a sun-ball 14 m straight ahead: 42 damage, burns 3 more seconds"
+   },
+   "hoa_than_tuon": {
+    "name": "Magma Surge",
+    "desc": "Magma surges around you, 4.5 m: 9 damage, pushes back, burns 3 more seconds"
+   },
+   "ky_lan_giam_vang": {
+    "name": "Qilin Golden Stomp",
+    "desc": "The qilin stamps 8 m ahead: 26 damage, stuns 1 s"
+   },
+   "nghe_nghien_da": {
+    "name": "Nghe Rock Bite",
+    "desc": "The nghe snaps its jaws 4.2 m ahead: 34 damage, stuns 0.6 s"
+   },
+   "giai_trai_phan_xu": {
+    "name": "Xiezhi Judgment",
+    "desc": "The ground splits into a judgment zone around you, 4 m: 12 damage, slows 3 s, weakens 2 s"
+   },
+   "nhan_su_nem_da": {
+    "name": "Sphinx Boulder",
+    "desc": "Throws a boulder 10 m straight ahead: 22 damage, pushes back, stuns 0.6 s"
+   },
+   "thien_vuong_trao": {
+    "name": "Sky King's Talons",
+    "desc": "Dives on a spot 10 m ahead: 36 damage, bleeding for 3 s"
+   },
+   "thien_ma_lac_loi": {
+    "name": "Thunder Gallop",
+    "desc": "Gallops 12 m in a thunderbolt: 24 damage, paralyses for 1.4 s"
+   },
+   "kim_giap_hong": {
+    "name": "Golden Hide Roar",
+    "desc": "Roars inside its golden hide, 4.5 m around: 20 damage, stuns for 0.8 s, guards for 2 s"
+   },
+   "chieu_tai_than_quang": {
+    "name": "Fortune Flash",
+    "desc": "Spits dazzling gold and jade 4.5 m ahead: 18 damage, blinds for 1.8 s"
+   },
+   "van_kiem_quy_tong": {
+    "name": "Ten Thousand Swords",
+    "desc": "Every sword on its back flies 14 m ahead: 30 damage, bleeding for 3 s"
+   },
+   "co_quan_lien_chau": {
+    "name": "Clockwork Cannonade",
+    "desc": "Steam cannons thunder 4 m around: 18 damage, paralyses for 1.5 s"
+   },
+   "sung_thanh_tay": {
+    "name": "Holy Horn",
+    "desc": "Charges 11 m behind a horn of light: 14 damage, weakens for 2 s, heals 8 a second for 2 s"
+   },
+   "cuu_sac_than_quang": {
+    "name": "Nine-Colour Radiance",
+    "desc": "Nine rings of light burst 5 m around: 14 damage, blinds for 1.8 s"
+   },
+   "ho_diep_mong": {
+    "name": "Butterfly Dream",
+    "desc": "Sleepy butterfly dust 4.5 m around: 12 damage, stuns for 1 s, slows for 2 s"
+   },
+   "co_thu_giang_the": {
+    "name": "Wrath of the Elder Tree",
+    "desc": "A whole forest bursts up 5 m around: 15 damage, tosses foes, slows for 2 s"
+   },
+   "mat_than_athena": {
+    "name": "Eyes of Athena",
+    "desc": "Its gaze strikes a spot 10 m ahead: 28 damage, blinds for 1.8 s"
+   },
+   "chay_ngoc_nguyet_quang": {
+    "name": "Moonlight Pestle",
+    "desc": "A jade pestle drops from the moon 8 m ahead: 26 damage, stuns for 0.8 s"
+   },
+   "vuc_tham_xuc_tu": {
+    "name": "Abyssal Tentacles",
+    "desc": "Tentacles rise 4.5 m around: 14 damage, tosses foes, slows for 3 s"
+   },
+   "long_quyen_hai_vuong": {
+    "name": "Maelstrom of the Deep",
+    "desc": "A sea spout races 12 m ahead: 24 damage, tosses foes"
+   },
+   "giao_long_dang_nuoc": {
+    "name": "Rising River",
+    "desc": "The river swells 5.5 m ahead: 14 damage, knocks back, slows for 2.5 s"
+   },
+   "van_ly_con_bang": {
+    "name": "Ten-Thousand-League Wing",
+    "desc": "Beats its wings and flies 13 m through the waves: 20 damage, tosses foes"
+   },
+   "tuyet_lo_himalaya": {
+    "name": "Himalayan Avalanche",
+    "desc": "Calls an avalanche down 8 m ahead: 22 damage, freezes for 0.9 s"
+   },
+   "bang_vu_thien_ha": {
+    "name": "Frostfeather Storm",
+    "desc": "Feathers of ice fly 13 m ahead: 24 damage, freezes for 0.8 s"
+   },
+   "long_viem_diet_the": {
+    "name": "World-Ending Dragonfire",
+    "desc": "A sea of fire 6.5 m ahead: 20 damage, burns for 3 s"
+   },
+   "cuu_vi_ho_hoa": {
+    "name": "Nine Foxfires",
+    "desc": "Nine foxfires fly 13 m ahead: 22 damage, blinds for 1.2 s, burns for 3 s"
+   },
+   "tam_dau_nguc_hoa": {
+    "name": "Triple Hellfire",
+    "desc": "Three heads breathe fire on a spot 9 m ahead: 30 damage, burns for 3 s"
+   },
+   "phao_no_dau_xuan": {
+    "name": "New Year Firecrackers",
+    "desc": "Firecrackers go off 5 m around: 16 damage, knocks back, stuns for 0.5 s"
+   },
+   "tam_thu_lien_kich": {
+    "name": "Three-Beast Combo",
+    "desc": "Lion bites, goat butts, snake strikes 4 m around: 16 damage, tosses foes, burns for 2 s"
+   },
+   "can_dau_van_hoa": {
+    "name": "Blazing Somersault",
+    "desc": "Somersaults 13 m on a cloud of fire: 24 damage, burns for 3 s"
+   },
+   "me_cung_cuong_nguu": {
+    "name": "Labyrinth Rampage",
+    "desc": "Smashes through 11 m of walls: 20 damage, knocks back, stuns for 0.6 s"
+   },
+   "thien_thach_quyen": {
+    "name": "Meteor Fist",
+    "desc": "A stone fist flies 11 m ahead: 24 damage, knocks back"
+   },
+   "coc_kien_troi": {
+    "name": "Toad Sues Heaven",
+    "desc": "Grinds its teeth and calls thunder 9 m ahead: 24 damage, paralyses for 1.3 s"
+   },
+   "cu_thu_dia_liet": {
+    "name": "Behemoth Earthsplitter",
+    "desc": "Splits the ground 6 m around: 22 damage, stuns for 0.9 s"
+   },
+   "thao_thiet_nuot_troi": {
+    "name": "Devour the Heavens",
+    "desc": "Swallows all 4.5 m ahead: 28 damage, weakens for 2 s, heals 8 a second for 2 s"
+   },
+   "phan_quyet_linh_hon": {
+    "name": "Judgement of Souls",
+    "desc": "Weighs the hearts of foes 9 m ahead: 22 damage, slows for 3 s, weakens for 2 s"
+   }
+  },
+  "arenaSkills": {
+   "spirit_kim": {
+    "name": "Golden Slash",
+    "sfx": "SHING!",
+    "desc": "One wide golden slash in front: 40 damage, pushes back"
+   },
+   "spirit_moc": {
+    "name": "Binding Roots",
+    "sfx": "CRACK CRACK!",
+    "desc": "Roots burst up within 4.5 m: no damage, but foes are snared (slowed) and hit weaker for 3 seconds"
+   },
+   "spirit_thuy": {
+    "name": "Rolling Wave",
+    "sfx": "SPLOOSH!",
+    "desc": "A wave rolls out 3.4 m around: 30 damage, knocks foes far back"
+   },
+   "spirit_hoa": {
+    "name": "Fire Breath",
+    "sfx": "FWOOSH!",
+    "desc": "Breathes a fan of fire in front: 26 damage and burns for 3 more seconds (6 a second)"
+   },
+   "spirit_tho": {
+    "name": "Earthquake",
+    "sfx": "BOOM!",
+    "desc": "Stamps the ground 3.8 m around: 24 damage, stuns for 1 second"
+   }
+  },
+  "status": {
+   "dmg": {
+    "word": "Damage"
+   },
+   "knock": {
+    "word": "Knock-back"
+   },
+   "stun": {
+    "word": "Stun"
+   },
+   "slow": {
+    "word": "Slow"
+   },
+   "weak": {
+    "word": "Weaken"
+   },
+   "freeze": {
+    "word": "Freeze"
+   },
+   "toss": {
+    "word": "Toss"
+   },
+   "shock": {
+    "word": "Shock"
+   },
+   "blind": {
+    "word": "Blind"
+   },
+   "burn": {
+    "word": "Burn"
+   },
+   "bleed": {
+    "word": "Bleed"
+   }
+  }
+ }
+}

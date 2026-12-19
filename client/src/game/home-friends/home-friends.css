@@ -1,0 +1,77 @@
+/* Friends in the home game (game/home-friends). The panel hangs under its button as the bag does (hud/home.css .homeBag). */
+.hf-dot { position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--paper); border-radius: 50%; background: var(--ui-roof); box-shadow: 0 0 0 2px var(--edge); }
+.hf-dot[hidden], .hf-strip[hidden] { display: none; }
+/* Home again, where Đi săn stands at home (game/duel/button.css) */
+/* "2 người tới đánh…": under the medallion, at the edge */
+.hf-strip { position: fixed; z-index: var(--z-dock); right: calc(var(--m) + var(--ui-safe-right)); top: calc(var(--m) + var(--safe-top) + var(--row, 44px) + var(--hd, 56px) + 66px); max-width: min(300px, calc(var(--vw, 100vw) - 2 * var(--m))); box-sizing: border-box; padding: var(--ui-space-2) var(--ui-space-2h); border: 3px solid var(--edge); border-radius: var(--ui-radius-m); background: var(--paper); box-shadow: 0 4px 0 var(--edge); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--font); text-align: left; cursor: pointer; animation: hf-strip var(--ui-dur-xl) ease-out; }
+.hf-strip .hf-in { gap: var(--ui-space-2); }
+.hf-strip .pix { width: 20px; height: 20px; flex: none; }
+.hf-strip b { color: var(--ui-leaf-d); white-space: nowrap; }
+.hf-strip::after { content: ''; position: absolute; inset: -4px; }
+@keyframes hf-strip { from { transform: translateX(30px); opacity: 0; } }
+body:not(.ingame) .hf-strip, body.duel-on .hf-strip, body.scope-on .hf-strip { display: none; }
+
+.gamePanel.homeBag.homeFriends { --hang-max: 62vh; --hang-max: 62dvh; }
+.scr-low .gamePanel.homeBag.homeFriends { --hang-max: 9999px; }
+.homeFriends header { gap: var(--ui-space-1); }
+.homeFriends header b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hf-foot[hidden] { display: none; }
+.hf-in { display: flex; align-items: center; gap: var(--ui-space-2); min-width: 0; }
+.hf-item { margin: 0 0 var(--ui-space-2); border-radius: var(--ui-radius-s); background: var(--paper-2); box-shadow: inset 0 0 0 2px var(--depth); }
+.hf-item.open { box-shadow: inset 0 0 0 3px var(--sun-d); }
+.hf-row { display: block; width: 100%; box-sizing: border-box; padding: var(--ui-space-2) var(--ui-space-2); border: 0; background: none; color: var(--ink); font: var(--ty-fw-heavy) var(--ty-label-fs)/1.2 var(--font); text-align: left; }
+button.hf-row { cursor: pointer; }
+.hf-face { position: relative; flex: none; width: 36px; height: 40px; border-radius: var(--ui-radius-s); background: var(--ui-st-2); overflow: visible; }
+.hf-face canvas { position: absolute; left: 0; top: 0; width: 36px; height: 40px; object-fit: cover; object-position: 50% 0; border-radius: var(--ui-radius-s); image-rendering: pixelated; }
+.hf-name { flex: 1; min-width: 0; }
+.hf-name b, .hf-name small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hf-name small { margin-top: var(--ui-space-0); color: var(--muted); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--font); }
+/* The best beast's picture the game passes into the Friends list: its element's tint, and a letter when the picture does not load */
+.hf-beast { --el: var(--ui-poor); display: block; background: var(--el); color: var(--ui-tip-ink); font: var(--ty-fw-black) var(--ty-row-fs)/1 var(--font); text-align: center; overflow: hidden; }
+.hf-beast > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hf-beast.el-hoa { --el: var(--ui-el-hoa); } .hf-beast.el-thuy { --el: var(--ui-el-thuy); } .hf-beast.el-moc { --el: var(--ui-el-moc); } .hf-beast.el-kim { --el: var(--ui-el-tho-soft); } .hf-beast.el-tho { --el: var(--ui-el-tho); }
+.hf-acts { display: flex; flex-wrap: wrap; gap: var(--ui-space-2); padding: var(--ui-space-0) var(--ui-space-2) var(--ui-space-2h); }
+.hf-btn { position: relative; flex: none; height: var(--touch, 36px); padding: 0 var(--ui-space-2h); border: 2px solid var(--depth); border-radius: var(--ui-radius-s); background: var(--paper); box-shadow: 0 2px 0 var(--depth); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1 var(--font); white-space: nowrap; cursor: pointer; }
+.hf-btn .hf-in { gap: var(--ui-space-1); justify-content: center; }
+.hf-btn .pix { width: 18px; height: 18px; }
+.hf-acts > .hf-btn { flex: 1 1 auto; padding: 0 var(--ui-space-2); }
+.hf-acts > .hf-btn.soft:last-child:nth-child(n+3) { flex: 0 0 auto; }
+.hf-btn.soft { color: var(--muted); }
+.hf-btn.main { border-color: var(--edge); background: var(--leaf); box-shadow: 0 3px 0 var(--leaf-d); color: var(--ui-white); }
+.hf-btn:active { transform: translateY(2px); box-shadow: none; }
+.hf-btn.wide { display: block; width: 100%; height: 40px; font-size: var(--ty-body-fs); }
+.hud-touch .hf-btn::after { content: ''; position: absolute; inset: -4px 0; }
+.gp-body > .hf-btn.wide { margin: 0 0 var(--ui-space-2); }
+.hf-foot { flex: none; padding: var(--ui-space-2); border-top: 2px solid var(--depth); }
+@media (prefers-reduced-motion: reduce) { .hf-strip { animation: none; } }
+/* The score of two friends, the title; the flags on the roof (./flag-list.js) */
+.hf-score b { display: inline; white-space: nowrap; color: var(--ui-roof); }
+.hf-name .hf-nemesis { color: var(--ui-rk-epic); white-space: normal; overflow: visible; font-weight: var(--ty-fw-black); }
+.hf-name .hf-nemesis.theirs { color: var(--ui-roof); }
+.hf-nemesis .pix { width: 14px; height: 14px; margin-right: var(--ui-space-1); vertical-align: -2px; }
+.flagList .hf-name small { white-space: normal; overflow: visible; }
+.flagList .hf-acts > .hf-btn, .flagList .hf-acts > .hf-btn.soft:last-child { flex: 1 1 auto; padding: 0 var(--ui-space-2h); }
+.flagList .hf-btn.wide .hf-in { font-size: var(--ty-body-fs); }
+.hf-btn.busy { opacity: .55; }
+.hf-btn:disabled { opacity: .7; cursor: default; box-shadow: none; }
+
+/* Teasing (./tease-card.js, ./plugin.js): the chip of what a friend left at my home sits under the strip; a hint under a button */
+.hf-strip.hf-prank { top: calc(var(--m) + var(--safe-top) + var(--row, 44px) + var(--hd, 56px) + 66px + 62px); animation: none; }
+.hf-strip.hf-prank { padding: var(--ui-space-2) var(--ui-space-2h); font-size: var(--ty-badge-fs); }
+/* no notice above it: the chip takes the notice's place, no gap */
+body:not(:has(.hf-strip:not(.hf-prank))) .hf-strip.hf-prank { top: calc(var(--m) + var(--safe-top) + var(--row, 44px) + var(--hd, 56px) + 66px); }
+.hf-prank .hf-fix { flex: none; margin-left: var(--ui-space-1); padding: var(--ui-space-0) var(--ui-space-2); border: 2px solid var(--edge); border-radius: var(--ui-radius-s); background: var(--ui-sun); color: var(--ink); font: var(--ty-fw-heavy) var(--ty-badge-fs)/1.2 var(--font); white-space: nowrap; }
+.hf-hint { display: block; margin: var(--ui-space-0) var(--ui-space-1) var(--ui-space-2); color: var(--ink); opacity: .75; font: var(--ty-fw-bold) var(--ty-badge-fs)/1.25 var(--font); white-space: normal; }
+/* the prank switch: a label and a small pill that says Bật (green) or Tắt (grey) */
+.hf-sw { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); margin-top: var(--ui-space-2); }
+.hf-sw-label { min-width: 0; color: var(--ink); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.2 var(--font); }
+.hf-sw-btn { position: relative; flex: none; min-width: 52px; height: 28px; padding: 0 var(--ui-space-2h); border: 2px solid var(--depth); border-radius: var(--ui-radius-m); background: var(--paper-2); box-shadow: 0 2px 0 var(--depth); color: var(--muted); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1 var(--font); cursor: pointer; }
+.hf-sw-btn.on { border-color: var(--edge); background: var(--leaf); box-shadow: 0 2px 0 var(--leaf-d); color: var(--ui-white); }
+.hf-sw-btn::after { content: ''; position: absolute; inset: -8px -4px; }
+
+/* (a notice sits at the right edge under the Hunt button AND its chest chip, narrow on a phone: never over the middle) */
+.scr-phone .hf-strip { max-width: min(236px, calc(var(--vw, 100vw) - 2 * var(--m))); font-size: var(--ty-badge-fs); }
+/* A prank row: the button sits inside the box with a margin (it covered the box's top and sides), the hint under it whole */
+.hf-item > .hf-btn.wide { width: calc(100% - 12px); margin: var(--ui-space-2) var(--ui-space-2) 0; }
+.hf-item > .hf-hint { margin: var(--ui-space-1) var(--ui-space-2) var(--ui-space-2); }
+

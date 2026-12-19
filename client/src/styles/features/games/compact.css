@@ -1,0 +1,69 @@
+/* Compact game mode (ui/game-hud.js COMPACT = every screen but .scr-desk): the games' own cards fold to one
+   line; the screen frame and word say run / turning / freeze. Where the HUD zones go meanwhile is hud/states.css. */
+/* Desktop never shows the touch-only parts of a game card */
+.scr-desk .gc-x { display: none !important; }
+html:not(.scr-desk) .gc-desk { display: none !important; }
+/* the game's leave ✕ is the kit close button (ui/game-hud.js leaveX); armed = sun yellow with its question as a tip under it */
+html:not(.scr-desk) .gc-x { flex: none; margin-left: auto; align-self: center; position: relative; }
+html:not(.scr-desk) .hd-q-leave > .gc-x { --ui-x: calc(var(--hd-ln) * 0.8); --ui-x-glyph: calc(var(--hd-ln) * 0.44); margin: 0; }
+html:not(.scr-desk) .gc-x.armed { background: var(--ui-sun); }
+html:not(.scr-desk) .gc-x.armed::after { content: attr(data-armed); position: absolute; top: calc(100% + var(--ui-space-1)); right: 0; z-index: var(--ui-z-3); padding: 0 var(--ui-space-2); white-space: nowrap;
+  background: var(--ui-sun); color: var(--ui-ink); border: var(--ui-line-w) solid var(--ui-edge); border-radius: var(--ui-radius-pill); font: var(--ty-fw-black) var(--ty-badge-fs)/1.6 var(--ui-font); pointer-events: none; }
+html:not(.scr-desk) #layersTop > .hideBar,
+html:not(.scr-desk) #layersTop > .inviteCard.raceLobby {
+  padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-2); gap: var(--ui-space-1); border-radius: var(--ui-radius-s); box-shadow: 0 4px 0 var(--edge); }
+html:not(.scr-desk) #layersTop > .inviteCard.hideLobby { padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-2); gap: var(--ui-space-1); }
+html:not(.scr-desk) #layersTop > .inviteCard.hideLobby .ic-text { font-size: var(--ty-caption-fs); line-height: 1.3; }
+html:not(.scr-desk) #layersTop > .inviteCard.hideLobby .ic-actions .gp-btn { min-height: 38px; padding: var(--ui-space-1) var(--ui-space-2h); font-size: var(--ty-caption-fs); }
+.gameTone { position: fixed; inset: 0; z-index: calc(var(--ui-z-joy) + 5); pointer-events: none; border: 7px solid transparent; border-radius: 0;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ui-edge) 55%, transparent), inset 0 0 38px 8px var(--gt-glow, transparent); transition: border-color var(--ui-dur-s); }
+.gameTone.calm { animation: none; transition: none; }
+.gameWord { position: fixed; left: 0; right: 0; top: 34%; z-index: calc(var(--ui-z-cards) + 1); text-align: center; pointer-events: none;
+  font: var(--ty-display-m); letter-spacing: .02em; color: var(--paper);
+  text-shadow: ring(1.5px, var(--edge)), 0 4px 0 var(--edge); }
+.gameWord.pop { animation: gwPop var(--ui-dur-slower) ease-out forwards; }
+@keyframes gwPop { 0% { transform: scale(.6); opacity: 0; } 14% { transform: scale(1.12); opacity: 1; } 26% { transform: scale(1); } 72% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+.gameWord.pop { animation: none; }
+}
+body.reduce-motion .gameWord.pop { animation: none; }
+
+/* The game's thumb button (ui/game-hud.js: the owner's one main action, e.g. the Cloud race skill) and the small
+   buttons beside it: round, in the Space ring's corner, wood and sun like the other controls. The fill shades the
+   button from the top while the action is not ready (cooling); `.on` is the ready glow. */
+.gameThumb { position: fixed; z-index: calc(var(--ui-z-dock) + 1); right: calc(var(--ui-margin) + var(--ui-safe-right)); bottom: calc(var(--ui-margin) + var(--ui-safe-bottom));
+  width: var(--ui-act-h); height: var(--ui-act-h); padding: var(--ui-space-2); box-sizing: border-box; border-radius: 50%; overflow: hidden; cursor: pointer;
+  display: grid; place-items: center; text-align: center; color: var(--ui-ink); background: var(--ui-sun);
+  border: var(--ui-line-3d) solid var(--ui-wood-dark); box-shadow: 0 var(--ui-space-1) 0 var(--ui-wood-dark), 0 var(--ui-space-2) var(--ui-space-3) var(--ui-shadow-soft);
+  font: var(--ty-fw-black) var(--ty-caption-fs)/1.1 var(--ui-font); touch-action: none; -webkit-tap-highlight-color: transparent; transition: transform var(--ui-dur-xs), box-shadow var(--ui-dur-xs); }
+.gameThumb[hidden], .gameExtras[hidden], .gameExtra[hidden] { display: none; }
+.gameThumb:active:not(:disabled) { transform: translateY(var(--ui-space-1)); box-shadow: 0 0 0 var(--ui-wood-dark); }
+.gameThumb .gt-fill { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--ui-shadow-soft); pointer-events: none; }
+.gameThumb .gt-label { position: relative; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.gameThumb .gt-label .pix { width: 1.3em; height: 1.3em; }
+.gameThumb .gt-label small { display: block; font-size: var(--ty-badge-fs); font-weight: var(--ty-fw-heavy); }
+.gameThumb.on { background: var(--ui-sun-soft); box-shadow: 0 var(--ui-space-1) 0 var(--ui-sun-d), 0 0 0 var(--ui-space-1) var(--ui-sun); }
+.gameThumb.cooling { background: var(--ui-paper-2); }
+.gameThumb:disabled { cursor: default; background: var(--ui-paper-low); color: var(--ui-muted); box-shadow: 0 var(--ui-space-1) 0 var(--ui-wood-crease); }
+.gameThumb:focus-visible { outline: var(--ui-line-3d) solid var(--ui-leaf); outline-offset: var(--ui-line-3d); }
+.gameThumb .gx-count, .gameExtra .gx-count { position: absolute; z-index: var(--ui-z-1); right: 8%; top: 8%; min-width: 1.4em; padding: 0 var(--ui-space-1); border-radius: var(--ui-radius-pill);
+  background: var(--ui-roof); color: var(--ui-paper-lit); border: var(--ui-line-w) solid var(--ui-edge); font: var(--ty-fw-black) var(--ty-badge-fs)/1.2 var(--ui-font); }
+body:not(.ingame) .gameThumb { display: none; }
+.gameExtras { position: fixed; z-index: calc(var(--ui-z-dock) + 1); display: flex; flex-direction: row-reverse; gap: var(--ui-space-2); align-items: flex-end;
+  right: calc(var(--ui-margin) + var(--ui-safe-right) + var(--ui-act-h) + var(--ui-space-3)); bottom: calc(var(--ui-margin) + var(--ui-safe-bottom)); pointer-events: none; }
+.gameExtra { --x: calc(var(--ui-act-h) * .7); position: relative; width: var(--x); height: var(--x); padding: var(--ui-space-1); box-sizing: border-box; border-radius: 50%; overflow: visible; cursor: pointer; pointer-events: auto;
+  display: grid; place-items: center; text-align: center; color: var(--ui-ink); background: var(--ui-paper);
+  border: var(--ui-line-3d) solid var(--ui-wood-dark); box-shadow: 0 var(--ui-press) 0 var(--ui-wood-dark), 0 var(--ui-space-1) var(--ui-space-2) var(--ui-shadow-soft);
+  font: var(--ty-fw-black) var(--ty-badge-fs)/1.05 var(--ui-font); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.gameExtra:active:not(:disabled) { transform: translateY(var(--ui-press)); box-shadow: 0 0 0 var(--ui-wood-dark); }
+.gameExtra .gt-fill { position: absolute; inset: 0; border-radius: 50%; background: var(--ui-shadow-soft); pointer-events: none; clip-path: inset(0 0 calc(100% - var(--cool, 0%)) 0); }
+.gameExtra .gt-label { position: relative; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--ui-border-hair); line-height: 1.02; overflow-wrap: anywhere; }
+.gameExtra .gt-label .pix { width: 1.2em; height: 1.2em; }
+.gameExtra.on { background: var(--ui-sun-soft); }
+.gameExtra.ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--ui-leaf) calc(var(--ready, 1) * 360deg), var(--ui-shadow-soft) 0);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - 5px), var(--ui-ink) calc(50% - 4px)); mask: radial-gradient(circle, transparent calc(50% - 5px), var(--ui-ink) calc(50% - 4px)); }
+.gameExtra.ring.on::before { background: var(--ui-sun-d); }
+.gameExtra.big { --x: var(--ui-act-h); }
+:is(.gameThumb, .gameExtra).held { transform: translateY(var(--ui-press)); box-shadow: 0 0 0 var(--ui-wood-dark); }
+.gameExtra.cooling { background: var(--ui-paper-2); }

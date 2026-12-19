@@ -1,0 +1,247 @@
+{
+  "wildlife": {
+    "_about": "Thú hoang hiếm: những loài có thật, đang nguy cấp, KHÔNG có trong chuồng nào (không ở species, không ở exhibits, không ở Chợ thú). photoStars = số sao ảnh tối đa của một loài hiếm (⭐⭐⭐: ảnh đúng khoảnh khắc; từ mức này loài có khung Bạn Thân trong Sổ Thú Hiếm; máy chủ ghi wild / wild2 / wild3 theo số này). Chỉ gặp trong sự kiện Săn Ảnh Thú Hiếm (chaosEvents.types.wild_photo); chụp được thì vào Sổ Thú Hiếm của Bách khoa. zones = khu nó có thể lạc vào (khu trên cạn); time = day | night (loài đêm chỉ ra lúc đêm); tier = bậc hiếm (trọng số chọn ở tiers; rarity = độ hiếm tương đương của thú thường, cho lá bài); origin vn = loài của Việt Nam (thành tựu wild_vn). moment = hành vi có thật nó làm (ảnh ⭐⭐⭐), word = chữ tượng thanh lúc đó.",
+    "photoStars": 3,
+    "statuses": {
+      "CR": "Cực kỳ nguy cấp",
+      "EN": "Nguy cấp",
+      "VU": "Sắp nguy cấp",
+      "DD": "Thiếu dữ liệu (quá hiếm để đếm)"
+    },
+    "tiers": {
+      "rare": { "name": "Hiếm", "weight": 5, "rarity": "rare" },
+      "very_rare": { "name": "Rất hiếm", "weight": 3, "rarity": "epic" },
+      "ultra_rare": { "name": "Cực hiếm", "weight": 1, "rarity": "legendary" }
+    },
+    "species": {
+      "cheo_cheo": {
+        "name": "Cheo cheo lưng bạc",
+        "tier": "ultra_rare",
+        "origin": "vn",
+        "time": "day",
+        "zones": ["forest"],
+        "status": "DD",
+        "home": "Rừng Nam Trung Bộ, Việt Nam",
+        "why": "Bẫy thú của thợ săn trộm giăng khắp rừng.",
+        "moment": "đứng sững nhìn thẳng vào ống kính",
+        "word": "…!?",
+        "facts": [
+          "Cheo cheo lưng bạc nhỏ cỡ một chú thỏ, là một trong những loài thú móng guốc nhỏ nhất thế giới.",
+          "Suốt gần 30 năm không ai thấy nó, cho tới năm 2019 bẫy ảnh trong rừng Nam Trung Bộ chụp được nó.",
+          "Người ta gọi nó là \"hươu chuột\", nhưng cheo cheo không phải hươu cũng không phải chuột.",
+          "Cheo cheo đực không có sừng, thay vào đó là hai chiếc răng nanh nhỏ nhô ra.",
+          "Nửa thân trước của nó màu nâu đỏ, nửa sau màu xám bạc, vì thế mới có tên \"lưng bạc\"."
+        ]
+      },
+      "cao_vit_gibbon": {
+        "name": "Vượn Cao Vít",
+        "tier": "ultra_rare",
+        "origin": "vn",
+        "time": "day",
+        "zones": ["forest"],
+        "status": "CR",
+        "home": "Trùng Khánh, Cao Bằng (Việt Nam) và vùng rừng giáp biên giới",
+        "why": "Rừng bị chặt để làm nương rẫy và lấy củi.",
+        "moment": "hát đối đáp vang cả khu rừng",
+        "word": "U-ÚP!",
+        "facts": [
+          "Cả thế giới chỉ còn khoảng 70 con vượn Cao Vít, sống trong một khu rừng đá vôi nhỏ.",
+          "Từng bị coi là đã tuyệt chủng, vượn Cao Vít được tìm thấy lại ở Cao Bằng năm 2002.",
+          "Mỗi sáng sớm, gia đình vượn hát đối đáp với nhau vang khắp núi rừng.",
+          "Vượn cái có bộ lông vàng nhạt, còn vượn đực lớn lên thì lông chuyển sang màu đen.",
+          "Vượn không có đuôi, nó đu cành rất nhanh bằng đôi tay dài."
+        ]
+      },
+      "snub_nosed_monkey": {
+        "name": "Voọc mũi hếch",
+        "tier": "very_rare",
+        "origin": "vn",
+        "time": "day",
+        "zones": ["forest"],
+        "status": "CR",
+        "home": "Rừng núi đá vôi Tuyên Quang, Hà Giang (Việt Nam)",
+        "why": "Bị săn bắt trái phép và rừng bị thu hẹp.",
+        "moment": "ngồi vặt lá non ăn ngon lành",
+        "word": "NHÓP NHÉP",
+        "facts": [
+          "Voọc mũi hếch chỉ có ở Việt Nam, cả thế giới còn khoảng 250 con.",
+          "Chiếc mũi hếch ngược lên trời giúp người ta nhận ra nó ngay giữa các loài voọc.",
+          "Voọc mũi hếch có đôi môi màu hồng rất dễ thương.",
+          "Nó sống thành đàn trên những cây cao và hiếm khi xuống đất.",
+          "Món ăn của voọc mũi hếch là lá non, quả và hoa."
+        ]
+      },
+      "swinhoe_turtle": {
+        "name": "Giải Sin-hoe",
+        "tier": "ultra_rare",
+        "origin": "vn",
+        "time": "day",
+        "zones": ["wetland"],
+        "status": "CR",
+        "home": "Hồ và sông ở miền Bắc Việt Nam",
+        "why": "Hồ sông bị ô nhiễm, bị lấp, và giải hay mắc lưới đánh cá.",
+        "moment": "ngoi đầu lên thở một hơi thật dài",
+        "word": "PHÌ…",
+        "facts": [
+          "Giải Sin-hoe là một trong những loài rùa mai mềm lớn nhất thế giới, có thể nặng hơn 100 kg.",
+          "Nhiều nhà khoa học cho rằng cụ rùa Hồ Gươm ở Hà Nội thuộc loài này.",
+          "Ngày nay giải Sin-hoe còn rất ít, các nhà khoa học mới xác nhận được một con ở hồ Đồng Mô (Hà Nội).",
+          "Mai của giải mềm như da, không cứng như mai của các loài rùa khác.",
+          "Giải hay ngoi đầu lên mặt nước để thở rồi lại lặn xuống bùn."
+        ]
+      },
+      "sarus_crane": {
+        "name": "Sếu đầu đỏ",
+        "tier": "rare",
+        "origin": "vn",
+        "time": "day",
+        "zones": ["wetland"],
+        "status": "VU",
+        "home": "Đồng bằng sông Cửu Long (Việt Nam), Campuchia, Ấn Độ",
+        "why": "Đồng ngập nước bị biến thành ruộng, sếu mất chỗ kiếm ăn.",
+        "moment": "xòe cánh nhảy múa",
+        "word": "KRRUU!",
+        "facts": [
+          "Sếu đầu đỏ là loài chim biết bay cao nhất thế giới, đứng cao gần bằng một người lớn.",
+          "Sếu chọn một bạn đời và ở bên nhau suốt đời.",
+          "Khi vui, đôi sếu xòe cánh nhảy múa và kêu vang cả cánh đồng.",
+          "Sếu từng bay về Vườn quốc gia Tràm Chim (Đồng Tháp) mỗi mùa khô, nhưng nay chỉ còn rất ít con về.",
+          "Cái đầu đỏ của sếu là da trần, không có lông."
+        ]
+      },
+      "owston_civet": {
+        "name": "Cầy vằn bắc",
+        "tier": "very_rare",
+        "origin": "vn",
+        "time": "night",
+        "zones": ["forest"],
+        "status": "EN",
+        "home": "Rừng miền Bắc Việt Nam, Lào và nam Trung Quốc",
+        "why": "Bẫy dây giăng trong rừng.",
+        "moment": "dí mũi xuống đất hít tìm giun",
+        "word": "KHỊT KHỊT",
+        "facts": [
+          "Cầy vằn bắc có những sọc đen to vắt ngang lưng, trông như một chú hổ tí hon.",
+          "Món khoái khẩu của nó là giun đất, nó dùng chiếc mũi dài để hít tìm giun.",
+          "Cầy vằn bắc đi ăn vào ban đêm, ban ngày ngủ trong hốc cây hoặc hang đá.",
+          "Ở Vườn quốc gia Cúc Phương có trung tâm cứu hộ chăm sóc cầy vằn bắc.",
+          "Chiếc đuôi của nó có khoang đen và nửa sau đen tuyền."
+        ]
+      },
+      "malayan_tapir": {
+        "name": "Heo vòi Mã Lai",
+        "tier": "rare",
+        "origin": "world",
+        "time": "day",
+        "zones": ["tropical"],
+        "status": "EN",
+        "home": "Rừng mưa bán đảo Mã Lai, nam Thái Lan, Myanmar và đảo Sumatra",
+        "why": "Rừng bị chặt làm đồn điền, nhiều con bị xe đâm khi băng qua đường.",
+        "moment": "cuộn chiếc vòi ngắn lên ngửi gió",
+        "word": "PHÌ PHÒ",
+        "facts": [
+          "Heo vòi Mã Lai mặc \"áo\" hai màu: đầu, chân đen và một tấm yên trắng giữa lưng. Trong rừng tối, màu đó làm nó trông như một tảng đá.",
+          "Chiếc vòi ngắn là mũi và môi trên dính liền, nó dùng để vặt lá như một bàn tay nhỏ.",
+          "Heo vòi con có sọc và chấm trắng như quả dưa hấu, lớn lên vài tháng thì mất.",
+          "Heo vòi bơi rất giỏi và còn đi được dưới đáy sông.",
+          "Họ hàng gần của heo vòi là ngựa và tê giác, không phải heo."
+        ]
+      },
+      "shoebill": {
+        "name": "Cò mỏ giày",
+        "tier": "rare",
+        "origin": "world",
+        "time": "day",
+        "zones": ["wetland"],
+        "status": "VU",
+        "home": "Đầm lầy Đông Phi (Uganda, Nam Sudan, Zambia…)",
+        "why": "Đầm lầy bị khai phá và trứng chim bị lấy trộm.",
+        "moment": "gõ mỏ lạch cạch chào bạn",
+        "word": "CẠCH CẠCH!",
+        "facts": [
+          "Cái mỏ to như chiếc giày giúp cò mỏ giày bắt được cả những con cá lớn.",
+          "Nó có thể đứng im hàng giờ liền chờ cá bơi tới.",
+          "Cò mỏ giày gõ mỏ lạch cạch để chào nhau.",
+          "Tên là cò nhưng nó thật ra là họ hàng gần của bồ nông.",
+          "Cò mỏ giày cao tới hơn 1 mét."
+        ]
+      },
+      "hirola": {
+        "name": "Linh dương Hirola",
+        "tier": "rare",
+        "origin": "world",
+        "time": "day",
+        "zones": ["savanna"],
+        "status": "CR",
+        "home": "Đồng cỏ vùng biên giới Kenya và Somalia (châu Phi)",
+        "why": "Săn bắt, hạn hán, bệnh dịch và gia súc tranh mất cỏ.",
+        "moment": "cọ tuyến dưới mắt lên ngọn cỏ để đánh dấu",
+        "word": "SỘT SOẠT",
+        "facts": [
+          "Hirola còn được gọi là \"linh dương bốn mắt\": dưới mỗi mắt có một tuyến to màu đen trông như thêm một con mắt.",
+          "Quanh mắt hirola có viền trắng như đeo kính.",
+          "Cả thế giới chỉ còn khoảng vài trăm con hirola.",
+          "Hirola là loài cuối cùng còn sống trong chi của nó, họ hàng của nó chỉ còn là hóa thạch.",
+          "Ở Kenya, người dân địa phương dựng khu bảo tồn có rào để che chở hirola khỏi sư tử."
+        ]
+      },
+      "sifaka": {
+        "name": "Vượn cáo Sifaka",
+        "tier": "rare",
+        "origin": "world",
+        "time": "day",
+        "zones": ["tropical"],
+        "status": "CR",
+        "home": "Rừng khô tây bắc đảo Madagascar (châu Phi)",
+        "why": "Rừng bị đốt làm nương rẫy và bị săn bắt.",
+        "moment": "nhảy ngang bằng hai chân như đang múa",
+        "word": "TÂNG TÂNG!",
+        "facts": [
+          "Sifaka có chân dài hơn tay rất nhiều nên xuống đất nó không bò mà nhảy ngang bằng hai chân, trông như đang múa.",
+          "Tên \"sifaka\" bắt chước tiếng kêu báo động \"si-phắc!\" của nó.",
+          "Buổi sáng sifaka hay ngồi dang hai tay sưởi nắng.",
+          "Trên cây, sifaka bật xa tới 10 m từ thân cây này sang thân cây khác.",
+          "Sifaka chỉ sống trên đảo Madagascar, không nơi nào khác trên thế giới có."
+        ]
+      },
+      "black_footed_ferret": {
+        "name": "Chồn chân đen",
+        "tier": "very_rare",
+        "origin": "world",
+        "time": "night",
+        "zones": ["temperate"],
+        "status": "EN",
+        "home": "Đồng cỏ miền tây Bắc Mỹ",
+        "why": "Chó đồng cỏ, món ăn chính của nó, bị diệt gần hết; thêm bệnh dịch hạch.",
+        "moment": "nhảy cong lưng kêu \"dúc dúc\" như múa võ",
+        "word": "DÚC DÚC!",
+        "facts": [
+          "Chồn chân đen từng bị coi là đã tuyệt chủng, rồi năm 1981 người ta tìm lại được một nhóm nhỏ ở bang Wyoming (Mỹ).",
+          "Mọi con chồn chân đen ngày nay đều là cháu chắt của 18 con cuối cùng được cứu về nhân giống.",
+          "Nó ăn chó đồng cỏ và ngủ luôn trong hang của chúng.",
+          "Chiếc mặt nạ đen quanh mắt làm chồn chân đen trông như một tên trộm tí hon.",
+          "Khi vui, chồn cong lưng nhảy lò cò và kêu \"dúc dúc\", người ta gọi đó là điệu múa chiến binh."
+        ]
+      },
+      "pygmy_loris": {
+        "name": "Cu li nhỏ",
+        "tier": "very_rare",
+        "origin": "vn",
+        "time": "night",
+        "zones": ["tropical"],
+        "status": "EN",
+        "home": "Rừng Việt Nam, Lào, Campuchia và nam Trung Quốc",
+        "why": "Bị bắt bán làm thú cưng và làm thuốc, rừng bị chặt phá.",
+        "moment": "giơ hai tay qua đầu thủ thế",
+        "word": "XÌÌ!",
+        "facts": [
+          "Cu li nhỏ là một trong rất ít loài thú có nọc độc: tuyến nọc nằm ở khuỷu tay.",
+          "Khi sợ, cu li giơ hai tay qua đầu để đưa tuyến nọc lại gần miệng, như một tư thế thủ võ.",
+          "Đôi mắt to tròn giúp cu li nhìn rõ trong đêm. Nó leo cây rất chậm và rất êm.",
+          "Cu li nhỏ thích ăn nhựa cây ngọt và côn trùng.",
+          "Đừng bao giờ mua cu li làm thú cưng: mỗi con bị bán là một con bị bắt khỏi rừng. Trung tâm cứu hộ ở Cúc Phương đã chăm sóc và thả về rừng nhiều con."
+        ]
+      }
+    }
+  }
+}

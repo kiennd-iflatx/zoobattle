@@ -1,0 +1,84 @@
+@layer ui-components {
+  .ui-btn {
+    display: inline-block;
+    max-width: 100%;
+    min-width: var(--ui-hit);
+    min-height: var(--ui-hit);
+    height: auto;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .ui-btn-in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    box-sizing: border-box;
+    min-height: calc(var(--ui-hit) - 2 * var(--ui-border-thin));
+    padding: 0 var(--ui-space-2);
+  }
+  .ui-btn-label { min-width: 0; }
+  /* price: the coin picture and the amount on one line */
+  .ui-btn-price .ui-btn-label { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-1); }
+  .ui-btn-price .ui-btn-label :is(img, canvas, svg) { width: 1.15em; height: 1.15em; }
+  /* a caller's picture before the label (or alone on an icon button), one text line tall */
+  .ui-btn-ico {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .ui-btn-ico > * { max-width: 100%; max-height: 100%; }
+  /* stack: the icon above the label, both centred */
+  .ui-btn.is-stack .ui-btn-in { flex-direction: column; gap: 0; }
+  .ui-btn.is-stack .ui-btn-in > .ui-btn-ico { margin-inline-end: 0; }
+  .ui-btn.is-stack .ui-btn-label { text-align: center; }
+
+  /* tile (target 19 kinds): the picture over its word, both centred; the word wraps, never hidden */
+  .ui-btn-tile .ui-btn-in {
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    height: 100%;
+    padding: var(--ui-space-1);
+  }
+  .ui-btn-tile .ui-btn-in > .ui-btn-ico {
+    width: var(--ui-tile-ico);
+    height: var(--ui-tile-ico);
+    margin: 0;
+  }
+  .ui-btn-tile .ui-btn-ico > * { width: 100%; height: 100%; object-fit: contain; }
+  .ui-btn-tile .ui-btn-label { text-align: center; overflow-wrap: break-word; }
+
+  .ui-btn-icon { width: var(--ui-touch); height: var(--ui-touch); }
+  .ui-btn-icon .ui-btn-in { height: 100%; min-height: 0; padding: 0; }
+
+  .ui-btn.ui-x, .ui-btn.ui-back {
+    width: var(--ui-x);
+    height: var(--ui-x);
+    min-width: var(--ui-x);
+    min-height: var(--ui-x);
+  }
+  .ui-btn.ui-x .ui-btn-in, .ui-btn.ui-back .ui-btn-in {
+    min-height: 0;
+    padding: 0;
+  }
+  .ui-panel-foot > .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    padding: 0 var(--ui-space-2);
+  }
+  .ui-panel-tools > .ui-btn,
+  .ui-panel-tools > .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-1);
+    padding: 0;
+  }
+
+  .ui-btn:active:not(:disabled) { transform: translateY(var(--ui-press)); }
+}

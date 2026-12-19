@@ -1,0 +1,272 @@
+@layer ui-features {
+  /* My beasts (25) only: pages, the deck bar, the 12 places, the summary, the combo strip, the rows of
+     word buttons, the card faces, the own grid, the dex and combo tiles. Shared controls (tabs, buttons, ✕,
+     frame, header) keep their pack look; sizes measured on target 25 are in REPORT-25.
+     Design px: --ui-u (1 px on tablet/desktop, shrunk on phones so the panel keeps the target's proportions). */
+
+  .mb-body {
+    display: grid;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .mb-page {
+    min-width: 0;
+    min-height: 0;
+  }
+  .mb-page[hidden] { display: none; }
+
+  /* ---------- Bộ bài: portrait = one column, the own grid takes the rest of the height ---------- */
+  .mb-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: calc(var(--ui-space-1) * 2.5);
+  }
+  .mb-left {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-space-1) * 2);
+    min-width: 0;
+  }
+  .mb-right {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: calc(var(--ui-space-1) * 2);
+    min-width: 0;
+    min-height: 0;
+  }
+  .mb-tools {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-space-1) * 1.5);
+    min-width: 0;
+    padding-bottom: calc(var(--ui-space-1) * 2);
+    border-bottom: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+  }
+
+  /* Landscape: two columns. Left = the deck (bar, places, summary, strip, hint); right = sort, filter and the
+     own grid, which scrolls on its own, so the 12 places and the grid are both in view (contract layout). */
+  @media (orientation: landscape) {
+    .mb-deck {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      column-gap: var(--ui-gap-2);
+    }
+    .mb-left {
+      overflow-y: auto;
+      min-height: 0;
+      padding-right: var(--ui-space-1);
+    }
+  }
+
+  /* ---------- rows of word buttons (deck 1/2/3 + Auto, sort, filter): the target's short pills ---------- */
+  .mb-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+  .mb-pick {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: calc(var(--ui-seg-h) * 0.85);
+    border-radius: var(--ui-radius-s);
+  }
+  .mb-pick > span {
+    min-height: 0;
+    height: 100%;
+    padding: 0 calc(var(--ui-space-1) * 2.5);
+    font-size: var(--ty-label-fs);
+    white-space: nowrap;
+  }
+  /* sort: four equal buttons across the row (target "Mạnh Hệ Phí Mới") */
+  .mb-sort {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* page tabs in the header: share the row, each no wider than the target's tab */
+  .mb-tabs > button {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: calc(150 * var(--ui-u));
+  }
+  .mb-tabs > button > span { padding: 0; font-size: var(--ty-caption-fs); }
+
+  /* ---------- the deck: 12 places in a light frame, the summary line under them ---------- */
+  .mb-meadow {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-space-1) * 1.5);
+    min-width: 0;
+    padding: calc(var(--ui-space-1) * 2.5);
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-m);
+    background: var(--ui-paper-lit);
+  }
+  /* card widths: one token per screen class (design px on phones, the central type size on the desk) */
+  .mb-body { --mb-w: calc(78 * var(--ui-u)); --mb-gap: calc(9 * var(--ui-u)); --mb-cols: 4; }
+  .scr-tab .mb-body { --mb-w: calc(100 * var(--ui-u)); --mb-gap: calc(10 * var(--ui-u)); --mb-cols: 6; }
+  .scr-desk .mb-body { --mb-w: calc(var(--ty-body-fs) * 7); --mb-gap: calc(var(--ty-body-fs) * 0.8); --mb-cols: 4; }
+  .scr-desk .mb-grid, .scr-desk .mb-tiles { --mb-w: calc(var(--ty-body-fs) * 6.2); }
+  @media (orientation: landscape) {
+    .mb-body { --mb-w: calc(56 * var(--ui-u)); --mb-gap: calc(5 * var(--ui-u)); --mb-cols: 6; }
+    .scr-tab .mb-body { --mb-w: calc(72 * var(--ui-u)); --mb-gap: calc(7 * var(--ui-u)); }
+  }
+  .mb-places {
+    display: grid;
+    grid-template-columns: repeat(var(--mb-cols), minmax(0, var(--mb-w)));
+    justify-content: space-between;
+    gap: var(--mb-gap);
+  }
+  .mb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--mb-w));
+    justify-content: space-between;
+    gap: var(--mb-gap);
+    padding: calc(var(--ui-space-1) * 1.5) var(--ui-space-1) var(--ui-space-2);
+  }
+  .mb-sum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-1) calc(var(--ui-space-1) * 2.5);
+    min-width: 0;
+    color: var(--ui-ink);
+    font: var(--ty-fw-bold) var(--ty-label-fs)/1.2 var(--ui-font);
+  }
+  .mb-total,
+  .mb-count {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--ui-space-1) / 2);
+    white-space: nowrap;
+  }
+  .mb-total { margin-right: var(--ui-space-1); }
+  .mb-total > :first-child,
+  .mb-count > :first-child {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .mb-count.mb-dim { opacity: 0.45; }
+  .mb-count.mb-full > b {
+    padding: 0 var(--ui-space-1);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-sun-soft);
+    box-shadow: 0 0 0 var(--ui-border-hair) var(--ui-sun-d);
+  }
+
+  /* combo strip: round icons, or one quiet line */
+  .mb-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    min-height: calc(var(--ui-seg-h) * 0.9);
+  }
+  .mb-combo-ico {
+    display: grid;
+    place-items: center;
+    width: calc(var(--ui-seg-h) * 0.9);
+    height: calc(var(--ui-seg-h) * 0.9);
+    padding: 0;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-lit);
+    box-shadow: 0 0 0 calc(var(--ui-border-hair) * 1.5) var(--ui-wood);
+  }
+  .mb-combo-ico > * { width: 80%; height: 80%; }
+  .mb-none-line,
+  .mb-hint {
+    margin: 0;
+    color: var(--ui-muted);
+    font: var(--ty-caption);
+  }
+
+  .mb-hint.mb-nudge { transform-origin: left; animation: mb-nudge var(--ui-dur-slower) ease-in-out 3; }
+  @keyframes mb-nudge { 50% { color: var(--ui-ink); transform: scale(1.06); } }
+  .mb-places[data-lift] .mb-swap::after { content: '\21C4'; position: absolute; top: 0; right: 0; z-index: var(--ui-z-2); padding: 0 var(--ui-space-1); border-radius: var(--ui-radius-s); background: var(--ui-sun); color: var(--ui-wood-dark); font: var(--ty-caption); }
+  .mb-drop { outline: calc(var(--ui-line-w) * 2) solid var(--ui-sun); outline-offset: calc(var(--ui-line-w) * -1); }
+  .mb-ghost { position: fixed; left: 0; top: 0; z-index: var(--ui-z-top); pointer-events: none; opacity: 0.9; margin: 0; }
+
+  .mb-lazy { display: grid; place-items: center; width: 100%; height: 100%; }
+  .mb-lazy > img, .mb-lazy > canvas { width: 100%; height: 100%; object-fit: contain; }
+  .mb-letter {
+    display: grid;
+    place-items: center;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-paper-2);
+    color: var(--ui-muted);
+    font: var(--ty-fw-heavy) var(--ty-section-fs)/1 var(--ui-font);
+  }
+
+  /* ---------- the own grid: scrolls on its own, a fade at the bottom when more is below ---------- */
+  .mb-scroll {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mb-empty {
+    margin: var(--ui-space-3) 0;
+    color: var(--ui-muted);
+    font: var(--ty-fw-heavy) var(--ty-body-fs)/1.4 var(--ui-font);
+    text-align: center;
+  }
+  .mb-empty[hidden],
+  .mb-earn[hidden] { display: none; }
+  .mb-earn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-2);
+  }
+  .mb-earn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-1) var(--ui-space-2);
+    margin: 0;
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border-radius: var(--ui-radius-s);
+    background: var(--ui-paper-2);
+    color: var(--ui-ink);
+    font: var(--ty-caption);
+  }
+  .mb-earn-row > :first-child { flex: none; width: 1.1em; height: 1.1em; }
+  .mb-earn-row > span { color: var(--ui-muted); }
+
+  /* ---------- Sổ thú / Sổ Bộ: chips, section heads, tiles ---------- */
+  .mb-list {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: calc(var(--ui-space-1) * 2);
+  }
+  .mb-list > .mb-scroll:only-child { grid-row: 1 / -1; }
+  .mb-sec {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    margin: var(--ui-space-2) 0 var(--ui-space-1);
+    padding: 0 var(--ui-space-1);
+    color: var(--ui-ink);
+    font: var(--ty-fw-heavy) var(--ty-label-fs)/1.25 var(--ui-font);
+  }
+  .mb-sec[hidden] { display: none; }
+  .mb-sec-n { color: var(--ui-muted); font-weight: var(--ty-fw-bold); white-space: nowrap; }
+  .mb-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--mb-w));
+    justify-content: space-between;
+    gap: var(--mb-gap);
+    padding: 0 var(--ui-space-1) var(--ui-space-2);
+  }
+}

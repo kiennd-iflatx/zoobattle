@@ -1,0 +1,148 @@
+{
+ "_aboutStage": "Luật 3: cách vẽ ba hồi, đòn đầu, dây chuyền, 1 con nữa, đòn kết liễu, hiệp phụ, quyết đấu, hoà (client duel/v3). acts: màu nền/đèn/bàn/viền ấm từng hồi (Cao: đủ; Vừa: bớt hạt; Thấp: chỉ chữ + số + tiếng, đổi màu một lần); cueMs = bảng đổi hồi; flipMs = lật bẫy khi vào hồi 3; ambushMs = phục kích; chain = một bước nổ dây chuyền (hopMs, holdMs khi bị chặn, shake tăng dần theo bước, ladder = các nấc hệ số, fireFrom = từ hệ số này chữ bốc cháy); finisher = đòn kết liễu chậm; budget = ngân sách cảnh (sceneMs: từ ngần này ms là cảnh dài, mỗi lượt chỉ một; again: nhân khi đã xem rồi; matchMs: tổng cả ván; quick: nhân khi hết ngân sách); score = nhạc nền ghép lớp (bpm, lớp nào bật ở hồi nào); (bảng xem trước: duel.preview.close); vibe = ms rung (navigator.vibrate).",
+ "duelStage": {
+  "acts": {
+   "1": {
+    "bg": "#4a2c16",
+    "sun": "#fff0dc",
+    "sunI": 0.6,
+    "sky": "#ffffff",
+    "ground": "#d9c7a6",
+    "hemiI": 0.72,
+    "table": "#ffffff",
+    "vignette": 0
+   },
+   "2": {
+    "bg": "#5a3014",
+    "sun": "#ffc88e",
+    "sunI": 0.66,
+    "sky": "#ffe6c8",
+    "ground": "#d9a77a",
+    "hemiI": 0.68,
+    "table": "#ffe8d0",
+    "vignette": 0
+   },
+   "3": {
+    "bg": "#5a1a10",
+    "sun": "#ff8a5c",
+    "sunI": 0.72,
+    "sky": "#ffb8a0",
+    "ground": "#c07a5a",
+    "hemiI": 0.62,
+    "table": "#ffc4ae",
+    "vignette": 0.36
+   }
+  },
+  "tweenMs": 900,
+  "cueMs": 1000,
+  "flipMs": 1500,
+  "ambushMs": 800,
+  "chain": {
+   "hopMs": 400,
+   "holdMs": 200,
+   "shake": [
+    0.03,
+    0.06,
+    0.1,
+    0.15
+   ],
+   "zoom": 0.1,
+   "ladder": [
+    1,
+    1.5,
+    2,
+    2.5,
+    3
+   ],
+   "fireFrom": 2,
+   "sparks": 8,
+   "clearMs": 900
+  },
+  "cap": {
+   "ms": 1300,
+   "base": 2,
+   "last": 3
+  },
+  "oneMore": {
+   "ms": 1400
+  },
+  "finisher": {
+   "slow": 0.3,
+   "shake": 0.2,
+   "pull": 0.22,
+   "flyMs": 900,
+   "confetti": 26,
+   "holdMs": 500, "rampMs": 150, "capMs": 850, "lowSlow": 0.55, "lowCapMs": 400},
+  "overtime": {
+   "ms": 1000
+  },
+  "clinch": {
+   "paceMul": 0.7,
+   "nameMs": 1500,
+   "dim": 0.85
+  },
+  "draw": {
+   "ms": 1200
+  },
+  "budget": {
+   "sceneMs": 2000,
+   "again": 0.5,
+   "matchMs": 40000,
+   "quick": 0.4
+  },
+  "score": {
+   "fadeS": 1.2,
+   "acts": {
+    "1": {
+     "bpm": 84,
+     "layers": [
+      "pad",
+      "lead"
+     ]
+    },
+    "2": {
+     "bpm": 96,
+     "layers": [
+      "pad",
+      "lead",
+      "drums"
+     ]
+    },
+    "3": {
+     "bpm": 118,
+     "layers": [
+      "pad",
+      "lead",
+      "drums",
+      "pulse",
+      "heart"
+     ]
+    }
+   },
+   "heart": {
+    "base": 0.05,
+    "loud": 0.12
+   }
+  },
+  "vibe": {
+   "pick": 8,
+   "place": 18,
+   "hit": 25,
+   "blast": [
+    25,
+    40,
+    25
+   ],
+   "finisher": [
+    40,
+    60,
+    80
+   ]
+  },
+  "actFrom": [
+   1,
+   5,
+   11
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "duelMap": {
+    "_about": "Bản đồ săn của Đấu Linh Thú (luật: docs/nana/luat-choi.md; server/src/duel/map.js, shared/duel/map.ts). Một con đường các vùng, mỗi vùng homes nhà rồi một Trùm; thắng một nhà = 1 sao (và bắt một con như đi săn), mỗi nhà thêm 2 sao theo hai việc (goals). Thêm vùng = thêm một dòng regions (và một tranh client/public/duel/map/<bg>). Không mạng, không chờ, không khoá: thua thì đánh lại ngay, mỗi trận thua liền ở một nhà làm nhà đó yếu đi rescue.step (máy dở đi tới máy dễ nhất, rồi bớt sao các lá, rồi lá mạnh nhất đổi ra con yếu nhất của vùng); thua help.from trận liền trở lên thì bộ bài của mình được trợ giúp (máu và sức đánh thêm help.up mỗi trận thua, tới help.most; \"QUÝ NHÂN PHÙ TRỢ!\").",
+    "homes": 10,
+    "_aboutStrength": "Sức một nhà (thước đo của server/src/duel/match.js: bộ bài cộng máy, 0.1 ≈ mạnh hơn 10%): từ power của vùng nó lên dần tới power vùng sau (vùng cuối: thêm climb), Trùm thêm boss. Máy chơi cỡ wits.home (Trùm wits.boss), bộ bài lên sao cho đủ phần còn lại; bộ bài của vùng không yếu / mạnh tới đó thì máy bù.",
+    "strength": { "boss": 0.03, "climb": 0.01 },
+    "wits": { "home": -0.06, "boss": 0 },
+    "rescue": { "step": 0.1, "opening": [2, 1], "help": { "from": 2, "up": 0.2, "most": 0.6 } },
+    "tricksFrom": 3,
+    "hints": 2,
+    "_aboutGoals": "Hai việc thêm sao của mỗi nhà, lấy lần lượt từng cặp trong order (Trùm: bossGoals). fast: thắng trước hết lượt turns; clean: bị vác mất không quá most con; combo: gọi được một bộ; trap: địch dính bẫy mình n lần; catch: vác được con đích của nhà. Sao giữ lại qua các lần đánh.",
+    "goals": {
+      "fast": { "turns": 8 },
+      "clean": { "most": 2 },
+      "combo": {},
+      "trap": { "n": 2 },
+      "catch": {}
+    },
+    "_aboutEasy": "Nhà đầu mỗi vùng dễ hơn cho người mới: `homes` nhà đầu của MỖI vùng (không tính Trùm) lấy số trong `goals` ở đây thay cho số trong `goals` ngoài (thắng trước hết lượt 10, bị vác không quá 3 con, địch dính bẫy 1 lần). `rescue.opening` = nhà thứ 1, thứ 2 của mỗi vùng chơi như thể người chơi đã thua ở đó 2, 1 lần liền (máy dở đi mỗi lần `rescue.step`).",
+    "easy": { "homes": 5, "goals": { "fast": { "turns": 10 }, "clean": { "most": 3 }, "trap": { "n": 1 } } },
+    "order": ["fast", "clean", "combo", "trap", "catch"],
+    "bossGoals": ["clean", "fast"],
+    "chests": [1, 2, 3],
+    "_aboutRegions": "Vùng theo thứ tự đi (từ dưới lên). zones: thú hoang của mấy khu này ở trong nhà (species.zone, wildlife.zones); spirits: Linh Thú mỗi nhà một con (con đích, mặt trên ghim), thiếu thì lấy thú hoang hiếm nhất của vùng; boss: con đích của Trùm. look: kiểu nền vẽ tạm bằng CSS khi chưa có tranh; tint: màu vùng (biển tên, ruy băng Trùm); bg: tranh nền, chỉ là cảnh, không đường không ghim (client/public/duel/map/, khoảng 1024×1536, có thể thiếu); đường mòn và ghim vẽ bằng code đè lên. spots: chỗ các nhà [x, y] phần trăm (từ trái, từ trên), Trùm là chỗ cuối; chestAt: chỗ ba rương. Thiếu spots: dùng chung `path` (vùng lẻ lật ngang).",
+    "path": {
+      "spots": [[18, 93], [42, 86.5], [66, 80], [84, 73], [60, 66], [36, 59], [16, 52], [40, 45], [64, 38], [82, 31], [54, 21]],
+      "chestAt": [[84, 90], [9, 72], [90, 50]]
+    },
+    "regions": [
+      { "id": "thao_nguyen", "power": 5.6, "look": "savanna", "tint": "#e8902c", "bg": "thao-nguyen.webp", "zones": ["savanna"], "spirits": ["nemean", "salamander", "kim_o", "nhan_su", "giai_trai", "nien_thu"], "boss": "ngua_giong" },
+      { "id": "rung_ram", "power": 5.76, "look": "forest", "tint": "#4f9a2e", "bg": "rung-ram.webp", "zones": ["forest", "tropical"], "spirits": ["thanh_su", "thanh_dieu", "cu_athena", "ngoc_tho", "coc_tia", "golem"], "boss": "voi_chin_nga" },
+      { "id": "bien_ca", "power": 5.84, "look": "sea", "tint": "#2f8fd0", "bg": "bien-ca.webp", "zones": ["aquarium"], "spirits": ["hippocampus", "ca_ong", "thuong_luong", "ca_chep_hoa_rong", "con_bang"], "boss": "kim_quy" },
+      { "id": "bang_gia", "power": 5.91, "look": "snow", "tint": "#5ab0d8", "bg": "bang-gia.webp", "zones": ["arctic", "temperate"], "spirits": ["yeti", "bach_hac", "kiem_lang", "cuu_long_vang"], "boss": "bang_phuong" },
+      { "id": "lang_co", "power": 5.93, "look": "village", "tint": "#c8642c", "bg": "lang-co.webp", "zones": ["farm", "wetland"], "spirits": ["bach_loc", "ty_huu", "ga_chin_cua", "nghe", "kim_nguu", "ngua_chin_hong_mao"], "boss": "ky_lan" },
+      { "id": "rung_dem", "power": 5.943, "look": "night", "tint": "#6a5aa8", "bg": "rung-dem.webp", "zones": ["nocturnal"], "spirits": ["chimera", "cerberus", "thao_thiet", "minotaur", "hoa_hau"], "boss": "anubis" },
+      { "id": "cao_nguyen", "power": 5.957, "look": "peak", "tint": "#8c8a5a", "bg": "cao-nguyen.webp", "zones": ["temperate"], "spirits": ["pegasus", "thunderbird", "griffin", "bach_trach"], "boss": "bach_ho" },
+      { "id": "rung_tien", "power": 5.97, "look": "fairy", "tint": "#c05aa0", "bg": "rung-tien.webp", "zones": ["tropical", "forest"], "spirits": ["unicorn", "cuu_sac_loc", "ho_diep_tien", "quetzalcoatl"], "boss": "co_moc_hung" },
+      { "id": "nui_lua", "power": 5.978, "look": "lava", "tint": "#d8402a", "bg": "nui-lua.webp", "zones": ["savanna"], "spirits": ["hoa_long", "cuu_vi_ho", "chu_tuoc", "behemoth"], "boss": "phuong_hoang" },
+      { "id": "bien_sau", "power": 5.982, "look": "deep", "tint": "#2a5aa0", "bg": "bien-sau.webp", "zones": ["aquarium", "arctic"], "spirits": ["kraken", "chim_lac", "huyen_vu"], "boss": "leviathan" },
+      { "id": "nui_tien", "power": 5.985, "look": "sky", "tint": "#d8a82a", "bg": "nui-tien.webp", "zones": ["forest", "temperate"], "spirits": ["hoang_long", "co_quan_long"], "boss": "thanh_long" }
+    ]
+  }
+}

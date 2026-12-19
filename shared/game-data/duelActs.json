@@ -1,0 +1,709 @@
+{
+  "_about": "Màn chiếu chiêu trong trận thẻ (Đấu Linh Thú): mỗi chiêu là một bản nhạc, viết bằng dữ liệu, không cần code (code đọc: client/src/game/duel/act.js, moves.js). Khoá = id con thú; con chưa có bản riêng dùng el_<hành>. ms = dài bao nhiêu (×1, chưa tính freeze). beats = [lúc nào ms, việc gì, làm thế nào]. name = khoá chữ tên chiêu, hét to rồi lên tấm biển gỗ (không có thì lấy tên chiêu của Linh Thú; phải vừa máy hẹp: duel-names.test.js); cutin true = có tranh rộng riêng ui/cut-<id>.webp; look = mặt con thú ở cao bao nhiêu phần trăm tranh; actors = { tên: { beast, tall (phần chiều cao màn hình), at [x, z] } } con thú thứ ba trên sân. VIỆC CỦA THÚ (who: me mặc định | foe | tên trong actors; ms): crouch thu mình {back}, leap nhảy {to, high, turns}, dash lao {to}, slam giáng xuống {from: sky, to, high, deep}, roar gầm, thrown bị hất {far, high, turns}, flinch giật mình {far}, shiver run, lift bị nhấc xoay {high, turns}, grow phóng to {to: gấp mấy; to 1 = về cũ}, rise trồi khỏi tranh, home về chỗ, pose {to: {số của beast.js}}, orbit bay vòng quanh địch {turns, r, high, climb}, whirl xoay {spin, roll, flip: mấy vòng}, hops nhún tại chỗ {n, high, sway}, jab mổ liên tiếp {n, far, deep}. to: me | foe | other | on | behind | over | mid | home | sky | off (ra khỏi màn hình). HÌNH VẼ: shape {pic, on: me | foe | mid | screen, to + go + arc (bay tới đâu), ms, size, long, wide, turn (độ), diag (theo đường chéo màn hình), aim (theo hướng tới địch), flip, flat (nằm đất), behind (sau lưng thú), follow, x, y, high, slide, spin, tint, power, cover 0 sáng .. 1 che, count, gap, fan, spread, in, out}; số có thể là [từ, tới] hoặc [đầu, giữ, cuối]. CÒN LẠI: dim tối {to, tint}, flash chớp {tint, power}, zoom {near, on, roll}, freeze khựng {ms}, shake rung {by, push}, paint {as: white | soot | wet | red | gold}, hit đòn trúng {share 0..1 phần máu tụt}, cards lá nảy {high, roll}, sparks, dust, sound {name; cry = tiếng con thú}, word {key}.",
+  "_aboutFeel": "Cảm giác của một đòn (client/src/game/duel/impact.js, impact-rules.js): bậc của đòn (hit đòn thường, skill chiêu, big Thần Thú / bộ to), khựng khi trúng (stop, ms ở ×1; stopByRarity = chiêu của Linh Thú theo độ hiếm), rung màn (shake, m; trần ở duel.show.caps.shake), cỡ số sát thương (number: share = phần máu tối đa của con bị đánh để lên cỡ big / huge, size = nhân cỡ chữ), số tiếng cùng lúc (voices: most trong windowMs, tiếng yếu hơn bị bỏ), mức đồ hoạ (quality: shapes = số hình tối đa một chiêu chiếu, fx = nhân số hạt, land = nhân số hạt lúc trúng, 0 = chỉ chớp + số + tiếng) và dấu ấn của từng hành lúc trúng (land.<hành>: danh sách hạt; n = số hạt, color, speed, up, dur, size, glow; ring: from, to, dur, width, delay; puffs: spread, rise, drift; y = độ cao m; tier = nhân theo bậc đòn).",
+  "duelFeel": {
+    "stop": { "hit": 55, "skill": 75, "big": 140 },
+    "stopByRarity": { "rare": 70, "epic": 90, "legendary": 120 },
+    "shake": { "hit": 0.03, "skill": 0.07, "big": 0.13 },
+    "tierSize": { "hit": 0.7, "skill": 1, "big": 1.5 },
+    "number": { "bigShare": 0.3, "hugeShare": 0.5, "size": { "hit": 1, "skill": 1, "big": 1.2, "huge": 1.4 } },
+    "voices": { "most": 3, "windowMs": 90 },
+    "quality": {
+      "high": { "shapes": 99, "fx": 1, "land": 1 },
+      "medium": { "shapes": 7, "fx": 0.6, "land": 0.6 },
+      "low": { "shapes": 3, "fx": 0.5, "land": 0 }
+    },
+    "land": {
+      "hoa": [
+        { "op": "ring", "color": "#ff6a2a", "from": 0.3, "to": 2.1, "dur": 0.5, "width": 0.3 },
+        { "op": "sparks", "n": 9, "color": "#ff8a2a", "speed": 1.1, "up": 4.6, "dur": 1.0, "size": 1.12, "glow": 0.9, "y": 0.35 },
+        { "op": "sparks", "n": 5, "color": "#ffd23f", "speed": 1.6, "up": 5.2, "dur": 0.8, "size": 0.77, "glow": 1, "y": 0.4 },
+        { "op": "puffs", "n": 4, "color": "#6a3a2a", "spread": 0.8, "rise": 1.2, "dur": 0.8, "drift": 0.4 }
+      ],
+      "thuy": [
+        { "op": "ring", "color": "#7fd0ff", "from": 0.2, "to": 2.0, "dur": 0.55, "width": 0.22 },
+        { "op": "ring", "color": "#ffffff", "from": 0.1, "to": 1.3, "dur": 0.4, "width": 0.18, "delay": 0.12 },
+        { "op": "sparks", "n": 10, "color": "#9fe0ff", "speed": 2.8, "up": 3.4, "dur": 0.75, "size": 0.91, "y": 0.3 }
+      ],
+      "moc": [
+        { "op": "ring", "color": "#86c84e", "from": 0.3, "to": 1.6, "dur": 0.5, "width": 0.25 },
+        { "op": "sparks", "n": 7, "color": "#7fd957", "speed": 1.6, "up": 2.8, "dur": 1.2, "size": 1.44, "y": 0.5 },
+        { "op": "sparks", "n": 4, "color": "#3f7420", "speed": 1.2, "up": 2.2, "dur": 1.3, "size": 1.25, "y": 0.5 }
+      ],
+      "kim": [
+        { "op": "ring", "color": "#fff3cf", "from": 0.2, "to": 2.5, "dur": 0.3, "width": 0.07 },
+        { "op": "sparks", "n": 14, "color": "#ffffff", "speed": 5.5, "up": 1.8, "dur": 0.45, "size": 0.75, "glow": 1, "y": 0.45 },
+        { "op": "sparks", "n": 6, "color": "#ffd23f", "speed": 4.2, "up": 2.6, "dur": 0.55, "size": 0.9, "glow": 0.8, "y": 0.45 }
+      ],
+      "tho": [
+        { "op": "puffs", "n": 8, "color": "#d9c3a0", "spread": 1.25, "rise": 0.7, "dur": 0.8 },
+        { "op": "sparks", "n": 8, "color": "#8c5a2e", "speed": 2.4, "up": 3.6, "dur": 0.85, "size": 1.62, "y": 0.2 },
+        { "op": "sparks", "n": 4, "color": "#938c7c", "speed": 2.0, "up": 3.0, "dur": 0.85, "size": 1.32, "y": 0.2 },
+        { "op": "ring", "color": "#b8834c", "from": 0.2, "to": 1.7, "dur": 0.4, "width": 0.3 }
+      ]
+    }
+  },
+  "duelActs": {
+    "bach_ho": {
+      "ms": 760, "name": "duel.act_bach_ho", "cutin": true, "look": 48,
+      "beats": [
+        [0, "dim", { "to": 0.6, "tint": "#0a1c4a", "ms": 140 }],
+        [0, "crouch", { "ms": 200, "back": 0.36 }],
+        [0, "zoom", { "near": 0.1, "on": "mid", "ms": 180 }],
+        [0, "shape", { "pic": "circle", "flat": true, "size": [1, 2], "spin": 260, "tint": "#6fb8ff", "ms": 320, "in": 0.2 }],
+        [90, "shape", { "pic": "glint", "high": 0.8, "x": 0.2, "size": [0.3, 1.6, 0.1], "turn": [0, 45], "tint": "#bfeaff", "ms": 130 }],
+
+        [200, "dash", { "to": [2.3, 0, 0.2], "ease": "line", "ms": 100 }], [200, "sound", { "name": "duel_dash" }], [200, "dust", { "count": 8, "tint": "#cfe4ff" }],
+        [200, "shape", { "pic": "streak", "follow": true, "aim": true, "slide": -0.45, "size": 2.6, "wide": 2.4, "tint": "#8fd0ff", "ms": 100 }],
+        [205, "shape", { "pic": "claw", "on": "screen", "diag": true, "size": 0.8, "long": [0.2, 1.4, 1.5], "wide": [0.5, 0.8, 0.05], "slide": [-0.5, 0, 0.04], "power": 0.9, "in": 0.22, "out": 0.55, "ms": 200 }],
+        [248, "freeze", { "ms": 50 }], [248, "hit", { "share": 0.3 }], [248, "shake", { "by": 0.09 }], [248, "sound", { "name": "slap" }],
+        [249, "flinch", { "who": "foe", "ms": 90 }],
+
+        [310, "dash", { "from": [2, -1.6, 0.2], "to": [-0.6, 1.6, 0.2], "ease": "line", "ms": 100 }], [310, "sound", { "name": "duel_dash" }],
+        [315, "shape", { "pic": "claw", "on": "screen", "diag": true, "flip": true, "size": 0.8, "long": [0.2, 1.4, 1.5], "wide": [0.5, 0.8, 0.05], "slide": [-0.5, 0, 0.04], "power": 0.9, "in": 0.22, "out": 0.55, "ms": 200 }],
+        [356, "freeze", { "ms": 50 }], [356, "hit", { "share": 0.6 }], [356, "shake", { "by": 0.11 }], [356, "sound", { "name": "slap" }],
+        [357, "flinch", { "who": "foe", "ms": 70, "far": -0.2 }],
+
+        [410, "slam", { "from": "sky", "to": "other", "high": 4, "ms": 200 }],
+        [450, "shape", { "pic": "claw", "on": "screen", "diag": true, "size": 0.95, "long": [0.2, 1.5, 1.65], "wide": [0.6, 0.72, 0.03], "slide": [-0.5, 0, 0.05], "power": 0.85, "in": 0.2, "out": 0.6, "ms": 230 }],
+        [494, "freeze", { "ms": 110 }], [494, "hit", {}], [494, "shake", { "by": 0.2, "push": 0.08 }], [494, "sound", { "name": "clang" }], [494, "sound", { "name": "heavy_thud" }],
+        [494, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 4.4], "tint": "#7fc0ff", "ms": 260, "in": 0.1, "out": 0.6 }],
+        [470, "dim", { "to": 0.82, "tint": "#040a20", "ms": 24 }], [495, "dim", { "to": 0.5, "tint": "#0a1c4a", "ms": 90 }],
+        [495, "flash", { "tint": "#cfe8ff", "power": 0.25, "ms": 80 }],
+        [495, "sparks", { "who": "foe", "count": 12, "tint": "#a8ccf0", "speed": 5, "up": 4, "size": 0.7 }],
+        [495, "thrown", { "who": "foe", "ms": 265, "far": 0.7, "high": 1 }],
+        [495, "cards", { "ms": 260, "high": 0.4 }],
+        [560, "roar", { "ms": 200 }], [540, "sound", { "name": "cry" }], [540, "word", { "key": "duel.cry_bach_ho", "ms": 560 }],
+        [540, "zoom", { "ms": 200 }],
+        [580, "dim", { "to": 0, "ms": 180 }]
+      ]
+    },
+
+    "bach_trach": {
+      "ms": 760, "name": "duel.act_bach_trach", "look": 36,
+      "beats": [
+        [0, "dim", { "to": 0.6, "tint": "#2e1a44", "ms": 140 }], [0, "sound", { "name": "charge" }],
+        [0, "crouch", { "ms": 190, "back": 0.2 }], [190, "roar", { "ms": 420 }],
+
+        [190, "shape", { "pic": "paw", "on": "foe", "x": [-1.7, 0.15], "y": 0.1, "turn": -35, "size": [1.2, 2, 2.1], "tint": "#ffd0a0", "in": 0.3, "out": 0.4, "ms": 190 }],
+        [248, "hit", { "share": 0.25 }], [248, "shake", { "by": 0.08 }], [248, "sound", { "name": "slap" }], [249, "whirl", { "who": "foe", "spin": 1, "ms": 110, "ease": "out" }], [249, "flinch", { "who": "foe", "ms": 110, "far": 0.1 }],
+        [340, "shape", { "pic": "paw", "on": "foe", "x": [1.7, -0.15], "y": 0.1, "turn": -35, "flip": true, "size": [1.2, 2, 2.1], "tint": "#ffd0a0", "in": 0.3, "out": 0.4, "ms": 190 }],
+        [398, "hit", { "share": 0.5 }], [398, "shake", { "by": 0.1 }], [398, "sound", { "name": "slap" }], [399, "whirl", { "who": "foe", "spin": -1, "ms": 110, "ease": "out" }], [399, "flinch", { "who": "foe", "ms": 110, "far": -0.1 }],
+
+        [440, "dim", { "to": 0.82, "tint": "#160a26", "ms": 90 }],
+        [450, "shape", { "pic": "paw", "on": "foe", "y": [2.4, 0.2, 0.1], "size": [1.6, 3.3, 3.3], "tint": "#ffd46a", "in": 0.3, "out": 0.4, "ms": 270 }],
+        [532, "freeze", { "ms": 110 }], [532, "hit", {}], [532, "shake", { "by": 0.2, "push": 0.08 }], [532, "sound", { "name": "heavy_thud" }], [532, "sound", { "name": "slap" }],
+        [532, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 4.6], "tint": "#ffd46a", "ms": 220, "in": 0.1, "out": 0.6 }],
+        [533, "pose", { "who": "foe", "to": { "sy": 0.2, "sx": 1.5 }, "ms": 30 }], [533, "cards", { "ms": 260, "high": 0.4 }], [533, "sparks", { "who": "foe", "count": 14, "tint": "#ffe08a", "speed": 5 }],
+        [600, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "ga_chin_cua": {
+      "ms": 760, "name": "duel.act_ga_chin_cua", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.62, "tint": "#3a1230", "ms": 100 }], [0, "roar", { "ms": 190 }], [20, "sound", { "name": "cry" }],
+        [0, "shape", { "pic": "sun", "on": "screen", "x": 0.35, "y": [-0.1, 0.62, 0.7], "size": [0.2, 0.42, 0.46], "in": 0.4, "out": 0.3, "ms": 480, "power": 0.9 }],
+        [0, "shape", { "pic": "rays", "on": "screen", "x": 0.35, "y": [-0.1, 0.62, 0.7], "size": [0.3, 1.5, 1.7], "spin": 60, "tint": "#ff9a40", "in": 0.4, "out": 0.4, "ms": 520, "power": 0.6 }],
+        [150, "dim", { "to": 0.6, "tint": "#6a2a1c", "ms": 200 }],
+        [190, "leap", { "to": [0.62, 0, 0.1], "ms": 110, "high": 0.9 }], [190, "sound", { "name": "duel_dash" }],
+        [290, "jab", { "n": 5, "far": 0.4, "deep": 0.3, "ms": 260 }], [290, "whirl", { "spin": 3, "ms": 260 }],
+        [280, "shape", { "pic": "slash", "on": "foe", "turn": 20, "fan": 80, "spread": 0.45, "count": 9, "gap": 32, "size": 1.8, "long": [0.3, 1.2, 1.3], "wide": [0.5, 0.8, 0.1], "tint": "#ffc070", "power": 0.75, "in": 0.2, "out": 0.5, "ms": 90 }],
+        [290, "shiver", { "who": "foe", "ms": 260 }],
+        [300, "hit", { "share": 0.2 }], [300, "sound", { "name": "slap" }], [380, "hit", { "share": 0.45 }], [380, "shake", { "by": 0.07 }], [380, "sound", { "name": "clang" }], [460, "hit", { "share": 0.7 }], [460, "shake", { "by": 0.09 }], [460, "sound", { "name": "slap" }],
+        [550, "shape", { "pic": "slash", "on": "foe", "turn": -40, "size": 4.4, "long": [0.2, 1.2, 1.3], "wide": [0.7, 1, 0.1], "tint": "#ffe6a8", "in": 0.2, "out": 0.5, "ms": 180 }],
+        [560, "freeze", { "ms": 110 }], [560, "hit", {}], [560, "shake", { "by": 0.18, "push": 0.08 }], [560, "sound", { "name": "clang" }],
+        [561, "flash", { "tint": "#ffe0a0", "power": 0.28, "ms": 90 }], [561, "thrown", { "who": "foe", "ms": 199, "far": 0.6, "high": 1 }], [561, "sparks", { "who": "foe", "count": 18, "tint": "#ffc04a", "speed": 5, "up": 4 }], [561, "cards", { "who": "foe", "ms": 240, "high": 0.35 }],
+        [600, "home", { "ms": 160, "high": 0.5 }], [600, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "cuu_long_vang": {
+      "ms": 860, "name": "duel.act_cuu_long_vang", "look": 48,
+      "beats": [
+        [0, "dim", { "to": 0.72, "tint": "#0b0f38", "ms": 160 }], [0, "crouch", { "ms": 130 }],
+        [0, "shape", { "pic": "moon", "on": "screen", "x": -0.5, "y": [0.1, 0.5, 0.6], "size": [0.2, 0.34, 0.36], "in": 0.25, "out": 0.2, "ms": 780 }],
+        [130, "leap", { "to": [1.6, 0.1, 0], "ms": 160, "high": 1.5 }], [130, "sound", { "name": "boing" }], [290, "hit", { "share": 0.15 }], [290, "dust", { "count": 6, "tint": "#ffe08a" }],
+        [200, "pose", { "who": "foe", "to": { "roll": 0.35, "head": -0.5 }, "ms": 100 }],
+        [290, "leap", { "to": [0.45, -0.1, 0], "ms": 150, "high": 1.5 }], [290, "sound", { "name": "boing" }], [440, "hit", { "share": 0.3 }], [440, "dust", { "count": 6, "tint": "#ffe08a" }],
+        [350, "pose", { "who": "foe", "to": { "roll": 0.8, "head": -0.7, "sy": 0.85 }, "ms": 100 }],
+        [180, "shape", { "pic": "glint", "on": "foe", "high": 1, "x": [0.1, 0.5], "y": [0.2, 1], "size": 0.5, "count": 3, "gap": 110, "tint": "#fff2a8", "spin": 160, "ms": 320 }],
+        [440, "leap", { "to": [1, 0, 4], "ms": 150, "high": 0.4 }], [440, "sound", { "name": "whoosh" }], [440, "whirl", { "flip": 2, "ms": 200 }],
+        [590, "slam", { "to": "on", "ms": 150, "deep": 0.5 }],
+        [570, "shape", { "pic": "streak", "on": "foe", "y": [1.6, 0.5], "turn": -90, "size": 3, "wide": 2.2, "tint": "#ffe08a", "ms": 110 }],
+        [652, "freeze", { "ms": 110 }], [652, "hit", {}], [652, "shake", { "by": 0.2, "push": 0.06 }], [652, "sound", { "name": "boing" }], [652, "sound", { "name": "thud" }],
+        [652, "shape", { "pic": "rays", "on": "foe", "size": [1, 4], "spin": 60, "tint": "#ffd25a", "ms": 190, "out": 0.6 }], [652, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 4], "tint": "#ffd25a", "ms": 200 }],
+        [653, "pose", { "who": "foe", "to": { "sy": 0.2, "sx": 1.5, "roll": 0 }, "ms": 30 }], [653, "sparks", { "who": "foe", "count": 18, "tint": "#ffe08a", "up": 5 }], [653, "cards", { "ms": 260, "high": 0.35 }],
+        [690, "dim", { "to": 0, "ms": 170 }], [740, "home", { "ms": 120, "high": 0.8 }]
+      ]
+    },
+
+    "bach_hac": {
+      "ms": 780, "name": "duel.act_bach_hac", "look": 52,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#103a44", "ms": 120 }], [0, "crouch", { "ms": 160 }],
+        [40, "shape", { "pic": "glint", "high": 0.8, "x": 0.35, "size": [0.1, 1.7, 0.1], "turn": [0, 90], "tint": "#eafcff", "ms": 180 }], [60, "sound", { "name": "flash" }],
+        [160, "dash", { "to": "other", "ms": 80 }], [160, "sound", { "name": "duel_dash" }], [160, "zoom", { "near": 0.12, "on": "foe", "ms": 160 }],
+        [240, "jab", { "n": 6, "far": 0.34, "deep": 0.6, "ms": 270 }],
+        [240, "shape", { "pic": "streak", "on": "foe", "aim": true, "high": 0.6, "slide": [-0.9, 0.2], "spread": 0.32, "count": 6, "gap": 45, "size": 2.2, "wide": 0.9, "tint": "#ffffff", "ms": 80 }],
+        [270, "shape", { "pic": "glint", "on": "foe", "high": 0.6, "spread": 0.32, "count": 6, "gap": 45, "size": [0.4, 1.3], "turn": 20, "tint": "#bdf2ff", "ms": 90 }],
+        [270, "sound", { "name": "pop" }], [270, "hit", { "share": 0.15 }], [315, "sound", { "name": "pop" }], [360, "sound", { "name": "pop" }], [360, "hit", { "share": 0.35 }], [405, "sound", { "name": "pop" }], [450, "sound", { "name": "pop" }], [450, "hit", { "share": 0.55 }],
+        [240, "shiver", { "who": "foe", "ms": 270 }], [240, "paint", { "who": "foe", "as": "red", "ms": 270 }],
+        [510, "shape", { "pic": "streak", "on": "foe", "aim": true, "slide": [-0.6, 0.3], "size": 5, "wide": 1.6, "tint": "#ffffff", "ms": 120 }],
+        [520, "freeze", { "ms": 120 }], [520, "hit", {}], [520, "shake", { "by": 0.12, "push": 0.08 }], [520, "sound", { "name": "poof" }],
+        [521, "shape", { "pic": "smoke", "on": "foe", "size": [0.4, 1.8, 2], "tint": "#e8ffff", "in": 0.2, "out": 0.6, "ms": 220 }],
+        [521, "thrown", { "who": "foe", "ms": 259, "far": 0.4, "high": 2.2, "turns": 3 }], [521, "whirl", { "who": "foe", "spin": 3, "ms": 255 }], [521, "sound", { "name": "slip" }],
+        [521, "pose", { "who": "foe", "to": { "s": 0.6 }, "ms": 140 }], [690, "pose", { "who": "foe", "to": { "s": 1 }, "ms": 80 }],
+        [540, "zoom", { "ms": 160 }], [560, "home", { "ms": 180, "high": 0.6 }], [600, "dim", { "to": 0, "ms": 170 }],
+        [521, "shape", { "pic": "shockwave", "on": "foe", "size": [1, 4.2], "tint": "#bdf2ff", "in": 0.2, "out": 0.5, "ms": 200 }], [522, "shape", { "pic": "rays", "on": "foe", "size": [1, 3.6], "tint": "#eafcff", "in": 0.2, "out": 0.5, "ms": 160 }], [523, "sparks", { "who": "foe", "count": 14, "tint": "#bdf2ff" }]
+      ]
+    },
+
+    "bach_loc": {
+      "ms": 800, "name": "duel.act_bach_loc", "look": 36,
+      "beats": [
+        [0, "dim", { "to": 0.86, "tint": "#02040c", "ms": 120 }], [0, "crouch", { "ms": 180, "back": 0.1 }], [0, "sound", { "name": "charge" }],
+        [20, "shape", { "pic": "glow", "high": 1, "size": [0.2, 1.6], "tint": "#fff6d0", "ms": 190 }],
+        [180, "roar", { "ms": 260 }], [200, "sound", { "name": "flash" }],
+        [190, "shape", { "pic": "rays", "high": 1, "size": [0.4, 7, 8], "spin": 110, "power": 0.7, "tint": "#fff0c0", "in": 0.35, "out": 0.4, "ms": 290 }],
+        [200, "flash", { "tint": "#ffffff", "power": 0.4, "ms": 220 }], [200, "dim", { "to": 0.4, "tint": "#fff2c0", "ms": 60 }], [420, "dim", { "to": 0.6, "tint": "#1a2a50", "ms": 120 }],
+        [200, "paint", { "who": "foe", "as": "gold", "ms": 280 }], [210, "shiver", { "who": "foe", "ms": 280 }], [210, "hit", { "share": 0.3 }], [300, "whirl", { "who": "foe", "spin": 1, "ms": 190 }], [300, "sound", { "name": "dizzy" }],
+        [440, "dash", { "to": "other", "ms": 100 }], [440, "sound", { "name": "duel_dash" }], [530, "pose", { "to": { "spin": 3.14, "tilt": -0.5 }, "ms": 70 }],
+        [590, "shape", { "pic": "glint", "on": "foe", "size": [1, 4], "turn": [10, 40], "tint": "#fff0b0", "ms": 130 }],
+        [600, "freeze", { "ms": 120 }], [600, "hit", {}], [600, "shake", { "by": 0.2, "push": 0.1 }], [600, "sound", { "name": "bonk" }], [600, "sound", { "name": "heavy_thud" }],
+        [601, "thrown", { "who": "foe", "ms": 199, "far": 2.6, "high": 3.4, "turns": 3 }], [601, "sound", { "name": "whoosh" }], [601, "cards", { "who": "foe", "ms": 200, "high": 0.3 }],
+        [601, "shape", { "pic": "shockwave", "on": "foe", "size": [0.6, 2.4], "tint": "#fff0b0", "ms": 180 }],
+        [690, "shape", { "pic": "glint", "on": "screen", "x": 0.6, "y": 0.72, "size": [0.02, 0.3, 0.02], "turn": [0, 90], "tint": "#ffffff", "ms": 110 }], [690, "sound", { "name": "duel_glow" }],
+        [640, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "thanh_long": {
+      "ms": 800, "name": "duel.act_thanh_long", "look": 40,
+      "beats": [
+        [0, "dim", { "to": 0.8, "tint": "#03141c", "ms": 160 }], [0, "crouch", { "ms": 120 }], [0, "sound", { "name": "skill_wind_cast" }],
+        [0, "shape", { "pic": "smoke", "on": "screen", "y": [1.3, 0.95], "x": 0.3, "size": 0.8, "wide": 0.6, "tint": "#24484c", "in": 0.3, "out": 0.2, "ms": 800 }], [0, "shape", { "pic": "smoke", "on": "screen", "y": [1.3, 1], "x": -0.5, "size": 0.8, "wide": 0.6, "flip": true, "tint": "#1c3a44", "in": 0.3, "out": 0.2, "ms": 800 }],
+        [120, "orbit", { "turns": 2, "r": 0.85, "high": 1.7, "climb": true, "ms": 440 }], [120, "sound", { "name": "whoosh" }],
+        [140, "shape", { "pic": "leaves", "on": "foe", "high": 0.8, "size": [0.6, 2.2, 2.4], "spin": 0, "tint": "#8fffe0", "power": 0.75, "in": 0.3, "out": 0.4, "ms": 420 }],
+        [120, "pose", { "to": { "s": 1.9 }, "ms": 160 }], [260, "pose", { "who": "foe", "to": { "sx": 0.8, "sy": 1.15, "y": 0.25 }, "ms": 160 }],
+
+        [290, "shape", { "pic": "lightning", "on": "foe", "x": -0.5, "y": 1.1, "turn": 70, "size": 3.4, "wide": 1.1, "tint": "#8fffd8", "in": 0.05, "out": 0.5, "ms": 130 }], [290, "hit", { "share": 0.25 }], [290, "sound", { "name": "zap" }], [290, "shake", { "by": 0.08 }], [290, "flash", { "tint": "#8fffe0", "power": 0.16, "ms": 70 }],
+        [410, "shape", { "pic": "lightning", "on": "foe", "x": 0.55, "y": 1.1, "turn": 112, "size": 3.6, "wide": 1.1, "tint": "#8fffd8", "in": 0.05, "out": 0.5, "ms": 130 }], [410, "hit", { "share": 0.5 }], [410, "sound", { "name": "zap" }], [410, "shake", { "by": 0.1 }], [410, "flash", { "tint": "#8fffe0", "power": 0.16, "ms": 70 }],
+        [560, "slam", { "to": "on", "ms": 120, "deep": 0.2 }],
+        [570, "shape", { "pic": "lightning", "on": "foe", "y": 1.6, "turn": 90, "size": 5.6, "wide": 1.3, "tint": "#c8ffe8", "in": 0.05, "out": 0.6, "ms": 220 }],
+        [580, "freeze", { "ms": 120 }], [580, "hit", {}], [580, "shake", { "by": 0.2, "push": 0.07 }], [580, "sound", { "name": "kart_thunder" }], [580, "sound", { "name": "zap" }],
+        [580, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 5], "tint": "#7fffd0", "ms": 220 }], [581, "flash", { "tint": "#b0fff0", "power": 0.3, "ms": 120 }],
+        [581, "thrown", { "who": "foe", "ms": 219, "far": 0.5, "high": 0.9 }], [581, "sparks", { "who": "foe", "count": 18, "tint": "#8fffd8", "speed": 5, "up": 4 }], [581, "cards", { "ms": 240, "high": 0.4 }],
+        [640, "dim", { "to": 0, "ms": 160 }], [660, "home", { "ms": 140, "high": 0.8 }]
+      ]
+    },
+
+    "voi_chin_nga": {
+      "ms": 860, "name": "duel.act_voi_chin_nga", "look": 48,
+      "beats": [
+        [0, "dim", { "to": 0.4, "tint": "#2c2410", "ms": 160 }], [0, "crouch", { "ms": 90, "back": 0 }], [0, "sound", { "name": "charge" }],
+        [70, "grow", { "to": 1.5, "ms": 260 }], [70, "sound", { "name": "transform" }], [70, "shiver", { "who": "foe", "ms": 420 }],
+        [80, "shape", { "pic": "rays", "behind": true, "size": [1, 5], "tint": "#d8c070", "ms": 300 }],
+        [300, "roar", { "ms": 260 }], [310, "sound", { "name": "cry" }],
+        [430, "slam", { "ms": 190, "high": 1.4, "deep": 0.2 }],
+        [510, "freeze", { "ms": 120 }], [510, "hit", {}], [510, "shake", { "by": 0.2, "push": 0.05 }], [510, "sound", { "name": "heavy_thud" }], [510, "sound", { "name": "skill_tho_impact" }],
+        [510, "shape", { "pic": "crack", "on": "mid", "flat": true, "size": [1.4, 5.4, 5.6], "in": 0.15, "out": 0.35, "ms": 350 }],
+        [510, "shape", { "pic": "shockwave", "on": "me", "flat": true, "size": [1, 9], "tint": "#e0d090", "count": 3, "gap": 70, "ms": 260, "out": 0.6 }],
+        [530, "shape", { "pic": "rocks", "on": "foe", "high": 0.3, "size": [0.5, 2.4, 2.6], "in": 0.2, "out": 0.4, "ms": 300 }], [520, "shape", { "pic": "smoke", "on": "screen", "x": [0, 0], "y": -0.75, "size": 0.9, "wide": 0.5, "count": 2, "gap": 60, "spread": 0.3, "tint": "#c8b088", "in": 0.2, "out": 0.6, "ms": 300 }],
+        [511, "thrown", { "who": "foe", "ms": 340, "far": 0.2, "high": 2.6, "turns": 2 }], [511, "cards", { "ms": 340, "high": 1.1, "roll": 0.5 }], [511, "dust", { "who": "foe", "count": 14, "size": 1.6 }],
+        [600, "shake", { "by": 0.14 }], [600, "sound", { "name": "thud" }],
+        [680, "grow", { "to": 1, "ms": 170 }], [680, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "thunderbird": {
+      "ms": 800, "name": "duel.act_thunderbird", "look": 50,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#0a0a14", "ms": 60 }], [0, "crouch", { "ms": 120 }],
+        [60, "shape", { "pic": "white", "on": "screen", "size": 1.3, "tint": "#020208", "cover": 1, "power": 0.75, "in": 0.1, "out": 0.1, "ms": 50 }], [60, "sound", { "name": "click" }],
+        [150, "shape", { "pic": "white", "on": "screen", "size": 1.3, "tint": "#020208", "cover": 1, "power": 0.8, "in": 0.1, "out": 0.1, "ms": 60 }], [150, "sound", { "name": "click" }],
+        [230, "shape", { "pic": "white", "on": "screen", "size": 1.3, "tint": "#010106", "cover": 1, "power": 0.94, "in": 0.06, "out": 0.02, "ms": 320 }], [230, "sound", { "name": "kart_slide" }],
+        [240, "pose", { "to": { "y": 4 }, "ms": 120 }],
+        [290, "shape", { "pic": "glint", "on": "foe", "x": -0.3, "y": 0.1, "size": [0.3, 1.5, 1.6], "wide": 0.7, "tint": "#b8ff5a", "in": 0.2, "out": 0.1, "ms": 250 }], [290, "shape", { "pic": "glint", "on": "foe", "x": 0.3, "y": 0.1, "size": [0.3, 1.5, 1.6], "wide": 0.7, "tint": "#b8ff5a", "in": 0.2, "out": 0.1, "ms": 250 }],
+        [300, "sound", { "name": "cry" }],
+        [545, "dim", { "to": 0.85, "tint": "#04060c", "ms": 5 }],
+        [545, "slam", { "from": "sky", "to": "on", "high": 2.4, "ms": 130, "deep": 0.2 }],
+        [545, "shape", { "pic": "lightning", "on": "screen", "x": 0.25, "y": 0.45, "turn": 84, "size": 1.1, "wide": 1.5, "tint": "#e8ff9a", "in": 0.04, "out": 0.5, "ms": 230 }], [545, "shape", { "pic": "lightning", "on": "screen", "x": -0.45, "y": 0.5, "turn": 104, "size": 0.8, "tint": "#9aff6a", "in": 0.04, "out": 0.5, "ms": 160 }],
+        [550, "flash", { "tint": "#f4ffd0", "power": 0.3, "ms": 140 }],
+        [552, "freeze", { "ms": 130 }], [552, "hit", {}], [552, "shake", { "by": 0.2, "push": 0.08 }], [552, "sound", { "name": "kart_thunder" }], [552, "sound", { "name": "zap" }],
+        [553, "paint", { "who": "foe", "as": "soot", "ms": 247 }], [553, "shiver", { "who": "foe", "ms": 247 }], [553, "sparks", { "who": "foe", "count": 20, "tint": "#e8ff8a", "speed": 6, "up": 4 }], [553, "cards", { "ms": 240, "high": 0.35 }],
+        [560, "shape", { "pic": "smoke", "on": "foe", "high": 1, "y": [0, 0.6], "size": [0.5, 1.2], "tint": "#4a4a50", "ms": 240 }],
+        [640, "dim", { "to": 0, "ms": 150 }], [640, "home", { "ms": 160, "high": 0.8 }]
+      ]
+    },
+
+    "thanh_su": {
+      "ms": 820, "name": "duel.act_thanh_su", "look": 40,
+      "beats": [
+        [0, "dim", { "to": 0.68, "tint": "#1c0a30", "ms": 140 }], [0, "hops", { "n": 2, "high": 0.35, "sway": 0.2, "ms": 180 }], [0, "sound", { "name": "duel_drum" }], [90, "sound", { "name": "duel_drum" }],
+        [20, "shape", { "pic": "glow", "flat": true, "size": [1, 3.4], "tint": "#ff6ad0", "ms": 160 }], [180, "shape", { "pic": "glow", "flat": true, "size": [1, 3.6], "tint": "#5affc8", "ms": 160 }], [340, "shape", { "pic": "glow", "flat": true, "size": [1, 3.8], "tint": "#ffd84a", "ms": 160 }],
+        [180, "roar", { "ms": 460 }], [180, "sound", { "name": "cry" }], [180, "zoom", { "roll": 4, "ms": 120 }],
+        [190, "shape", { "pic": "soundwave", "on": "me", "to": "foe", "go": "line", "aim": true, "high": 0.7, "size": [0.6, 3.2], "wide": 0.8, "count": 5, "gap": 78, "tint": "#7affc0", "in": 0.15, "out": 0.35, "ms": 230 }],
+        [300, "shiver", { "who": "foe", "ms": 290 }], [300, "pose", { "who": "foe", "to": { "tilt": 0.5, "sx": 0.86 }, "ms": 120 }],
+        [300, "hit", { "share": 0.2 }], [300, "shake", { "by": 0.06 }], [380, "hit", { "share": 0.4 }], [380, "shake", { "by": 0.08 }], [380, "zoom", { "roll": -4, "ms": 120 }], [460, "hit", { "share": 0.6 }], [460, "shake", { "by": 0.1 }], [460, "sound", { "name": "cheer" }],
+        [560, "shape", { "pic": "soundwave", "on": "foe", "high": 0.6, "size": [1, 5.6], "tint": "#b8ffd8", "in": 0.1, "out": 0.6, "ms": 240 }],
+        [590, "freeze", { "ms": 110 }], [590, "hit", {}], [590, "shake", { "by": 0.2, "push": 0.06 }], [590, "sound", { "name": "skill_wind_impact" }],
+        [591, "thrown", { "who": "foe", "ms": 229, "far": 1.7, "high": 0.8, "turns": 3 }], [591, "cards", { "ms": 260, "high": 0.4, "roll": 0.6 }], [591, "sparks", { "who": "foe", "count": 18, "tint": "#ff8ad8", "speed": 5 }],
+        [600, "zoom", { "ms": 200 }], [650, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "thanh_dieu": {
+      "ms": 800, "name": "duel.act_thanh_dieu", "look": 50,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#082a50", "ms": 140 }], [0, "crouch", { "ms": 130 }], [0, "sound", { "name": "skill_wind_cast" }],
+        [130, "leap", { "to": [-0.35, 0, 2.6], "ms": 170, "high": 0.3 }], [130, "whirl", { "spin": 2, "ms": 220 }],
+        [130, "shape", { "pic": "blizzard", "size": [0.5, 2.4], "tint": "#8fd0ff", "power": 0.85, "ms": 260, "out": 0.5 }],
+        [380, "dash", { "to": "behind", "ms": 110, "high": 0 }], [380, "sound", { "name": "duel_dash" }], [360, "pose", { "to": { "tilt": 0.6 }, "ms": 30 }],
+        [385, "shape", { "pic": "streak", "follow": true, "aim": true, "slide": -0.4, "size": 4, "wide": 2.6, "tint": "#8fd8ff", "ms": 110 }],
+        [440, "shape", { "pic": "slash", "on": "foe", "turn": 120, "size": [2, 4.6], "long": [0.4, 1.2, 1.3], "wide": [0.7, 1, 0.2], "tint": "#8fe0ff", "in": 0.2, "out": 0.5, "ms": 220 }],
+        [452, "freeze", { "ms": 120 }], [452, "hit", {}], [452, "shake", { "by": 0.18, "push": 0.1 }], [452, "sound", { "name": "slap" }], [452, "sound", { "name": "hit_toss" }],
+        [453, "thrown", { "who": "foe", "ms": 347, "far": 1.2, "high": 3.2, "turns": 5 }], [453, "shape", { "pic": "blizzard", "on": "foe", "high": 0.8, "size": [1, 3, 3.4], "tint": "#a8dcff", "in": 0.2, "out": 0.5, "ms": 330 }],
+        [453, "sparks", { "who": "foe", "count": 16, "tint": "#a8e4ff", "speed": 5 }], [453, "cards", { "ms": 280, "high": 0.5, "roll": 1 }], [453, "zoom", { "roll": -5, "ms": 80 }],
+        [560, "zoom", { "ms": 200 }], [560, "home", { "ms": 220, "high": 1 }], [620, "dim", { "to": 0, "ms": 180 }]
+      ]
+    },
+
+    "quetzalcoatl": {
+      "ms": 840, "name": "duel.act_quetzalcoatl", "look": 62,
+      "beats": [
+        [0, "dim", { "to": 0.55, "tint": "#0a2c30", "ms": 140 }], [0, "crouch", { "ms": 110 }],
+        [60, "shape", { "pic": "petals", "behind": true, "size": [0.8, 2.2], "spin": 200, "ms": 240, "out": 0.5 }],
+        [110, "orbit", { "turns": 3, "r": 0.5, "high": 0.9, "climb": true, "ms": 460 }], [110, "sound", { "name": "skill_moc_cast" }],
+        [180, "shape", { "pic": "vines", "on": "foe", "high": 0.4, "size": [0.4, 2, 1.5], "in": 0.35, "out": 0.25, "ms": 440 }],
+        [200, "shape", { "pic": "petals", "on": "foe", "flat": true, "size": [1, 2.8], "spin": 420, "ms": 420, "in": 0.2 }],
+        [240, "pose", { "who": "foe", "to": { "sx": 0.6, "sy": 1.35 }, "ms": 130 }], [240, "hit", { "share": 0.2 }], [240, "sound", { "name": "boing" }], [390, "pose", { "who": "foe", "to": { "sx": 0.42, "sy": 1.65 }, "ms": 130 }], [390, "hit", { "share": 0.45 }], [390, "sound", { "name": "boing" }], [390, "shiver", { "who": "foe", "ms": 180 }], [390, "paint", { "who": "foe", "as": "red", "ms": 180 }],
+        [390, "zoom", { "near": 0.14, "on": "foe", "ms": 160 }],
+        [580, "freeze", { "ms": 110 }], [580, "hit", {}], [580, "shake", { "by": 0.16, "push": 0.06 }], [580, "sound", { "name": "pop" }], [580, "sound", { "name": "skill_moc_impact" }],
+        [580, "shape", { "pic": "rays", "on": "foe", "size": [1, 4.4], "tint": "#ff9ad8", "ms": 200, "out": 0.6 }], [581, "shape", { "pic": "petals", "on": "foe", "high": 0.6, "size": [1, 3, 3.4], "power": 0.7, "spin": 240, "in": 0.2, "out": 0.5, "ms": 259 }],
+        [581, "thrown", { "who": "foe", "ms": 259, "far": 0.3, "high": 2.6, "turns": 2 }], [581, "pose", { "who": "foe", "to": { "sx": 1, "sy": 1 }, "ms": 90 }], [581, "sparks", { "who": "foe", "count": 18, "tint": "#ffb0e0", "up": 5 }], [581, "cards", { "who": "foe", "ms": 240, "high": 0.4 }],
+        [600, "zoom", { "ms": 180 }], [640, "home", { "ms": 180, "high": 0.6 }], [660, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "chim_lac": {
+      "ms": 860, "name": "duel.act_chim_lac", "look": 52,
+      "beats": [
+        [0, "dim", { "to": 0.62, "tint": "#06223a", "ms": 120 }], [0, "leap", { "to": [0, 0, 0.9], "ms": 140, "high": 0.3 }], [120, "pose", { "to": { "wing": 1 }, "ms": 60 }],
+        [0, "shape", { "pic": "circle", "on": "mid", "flat": true, "size": [1.5, 5.2, 5.4], "spin": 70, "tint": "#6fc8ff", "in": 0.2, "out": 0.15, "ms": 860 }],
+
+        [110, "sound", { "name": "duel_drum" }], [110, "shake", { "by": 0.07 }], [110, "cards", { "ms": 130, "high": 0.22, "roll": 0.06 }], [110, "hops", { "who": "foe", "n": 1, "high": 0.4, "ms": 140 }], [110, "hops", { "n": 1, "high": 0.4, "ms": 140 }],
+        [110, "shape", { "pic": "shockwave", "on": "mid", "flat": true, "size": [1, 5], "tint": "#6fc8ff", "ms": 200, "out": 0.6 }],
+        [270, "sound", { "name": "duel_drum" }], [270, "hit", { "share": 0.2 }], [270, "shake", { "by": 0.09 }], [270, "cards", { "ms": 130, "high": 0.32, "roll": 0.1 }], [270, "hops", { "who": "foe", "n": 1, "high": 0.7, "ms": 140 }], [270, "hops", { "n": 1, "high": 0.5, "ms": 140 }],
+        [270, "shape", { "pic": "shockwave", "on": "mid", "flat": true, "size": [1, 6], "tint": "#6fc8ff", "ms": 200, "out": 0.6 }],
+        [430, "sound", { "name": "duel_drum" }], [430, "hit", { "share": 0.4 }], [430, "shake", { "by": 0.11 }], [430, "cards", { "ms": 130, "high": 0.42, "roll": 0.14 }], [430, "hops", { "who": "foe", "n": 1, "high": 1, "ms": 150 }],
+        [430, "shape", { "pic": "shockwave", "on": "mid", "flat": true, "size": [1, 7], "tint": "#6fc8ff", "ms": 200, "out": 0.6 }],
+        [430, "leap", { "to": "over", "ms": 120, "high": 1.2, "turns": 1 }], [430, "sound", { "name": "cry" }],
+        [570, "slam", { "to": "on", "ms": 110, "deep": 0.25 }],
+        [600, "freeze", { "ms": 120 }], [600, "hit", {}], [600, "shake", { "by": 0.2, "push": 0.08 }], [600, "sound", { "name": "heavy_thud" }], [600, "sound", { "name": "duel_bell" }],
+        [600, "shape", { "pic": "rays", "on": "foe", "flat": true, "size": [1, 5], "spin": 60, "tint": "#9fe0ff", "power": 0.7, "ms": 240, "out": 0.6 }], [600, "shape", { "pic": "shockwave", "on": "mid", "flat": true, "size": [1, 9], "tint": "#d8f6ff", "ms": 250, "out": 0.6 }],
+        [601, "thrown", { "who": "foe", "ms": 259, "far": 0.4, "high": 2.4, "turns": 2 }], [601, "cards", { "ms": 250, "high": 0.8, "roll": 0.4 }], [601, "sparks", { "who": "foe", "count": 18, "tint": "#9fe0ff", "up": 5 }],
+        [680, "dim", { "to": 0, "ms": 170 }], [690, "home", { "ms": 160, "high": 0.8 }]
+      ]
+    },
+
+    "huyen_vu": {
+      "ms": 900, "name": "duel.act_huyen_vu", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.62, "tint": "#03202c", "ms": 200 }],
+        [0, "dash", { "to": [0.34, 0, 0], "ease": "line", "high": 0, "ms": 400 }], [0, "sound", { "name": "tick" }], [130, "sound", { "name": "tick" }], [260, "sound", { "name": "tick" }],
+        [0, "shape", { "pic": "whirlpool", "flat": true, "size": [0.6, 1.8], "spin": -40, "tint": "#8fe8e0", "power": 0.7, "ms": 420 }],
+        [120, "pose", { "who": "foe", "to": { "tilt": 0.3, "head": 0.6 }, "ms": 200 }], [300, "pose", { "who": "foe", "to": { "tilt": 0, "head": 0 }, "ms": 120 }],
+        [400, "grow", { "to": 1.35, "ms": 160 }], [400, "sound", { "name": "transform" }], [400, "leap", { "to": [1, 0, 2], "ms": 150, "high": 0.8 }], [430, "shiver", { "who": "foe", "ms": 140 }],
+        [560, "slam", { "to": "on", "ms": 140, "deep": 0.4 }],
+        [618, "freeze", { "ms": 120 }], [618, "hit", {}], [618, "shake", { "by": 0.2, "push": 0.05 }], [618, "sound", { "name": "heavy_thud" }], [618, "sound", { "name": "skill_thuy_impact" }],
+        [618, "shape", { "pic": "ice", "on": "foe", "x": [-0.9, -1.1], "y": 0.35, "size": [0.4, 2, 2.1], "in": 0.15, "out": 0.25, "ms": 282 }], [628, "shape", { "pic": "ice", "on": "foe", "x": [0.8, 1], "y": 0.4, "size": [0.4, 2.2, 2.3], "flip": true, "in": 0.15, "out": 0.25, "ms": 272 }], [638, "shape", { "pic": "ice", "on": "foe", "x": -0.1, "y": 0.9, "size": [0.4, 2.8, 2.9], "in": 0.15, "out": 0.25, "ms": 262 }],
+        [618, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 6], "tint": "#8fe8ff", "ms": 260, "out": 0.6 }],
+        [619, "pose", { "who": "foe", "to": { "sy": 0.18, "sx": 1.5 }, "ms": 30 }], [619, "paint", { "who": "foe", "as": "wet", "ms": 281 }], [619, "cards", { "ms": 260, "high": 0.5 }], [619, "sparks", { "who": "foe", "count": 18, "tint": "#c8f4ff", "speed": 5, "up": 4 }],
+        [740, "grow", { "to": 1, "ms": 150 }], [740, "home", { "ms": 160, "high": 0.5 }], [740, "dim", { "to": 0, "ms": 150 }]
+      ]
+    },
+
+    "kim_quy": {
+      "ms": 700, "name": "duel.act_kim_quy", "look": 40,
+      "beats": [
+        [0, "dim", { "to": 0.9, "tint": "#02060a", "ms": 130 }], [0, "crouch", { "ms": 190, "back": 0.1 }], [0, "sound", { "name": "skill_kim_cast" }],
+        [10, "shape", { "pic": "whirlpool", "flat": true, "size": [1, 2.2], "spin": -160, "power": 0.8, "ms": 240 }],
+        [60, "shape", { "pic": "glint", "high": 1, "x": [-0.4, 0.5], "size": [0.2, 2.2, 0.1], "turn": [0, 60], "tint": "#e8fbff", "ms": 140 }], [70, "sound", { "name": "flash" }],
+        [200, "dash", { "to": "behind", "ms": 60 }], [200, "sound", { "name": "duel_dash" }],
+        [205, "shape", { "pic": "streak", "on": "screen", "diag": true, "slide": [-0.7, 0.1], "size": 2, "wide": 0.35, "tint": "#ffffff", "in": 0.05, "out": 0.5, "ms": 190 }],
+        [205, "flash", { "tint": "#ffffff", "power": 0.4, "ms": 60 }],
+        [265, "pose", { "to": { "spin": 3.14 }, "ms": 60 }], [300, "freeze", { "ms": 170 }],
+        [390, "shape", { "pic": "slash", "on": "foe", "turn": 40, "size": 4.6, "long": [0.6, 1.2, 1.3], "wide": [0.4, 0.8, 0.1], "tint": "#bfeaff", "in": 0.1, "out": 0.5, "ms": 240 }], [390, "shape", { "pic": "slash", "on": "screen", "diag": true, "turn": 0, "size": 0.9, "long": [0.6, 1.4, 1.5], "wide": [0.2, 0.5, 0.05], "tint": "#7fd0ff", "in": 0.1, "out": 0.5, "ms": 240 }],
+        [400, "freeze", { "ms": 130 }], [400, "hit", {}], [400, "shake", { "by": 0.2, "push": 0.1 }], [400, "sound", { "name": "clang" }], [400, "sound", { "name": "duel_bell" }],
+        [401, "pose", { "who": "foe", "to": { "roll": 1.5, "y": 0.25 }, "ms": 240 }], [401, "sparks", { "who": "foe", "count": 22, "tint": "#bfeaff", "speed": 6, "up": 3 }], [401, "cards", { "ms": 260, "high": 0.5, "roll": 0.5 }],
+        [520, "home", { "ms": 180, "high": 1 }], [540, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "ca_chep_hoa_rong": {
+      "ms": 900, "name": "duel.act_ca_chep_hoa_rong", "look": 46,
+      "actors": { "rong": { "beast": "hoang_long", "tall": 0.36, "at": [0, 0] } },
+      "beats": [
+        [0, "dim", { "to": 0.62, "tint": "#06203a", "ms": 140 }], [0, "crouch", { "ms": 120 }], [0, "sound", { "name": "skill_thuy_cast" }],
+        [0, "shape", { "pic": "whirlpool", "flat": true, "size": [0.6, 2.4], "spin": -340, "ms": 300 }],
+        [120, "leap", { "to": [0.3, 0, 4.6], "ms": 220, "high": 0.2 }], [120, "sound", { "name": "splash" }], [120, "sparks", { "count": 16, "tint": "#8fd8ff", "up": 5 }],
+        [290, "shape", { "pic": "rays", "on": "screen", "x": -0.2, "y": 0.75, "size": [0.1, 1.5, 1.7], "spin": 90, "tint": "#9fe0ff", "in": 0.25, "out": 0.5, "ms": 330 }], [300, "flash", { "tint": "#eefbff", "power": 0.4, "ms": 160 }], [300, "sound", { "name": "transform" }], [330, "pose", { "to": { "s": 0.001 }, "ms": 10 }],
+        [330, "dash", { "who": "rong", "from": [-3.2, -1.4, 3.4], "to": [0.3, -0.5, 0.5], "ease": "in", "high": 0, "ms": 220 }], [340, "sound", { "name": "charge" }], [360, "shiver", { "who": "foe", "ms": 180 }],
+        [400, "shape", { "pic": "wave", "on": "me", "to": "foe", "go": "line", "high": 0.2, "size": [1, 2.2], "in": 0.3, "out": 0.3, "ms": 300 }],
+        [550, "freeze", { "ms": 120 }], [550, "hit", {}], [550, "shake", { "by": 0.2, "push": 0.06 }], [550, "sound", { "name": "heavy_thud" }], [550, "sound", { "name": "skill_thuy_impact" }],
+        [550, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 6], "tint": "#8fd8ff", "ms": 260, "out": 0.6 }], [550, "shape", { "pic": "rays", "on": "foe", "size": [1, 5], "tint": "#6fc8ff", "ms": 200, "out": 0.6 }],
+        [551, "dash", { "who": "rong", "to": [4, -1.6, 3], "ease": "in", "high": -0.4, "ms": 260 }], [551, "thrown", { "who": "foe", "ms": 300, "far": 1, "high": 1.4, "turns": 2 }], [551, "paint", { "who": "foe", "as": "wet", "ms": 260 }], [551, "cards", { "ms": 260, "high": 0.5 }], [551, "sparks", { "who": "foe", "count": 18, "tint": "#cfeeff", "up": 5 }],
+        [700, "pose", { "to": { "s": 1 }, "ms": 10 }], [700, "home", { "ms": 180, "high": 0.2 }], [720, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "ca_ong": {
+      "ms": 860, "name": "duel.act_ca_ong", "look": 42,
+      "beats": [
+        [0, "dim", { "to": 0.6, "tint": "#042440", "ms": 160 }], [0, "crouch", { "ms": 150, "back": 0.5 }], [0, "sound", { "name": "skill_thuy_cast" }],
+        [150, "leap", { "to": [0.7, 0, 0.6], "ms": 320, "high": 1.6 }], [150, "sound", { "name": "splash" }],
+        [140, "shape", { "pic": "wave", "on": "screen", "x": [-1.9, 0.1, 0.9], "y": [-0.75, -0.05, 0.1], "size": [0.6, 1.15, 1.25], "in": 0.55, "out": 0.4, "power": 1, "ms": 520 }],
+        [200, "shape", { "pic": "wave", "on": "screen", "x": [-2.2, -0.5, 0.3], "y": [-0.95, -0.5, -0.4], "size": [0.6, 0.85, 0.95], "in": 0.5, "out": 0.4, "power": 0.95, "ms": 480 }],
+        [430, "freeze", { "ms": 90 }], [430, "hit", {}], [430, "shake", { "by": 0.2, "push": 0.05 }], [430, "sound", { "name": "skill_thuy_impact" }], [430, "sound", { "name": "splash" }],
+        [431, "whirl", { "who": "foe", "roll": 3, "ms": 400 }], [431, "pose", { "who": "foe", "to": { "x": 3.4, "y": 0.9 }, "ms": 250 }], [431, "paint", { "who": "foe", "as": "wet", "ms": 429 }], [431, "cards", { "ms": 340, "high": 0.4, "roll": 0.5 }], [431, "sparks", { "who": "foe", "count": 24, "tint": "#a8e8ff", "speed": 4, "up": 6 }],
+        [560, "shape", { "pic": "whirlpool", "on": "mid", "flat": true, "size": [3, 5], "spin": -300, "power": 0.7, "in": 0.3, "out": 0.5, "ms": 300 }],
+        [640, "home", { "ms": 200, "high": 0.8 }], [660, "dim", { "to": 0, "ms": 190 }], [700, "pose", { "who": "foe", "to": { "y": 0 }, "ms": 120 }]
+      ]
+    },
+
+    "hippocampus": {
+      "ms": 860, "name": "duel.act_hippocampus", "look": 34,
+      "beats": [
+        [0, "dim", { "to": 0.45, "tint": "#0a3a5a", "ms": 130 }], [0, "crouch", { "ms": 130, "back": 0.2 }],
+        [130, "jab", { "n": 6, "far": -0.14, "deep": -0.3, "ms": 330 }],
+        [130, "shape", { "pic": "whirlpool", "on": "me", "to": "foe", "go": "line", "high": 0.75, "spread": 0.1, "size": [0.4, 0.9], "spin": 700, "count": 6, "gap": 55, "in": 0.1, "out": 0.05, "ms": 170 }],
+        [130, "sound", { "name": "bubble" }], [185, "sound", { "name": "pop" }], [240, "sound", { "name": "pop" }], [295, "sound", { "name": "pop" }], [350, "sound", { "name": "pop" }], [405, "sound", { "name": "pop" }],
+        [300, "shape", { "pic": "glint", "on": "foe", "spread": 0.4, "size": [0.4, 1.5], "count": 6, "gap": 55, "tint": "#b8f6ff", "ms": 100 }],
+        [300, "hops", { "who": "foe", "n": 5, "high": 0.3, "sway": 0.4, "ms": 280 }], [300, "hit", { "share": 0.15 }], [355, "hit", { "share": 0.3 }], [410, "hit", { "share": 0.45 }], [465, "hit", { "share": 0.6 }], [300, "paint", { "who": "foe", "as": "wet", "ms": 400 }],
+        [460, "roar", { "ms": 160 }], [470, "shape", { "pic": "whirlpool", "on": "me", "to": "foe", "go": "line", "high": 0.7, "size": [0.4, 2.2], "spin": 500, "in": 0.2, "out": 0.02, "ms": 120 }], [470, "sound", { "name": "skill_thuy_travel" }],
+        [590, "shape", { "pic": "whirlpool", "on": "foe", "high": 0.5, "follow": true, "size": [2, 2.6, 2.7], "spin": 400, "power": 0.7, "in": 0.1, "out": 0.05, "ms": 130 }], [590, "lift", { "who": "foe", "ms": 130, "high": 1.2, "turns": 1 }],
+        [720, "freeze", { "ms": 110 }], [720, "hit", {}], [720, "shake", { "by": 0.16, "push": 0.06 }], [720, "sound", { "name": "pop" }], [720, "sound", { "name": "splash" }],
+        [720, "shape", { "pic": "wave", "on": "foe", "high": 0.9, "size": [1.4, 2.8], "spin": 360, "power": 0.9, "in": 0.1, "out": 0.6, "ms": 140 }], [720, "shape", { "pic": "shockwave", "on": "foe", "high": 0.9, "size": [1.4, 3.8], "tint": "#8fe8ff", "ms": 140 }],
+        [721, "slam", { "who": "foe", "ms": 139, "deep": 0.5 }], [721, "sparks", { "who": "foe", "count": 22, "tint": "#a8f0ff", "speed": 5, "up": 5 }], [721, "cards", { "who": "foe", "ms": 240, "high": 0.35 }], [730, "dim", { "to": 0, "ms": 130 }]
+      ]
+    },
+
+    "phuong_hoang": {
+      "ms": 820, "name": "duel.act_phuong_hoang", "look": 44,
+      "beats": [
+        [0, "dim", { "to": 0.6, "tint": "#2e0a02", "ms": 140 }], [0, "crouch", { "ms": 130 }], [0, "sound", { "name": "skill_hoa_cast" }],
+        [40, "shape", { "pic": "ghostfire", "high": 0.6, "size": [0.6, 2], "tint": "#ffb060", "power": 0.8, "ms": 170 }],
+        [130, "dash", { "to": [0.2, 0, 6.5], "ease": "in", "high": 0, "ms": 170 }], [130, "sound", { "name": "cry" }], [130, "shape", { "pic": "firetrail", "follow": true, "turn": 90, "slide": -0.4, "size": 2.4, "ms": 150 }],
+        [270, "dim", { "to": 0.45, "tint": "#ff5a1a", "ms": 120 }], [280, "shiver", { "who": "foe", "ms": 200 }],
+        [260, "shape", { "pic": "feather", "on": "mid", "y": [4.2, -0.6], "spread": 1.5, "turn": [60, 110], "fan": 9, "size": 1.1, "count": 14, "gap": 20, "in": 0.1, "out": 0.15, "ms": 270 }],
+        [260, "sound", { "name": "skill_hoa_travel" }], [380, "hit", { "share": 0.2 }], [380, "shake", { "by": 0.06 }], [440, "hit", { "share": 0.4 }], [440, "shake", { "by": 0.07 }],
+        [430, "slam", { "from": "sky", "to": "on", "high": 5, "ms": 170, "deep": 0.15 }], [420, "shape", { "pic": "firetrail", "on": "foe", "y": [3, 0.5], "turn": -90, "size": 2, "long": 1.3, "in": 0.1, "out": 0.1, "ms": 90 }],
+        [502, "freeze", { "ms": 120 }], [502, "hit", {}], [502, "shake", { "by": 0.2, "push": 0.08 }], [502, "sound", { "name": "skill_hoa_impact" }], [502, "sound", { "name": "heavy_thud" }],
+        [496, "shape", { "pic": "feather", "on": "foe", "high": 0.4, "turn": 90, "fan": 24, "count": 9, "slide": [0.1, 0.42], "size": [1, 2.8, 3], "in": 0.15, "out": 0.5, "ms": 324 }], [496, "shape", { "pic": "fireburst", "on": "foe", "high": 0.5, "turn": 250, "size": [1, 2.4, 2.8], "in": 0.15, "out": 0.5, "ms": 250 }],
+        [502, "shape", { "pic": "rays", "on": "foe", "size": [1, 6], "spin": 60, "tint": "#ff9a3a", "ms": 280, "out": 0.6 }], [503, "flash", { "tint": "#ffb050", "power": 0.3, "ms": 130 }],
+        [503, "paint", { "who": "foe", "as": "soot", "ms": 317 }], [503, "thrown", { "who": "foe", "ms": 317, "far": 0.6, "high": 1.2 }], [503, "sparks", { "who": "foe", "count": 22, "tint": "#ff9a2a", "speed": 5, "up": 5 }], [503, "cards", { "ms": 260, "high": 0.4 }],
+        [620, "home", { "ms": 190, "high": 1.2 }], [640, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "chu_tuoc": {
+      "ms": 900, "name": "duel.act_chu_tuoc", "look": 32,
+      "beats": [
+        [0, "dim", { "to": 0.66, "tint": "#1e0606", "ms": 140 }], [0, "crouch", { "ms": 120 }], [0, "sound", { "name": "skill_hoa_cast" }],
+        [120, "orbit", { "turns": 2, "r": 1.35, "high": 0.5, "ms": 480 }], [120, "sound", { "name": "whoosh" }],
+        [130, "shape", { "pic": "fireburst", "follow": true, "high": 0.5, "size": [0.6, 1.3, 0.8], "power": 0.7, "ms": 440 }],
+        [190, "pose", { "who": "foe", "to": { "y": 0.8, "tilt": 0 }, "ms": 100 }], [250, "whirl", { "who": "foe", "roll": 3, "ms": 340 }], [250, "sound", { "name": "hit_spin" }],
+        [200, "shape", { "pic": "firetrail", "on": "foe", "behind": true, "x": -0.55, "y": 0.5, "turn": -80, "size": [0.4, 1.7, 1.9], "in": 0.2, "out": 0.15, "ms": 420 }], [230, "shape", { "pic": "firetrail", "on": "foe", "behind": true, "x": 0.55, "y": 0.5, "turn": -100, "size": [0.4, 1.7, 1.9], "in": 0.2, "out": 0.15, "ms": 390 }], [260, "shape", { "pic": "firetrail", "on": "foe", "behind": true, "y": 0.65, "turn": -90, "size": [0.4, 2.2, 2.4], "in": 0.2, "out": 0.15, "ms": 360 }],
+        [300, "hit", { "share": 0.2 }], [400, "hit", { "share": 0.4 }], [500, "hit", { "share": 0.6 }], [300, "sound", { "name": "crunch" }], [300, "paint", { "who": "foe", "as": "red", "ms": 150 }], [450, "paint", { "who": "foe", "as": "soot", "ms": 450 }],
+        [600, "shape", { "pic": "fireburst", "on": "foe", "high": 0.8, "turn": 90, "size": [1.4, 3.4, 4], "in": 0.15, "out": 0.5, "ms": 300 }],
+        [620, "freeze", { "ms": 110 }], [620, "hit", {}], [620, "shake", { "by": 0.18, "push": 0.08 }], [620, "sound", { "name": "skill_hoa_impact" }],
+        [620, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 4.6], "tint": "#ff9a4a", "ms": 240 }],
+        [621, "slam", { "who": "foe", "ms": 180, "deep": 0.5 }], [621, "sparks", { "who": "foe", "count": 20, "tint": "#ff8a2a", "speed": 4, "up": 5 }], [621, "cards", { "who": "foe", "ms": 250, "high": 0.4 }],
+        [640, "shape", { "pic": "smoke", "on": "foe", "high": 1, "y": [0, 0.7], "size": [0.5, 1.5], "tint": "#4a4040", "ms": 260 }],
+        [680, "home", { "ms": 200, "high": 0.6 }], [700, "dim", { "to": 0, "ms": 190 }]
+      ]
+    },
+
+    "ngua_giong": {
+      "ms": 780, "name": "duel.act_ngua_giong", "look": 32,
+      "beats": [
+        [0, "dim", { "to": 0.45, "tint": "#2a0c04", "ms": 120 }], [0, "roar", { "ms": 150 }], [0, "sound", { "name": "cry" }], [0, "zoom", { "roll": -5, "ms": 140 }],
+        [140, "dash", { "to": [2.6, 0, 0], "ease": "in", "ms": 190 }], [140, "sound", { "name": "charge" }], [140, "dust", { "count": 14, "size": 1.4 }],
+        [150, "shape", { "pic": "streak", "on": "screen", "diag": true, "spread": 0.8, "slide": [-0.8, 0.8], "size": 0.5, "count": 7, "gap": 24, "tint": "#ffb070", "power": 0.7, "ms": 140 }],
+        [200, "shape", { "pic": "firetrail", "on": "mid", "aim": true, "high": 0.25, "size": 3.6, "long": [0.3, 1.3, 1.4], "wide": [0.6, 0.7, 0.5], "in": 0.25, "out": 0.35, "ms": 480 }],
+        [270, "freeze", { "ms": 60 }], [270, "hit", { "share": 0.5 }], [270, "shake", { "by": 0.14, "push": 0.06 }], [270, "sound", { "name": "bonk" }], [270, "sound", { "name": "skill_hoa_impact" }], [271, "thrown", { "who": "foe", "ms": 230, "far": -0.1, "high": 1.7, "turns": 2 }], [271, "cards", { "ms": 220, "high": 0.35 }],
+        [400, "dash", { "from": [2.4, 1.1, 0], "to": [-0.2, -0.2, 0], "ease": "line", "ms": 200 }], [400, "sound", { "name": "duel_dash" }],
+        [420, "shape", { "pic": "firetrail", "on": "foe", "aim": true, "flip": true, "turn": 180, "high": 0.4, "size": 3.4, "long": [0.4, 1.2], "wide": 0.8, "in": 0.2, "out": 0.5, "ms": 330 }],
+        [490, "freeze", { "ms": 110 }], [490, "hit", {}], [490, "shake", { "by": 0.2, "push": 0.08 }], [490, "sound", { "name": "heavy_thud" }], [490, "sound", { "name": "skill_hoa_impact" }],
+        [488, "shape", { "pic": "fireburst", "on": "foe", "high": 0.6, "turn": 60, "size": [1, 3.6, 4], "in": 0.15, "out": 0.5, "ms": 290 }], [490, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 5], "tint": "#ff9a4a", "ms": 240 }], [491, "flash", { "tint": "#ffb050", "power": 0.22, "ms": 110 }],
+        [491, "paint", { "who": "foe", "as": "soot", "ms": 289 }], [491, "thrown", { "who": "foe", "ms": 289, "far": 0.6, "high": 1, "turns": -2 }], [491, "sparks", { "who": "foe", "count": 22, "tint": "#ff9a2a", "speed": 5, "up": 4 }], [491, "cards", { "who": "foe", "ms": 240, "high": 0.4 }],
+        [500, "zoom", { "ms": 200 }], [610, "home", { "ms": 160, "high": 0.2 }], [600, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "kim_o": {
+      "ms": 860, "name": "duel.act_kim_o", "look": 46,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#5a2400", "ms": 200 }], [0, "leap", { "to": [-0.1, 0, 1.2], "ms": 180, "high": 0.2 }], [160, "roar", { "ms": 400 }], [0, "sound", { "name": "charge" }],
+        [0, "shape", { "pic": "sun", "on": "screen", "x": [0.1, 0], "y": [1.6, 0.78, 0.78], "size": [0.4, 0.55, 0.62], "spin": 20, "in": 0.45, "out": 0.05, "ms": 400 }], [0, "shape", { "pic": "rays", "on": "screen", "x": 0, "y": [1.6, 0.8], "size": [0.4, 2], "spin": 40, "tint": "#ff9a3a", "power": 0.7, "in": 0.3, "out": 0.3, "ms": 440 }],
+        [160, "paint", { "who": "foe", "as": "red", "ms": 340 }], [160, "pose", { "who": "foe", "to": { "sy": 0.72, "sx": 1.15, "head": -0.6 }, "ms": 240 }], [200, "shiver", { "who": "foe", "ms": 300 }], [200, "sparks", { "who": "foe", "count": 10, "tint": "#8fd8ff", "speed": 1.6, "up": 3, "size": 0.7 }], [240, "hit", { "share": 0.2 }], [340, "hit", { "share": 0.35 }],
+        [395, "shape", { "pic": "sun", "on": "foe", "x": [-0.4, 0], "y": [2.6, 0.3], "size": [3.4, 2.6], "cover": 0.4, "in": 0.05, "out": 0.02, "ms": 125 }], [400, "sound", { "name": "skill_hoa_travel" }],
+        [515, "freeze", { "ms": 130 }], [515, "hit", {}], [515, "shake", { "by": 0.2, "push": 0.08 }], [515, "sound", { "name": "skill_hoa_impact" }], [515, "sound", { "name": "heavy_thud" }],
+        [512, "shape", { "pic": "sun", "on": "foe", "high": 0.5, "size": [2.4, 4, 4.6], "spin": 60, "in": 0.2, "out": 0.6, "ms": 280 }], [515, "shape", { "pic": "rays", "on": "foe", "size": [2, 8], "spin": 90, "tint": "#ffb04a", "ms": 300, "out": 0.6 }], [516, "flash", { "tint": "#ffc060", "power": 0.35, "ms": 160 }],
+        [515, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 6.5], "tint": "#ffa04a", "ms": 300, "out": 0.6 }],
+        [516, "paint", { "who": "foe", "as": "soot", "ms": 344 }], [516, "pose", { "who": "foe", "to": { "sy": 0.3, "sx": 1.4 }, "ms": 60 }], [516, "cards", { "ms": 280, "high": 0.5 }], [516, "sparks", { "who": "foe", "count": 22, "tint": "#ffb03a", "speed": 5, "up": 5 }],
+        [700, "shape", { "pic": "smoke", "on": "foe", "y": [0.4, 0.9], "size": [0.4, 1.2], "tint": "#5a4a40", "ms": 160 }], [660, "home", { "ms": 200, "high": 0.3 }], [680, "dim", { "to": 0, "ms": 170 }]
+      ]
+    },
+
+    "ngua_chin_hong_mao": {
+      "ms": 860, "name": "duel.act_ngua_chin_hong_mao", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.55, "tint": "#4a0a38", "ms": 160 }], [0, "roar", { "ms": 260 }], [0, "sound", { "name": "duel_glow" }], [0, "zoom", { "near": 0.16, "on": "me", "ms": 180 }],
+        [0, "shape", { "pic": "petals", "behind": true, "size": [1, 3.4], "spin": 160, "ms": 340 }], [60, "shape", { "pic": "glint", "high": 1, "spread": 0.45, "size": [0.2, 1.3, 0.1], "turn": [0, 70], "count": 4, "gap": 50, "tint": "#ffe0f0", "ms": 120 }],
+        [140, "freeze", { "ms": 70 }],
+        [250, "zoom", { "ms": 120 }], [250, "dash", { "to": "other", "ms": 100 }], [250, "sound", { "name": "duel_dash" }],
+        [340, "whirl", { "spin": 3, "ms": 330 }], [340, "sound", { "name": "hit_spin" }],
+        [340, "shape", { "pic": "firetrail", "follow": true, "high": 0.7, "turn": 0, "fan": 40, "count": 9, "slide": -0.36, "size": [1, 2, 2.2], "spin": -900, "tint": "#ffd0d8", "power": 0.9, "in": 0.15, "out": 0.25, "ms": 330 }],
+        [380, "hit", { "share": 0.25 }], [380, "sound", { "name": "slap" }], [380, "shake", { "by": 0.07 }], [381, "flinch", { "who": "foe", "ms": 80 }], [470, "hit", { "share": 0.5 }], [470, "sound", { "name": "slap" }], [470, "shake", { "by": 0.09 }], [471, "flinch", { "who": "foe", "ms": 80, "far": -0.2 }], [560, "hit", { "share": 0.75 }], [560, "sound", { "name": "slap" }], [560, "shake", { "by": 0.1 }], [561, "flinch", { "who": "foe", "ms": 70 }],
+        [640, "shape", { "pic": "fireburst", "on": "foe", "high": 0.6, "turn": 30, "size": [1, 3, 3.4], "tint": "#ff9ab0", "in": 0.15, "out": 0.5, "ms": 220 }],
+        [645, "freeze", { "ms": 100 }], [645, "hit", {}], [645, "shake", { "by": 0.18, "push": 0.08 }], [645, "sound", { "name": "slap" }], [645, "sound", { "name": "skill_hoa_impact" }],
+        [646, "thrown", { "who": "foe", "ms": 214, "far": 0.8, "high": 0.8 }], [646, "whirl", { "who": "foe", "spin": 4, "ms": 210 }], [646, "sparks", { "who": "foe", "count": 18, "tint": "#ff7a9a", "speed": 5, "up": 4 }], [646, "cards", { "who": "foe", "ms": 240, "high": 0.4, "roll": 0.6 }],
+        [680, "home", { "ms": 180, "high": 0.4 }], [690, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "salamander": {
+      "ms": 860, "name": "duel.act_salamander", "look": 54,
+      "beats": [
+        [0, "dim", { "to": 0.45, "tint": "#2a0e04", "ms": 140 }], [0, "crouch", { "ms": 160 }], [0, "sound", { "name": "grumble" }],
+        [160, "roar", { "ms": 160 }], [170, "shape", { "pic": "meteor", "on": "me", "to": "foe", "go": "line", "arc": 0.8, "aim": true, "high": 0.7, "size": [0.6, 1.1], "in": 0.1, "out": 0.02, "ms": 170 }], [170, "sound", { "name": "skill_hoa_travel" }],
+        [340, "hit", { "share": 0.2 }], [340, "sound", { "name": "crunch" }], [340, "flinch", { "who": "foe", "ms": 70, "far": 0.1 }],
+        [350, "paint", { "who": "foe", "as": "red", "ms": 270 }], [360, "pose", { "who": "foe", "to": { "sx": 1.3, "sy": 1.3 }, "ms": 240 }], [360, "shiver", { "who": "foe", "ms": 260 }], [360, "zoom", { "near": 0.16, "on": "foe", "ms": 220 }], [380, "sound", { "name": "alarm" }],
+        [380, "shape", { "pic": "smoke", "on": "foe", "x": [-0.4, -0.9], "y": [0.5, 0.8], "size": [0.2, 0.8], "tint": "#ffffff", "count": 3, "gap": 70, "ms": 140 }], [400, "shape", { "pic": "smoke", "on": "foe", "x": [0.4, 0.9], "y": [0.5, 0.8], "size": [0.2, 0.8], "flip": true, "tint": "#ffffff", "count": 3, "gap": 70, "ms": 140 }], [480, "hit", { "share": 0.4 }],
+        [615, "shape", { "pic": "fireburst", "on": "foe", "y": 1.6, "turn": -90, "size": 4.2, "long": [0.4, 1.3, 1.4], "wide": [0.6, 0.9, 0.7], "in": 0.12, "out": 0.4, "ms": 245 }],
+        [625, "freeze", { "ms": 130 }], [625, "hit", {}], [625, "shake", { "by": 0.2, "push": 0.06 }], [625, "sound", { "name": "skill_hoa_impact" }], [625, "sound", { "name": "poof" }],
+        [625, "shape", { "pic": "crack", "on": "foe", "flat": true, "size": [1, 3.8, 4], "in": 0.1, "out": 0.4, "ms": 235 }],
+        [626, "thrown", { "who": "foe", "ms": 234, "far": 0.2, "high": 2.4, "turns": 1 }], [626, "pose", { "who": "foe", "to": { "sx": 1, "sy": 1 }, "ms": 100 }], [626, "paint", { "who": "foe", "as": "soot", "ms": 234 }], [626, "sparks", { "who": "foe", "count": 22, "tint": "#ff8a2a", "speed": 5, "up": 6 }], [626, "cards", { "who": "foe", "ms": 240, "high": 0.4 }],
+        [640, "zoom", { "ms": 160 }], [700, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "ky_lan": {
+      "ms": 860, "name": "duel.act_ky_lan", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.6, "tint": "#5a0606", "ms": 140 }],
+        [0, "hops", { "n": 3, "high": 0.7, "sway": 0.55, "ms": 360 }], [0, "sound", { "name": "duel_drum" }], [120, "sound", { "name": "duel_drum" }], [240, "sound", { "name": "duel_drum" }], [180, "sound", { "name": "clang" }],
+        [40, "shape", { "pic": "rays", "behind": true, "size": [1, 3], "spin": 120, "tint": "#ffb03a", "ms": 340 }],
+        [110, "shake", { "by": 0.05 }], [230, "shake", { "by": 0.06 }],
+        [240, "shape", { "pic": "coins", "on": "foe", "x": -0.7, "y": [2.6, 0.7, 0.5], "size": [1.4, 2.2, 2.2], "in": 0.4, "out": 0.25, "ms": 420 }], [300, "shape", { "pic": "coins", "on": "foe", "x": 0.7, "y": [2.6, 0.8, 0.6], "size": [1.4, 2.2, 2.2], "flip": true, "in": 0.4, "out": 0.25, "ms": 420 }],
+        [300, "sound", { "name": "coin_drop" }], [400, "hit", { "share": 0.2 }], [400, "sound", { "name": "coin_drop" }], [460, "hit", { "share": 0.4 }], [380, "hops", { "who": "foe", "n": 2, "high": 0.2, "ms": 180 }],
+        [360, "leap", { "to": [0.85, 0, 2.6], "ms": 180, "high": 0.9, "turns": 1 }],
+        [540, "shape", { "pic": "coins", "on": "foe", "y": [2.4, 0.9, 0.9], "size": [2, 3.6, 3.8], "in": 0.35, "out": 0.4, "ms": 320 }],
+        [560, "slam", { "to": "on", "ms": 140, "deep": 0.3 }],
+        [618, "freeze", { "ms": 120 }], [618, "hit", {}], [618, "shake", { "by": 0.2, "push": 0.06 }], [618, "sound", { "name": "heavy_thud" }], [618, "sound", { "name": "coin_burst" }],
+        [618, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 5.4], "tint": "#ffd24a", "ms": 240, "out": 0.6 }],
+        [619, "pose", { "who": "foe", "to": { "sy": 0.25, "sx": 1.4 }, "ms": 30 }], [619, "sparks", { "who": "foe", "count": 24, "tint": "#ffd84a", "speed": 5, "up": 6 }], [619, "cards", { "ms": 270, "high": 0.5 }],
+        [720, "home", { "ms": 140, "high": 0.7 }], [700, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "hoang_long": {
+      "ms": 880, "name": "duel.act_hoang_long", "look": 36,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#2a1a06", "ms": 140 }], [0, "crouch", { "ms": 90 }],
+        [90, "pose", { "to": { "y": 1.2, "tilt": 0.5 }, "ms": 80 }], [170, "pose", { "to": { "y": -2.4, "tilt": -1.4 }, "ms": 130 }], [180, "sound", { "name": "whoosh" }], [240, "sound", { "name": "thud" }], [240, "dust", { "count": 16, "size": 1.4 }], [240, "shake", { "by": 0.08 }],
+        [230, "shape", { "pic": "rocks", "high": 0.2, "size": [0.6, 1.6], "ms": 200, "out": 0.5 }],
+        [300, "shape", { "pic": "crack", "on": "me", "to": "foe", "go": "line", "flat": true, "size": [1, 1.9], "in": 0.1, "out": 0.1, "ms": 220 }], [310, "shape", { "pic": "smoke", "on": "me", "to": "foe", "go": "line", "high": 0.15, "spread": 0.3, "size": [0.6, 1.2], "count": 4, "gap": 24, "tint": "#d8b880", "ms": 200 }], [310, "sound", { "name": "grumble" }], [400, "shake", { "by": 0.07 }],
+        [330, "shiver", { "who": "foe", "ms": 200 }], [400, "whirl", { "who": "foe", "spin": 1, "ms": 130 }],
+        [520, "freeze", { "ms": 60 }],
+        [530, "dash", { "from": [1, 0, -2.4], "to": [0.72, 0.1, 1], "ease": "out", "high": 0, "ms": 160 }], [530, "pose", { "to": { "tilt": 1.4, "h": 0.6, "s": 2.3 }, "ms": 20 }], [740, "pose", { "to": { "s": 1, "tilt": 0 }, "ms": 120 }],
+        [540, "freeze", { "ms": 80 }], [540, "hit", {}], [540, "shake", { "by": 0.2, "push": 0.06 }], [540, "sound", { "name": "heavy_thud" }], [540, "sound", { "name": "skill_tho_impact" }], [540, "sound", { "name": "cry" }],
+        [540, "shape", { "pic": "rocks", "on": "foe", "x": 0.35, "high": 0.1, "size": [1, 2.4, 2.6], "in": 0.15, "out": 0.4, "ms": 340 }], [540, "shape", { "pic": "crack", "on": "foe", "flat": true, "size": [1, 4.6, 4.8], "in": 0.1, "out": 0.4, "ms": 340 }], [540, "shape", { "pic": "rays", "on": "foe", "flat": true, "size": [1, 5.4], "tint": "#ffd860", "ms": 260, "out": 0.6 }],
+        [541, "thrown", { "who": "foe", "ms": 339, "far": 0.5, "high": 4.2, "turns": 3 }], [541, "cards", { "ms": 300, "high": 0.7, "roll": 0.4 }], [541, "dust", { "who": "foe", "count": 16, "size": 1.6 }], [541, "sparks", { "who": "foe", "count": 18, "tint": "#ffd870", "speed": 4, "up": 6 }],
+        [740, "home", { "ms": 140, "high": 0.2 }], [720, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "nghe": {
+      "ms": 860, "name": "duel.act_nghe", "look": 36,
+      "beats": [
+        [0, "dim", { "to": 0.35, "tint": "#2c1c08", "ms": 140 }], [0, "crouch", { "ms": 150, "back": 0.5 }], [0, "sound", { "name": "grumble" }],
+        [150, "dash", { "to": "on", "ms": 110 }], [150, "sound", { "name": "duel_dash" }], [150, "dust", { "count": 12 }],
+        [250, "pose", { "to": { "s": 0.7 }, "ms": 40 }], [250, "whirl", { "spin": 3, "roll": 2, "ms": 400 }], [250, "hops", { "n": 6, "high": 0.7, "sway": 0.9, "ms": 400 }], [250, "whirl", { "who": "foe", "spin": -2, "roll": 2, "ms": 400 }], [250, "hops", { "who": "foe", "n": 5, "high": 0.6, "sway": 0.8, "ms": 400 }],
+        [240, "shape", { "pic": "smoke", "on": "foe", "x": [0, -1.2], "y": [0, -0.7], "size": [1, 3.4, 3.6], "spin": 420, "in": 0.2, "out": 0.12, "ms": 210 }], [290, "shape", { "pic": "smoke", "on": "foe", "x": [0.3, -0.9], "y": [0.3, -0.3], "size": [1.4, 2.6], "spin": -500, "flip": true, "ms": 190, "in": 0.2 }],
+        [440, "shape", { "pic": "smoke", "on": "foe", "x": [-1.2, 0.1], "y": [-0.7, 0.2], "size": [3.4, 3.8, 4.2], "spin": 420, "in": 0.1, "out": 0.12, "ms": 210 }], [470, "shape", { "pic": "smoke", "on": "foe", "x": [-0.8, 0.4], "y": [-0.3, 0.4], "size": [2.4, 3], "spin": -500, "flip": true, "ms": 180, "in": 0.1 }],
+        [270, "shape", { "pic": "claw", "on": "foe", "x": -0.6, "y": -0.2, "spread": 0.6, "turn": 30, "fan": 110, "size": 1.8, "wide": [0.6, 1, 0.1], "tint": "#ffe0a0", "count": 4, "gap": 95, "ms": 120 }], [300, "shape", { "pic": "glint", "on": "foe", "x": -0.5, "spread": 0.8, "size": [0.3, 1.4, 0.2], "spin": 300, "count": 6, "gap": 60, "tint": "#ffe060", "ms": 130 }],
+        [290, "hit", { "share": 0.2 }], [290, "sound", { "name": "slap" }], [290, "shake", { "by": 0.08 }], [370, "sound", { "name": "bonk" }], [370, "hit", { "share": 0.4 }], [370, "shake", { "by": 0.1 }], [450, "sound", { "name": "crunch" }], [450, "hit", { "share": 0.55 }], [450, "shake", { "by": 0.1 }], [540, "sound", { "name": "bonk" }], [540, "hit", { "share": 0.7 }], [540, "shake", { "by": 0.12 }], [300, "cards", { "ms": 160, "high": 0.3, "roll": 0.3 }], [480, "cards", { "ms": 150, "high": 0.4, "roll": -0.4 }],
+        [655, "freeze", { "ms": 100 }], [655, "hit", {}], [655, "shake", { "by": 0.2, "push": 0.07 }], [655, "sound", { "name": "heavy_thud" }],
+        [650, "pose", { "to": { "s": 1, "y": 0 }, "ms": 20 }], [655, "shape", { "pic": "shockwave", "on": "foe", "size": [1, 4.6], "tint": "#ffe0a0", "ms": 200, "out": 0.6 }], [610, "shape", { "pic": "smoke", "on": "foe", "size": [3.4, 4.6], "power": 0.9, "in": 0.12, "out": 0.7, "ms": 240 }],
+        [656, "home", { "ms": 190, "high": 1 }], [656, "thrown", { "who": "foe", "ms": 204, "far": 0.7, "high": 1.2, "turns": 2 }], [656, "sparks", { "who": "foe", "count": 20, "tint": "#ffe080", "speed": 5, "up": 4 }],
+        [690, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "kim_nguu": {
+      "ms": 880, "name": "duel.act_kim_nguu", "look": 32,
+      "beats": [
+        [0, "dim", { "to": 0.4, "tint": "#2a2006", "ms": 120 }], [0, "crouch", { "ms": 200, "back": 0.6 }], [0, "paint", { "as": "red", "ms": 200 }], [0, "sound", { "name": "charge" }], [40, "dust", { "count": 10 }], [120, "dust", { "count": 12 }],
+        [40, "shape", { "pic": "smoke", "high": 0.6, "x": [0.5, 1], "y": [0.1, 0.4], "size": [0.2, 0.9], "tint": "#ffffff", "count": 3, "gap": 60, "ms": 120 }],
+        [200, "dash", { "to": [2.9, 0.1, 0], "ease": "in", "ms": 200 }], [200, "sound", { "name": "alarm" }],
+        [200, "shape", { "pic": "streak", "follow": true, "aim": true, "slide": -0.45, "size": 4, "wide": 3, "tint": "#ffd24a", "ms": 190 }], [290, "shape", { "pic": "smoke", "on": "mid", "spread": 0.7, "high": 0.2, "size": [0.6, 1.6], "count": 5, "gap": 24, "tint": "#e8d0a0", "ms": 260 }],
+        [338, "freeze", { "ms": 60 }], [338, "hit", { "share": 0.4 }], [338, "shake", { "by": 0.16, "push": 0.07 }], [338, "sound", { "name": "bonk" }], [338, "sound", { "name": "thud" }],
+        [339, "pose", { "who": "foe", "to": { "sy": 0.14, "sx": 1.7 }, "ms": 30 }], [460, "pose", { "who": "foe", "to": { "sy": 1.05, "sx": 0.95 }, "ms": 90 }], [460, "sound", { "name": "pop" }],
+        [440, "dash", { "from": [2.8, -0.9, 0], "to": [-1.6, -0.3, 0], "ease": "line", "ms": 260 }], [440, "sound", { "name": "kart_slide" }],
+        [440, "shape", { "pic": "smoke", "follow": true, "high": 0.2, "size": [0.8, 1.5], "tint": "#d8d0c0", "spread": 0.3, "count": 4, "gap": 50, "ms": 160 }],
+        [548, "freeze", { "ms": 80 }], [548, "hit", {}], [548, "shake", { "by": 0.2, "push": 0.08 }], [548, "sound", { "name": "heavy_thud" }], [548, "sound", { "name": "clang" }],
+        [548, "shape", { "pic": "rays", "on": "foe", "size": [1, 4.6], "tint": "#ffd24a", "ms": 220, "out": 0.6 }], [548, "shape", { "pic": "rocks", "on": "foe", "high": 0.4, "size": [0.8, 2.6, 2.8], "in": 0.15, "out": 0.4, "ms": 280 }],
+        [549, "thrown", { "who": "foe", "ms": 320, "far": -0.3, "high": 2.8, "turns": 3 }], [549, "cards", { "ms": 300, "high": 0.6, "roll": 0.5 }], [549, "sparks", { "who": "foe", "count": 22, "tint": "#ffe060", "speed": 5, "up": 5 }],
+        [700, "dash", { "from": [-1.6, -0.3, 0], "to": [0, 0, 0], "ease": "out", "ms": 160, "turns": 0 }], [700, "whirl", { "spin": 2, "ms": 160 }], [700, "sound", { "name": "kart_slide" }], [720, "dim", { "to": 0, "ms": 150 }]
+      ]
+    },
+
+    "giai_trai": {
+      "ms": 820, "name": "duel.act_giai_trai", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.78, "tint": "#0c0a1e", "ms": 140 }], [0, "crouch", { "ms": 120, "back": 0.1 }], [0, "sound", { "name": "duel_bell" }],
+        [60, "shape", { "pic": "circle", "on": "foe", "flat": true, "size": [0.5, 2.6, 2.8], "spin": 90, "tint": "#ffd870", "in": 0.2, "out": 0.15, "ms": 760 }], [60, "shape", { "pic": "glow", "on": "foe", "flat": true, "size": [1, 3.4, 3.4], "tint": "#ffe8b0", "in": 0.2, "out": 0.15, "ms": 760 }],
+        [100, "shiver", { "who": "foe", "ms": 160 }],
+        [120, "leap", { "to": [1, 0, 2.2], "ms": 130, "high": 0.6 }], [250, "slam", { "to": "on", "ms": 90, "deep": 0.15 }],
+        [288, "hit", { "share": 0.25 }], [288, "shake", { "by": 0.1 }], [288, "sound", { "name": "bonk" }], [288, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 2.6], "tint": "#ffd870", "ms": 160 }], [289, "pose", { "who": "foe", "to": { "sy": 0.72 }, "ms": 30 }],
+        [320, "leap", { "to": [1, 0, 2.5], "ms": 90, "high": 0.4 }], [410, "slam", { "to": "on", "ms": 90, "deep": 0.15 }],
+        [448, "hit", { "share": 0.5 }], [448, "shake", { "by": 0.13 }], [448, "sound", { "name": "bonk" }], [448, "sound", { "name": "thud" }], [448, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 3.6], "tint": "#ffd870", "ms": 180 }], [449, "pose", { "who": "foe", "to": { "sy": 0.45, "sx": 1.15 }, "ms": 30 }], [449, "cards", { "who": "foe", "ms": 120, "high": 0.2, "roll": 0.1 }],
+        [480, "leap", { "to": [1, 0, 3.8], "ms": 110, "high": 0.4, "turns": 1 }], [590, "slam", { "to": "on", "ms": 90, "deep": 0.3 }],
+        [575, "shape", { "pic": "streak", "on": "foe", "y": [2, 0.4], "turn": -90, "size": 4, "wide": 2.4, "tint": "#ffe090", "ms": 80 }],
+        [628, "freeze", { "ms": 130 }], [628, "hit", {}], [628, "shake", { "by": 0.2, "push": 0.1 }], [628, "sound", { "name": "heavy_thud" }], [628, "sound", { "name": "clang" }],
+        [628, "shape", { "pic": "rays", "on": "foe", "size": [1, 4], "spin": 50, "tint": "#ff8a50", "power": 0.7, "ms": 190, "out": 0.6 }], [600, "shape", { "pic": "circle", "on": "foe", "high": 0.4, "size": [6, 2.6, 2.8], "spin": -40, "tint": "#ff4a3a", "in": 0.12, "out": 0.3, "ms": 220 }], [628, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 6], "tint": "#ff6a4a", "ms": 190, "out": 0.6 }],
+        [629, "pose", { "who": "foe", "to": { "sy": 0.12, "sx": 1.6 }, "ms": 30 }], [629, "sparks", { "who": "foe", "count": 20, "tint": "#ffe090", "speed": 5, "up": 4 }], [629, "cards", { "ms": 260, "high": 0.5 }],
+        [700, "home", { "ms": 120, "high": 0.9 }], [680, "dim", { "to": 0, "ms": 140 }]
+      ]
+    },
+
+    "nhan_su": {
+      "ms": 900, "name": "duel.act_nhan_su", "look": 30,
+      "beats": [
+        [0, "dim", { "to": 0.55, "tint": "#3a2408", "ms": 160 }], [0, "sound", { "name": "grumble" }],
+        [0, "shape", { "pic": "sandstorm", "size": [0.8, 2.4], "ms": 200, "out": 0.5 }],
+        [40, "grow", { "to": 1.7, "ms": 280 }], [40, "sound", { "name": "transform" }], [60, "shiver", { "who": "foe", "ms": 460 }],
+        [60, "shape", { "pic": "glow", "behind": true, "size": [1, 6], "tint": "#ffd070", "ms": 380 }],
+        [330, "shape", { "pic": "glint", "follow": true, "high": 1, "x": 0.45, "size": [0.3, 1.4, 0.2], "wide": 0.7, "tint": "#ffe060", "ms": 140 }], [330, "shape", { "pic": "glint", "follow": true, "high": 1, "x": 1, "size": [0.3, 1.4, 0.2], "wide": 0.7, "tint": "#ffe060", "ms": 140 }], [330, "sound", { "name": "flash" }], [330, "roar", { "ms": 260 }],
+        [400, "shape", { "pic": "sandstorm", "on": "me", "to": "foe", "go": "line", "high": 0.6, "size": [1.4, 3.4], "in": 0.15, "out": 0.05, "ms": 190 }], [400, "sound", { "name": "skill_wind_cast" }],
+        [580, "shape", { "pic": "sandstorm", "on": "foe", "high": 0.8, "size": [3.4, 4, 4.4], "in": 0.05, "out": 0.3, "ms": 300 }], [570, "whirl", { "who": "foe", "spin": 3, "roll": 1, "ms": 300 }], [570, "pose", { "who": "foe", "to": { "y": 1.4 }, "ms": 100 }], [570, "hit", { "share": 0.4 }],
+        [420, "shape", { "pic": "sandstorm", "on": "screen", "x": [-1.2, 1.2], "y": -0.3, "size": 0.8, "power": 0.5, "in": 0.3, "out": 0.4, "ms": 420 }],
+        [670, "freeze", { "ms": 110 }], [670, "hit", {}], [670, "shake", { "by": 0.2, "push": 0.05 }], [670, "sound", { "name": "heavy_thud" }], [670, "sound", { "name": "skill_tho_impact" }],
+        [670, "shape", { "pic": "rocks", "on": "foe", "high": 0.4, "size": [1, 3.4, 3.6], "in": 0.15, "out": 0.4, "ms": 230 }], [670, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [1, 6], "tint": "#e8c080", "ms": 230, "out": 0.6 }],
+        [671, "pose", { "who": "foe", "to": { "y": 0, "sy": 0.4, "sx": 1.3 }, "ms": 90 }], [671, "cards", { "ms": 270, "high": 0.6, "roll": 0.5 }], [671, "dust", { "who": "foe", "count": 16, "size": 1.6 }],
+        [730, "grow", { "to": 1, "ms": 160 }], [730, "dim", { "to": 0, "ms": 160 }]
+      ]
+    },
+
+    "el_kim": {
+      "ms": 620,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#1c2540", "ms": 100 }],
+        [0, "crouch", { "ms": 150 }], [0, "sound", { "name": "skill_kim_cast" }],
+        [40, "shape", { "pic": "glint", "high": 0.7, "x": 0.2, "size": [0.2, 1.2, 0.1], "turn": [0, 60], "tint": "#fff2c8", "ms": 140 }],
+        [150, "dash", { "to": "behind", "ms": 110 }], [150, "sound", { "name": "duel_dash" }],
+        [160, "shape", { "pic": "streak", "on": "mid", "aim": true, "size": 3.4, "wide": [0.6, 1.6, 0.1], "tint": "#fff0c0", "ms": 220 }],
+        [230, "shape", { "pic": "slash", "on": "foe", "turn": 60, "size": 2.2, "long": [0.3, 1.2, 1.3], "wide": [0.6, 1, 0.2], "tint": "#ffe2a0", "power": 0.75, "in": 0.15, "out": 0.5, "ms": 260 }],
+        [270, "shape", { "pic": "slash", "on": "foe", "turn": -50, "size": 2.4, "long": [0.3, 1.2, 1.3], "wide": [0.6, 1, 0.2], "tint": "#ffe2a0", "power": 0.75, "in": 0.15, "out": 0.5, "ms": 260 }],
+        [310, "freeze", { "ms": 90 }], [310, "hit", {}], [310, "shake", { "by": 0.12, "push": 0.08 }], [310, "sound", { "name": "clang" }],
+        [310, "shape", { "pic": "glint", "on": "foe", "size": [0.6, 2.6], "turn": [20, 50], "tint": "#ffe9a8", "ms": 130 }],
+        [310, "sparks", { "who": "foe", "count": 18, "tint": "#ffe9a0", "speed": 4.4 }],
+        [311, "thrown", { "who": "foe", "ms": 300, "far": -0.5, "high": 0.8 }], [311, "cards", { "who": "foe", "ms": 260, "high": 0.3 }],
+        [420, "dim", { "to": 0, "ms": 180 }]
+      ]
+    },
+
+    "el_moc": {
+      "ms": 760,
+      "beats": [
+        [0, "dim", { "to": 0.45, "tint": "#0c3512", "ms": 120 }],
+        [0, "crouch", { "ms": 150 }], [0, "sound", { "name": "skill_moc_cast" }],
+        [0, "shape", { "pic": "circle", "flat": true, "size": [0.8, 1.9], "spin": 260, "tint": "#8fe070", "ms": 320 }],
+        [140, "leap", { "to": "home", "ms": 240, "high": 0.7, "turns": 1 }],
+        [140, "shape", { "pic": "leaves", "on": "me", "to": "foe", "high": 0.55, "size": [0.6, 2], "ms": 220, "out": 0.1 }], [160, "sound", { "name": "skill_moc_travel" }],
+        [340, "shape", { "pic": "leaves", "on": "foe", "high": 0.7, "size": [2, 2.5, 2.9], "in": 0.08, "out": 0.3, "ms": 340 }],
+        [340, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [0.6, 2.6], "tint": "#9be070", "ms": 360 }],
+        [350, "lift", { "who": "foe", "ms": 190, "high": 1.1, "turns": 2 }], [350, "hit", { "share": 0.4 }],
+        [540, "slam", { "who": "foe", "ms": 200, "deep": 0.5 }],
+        [624, "freeze", { "ms": 90 }], [624, "hit", {}], [624, "shake", { "by": 0.13, "push": 0.06 }], [624, "sound", { "name": "thud" }],
+        [624, "shape", { "pic": "rays", "on": "foe", "high": 0.3, "size": [0.6, 1.9], "tint": "#7fc060", "ms": 150 }],
+        [624, "sparks", { "who": "foe", "count": 16, "tint": "#8fe04a", "up": 4 }], [624, "dust", { "who": "foe" }], [624, "cards", { "ms": 260, "high": 0.3 }],
+        [640, "dim", { "to": 0, "ms": 120 }]
+      ]
+    },
+
+    "el_thuy": {
+      "ms": 700,
+      "beats": [
+        [0, "dim", { "to": 0.5, "tint": "#06284a", "ms": 120 }],
+        [0, "crouch", { "ms": 160 }], [0, "sound", { "name": "skill_thuy_cast" }],
+        [0, "shape", { "pic": "whirlpool", "flat": true, "size": [0.6, 2], "spin": -300, "ms": 340 }],
+        [150, "leap", { "to": "home", "ms": 220, "high": 0.5 }], [150, "sound", { "name": "splash" }],
+        [150, "shape", { "pic": "wave", "on": "me", "to": "foe", "go": "both", "high": 0.6, "size": [0.8, 2.4, 2.9], "count": 3, "gap": 45, "spread": 0.16, "in": 0.2, "out": 0.25, "ms": 340 }],
+        [390, "freeze", { "ms": 90 }], [390, "hit", {}], [390, "shake", { "by": 0.13, "push": 0.06 }], [390, "sound", { "name": "skill_thuy_impact" }],
+        [390, "flash", { "tint": "#9fdcff", "power": 0.18, "ms": 160 }],
+        [390, "shape", { "pic": "whirlpool", "on": "foe", "flat": true, "size": [1, 3.2], "spin": -420, "ms": 310 }],
+        [390, "sparks", { "who": "foe", "count": 20, "tint": "#8fd8ff", "speed": 3.6, "up": 5 }],
+        [391, "thrown", { "who": "foe", "ms": 300, "far": 0.7, "high": 1 }], [391, "paint", { "who": "foe", "as": "wet", "ms": 260 }], [391, "cards", { "who": "foe", "ms": 260, "high": 0.3, "roll": 0.4 }],
+        [520, "dim", { "to": 0, "ms": 180 }]
+      ]
+    },
+
+    "el_hoa": {
+      "ms": 700,
+      "beats": [
+        [0, "dim", { "to": 0.55, "tint": "#2c0a06", "ms": 120 }],
+        [0, "crouch", { "ms": 160 }], [0, "sound", { "name": "skill_hoa_cast" }],
+        [0, "shape", { "pic": "glow", "behind": true, "size": [0.6, 2.6], "tint": "#ff8a2a", "ms": 280 }],
+        [150, "flinch", { "ms": 160, "far": 0.3 }],
+        [150, "shape", { "pic": "firetrail", "on": "me", "to": "foe", "aim": true, "high": 0.55, "size": [0.8, 1.9], "long": [0.7, 1.25], "ms": 210, "in": 0.15, "out": 0.08 }], [150, "sound", { "name": "skill_hoa_travel" }],
+        [350, "shape", { "pic": "fireburst", "on": "foe", "high": 0.6, "size": [0.8, 2.5, 2.9], "in": 0.14, "out": 0.5, "ms": 420 }],
+        [350, "shape", { "pic": "rays", "on": "foe", "size": [1, 3.4], "tint": "#ff9a3a", "ms": 240 }],
+        [390, "freeze", { "ms": 90 }], [390, "hit", {}], [390, "shake", { "by": 0.15, "push": 0.08 }], [390, "sound", { "name": "skill_hoa_impact" }],
+        [390, "flash", { "tint": "#ffb050", "power": 0.22, "ms": 150 }],
+        [390, "shape", { "pic": "shockwave", "on": "foe", "flat": true, "size": [0.8, 3.4], "tint": "#ff9a4a", "ms": 300 }],
+        [390, "sparks", { "who": "foe", "count": 20, "tint": "#ff9a2a", "speed": 4, "up": 4 }],
+        [391, "thrown", { "who": "foe", "ms": 300, "far": 0.6, "high": 0.9 }], [391, "paint", { "who": "foe", "as": "soot", "ms": 300 }], [391, "cards", { "who": "foe", "ms": 260, "high": 0.3 }],
+        [520, "dim", { "to": 0, "ms": 180 }]
+      ]
+    },
+
+    "el_tho": {
+      "ms": 840,
+      "beats": [
+        [0, "dim", { "to": 0.4, "tint": "#2a1a08", "ms": 140 }],
+        [0, "crouch", { "ms": 100 }], [0, "sound", { "name": "skill_tho_cast" }],
+        [80, "grow", { "to": 2.2, "ms": 200 }], [80, "sound", { "name": "transform" }],
+        [80, "shape", { "pic": "rays", "behind": true, "size": [1, 4], "tint": "#e0a850", "ms": 260 }],
+        [290, "leap", { "to": "mid", "ms": 150, "high": 1.6 }],
+        [400, "slam", { "ms": 210, "deep": 0.3 }],
+        [488, "freeze", { "ms": 110 }], [488, "hit", {}], [488, "shake", { "by": 0.22, "push": 0.05 }], [488, "sound", { "name": "heavy_thud" }], [488, "sound", { "name": "skill_tho_impact" }],
+        [488, "shape", { "pic": "crack", "on": "mid", "flat": true, "size": [2, 4.6, 4.8], "in": 0.1, "out": 0.4, "ms": 352 }],
+        [488, "shape", { "pic": "shockwave", "on": "mid", "flat": true, "size": [1, 6], "tint": "#e8c080", "ms": 340 }],
+        [488, "shape", { "pic": "rocks", "on": "foe", "high": 0.4, "size": [0.6, 2.2, 2.4], "in": 0.15, "out": 0.4, "ms": 340 }],
+        [488, "dust", { "who": "foe", "count": 14, "size": 1.4 }], [488, "cards", { "ms": 300, "high": 0.5 }],
+        [489, "thrown", { "who": "foe", "ms": 320, "far": 0.4, "high": 1.3 }],
+        [610, "grow", { "to": 1, "ms": 180 }],
+        [640, "dim", { "to": 0, "ms": 180 }]
+      ]
+    }
+  },
+  "_aboutMoods": "Hai bên cùng thấy một việc, mỗi bên một cảm giác: joy = bên hả hê, woe = bên đau; carry = vác thú về, trap = sập bẫy, win = thắng trận, slow = người chơi nghĩ lâu quá (after: bao nhiêu ms), máy chọc. say, word: một khoá chữ hay một danh sách (bốc ngẫu nhiên, không lặp hai lần liền); ms riêng nếu có. face = nét mặt trong khung (các mặt của ui/avatar.js), move hop | shake, say = lời trong bong bóng cạnh mặt (cả hai bên cùng thấy); word (chữ to), gold (xu bắn chơi, không cộng gì), edge (viền màn hình), sound: chỉ người đó thấy. ms = kéo dài.",
+  "duelMoods": {
+    "ms": 900,
+    "carry": {
+      "joy": { "face": "gaptooth", "move": "hop", "word": ["duel.gotIt", "duel.sold"], "gold": 8, "sound": "coin_burst" },
+      "woe": { "face": "crying", "move": "shake", "say": ["duel.giveBack", "duel.dignity", "duel.yikes"], "edge": "#d0201a", "sound": "sad_trombone" }
+    },
+    "trap": {
+      "joy": { "face": "gaptooth", "move": "hop", "say": ["duel.haha", "duel.caught", "duel.dodgeKey"], "sound": "giggle" },
+      "woe": { "face": "panic", "move": "shake", "say": "duel.oops", "edge": "#d0201a", "sound": "mock" }
+    },
+    "combo": { "ms": 1300, "joy": { "face": "gaptooth", "move": "hop", "say": ["duel.haha", "duel.hehe"] }, "woe": { "face": "panic", "move": "shake", "say": ["duel.help", "duel.noFair", "duel.oops"], "edge": "#d0201a" } },
+    "win": { "ms": 1700, "joy": { "face": "gaptooth", "move": "hop", "say": "duel.hehe" } },
+    "slow": { "ms": 2200, "after": 12000, "joy": { "face": "derp", "move": "shake", "say": "duel.lag" } }
+  }
+}

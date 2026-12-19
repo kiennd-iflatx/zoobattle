@@ -1,0 +1,120 @@
+@layer ui-features {
+  /* Wardrobe (30): the stage HOLE and its framing, the colour dots, the picture fill, the quest glow; the rest is the kit's. */
+  .wd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr);
+    gap: calc(12 * var(--ui-u));
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding-top: calc(12 * var(--ui-u));
+    overflow: hidden;
+  }
+  .wd [hidden] { display: none; }
+
+  /* the hole: see-through box over the game's canvas; its spread shadow is the paper around it */
+  .wd-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    min-height: 0;
+    margin-inline: calc(12 * var(--ui-u));
+    padding: calc(8 * var(--ui-u));
+    border: calc(var(--ui-border-hair) * 1.5) solid var(--ui-panel-rule);
+    border-radius: var(--ui-radius-l);
+    box-shadow: 0 0 0 100vmax var(--ui-paper);
+    touch-action: none;
+  }
+  /* the buy bar rests on the hole's bottom edge */
+  .wd-lv { display: inline-flex; align-items: center; gap: var(--ui-space-1); font-weight: var(--ty-fw-heavy); }
+  .wd-lv-bar { width: calc(56 * var(--ui-u)); }
+  .wd-buy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(3 * var(--ui-u));
+    max-width: 100%;
+    touch-action: manipulation;
+  }
+  .wd-note { margin: 0; text-align: center; font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.25 var(--ui-font); overflow-wrap: anywhere; }
+  .wd-buy.is-poor .wd-note { color: var(--ui-roof-d); }
+
+  .wd-coins { display: inline-flex; align-items: center; gap: calc(5 * var(--ui-u)); font-size: var(--ty-body-fs); }
+  .wd-ico { display: inline-grid; flex: none; place-items: center; width: 1.15em; height: 1.15em; }
+  .wd-ico > * { width: 100%; height: 100%; }
+  .wd-tickbox > * { width: 100%; height: 100%; }
+
+  /* side: above the hole's paper (positioned boxes paint after its shadow) */
+  .wd-side { position: relative; z-index: var(--ui-z-1); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .wd-tabs { flex: none; }
+  .wd-list {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: calc(10 * var(--ui-u));
+    min-width: 0;
+    min-height: 0;
+    padding: calc(10 * var(--ui-u)) calc(12 * var(--ui-u)) 0;
+  }
+  .wd-subs, .wd-chips { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6 * var(--ui-u)) calc(10 * var(--ui-u)); min-width: 0; }
+  .wd-chip { display: inline-flex; align-items: center; gap: calc(4 * var(--ui-u)); }
+  .wd-chip.is-on { border-color: var(--ui-seg-edge); background: linear-gradient(180deg, var(--ui-seg-on-top) 0%, var(--ui-seg-on-bot) 100%); color: var(--ui-ink); box-shadow: inset 0 var(--ui-border-hair) var(--ui-border-thin) var(--ui-inset-on); }
+  .wd-chip.wd-lone { cursor: default; }
+  .wd-chip.is-locked { opacity: 0.6; cursor: default; }
+  .wd-chip-word { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .wd-chip:focus-visible, .wd-dot:focus-visible, .wd-tile:focus-visible { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-hair); }
+  .wd-why { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-caption-fs)/1.25 var(--ui-font); text-overflow: ellipsis; white-space: nowrap; }
+
+  /* colour dots: one row that scrolls sideways (kit gap: a round colour swatch button) */
+  .wd-dotbox { position: relative; flex: none; min-width: 0; }
+  .wd-dots { display: flex; gap: calc(8 * var(--ui-u)); padding: calc(4 * var(--ui-u)) calc(3 * var(--ui-u)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .wd-dots::-webkit-scrollbar { display: none; }
+  .wd-dotbox::after { content: ''; position: absolute; inset: 0 0 0 auto; width: calc(var(--ui-fade) * 2); background: linear-gradient(to right, var(--ui-clear), var(--ui-paper)); pointer-events: none; opacity: 0; transition: opacity var(--ui-dur-s) ease; }
+  .wd-dotbox.is-more::after { opacity: 1; }
+  .wd-dot {
+    position: relative;
+    flex: none;
+    width: calc(28 * var(--ui-u));
+    height: calc(28 * var(--ui-u));
+    padding: 0;
+    border: var(--ui-line-w) solid var(--ui-line);
+    border-radius: var(--ui-radius-pill);
+    background: var(--wd-dot, var(--ui-paper-2));
+  }
+  .wd-dot.is-on { outline: var(--ui-line-w) solid var(--ui-leaf); outline-offset: var(--ui-border-thin); }
+  .wd-dot-mark { position: absolute; right: calc(-4 * var(--ui-u)); bottom: calc(-4 * var(--ui-u)); width: calc(13 * var(--ui-u)); height: calc(13 * var(--ui-u)); border-radius: var(--ui-radius-pill); background: var(--ui-paper-lit); }
+  .wd-dot.is-poor .wd-dot-mark, .wd-dot.is-locked .wd-dot-mark { opacity: 0.7; }
+
+  /* the item grid: the only scroller; the kit's .ui-tiles.is-md gives the columns */
+  .wd-gridbox { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; }
+  .wd-grid { align-content: start; height: 100%; padding: calc(3 * var(--ui-u)) calc(3 * var(--ui-u)) calc(12 * var(--ui-u)); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .wd-cue { position: absolute; inset: auto 0 0 0; height: calc(var(--ui-fade) * 1.5); background: linear-gradient(to bottom, var(--ui-clear), var(--ui-shadow-soft)); pointer-events: none; opacity: 0; transition: opacity var(--ui-dur-s) ease; }
+  .wd-gridbox.is-more > .wd-cue { opacity: 1; }
+
+  /* a tile: the picture in a thick wood frame (target 30), the name, the price line */
+  .wd-pic { margin: 0; border-radius: var(--ui-radius-m); border: calc(4 * var(--ui-u)) solid var(--ui-wood-light); border-bottom-color: var(--ui-wood); background: var(--ui-cream-soft); }
+  .wd-grid.wd-dusk .wd-pic { background: var(--ui-floor-dusk); }
+  .wd-art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+  .wd-art > * { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .wd-tag { display: inline-flex; align-items: center; justify-content: center; gap: calc(3 * var(--ui-u)); margin-top: auto; padding-bottom: calc(4 * var(--ui-u)); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--ui-font); white-space: nowrap; }
+  .wd-tile.is-poor .wd-tag { color: var(--ui-muted); }
+  .wd-tile.wd-try { outline: var(--ui-line-3d) solid var(--ui-sun-d); outline-offset: var(--ui-border-hair); }
+  .wd-tile.wd-glow::after { content: ''; position: absolute; inset: calc(-5 * var(--ui-u)); border: var(--ui-line-3d) solid var(--ui-sun); border-radius: var(--ui-radius-m); pointer-events: none; animation: wd-glow var(--ui-dur-slower) ease-in-out infinite alternate; }
+  @keyframes wd-glow { from { opacity: 0.25; } to { opacity: 1; } }
+
+  @media (orientation: landscape) {
+    .wd { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-rows: minmax(0, 1fr); padding: calc(12 * var(--ui-u)); }
+    .wd-stage { margin-inline: 0; }
+    .wd-side { overflow: hidden; }
+    .wd-list { padding-inline: calc(8 * var(--ui-u)); }
+    .wd-grid { --ui-tile-name-lines: 2; --ui-tile-md-min: calc(96 * var(--ui-u)); --ui-tile-md-max: 1fr; --ui-tile-max: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wd-tile.wd-glow::after { animation: none; opacity: 1; }
+    .wd-cue, .wd-dotbox::after { transition: none; }
+  }
+}

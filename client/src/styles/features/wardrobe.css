@@ -1,0 +1,25 @@
+/*
+ * The wardrobe's open and close (ui/wardrobe.js). The screen itself is the pure view (ui/wardrobe-view.js, look in
+ * ui-packs/v1/features/wardrobe.css); this file only keeps what the game does around it:
+ *   section.wardrobe   holds the view's dock; the whole screen fades as ONE group (root opacity), so no piece fading on its
+ *                      own leaves a seam over the world
+ *   .wd-cover          cream over the stage hole (the 3D figure's) while the canvas changes hands; solid while the group fades
+ */
+section.wardrobe {
+  --wd-ease: 160ms;
+  --wd-tile: var(--ui-cream-soft); /* the stage's day floor (wardrobe-stage.js has the same) */
+  position: fixed; inset: 0; z-index: var(--ui-z-modal); pointer-events: none;
+  opacity: 0; transition: opacity var(--wd-ease) ease;
+}
+section.wardrobe[hidden] { display: none; }
+section.wardrobe.in { opacity: 1; }
+
+.wd-cover { position: absolute; inset: 0; border-radius: inherit; background: var(--wd-tile); opacity: 1; transition: opacity var(--wd-ease) ease; pointer-events: none; }
+section.wardrobe.live .wd-cover { opacity: 0; }
+
+/* The world stays on the canvas round the panel; the game's own HUD is hidden so it never shows through the see-through hole */
+body.wd-open > :not(#stage):not(.wardrobe):not(.net-card):not(.prt-wrap) { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  section.wardrobe, .wd-cover { transition: none; }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Trò chơi",
+  "howTo": "Cách chơi",
+  "noBooth": "Thế giới này chưa có 🎮 Quầy trò chơi: chủ thế giới đặt một quầy (Xây → Vui chơi) là mở được trò chơi cùng bạn bè.",
+  "close": "Đóng",
+  "empty": "Ở đây chưa có trò nào chơi được. Ra 🎮 Quầy trò chơi ở Quảng trường sở thú để chơi đua thú, đấu trường, trốn tìm nhé!",
+  "openOwn": "Muốn tự mở trò ({names})? {booth}",
+  "back": "Về danh sách trò chơi",
+  "howTitle": "Cách chơi · {name}",
+  "closeHow": "Đóng cách chơi",
+  "gotIt": "Đã hiểu",
+  "leave": "Rời trò chơi",
+  "skillHave": "Chiêu cần {what} trong túi: bạn có {n}",
+  "skillNeed": "Cần {what} trong túi để dùng chiêu: bạn chưa có",
+  "skillNeedShop": "Cần {what} trong túi để dùng chiêu: bạn chưa có, mua ở Cửa hàng Zoo",
+  "live": "Đang chơi",
+  "mine": "Bạn đang chơi",
+  "lobbyOpen.other": "Đang mở phòng · {n} người",
+  "loginToOpen": "Đăng nhập để mở",
+  "showSoon": "Sau Đêm Nhạc",
+  "needBooth": "Cần Quầy trò chơi"
+}

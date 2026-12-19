@@ -1,0 +1,6 @@
+.dz-slowmo { position: absolute; inset: 0; pointer-events: none; z-index: var(--ui-z-4); opacity: 0; transition: opacity var(--ui-dur-m) ease-out; background: radial-gradient(ellipse at 50% 50%, transparent 55%, color-mix(in srgb, var(--ui-black) 50%, transparent) 100%); }
+.dz-slowmo.on { opacity: 1; }
+.dz-slowmo i { position: absolute; left: 0; right: 0; height: 0; background: var(--ui-ink); transition: height var(--ui-dur-m) ease-out; }
+.dz-slowmo i.top { top: 0; }
+.dz-slowmo i.bottom { bottom: 0; }
+.dz-slowmo.on i { height: 9%; }

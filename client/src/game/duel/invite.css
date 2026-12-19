@@ -1,0 +1,13 @@
+/* A friend's ask for a duel now (game/duel/invite.js): the card itself is the view ui/challenge-view.js (target 21); this file only places its box. */
+.duel-invite-host { box-sizing: border-box; width: 100%; max-width: calc(var(--ui-space-1) * 98); }
+/* Over the duel's own screen (a rematch asked at the end of a match). A wide screen: at its right edge right under the
+   keys, beside the big word of the end and above the prize's question. A screen held upright, or a short one lying
+   down, has no room beside the big word: there the card is one row in the big word's place, and the big word steps
+   aside while the card is up (.duel.asked; it is back when the card goes) */
+.duel-invite-host.in-duel { position: absolute; z-index: var(--ui-z-label); right: var(--right); top: calc(var(--top) + 64px * var(--u)); width: 240px; max-width: calc(100vw / var(--u) - 2 * var(--pad)); transform: scale(var(--u)); transform-origin: right top; }
+@media (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
+  .duel-invite-host.in-duel { left: 50%; right: auto; width: min(460px, calc(100% - 2 * var(--pad))); max-width: none; transform: translateX(-50%); }
+  .duel.asked .du-word.stay { visibility: hidden; }
+}
+@media (orientation: portrait) { .duel-invite-host.in-duel { top: calc(var(--top) + 80px * var(--u)); } }
+@media (orientation: landscape) and (max-height: 500px) { .duel-invite-host.in-duel { top: var(--top); width: min(340px, calc(100% - 2 * var(--pad))); } }

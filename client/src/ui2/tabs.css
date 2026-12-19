@@ -1,0 +1,139 @@
+@layer ui-components {
+  .ui-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+  /* dot: a small notice dot on the tab's top-right corner */
+  .ui-tab { position: relative; }
+  .ui-tab > .ui-dot {
+    position: absolute;
+    top: calc(var(--ui-dot) / -3);
+    right: calc(var(--ui-dot) / -3);
+  }
+  /* the badge or dot hangs off its own tab: the part outside the edge gets room beside the tab, the part inside keeps
+     the label clear, so it never covers a neighbour's word or its own */
+  .ui-tab:has(> .ui-count), .ui-tab:has(> .ui-dot) { margin-inline-end: calc(var(--ui-count) / 3); }
+  .ui-tab:has(> .ui-count) .ui-btn-in { padding-inline-end: calc(var(--ui-count) * 0.7); }
+  .ui-tab, .ui-chip {
+    display: inline-block;
+    max-width: 100%;
+    min-height: var(--ui-touch);
+    padding: 0;
+    vertical-align: middle;
+  }
+  /* even: the tabs share the row's width equally */
+  .ui-tabs.is-even { flex-wrap: nowrap; }
+  .ui-tabs.is-even > .ui-tab { flex: 1 1 0; min-width: 0; }
+  .ui-tab .ui-btn-in, .ui-chip .ui-btn-in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(var(--ui-touch) - 2 * var(--ui-border-thin));
+    padding: 0 var(--ui-space-2);
+    white-space: nowrap;
+  }
+
+  /* Folder tabs (approved Bag sample 00b): word tabs standing on a rule, the chosen one a little taller and
+     open at the bottom, over the rule. One row always: the tabs share the width. */
+  .ui-tabs.ui-tabs-folder {
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    gap: var(--ui-space-1);
+    /* never cut: the tabs keep their own width, and when the row is still too wide it scrolls (the chosen tab is
+       kept in view by tabs.js). The rule (look.css) is drawn inside the scroll box so the chosen tab can cover it. */
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    padding-top: calc(var(--ui-count) / 2);
+    padding-bottom: calc(var(--ui-border-hair) * 1.5);
+  }
+  .ui-tabs.ui-tabs-folder::-webkit-scrollbar { display: none; }
+  /* the content box under the row (tabs({ body })): the row's rule is its top edge, its padding gives the air */
+  .ui-tabs-body {
+    box-sizing: border-box;
+    padding: var(--ui-space-3) var(--ui-space-2) var(--ui-space-2);
+  }
+  /* inside a stack the row and its box touch: the stack's gap is taken back */
+  .ui-stack > .ui-tabs.has-body + .ui-tabs-body, .ui-stack > .ui-tabs-body { margin-top: calc(var(--ui-group-gap) * -1); }
+  /* chip bar: one row of small chips (look.css) */
+  .ui-chipbar { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--ui-space-1); min-width: 0; }
+  .ui-chipbar > .ui-btn { flex: 0 1 auto; min-width: 0; min-height: 0; height: calc(var(--ui-seg-h) * 0.8); }
+  .ui-chipbar > .ui-btn .ui-btn-in { min-height: 0; height: 100%; padding: 0 var(--ui-space-2); white-space: nowrap; }
+  .ui-chipbar > .ui-btn.is-ico { flex: none; width: calc(var(--ui-seg-h) * 0.8); }
+  .ui-chipbar > .ui-btn.is-ico .ui-btn-in { padding: 0; }
+  .ui-chipbar > .ui-btn.is-ico .ui-btn-ico { width: calc(var(--ui-seg-h) * 0.5); height: calc(var(--ui-seg-h) * 0.5); }
+  /* tight: a long tab is capped (ellipsis at its end), then the row scrolls whole tabs */
+  .ui-tabs-folder.is-tight .ui-tab { flex: 0 0 auto; max-width: calc(var(--ui-seg-h) * 4.5); }
+  .ui-tabs-folder.is-tight .ui-tab .ui-btn-in { padding: 0 var(--ui-space-1); }
+  .ui-tabs-folder .ui-tab {
+    flex: 1 0 auto;
+    min-height: 0;
+    max-width: 100%;
+    scroll-snap-align: start;
+  }
+  /* the chosen tab is in front: it covers the rule beneath it, the others stand behind on the rule */
+  .ui-tabs-folder .ui-tab[aria-selected='true'],
+  .ui-tabs-folder .ui-tab[aria-pressed='true'] {
+    z-index: var(--ui-z-1);
+    margin-bottom: calc(var(--ui-border-hair) * -1.5);
+  }
+  .ui-tabs-folder .ui-tab .ui-btn-in {
+    min-height: calc(var(--ui-seg-h) - var(--ui-space-1));
+    padding: 0 var(--ui-space-2);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    line-height: calc(var(--ui-seg-h) - var(--ui-space-1));
+  }
+  .ui-tabs-folder .ui-tab[aria-selected='true'] .ui-btn-in,
+  .ui-tabs-folder .ui-tab[aria-pressed='true'] .ui-btn-in {
+    min-height: var(--ui-seg-h);
+    line-height: var(--ui-seg-h);
+  }
+
+  /* Icon tabs (target 30): the picture over the word; every tab of the row as tall as the tallest, the word on at
+     most two lines. is-bare = this tab's word is hidden (it does not fit), the picture stays. */
+  .ui-tab.has-ico { align-self: stretch; }
+  .ui-tab.has-ico .ui-btn-in {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--ui-tab-ico-gap);
+    height: 100%;
+    min-height: 0;
+    padding: var(--ui-space-1) var(--ui-tab-ico-pad);
+    white-space: normal;
+  }
+  .ui-tabs-folder .ui-tab.has-ico .ui-btn-in { display: flex; min-height: 0; line-height: normal; }
+  .ui-tab.has-ico { min-width: calc(var(--ui-tab-ico) * 2.4); }
+  /* a tab with no word: the picture alone, centred */
+  .ui-tab.has-ico.is-bare .ui-btn-in { justify-content: center; }
+  .ui-tab-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--ui-tab-ico);
+    height: var(--ui-tab-ico);
+  }
+  .ui-tab-ico > * { width: 100%; height: 100%; }
+  .ui-tab-label {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    text-align: center;
+    /* break only between words; a single word that does not fit is cut with an ellipsis (the full text is the tab's title) */
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: manual;
+    text-overflow: ellipsis;
+  }
+  .ui-tab.is-bare .ui-tab-label { display: none; }
+}

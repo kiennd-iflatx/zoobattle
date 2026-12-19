@@ -1,0 +1,48 @@
+/* @media and @container conditions cannot read tokens, so every structural breakpoint lives here.
+   A look-only override at the same condition (a border side, a font size, a hover fill) stays in the pack. */
+@layer ui-components {
+  @media (orientation: landscape) {
+    .ui-panel[data-kind='full'],
+    .ui-dock > .ui-panel[data-kind='full'] { max-height: min(100%, var(--ui-panel-h-max)); }
+    .ui-dock > .ui-panel[data-kind='full'] { align-self: center; }
+    .ui-panel[data-kind='side'] { width: min(100%, max(var(--ui-panel-side), var(--ui-panel-side-min)), var(--ui-panel-side-max)); }
+    .ui-dock > .ui-panel[data-kind='side'] { width: min(100%, max(var(--ui-panel-side), var(--ui-panel-side-min)), var(--ui-panel-side-max)); justify-self: end; }
+    .ui-dock[data-edge='left'] > .ui-panel[data-kind='side'] { justify-self: start; }
+    /* Landscape: a side panel is a column from UNDER the HUD row (the dock's own top, panel.css) to the bottom margin,
+       on the side of the button that opened it, so the HUD's top-right buttons stay visible (ui-arch.md section 4).
+       It is never narrower than --ui-panel-side-min, so text rows do not crumble (still capped by the side max). */
+    .ui-dock > .ui-panel[data-kind='side'][data-fit='dock'] { width: min(100%, var(--ui-panel-side-max), max(var(--ui-panel-fit-w), var(--ui-panel-side-min))); }
+    /* Two columns: the body is the one scroller; the groups of both columns are grid items in PAIRED rows
+       (first | first, second | second), so a pair shares its height, its divider line and its title line */
+    .ui-split {
+      flex: none;
+      height: auto;
+      grid-template-columns: minmax(0, 1fr) minmax(var(--ui-side-min), var(--ui-side));
+      grid-template-rows: none;
+      align-items: stretch;
+      gap: 0;
+    }
+    .ui-main, .ui-side, .ui-split .ui-groups { display: contents; }
+    .ui-main .ui-groups > *, .ui-main > .ui-section { grid-column: 1; padding-right: var(--ui-gap-3); }
+    .ui-side .ui-groups > *, .ui-side > .ui-section { grid-column: 2; padding-left: var(--ui-gap-3); }
+    .ui-split .ui-groups > .ui-section + .ui-section { margin-top: 0; }
+    .ui-split .ui-groups > :nth-child(1) { grid-row: 1; }
+    .ui-split .ui-groups > :nth-child(2) { grid-row: 2; }
+    .ui-split .ui-groups > :nth-child(3) { grid-row: 3; }
+    .ui-split .ui-groups > :nth-child(4) { grid-row: 4; }
+    .ui-split.is-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  /* A narrow landscape phone has no room for a top card between the player card and the button row:
+     the top card hangs under the HUD row and the quest line, as on a portrait phone (card.css). */
+  @media (orientation: landscape) and (max-width: 799px) {
+    .ui-card[data-dock='top'] {
+      top: calc(var(--ui-margin) + var(--ui-safe-top) + var(--ui-hud-row-h) + var(--ui-gap-1) + var(--ui-hud-line-h) + var(--ui-gap-1));
+    }
+  }
+
+  @container (max-width: 280px) {
+    .ui-row, .ui-row.has-avatar { grid-template-columns: minmax(0, 1fr); }
+    .ui-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+}

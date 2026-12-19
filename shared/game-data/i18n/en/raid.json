@@ -1,0 +1,276 @@
+{
+ "raid": {
+  "rarities": {
+   "quy": {
+    "name": "Precious"
+   },
+   "hiem": {
+    "name": "Rare"
+   },
+   "huyen": {
+    "name": "Legendary"
+   }
+  },
+  "species": {
+   "pygmy_hippo": {
+    "fact": "Endangered: only about 2,000–2,500 left in West African forests, losing forest and hunted."
+   },
+   "tasmanian_devil": {
+    "fact": "Endangered: found only on the island of Tasmania (Australia); a contagious facial tumour has cut their numbers by over 60% since 1998."
+   },
+   "komodo": {
+    "fact": "Endangered since 2021: lives on just a few Indonesian islands, and rising seas could take at least 30% of its habitat."
+   },
+   "golden_tamarin": {
+    "fact": "Endangered: lives only in Brazil's coastal forests; once down to a few hundred, now a few thousand thanks to protection."
+   },
+   "wild_dog": {
+    "fact": "Endangered: only about 6,600 left in all of Africa from habitat loss, snares and diseases from pet dogs."
+   },
+   "pygmy_elephant": {
+    "fact": "Endangered (2024): the world's smallest elephant, about 1,000 left in Borneo; forest is cleared for palm oil."
+   },
+   "proboscis_monkey": {
+    "fact": "Endangered: lives only in Borneo's mangroves and riverbanks, which are being cleared for palm oil."
+   },
+   "snow_leopard": {
+    "fact": "Vulnerable: the \"ghost of the snow mountains\" of the Himalayas and Central Asia, poached and losing its prey."
+   },
+   "red_panda": {
+    "fact": "Endangered: fewer than 10,000 left in the high bamboo forests of the Himalayas; forest is cut and animals trapped."
+   },
+   "pangolin": {
+    "fact": "Critically endangered: the Sunda pangolin is the world's most trafficked mammal (for scales and meat)."
+   },
+   "orangutan": {
+    "fact": "Critically endangered: about 14,000 left in northern Sumatra; forest is burned and cleared for palm oil."
+   },
+   "aye_aye": {
+    "fact": "Endangered: found only in Madagascar; losing forest and killed out of superstition that it's bad luck."
+   },
+   "gharial": {
+    "fact": "Critically endangered: about 300–900 adults left in a few rivers of India and Nepal."
+   },
+   "okapi": {
+    "fact": "Endangered: lives only in Congo's forests; numbers fell by about half in around 20 years."
+   },
+   "whooping_crane": {
+    "fact": "Endangered: in 1941 only about 15 migrating birds were left; thanks to protection there are now a few hundred."
+   },
+   "saola": {
+    "fact": "Critically endangered: the \"Asian unicorn\" of the Annamite forests (Vietnam, Laos), never kept by any zoo."
+   },
+   "javan_rhino": {
+    "fact": "Critically endangered: only about 50 left in Ujung Kulon (Indonesia); the last one in Vietnam died in 2010."
+   },
+   "amur_leopard": {
+    "fact": "Critically endangered: the leopard of the cold Russia–China border, with only just over 100 left in the wild."
+   },
+   "kakapo": {
+    "fact": "Critically endangered: New Zealand's flightless parrot, only a few hundred left and every one has a name."
+   },
+   "philippine_eagle": {
+    "fact": "Critically endangered: the national bird of the Philippines, only about 400 pairs left because of logging and hunting."
+   }
+  },
+  "redList": {
+   "CR": "Critically endangered",
+   "EN": "Endangered",
+   "VU": "Vulnerable"
+  },
+  "variants": {
+   "thuong": {
+    "name": "Normal"
+   },
+   "khong_lo": {
+    "name": "Giant",
+    "fact": "Some animals in a species grow far bigger than the herd, but this size only exists in MadZoo."
+   },
+   "cau_vong": {
+    "name": "Rainbow",
+    "fact": "A coat that shifts through rainbow colours: it only hatches from the Sleeping Dragon Egg at the Egg Market (just for fun)."
+   },
+   "da_quang": {
+    "name": "Glow",
+    "fact": "Glows in the dark like fireflies and jellyfish (real animals do glow, but mammals don't yet)."
+   },
+   "vang_rong": {
+    "name": "Solid Gold",
+    "fact": "Harsh sun makes the coat gleam as if gilded (just for fun, it doesn't happen in real life)."
+   }
+  },
+  "looks": {
+   "variants": {
+    "cau_vong": {
+     "name": "Rainbow"
+    },
+    "da_quang": {
+     "name": "Glow"
+    }
+   },
+   "sigs": {
+    "roar_ring": "Golden Roar",
+    "bamboo_spin": "Bamboo Spin",
+    "spirit_bow": "Spirit Bow",
+    "frost_stomp": "Frost Stomp"
+   }
+  },
+  "pen": {
+   "levels": {
+    "0": {
+     "name": "Straw Nest"
+    },
+    "1": {
+     "name": "Lantern Straw Nest"
+    },
+    "2": {
+     "name": "Wildflower Straw Nest"
+    },
+    "3": {
+     "name": "Wind-chime Straw Nest"
+    },
+    "4": {
+     "name": "Bamboo Nest"
+    },
+    "5": {
+     "name": "Paper-lantern Bamboo Nest"
+    },
+    "6": {
+     "name": "Flag Bamboo Nest"
+    },
+    "7": {
+     "name": "Wind-chime Bamboo Nest"
+    },
+    "8": {
+     "name": "Stone Shrine"
+    },
+    "9": {
+     "name": "Stone-lantern Shrine"
+    },
+    "10": {
+     "name": "Mossy Stone Shrine"
+    },
+    "11": {
+     "name": "Glowing Jade Stone Shrine"
+    },
+    "12": {
+     "name": "Jade Palace"
+    },
+    "13": {
+     "name": "Jade-lantern Palace"
+    },
+    "14": {
+     "name": "Golden-flag Jade Palace"
+    },
+    "15": {
+     "name": "Golden-chime Jade Palace"
+    },
+    "16": {
+     "name": "Cloud Island"
+    },
+    "17": {
+     "name": "Waterfall Cloud Island"
+    },
+    "18": {
+     "name": "Rainbow Cloud Island"
+    },
+    "19": {
+     "name": "Heavenly Cloud Island"
+    },
+    "20": {
+     "name": "Crystal Shrine"
+    },
+    "21": {
+     "name": "Crystal Shrine of Starlight"
+    },
+    "22": {
+     "name": "Crystal Shrine of Sparkles"
+    },
+    "23": {
+     "name": "Crystal Shrine of Wind Chimes"
+    },
+    "24": {
+     "name": "Crystal Shrine of Glory"
+    },
+    "25": {
+     "name": "Sunfire Shrine"
+    },
+    "26": {
+     "name": "Sunfire Shrine of Starlight"
+    },
+    "27": {
+     "name": "Sunfire Shrine of Sparkles"
+    },
+    "28": {
+     "name": "Sunfire Shrine of Wind Chimes"
+    },
+    "29": {
+     "name": "Sunfire Shrine of Glory"
+    },
+    "30": {
+     "name": "Floating Cloud Isle"
+    },
+    "31": {
+     "name": "Floating Cloud Isle of Starlight"
+    },
+    "32": {
+     "name": "Floating Cloud Isle of Sparkles"
+    },
+    "33": {
+     "name": "Floating Cloud Isle of Wind Chimes"
+    },
+    "34": {
+     "name": "Floating Cloud Isle of Glory"
+    },
+    "35": {
+     "name": "Dragon Shrine"
+    },
+    "36": {
+     "name": "Dragon Shrine of Starlight"
+    },
+    "37": {
+     "name": "Dragon Shrine of Sparkles"
+    },
+    "38": {
+     "name": "Dragon Shrine of Wind Chimes"
+    },
+    "39": {
+     "name": "Dragon Shrine of Glory"
+    },
+    "40": {
+     "name": "Celestial Palace"
+    },
+    "41": {
+     "name": "Celestial Palace of Starlight"
+    },
+    "42": {
+     "name": "Celestial Palace of Sparkles"
+    },
+    "43": {
+     "name": "Celestial Palace of Wind Chimes"
+    },
+    "44": {
+     "name": "Celestial Palace of Glory"
+    },
+    "45": {
+     "name": "Legend Shrine"
+    },
+    "46": {
+     "name": "Legend Shrine of Starlight"
+    },
+    "47": {
+     "name": "Legend Shrine of Sparkles"
+    },
+    "48": {
+     "name": "Legend Shrine of Wind Chimes"
+    },
+    "49": {
+     "name": "Legend Shrine of Glory"
+    }
+   }
+  },
+  "starter": {
+   "name": "Fluffy"
+  }
+ }
+}

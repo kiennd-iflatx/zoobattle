@@ -1,0 +1,16 @@
+{
+  "line_penguin": "Follow the penguins to the end of the path · {clock}",
+  "line_banana": "Pick up a peel the monkeys dropped · {clock}",
+  "line_elephant": "Stand by the elephant's fence in the spray · {clock}",
+  "line_fireflies": "Step into a glowing firefly spot · {clock}",
+  "prog": "{n}/{need} s",
+  "joined": "Joined!",
+  "full": "Full rewards used up today, this one paid {pct}%",
+  "name_penguin": "Penguin parade",
+  "name_banana": "Banana-peel monkeys",
+  "name_elephant": "Elephant spray",
+  "name_fireflies": "Fireflies",
+  "joined_in": "Joined: {name}",
+  "again": "You already joined this one",
+  "over": "The moment is over, see you next time"
+}

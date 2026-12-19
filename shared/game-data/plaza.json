@@ -1,0 +1,219 @@
+{
+  "plaza": {
+    "_doc": "Sở Thú: khoảnh sở thú chung nhỏ, đi ra từ cổng nhà (FEATURES.plaza; server/src/plaza, client/src/game/plaza; đo và luật: docs/nana/so-thu.md). open = công tắc của máy chủ (false: cổng nhà không hiện gì, người đang ở sở thú về nhà; đổi lúc chạy: POST /ops/plaza?open=0|1, về lại số này khi khởi động lại). capacity = số người thật một phòng (đầy thì mở phòng mới). rejoinMin = tải lại trang (hoặc rớt mạng) khi đang ở Sở Thú: trong chừng này phút vào lại thì về đúng Sở Thú, quá thì về nhà. cut = ô lưới [gx, gz, w, h] của bức tường bao khoảnh cắt từ bản đồ sở thú lớn (cả nửa trên: Nhà Thú Đêm, Bắc cực, Thủy Cung, ôn đới, Sân Khấu, đầm lầy, thảo nguyên, rừng nhiệt đới, nửa trên quảng trường; bỏ trang trại, rừng, cổng chính): chuồng nằm trọn trong tường thì giữ, còn lại bỏ; spawn = ô người tới đứng (nhìn vào trong: chuồng kangaroo, quảng trường, Sân Khấu). decor = đồ đặt thêm ở hai góc trống của quảng trường giữa (ghế dài + đèn; hai quầy ở hai góc chéo nhau, quầy 🎮 ở góc tây bắc, quầy thức ăn ở góc đông nam, mặt quay vào ghế tròn; hình đối xứng qua ghế tròn): tool, cell [gx, gz], w, h theo ô (sau khi xoay), yaw. keep = đồ cố định của bản đồ lớn được giữ (quầy hàng, quầy trò, biển chỉ đường cũ thì bỏ). bots = người máy đấu bài đi dạo (thật ra là 2.000 đối thủ ảo của Đi săn, hiện hình; luật số người và cách đi: bots._doc). pets = Linh Thú của mỗi người đi cạnh (squad = nhiều nhất mấy con, mặc định các con mạnh nhất, người chơi chọn trong Chuồng Linh Thú): everySec máy chủ xem lại bao lâu một lần; shown = máy khách vẽ Linh Thú của mình và của chừng này người gần nhất (đo GĐ 0: 40 Linh Thú tốn hơn cả 40 người). feed: cho thú sở thú ăn trả đúng như cho ăn ở nhà và chung một trần ngày (rewards.feedAnimal.dailyPerSpecies × số loài nuôi ở nhà, homestead.animals). Cổng luôn hiện trên mọi máy (không chặn máy yếu). bots.mix = người máy được chọn quanh sức bộ bài của người trong phòng (như ghép nhà Đi săn): share = tỉ lệ, lo..hi = chênh sức (đơn vị sức bộ bài của Đấu bài; 2.000 bot nằm trong khoảng 5,8–6,3). challenge: even = chênh không quá chừng này là \"Ngang sức\"; perPersonSec = mời lại cùng một người phải chờ; perMinute = tối đa lời mời một phút; botPerDay = mỗi người máy thách được mấy lần một ngày (trận người máy trả đúng như một trận Đi săn, máy của nó đánh theo tài người chơi như nhà Đi săn); botPaid = mỗi ngày (ngày UTC) chỉ chừng ấy trận người máy (cộng mọi người máy) được trả như trận săn, quá thì là trận cho vui: không xu, không bắt thú, không tính Hạng.",
+    "open": true,
+    "capacity": 40,
+    "rejoinMin": 10,
+    "cut": [
+      0,
+      0,
+      129,
+      97
+    ],
+    "spawn": [
+      47,
+      70
+    ],
+    "stall": {
+      "_doc": "Quầy thức ăn ở Sở Thú: cửa hàng Zoo cũ (props shop_stall, bảng Cửa hàng Zoo) đặt ở ô cell = [gx, gz] cạnh chỗ tới; chỉ bán các món trong items (mọi món thú sở thú thích: cá, thịt, tre, côn trùng... và cả nông sản vườn nhà như táo, cà rốt, bắp ngô) đúng giá Cửa hàng Zoo (items.<id>.price, không Mua ngay) vào túi thức ăn (cùng túi với nông sản vườn). range = đứng cách quầy tối đa chừng này mét (máy chủ kiểm). Mua rồi cho thú sở thú ăn như cho ăn ở nhà: món thú thích trả theo rewards.feedAnimal.byFood (luôn lời hơn giá), chung trần ngày của nhà. Món vườn nhà trồng thêm sau này chỉ cần cùng id.",
+      "cell": [73, 86],
+      "yaw": 3.1416,
+      "range": 6,
+      "items": [
+        "fish",
+        "meat",
+        "bamboo",
+        "insect",
+        "shrimp",
+        "squid",
+        "plankton",
+        "apple",
+        "carrot",
+        "corn",
+        "wheat",
+        "cabbage",
+        "beet",
+        "orange",
+        "lemon",
+        "pumpkin",
+        "sunflower",
+        "grain"
+      ],
+      "linhItems": [
+        "linh_cake",
+        "linh_jelly"
+      ]
+    },
+    "decor": [
+      {"tool": "bench_long", "cell": [73, 74], "w": 2, "h": 1, "yaw": 0},
+      {"tool": "lamp_post", "cell": [75, 74]},
+      {"tool": "bench_long", "cell": [58, 88], "w": 2, "h": 1, "yaw": 3.1416},
+      {"tool": "lamp_post", "cell": [57, 88]}
+    ],
+    "keep": [
+      "show_stage",
+      "fountain",
+      "bench_round",
+      "bench_long",
+      "lamp_post",
+      "aq_door",
+      "game_booth"
+    ],
+    "bots": {
+      "_doc": "Người đi dạo Sở Thú (server/src/plaza/walker.js, people.js; đi như người của game cũ: bots/life.js, play-zoo.js). people = mỗi phòng giữ chừng ấy người cả thảy (người thật + người máy), bốc lại mỗi rerollMin phút, mỗi phòng một số riêng; người máy = số đó trừ người thật, ít nhất min; không ai thì không có. Phòng vừa có người: người máy đã có sẵn quanh chỗ tới; sau đó họ tới ở chỗ tới cách nhau comeSec giây (thiếu nhiều thì nhanh hơn) và ở lại stayMin phút rồi về: về ngay chỗ đứng (như nút Về nhà); thừa thì người sắp hết giờ về trước, cách nhau leaveSec giây. groupChance = khả năng một người tới cùng bạn (groupSize người, đi cạnh nhau, về cùng nhau). Tốc độ đi = tốc độ người chơi × persona (bots.personas: speed, idle, wrongTurn). acts = trọng số việc kế tiếp (chuồng thú, đi dạo, ghế đá, quầy thức ăn, Sân Khấu, quầy trò chơi 🎮 (act race), đài phun nước), doSec = làm việc đó bao lâu [ít, nhiều] giây, pauseSec = nghỉ giữa hai việc. rideChance = phần người có Linh Thú cưỡi được (từ linhPen.rideStars sao) đang cưỡi khi tới; rideMax = cùng lúc tối đa chừng ấy người máy cưỡi (một Linh Thú được cưỡi tốn máy yếu hơn một người: WebKit cỡ iPad 20 người 12 fps khi không giới hạn, 21 fps khi không ai cưỡi). waveM/waveChance/waveAgainSec = vẫy tay với người thật đi ngang trong chừng ấy mét, khả năng, không vẫy lại cùng người trong chừng ấy giây. watch = khi một sự kiện giữ vòng Sân Khấu (Thú Hoang, buổi diễn): người máy không đứng trong vòng; ai đang ở trong (hoặc đang đi vào) đi ra đứng quanh NGOÀI khán đài, từ `from` đến `to` mét sau bậc ngoài cùng, mặt hướng vào giữa, xem và cổ vũ `sec` giây; mỗi nhịp xếp đường cho tối đa `perTick` người (không dồn một lúc); hết sự kiện thì về sống như thường.",
+      "people": [
+        12,
+        20
+      ],
+      "rerollMin": 10,
+      "min": 3,
+      "stayMin": [
+        4,
+        14
+      ],
+      "comeSec": [
+        5,
+        16
+      ],
+      "leaveSec": [
+        6,
+        18
+      ],
+      "groupChance": 0.3,
+      "groupSize": [
+        2,
+        3
+      ],
+      "rideChance": 0.6,
+      "rideMax": 2,
+      "waveM": 5,
+      "waveChance": 0.35,
+      "waveAgainSec": 180,
+      "watch": {
+        "from": 1.6,
+        "to": 4.6,
+        "sec": [
+          30,
+          80
+        ],
+        "perTick": 10
+      },
+      "acts": {
+        "pen": 5,
+        "stroll": 3,
+        "bench": 1.2,
+        "stall": 0.9,
+        "stage": 1.1,
+        "race": 0.6,
+        "fountain": 0.8
+      },
+      "doSec": {
+        "pen": [
+          5,
+          14
+        ],
+        "stroll": [
+          0.5,
+          3
+        ],
+        "bench": [
+          12,
+          40
+        ],
+        "stall": [
+          3,
+          6
+        ],
+        "stage": [
+          8,
+          24
+        ],
+        "race": [
+          5,
+          12
+        ],
+        "fountain": [
+          4,
+          10
+        ]
+      },
+      "pauseSec": [
+        0.6,
+        3
+      ],
+      "mix": [
+        {
+          "share": 0.4,
+          "lo": -0.25,
+          "hi": -0.04
+        },
+        {
+          "share": 0.45,
+          "lo": -0.04,
+          "hi": 0.06
+        },
+        {
+          "share": 0.15,
+          "lo": 0.06,
+          "hi": 0.2
+        }
+      ]
+    },
+    "pets": {
+      "everySec": 20,
+      "shown": 60,
+      "squad": 5
+    },
+    "challenge": {
+      "even": 0.05,
+      "perPersonSec": 60,
+      "perMinute": 4,
+      "botPerDay": 1,
+      "botPaid": 6
+    },
+    "botPlay": {
+      "_doc": "Người đi dạo đáp lời mời như người thật (server/src/plaza/bot-play.js; interactions.js, plaza/index.js). Mời bắt tay, đập tay, ôm, nhảy đôi, ảnh chung, chào kiểu thú, dắt tay, cõng, đoàn tàu: người máy trả lời sau delaySec giây (không tức thì), phần lớn nhận lời và làm thật như người nhận lời, đôi khi từ chối kèm lý do hợp việc đang làm. Xác suất nhận = accept.<kind> (accept.default nếu không ghi) × doing.<việc đang làm> (pen chuồng thú, stall quầy thức ăn, stage Sân Khấu, race xếp hàng quầy 🎮, fountain, bench ghế đá, stroll/idle đi dạo); riding = đang cưỡi Linh Thú (xuống cưỡi rồi mới chơi): long = dắt tay/cõng/tàu, short = còn lại. Dắt tay, cõng, tàu: từ chối hẳn khi đi cùng nhóm bạn, đang bị giữ (đua, Thú Hoang) hoặc còn dưới leaveSoonSec giây là về. Thưởng (xu, XP, nhiệm vụ, thành tích) chỉ tính một lần mỗi người máy mỗi ngày cho mỗi người chơi (mọi kiểu gộp), và chỉ paidPerDay người máy đầu mỗi ngày cho mỗi người chơi: chơi thêm vẫn có hoạt cảnh nhưng không thưởng. duel*: thách đấu người máy cũng đáp sau duelDelaySec, nhận duelAccept (không nhận thì không mất lượt trong ngày). friendDelaySec: lời kết bạn với người máy được trả lời sau chừng ấy giây, luôn từ chối nhẹ nhàng (người máy không có tài khoản, không có nhà để thăm hay phá), không có tỉ lệ nhận.",
+      "delaySec": [
+        2.5,
+        6.5
+      ],
+      "accept": {
+        "default": 0.85,
+        "handshake": 0.92,
+        "highfive": 0.92,
+        "hug": 0.75,
+        "dance": 0.8,
+        "photo": 0.88,
+        "animal_greet": 0.9,
+        "hold_hand": 0.72,
+        "piggyback": 0.6,
+        "train": 0.65
+      },
+      "doing": {
+        "pen": 0.8,
+        "stall": 0.7,
+        "stage": 0.7,
+        "race": 0.4,
+        "fountain": 0.9,
+        "bench": 0.6,
+        "stroll": 1,
+        "idle": 1
+      },
+      "riding": {
+        "short": 0.75,
+        "long": 0
+      },
+      "leaveSoonSec": 40,
+      "paidPerDay": 12,
+      "duelDelaySec": [
+        1.5,
+        3.5
+      ],
+      "duelAccept": 0.9,
+      "friendDelaySec": [
+        2,
+        5
+      ]
+    }
+  }
+}

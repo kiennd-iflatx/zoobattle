@@ -1,0 +1,217 @@
+{
+  "achievements": {
+    "boss_1": {
+      "name": "Hạ Trùm Đầu Tiên",
+      "icon": "🏆",
+      "desc": "Bản đồ săn: hạ Trùm của một vùng",
+      "live": true,
+      "when": {"event": "duel:map", "has": ["boss"], "distinct": "node", "count": 1},
+      "gift": {"items": ["tee_boss"], "trophy": "cup_boss"}
+    },
+    "boss_5": {
+      "name": "Hạ Năm Trùm",
+      "icon": "🏆",
+      "desc": "Bản đồ săn: hạ Trùm của 5 vùng",
+      "live": true,
+      "when": {"event": "duel:map", "has": ["boss"], "distinct": "node", "count": 5},
+      "gift": {"items": ["cap_boss"]}
+    },
+    "boss_all": {
+      "name": "Vô Địch Mười Một Vùng",
+      "icon": "👑",
+      "desc": "Bản đồ săn: hạ Trùm của cả 11 vùng",
+      "live": true,
+      "when": {"event": "duel:map", "has": ["boss"], "distinct": "node", "count": 11},
+      "gift": {"items": ["pants_boss"]}
+    },
+    "wild_top": {
+      "name": "Nhất Thú Hoang",
+      "icon": "🐯",
+      "desc": "Thú Hoang: đánh hay nhất một trận đông người",
+      "live": true,
+      "when": {"event": "wildBeast:fought", "match": {"won": true, "rank": 1, "lead": true}, "atLeast": {"humans": 3}, "count": 1},
+      "gift": {"items": ["tee_wild"], "trophy": "cup_wild"}
+    },
+    "nemesis_first": {
+      "name": "Khắc Tinh Của Bạn",
+      "icon": "😈",
+      "desc": "Thắng một người bạn nhiều trận liền tới khi thành Khắc tinh",
+      "live": true,
+      "when": {"event": "friend:nemesis", "count": 1},
+      "gift": {"items": ["cap_nemesis"], "trophy": "cup_nemesis"}
+    },
+    "great_collector": {
+      "name": "Nhà Sưu Tầm Vĩ Đại",
+      "icon": "🏆",
+      "desc": "Nhặt hết vật phẩm sưu tầm ở mọi khu",
+      "when": {
+        "event": "zone:completed",
+        "distinct": "zoneId",
+        "count": 10
+      }
+    },
+    "zoo_train": {
+      "name": "Đoàn Tàu Sở Thú",
+      "icon": "🚂",
+      "desc": "Đi đoàn tàu 6 người",
+      "when": {
+        "event": "train:grown",
+        "atLeast": {
+          "length": 6
+        }
+      }
+    },
+    "speed_king": {
+      "name": "Vua Tốc Độ",
+      "icon": "🏁",
+      "desc": "Đua thú: về nhất 10 cuộc có ít nhất 2 người",
+      "live": true,
+      "when": {"event": "race:finished", "match": {"rank": 1}, "atLeast": {"humans": 2}, "count": 10},
+      "gift": {"items": ["tee_speed"]}
+    },
+    "sumo_king": {
+      "name": "Vua Đấu Trường",
+      "icon": "⚔️",
+      "desc": "Thú Hoang: thắng 10 trận có ít nhất 2 người thật đấu cùng",
+      "when": {"event": "wildBeast:fought", "match": {"won": true}, "atLeast": {"humans": 2}, "count": 10}
+    },
+    "world_tourist": {
+      "name": "Du Khách Nhí",
+      "icon": "🧭",
+      "desc": "Ghé thăm 5 nhà riêng khác nhau",
+      "when": {
+        "event": "world:visited",
+        "distinct": "zoneId",
+        "count": 5
+      }
+    },
+    "world_explorer": {
+      "name": "Nhà Thám Hiểm",
+      "icon": "🛂",
+      "desc": "Ghé thăm 20 nhà riêng khác nhau",
+      "when": {
+        "event": "world:visited",
+        "distinct": "zoneId",
+        "count": 20
+      }
+    },
+    "world_globetrotter": {
+      "name": "Nhà Du Hành",
+      "icon": "🌍",
+      "desc": "Ghé thăm 50 nhà riêng khác nhau",
+      "when": {
+        "event": "world:visited",
+        "distinct": "zoneId",
+        "count": 50
+      }
+    },
+    "animal_home": {
+      "name": "Mái Ấm Của Thú",
+      "icon": "🐾",
+      "desc": "Mang 10 Linh Thú thắng được về nhà",
+      "when": {"event": "duel:caught", "count": 10}
+    },
+    "warm_heart": {
+      "name": "Trái Tim Ấm Áp",
+      "icon": "❤️",
+      "desc": "Vuốt ve thú của bạn bè 10 lần",
+      "when": {"event": "friend:pet", "count": 10}
+    },
+    "inviter_3": {
+      "name": "Người Rủ Rê",
+      "icon": "🎫",
+      "desc": "Mời 3 bạn mới chơi thật (mỗi bạn chơi 3 ngày)",
+      "live": true,
+      "when": {"event": "referral:qualified", "atLeast": {"total": 3}},
+      "gift": {"items": ["bag_friends"]}
+    },
+    "inviter_10": {
+      "name": "Đại Sứ Sở Thú",
+      "icon": "🌟",
+      "desc": "Mời 10 bạn mới chơi thật (mỗi bạn chơi 3 ngày)",
+      "live": true,
+      "when": {"event": "referral:qualified", "atLeast": {"total": 10}},
+      "gift": {"items": ["tee_ambassador"]}
+    },
+    "spirit_first": {
+      "name": "Người Gọi Linh Thú",
+      "icon": "✨",
+      "desc": "Linh Thú: nở Linh Thú đầu tiên",
+      "live": true,
+      "when": {"event": "pen:hatch", "count": 1},
+      "gift": {"items": ["cap_caller"]}
+    },
+    "spirit_legend": {
+      "name": "Chủ Nhân Huyền Thoại",
+      "icon": "🌟",
+      "desc": "Linh Thú: nở một Linh Thú Huyền thoại",
+      "live": true,
+      "when": {"event": "pen:hatch", "match": {"rarity": "legendary"}, "count": 1},
+      "gift": {"items": ["tee_myth"]}
+    },
+    "spirit_elements": {
+      "name": "Đủ Ngũ Hành",
+      "icon": "🌈",
+      "desc": "Linh Thú: có Linh Thú đủ 5 hệ Kim, Mộc, Thủy, Hỏa, Thổ",
+      "live": true,
+      "when": {"event": "duel:caught", "match": {"fresh": true}, "distinct": "element", "count": 5},
+      "gift": {"items": ["pants_five"]}
+    },
+    "cloud_ace": {
+      "name": "Ngôi Sao Đua Mây",
+      "icon": "☁️",
+      "desc": "Về nhất 10 cuộc Đua Mây",
+      "live": true,
+      "when": {"event": "cloud:finished", "match": {"rank": 1}, "count": 10},
+      "gift": {"items": ["cap_cloud"]}
+    },
+    "friend_chest_50": {
+      "name": "Nhà Đông Khách",
+      "icon": "🎁",
+      "desc": "Mở 50 Rương Bạn Bè ở nhà bạn bè",
+      "when": {
+        "event": "world:chest",
+        "count": 50
+      }
+    },
+    "quest_week": {
+      "name": "Một Tuần Đều Tay",
+      "icon": "📅",
+      "desc": "Hoàn thành đủ nhiệm vụ trong ngày, 7 ngày (không cần liên tiếp)",
+      "live": true,
+      "when": {"event": "quest:claimed", "match": {"allClaimed": true}, "count": 7},
+      "gift": {"items": ["cap_week"]}
+    },
+    "quest_month": {
+      "name": "Tháng Chăm Chỉ",
+      "icon": "🗓️",
+      "desc": "Hoàn thành đủ nhiệm vụ trong ngày, 30 ngày (không cần liên tiếp)",
+      "live": true,
+      "when": {"event": "quest:claimed", "match": {"allClaimed": true}, "count": 30},
+      "gift": {"items": ["pants_month"]}
+    },
+    "cloud_champ": {
+      "name": "Quán Quân Đua Mây",
+      "icon": "🌠",
+      "desc": "Về nhất 50 cuộc Đua Mây (mở Sao Băng)",
+      "live": true,
+      "when": {"event": "cloud:finished", "match": {"rank": 1}, "count": 50}
+    },
+    "wild_hero": {
+      "name": "Anh Hùng Thú Hoang",
+      "icon": "🦁",
+      "desc": "Thú Hoang: đánh hay nhất một trận đông người, 5 lần",
+      "live": true,
+      "when": {"event": "wildBeast:fought", "match": {"won": true, "rank": 1, "lead": true}, "atLeast": {"humans": 3}, "count": 5},
+      "gift": {"items": ["shirt_champion"]}
+    },
+    "quest_100": {
+      "name": "Trăm Ngày Chăm Chỉ",
+      "icon": "🏅",
+      "desc": "Hoàn thành đủ nhiệm vụ trong ngày, 100 ngày (không cần liên tiếp)",
+      "live": true,
+      "when": {"event": "quest:claimed", "match": {"allClaimed": true}, "count": 100},
+      "gift": {"items": ["bag_trophy"]}
+    }
+  }
+}

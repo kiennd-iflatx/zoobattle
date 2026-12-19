@@ -1,0 +1,5 @@
+/* Đi săn (game/duel/hunt.js): the screen itself is the ui2 view (ui/hunt-view.js, pack features/hunt.css); this is what the match's page needs of its dock. */
+.dh { z-index: var(--ui-z-modal); inset: 0; padding: calc(var(--ui-margin) + var(--ui-safe-top)) calc(var(--ui-margin) + var(--ui-safe-right)) calc(var(--ui-margin) + var(--ui-safe-bottom)) calc(var(--ui-margin) + var(--ui-safe-left)); pointer-events: auto; } /* (the whole screen: a tap beside the panel is the dock's own, not the world's) */
+.dh.over { z-index: calc(var(--ui-z-modal) + 4); } /* (over the match's screen) */
+/* the small screens it opens over itself (help, the deck, a card shown big) fill the dock, above the panel */
+.dh > :not(.ui-panel) { z-index: var(--ui-z-notice); pointer-events: auto; }

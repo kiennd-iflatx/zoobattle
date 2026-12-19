@@ -1,0 +1,180 @@
+@layer ui-components {
+  .ui-switch {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ui-hit);
+    min-height: var(--ui-hit);
+  }
+  .ui-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+  }
+  /* The knob is derived from the track: inset on every side, so it stays inside at both ends at every size */
+  .ui-switch-track {
+    --_in: calc(2 * var(--ui-u));
+    --_k: calc(var(--ui-switch-h) - 2 * var(--ui-line-w) - 2 * var(--_in));
+    position: relative;
+    display: block;
+    width: var(--ui-switch-w);
+    height: var(--ui-switch-h);
+    pointer-events: none;
+  }
+  .ui-switch-track::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: var(--_in);
+    width: var(--_k);
+    height: var(--_k);
+    transform: translateY(-50%);
+  }
+  .ui-switch input:checked + .ui-switch-track::after {
+    transform: translate(calc(var(--ui-switch-w) - 2 * var(--ui-line-w) - var(--_k) - 2 * var(--_in)), -50%);
+  }
+
+  .ui-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    align-items: stretch;
+    gap: var(--ui-seg-gap);
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--ui-seg-pad);
+    overflow: hidden;
+  }
+  .ui-seg.is-fit { grid-auto-columns: auto; }
+  .ui-seg-btn {
+    min-width: 0;
+    min-height: var(--ui-seg-h);
+    padding: 0;
+  }
+  .ui-seg-btn .ui-btn-in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--ui-seg-h);
+    padding: 0 calc(var(--ui-space-1) / 2);
+    overflow: visible;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ui-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--ui-slider-w)) auto;
+    align-items: center;
+    column-gap: var(--ui-gap-1);
+    row-gap: var(--ui-space-1);
+    min-width: 0;
+    min-height: var(--ui-slider-hit);
+  }
+  .ui-slider.is-wide { min-height: var(--ui-row-h); }
+  /* label · icon · track · value: the icon sits just before the track (target 07) */
+  .ui-slider.has-ico { grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--ui-slider-w)) auto; }
+  /* No label (the screen draws it in its own row): icon · track · value fill the slot */
+  .ui-slider.no-label { grid-template-columns: minmax(0, 1fr) auto; }
+  .ui-slider.no-label.has-ico { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ui-slider.no-val .ui-slider-val { display: none; }
+  .ui-slider-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ui-slider-ico {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-mark);
+    height: var(--ui-mark);
+  }
+  .ui-slider-ico .pix { width: 100%; height: 100%; }
+  .scr-low .ui-slider:not(.is-wide),
+  .scr-low .ui-slider.has-ico:not(.is-wide) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0;
+    min-height: 0;
+  }
+  .scr-low .ui-slider:not(.is-wide) .ui-slider-label { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
+  .scr-low .ui-slider.has-ico:not(.is-wide) .ui-slider-ico { grid-column: 1; grid-row: 2; }
+  .scr-low .ui-slider:not(.is-wide) input[type='range'] { grid-column: 2; grid-row: 2; }
+  .scr-low .ui-slider:not(.is-wide) .ui-slider-val { grid-column: 3; grid-row: 2; }
+  .scr-low .ui-slider:not(.has-ico):not(.is-wide) input[type='range'] { grid-column: 1 / 3; }
+  .ui-slider input[type='range'] {
+    width: 100%;
+    min-width: 0;
+    height: var(--ui-slider-hit);
+    margin: 0;
+  }
+  .ui-slider input[type='range']::-webkit-slider-runnable-track {
+    height: var(--ui-slider-h);
+  }
+  .ui-slider input[type='range']::-webkit-slider-thumb {
+    width: var(--ui-thumb);
+    height: var(--ui-thumb);
+    margin-top: calc((var(--ui-slider-h) - var(--ui-thumb)) / 2);
+  }
+  .ui-slider input[type='range']::-moz-range-track,
+  .ui-slider input[type='range']::-moz-range-progress {
+    height: var(--ui-slider-h);
+  }
+  .ui-slider input[type='range']::-moz-range-thumb {
+    width: var(--ui-thumb);
+    height: var(--ui-thumb);
+  }
+  .ui-slider-val {
+    flex: none;
+    min-width: 2em;
+    text-align: right;
+  }
+
+  .ui-info { display: contents; }
+  .ui-info-btn {
+    position: relative;
+    flex: none;
+    width: var(--ui-touch);
+    height: var(--ui-touch);
+    min-width: var(--ui-touch);
+    min-height: var(--ui-touch);
+    padding: 0;
+  }
+  .ui-info-btn .ui-btn-in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-info);
+    height: var(--ui-info);
+    min-height: 0;
+    padding: 0;
+  }
+  /* the i sits above and left of its line box centre: offset its ink to the ring centre (no transform: no extra paint layer) (measured; em follows the size) */
+  .ui-info-btn, .ui-info-btn .ui-btn-in { overflow: visible; }
+  .ui-info-btn:active { transform: none; }
+  .ui-info-text[hidden] { display: none; }
+  .ui-info-text {
+    flex: 1 0 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* a field in a wrapping row fills the space beside its button(s) and stays on their line */
+  .ui-hrow > .ui-field { flex: 1 1 0; width: auto; }
+  /* One-line text field: as tall as a stand-alone action, text never wraps (it scrolls sideways) */
+  .ui-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--ui-action-h);
+    padding: 0 var(--ui-space-2);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

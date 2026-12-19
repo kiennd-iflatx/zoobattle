@@ -1,0 +1,10 @@
+@layer ui-features {
+  /* An opened friend card: head, the action row (main, two quieter, "⋯"), the "⋯" row; air on the 8 px grid, no label wraps */
+  .fr-card { display: flex; flex-direction: column; gap: var(--ui-gap-1); padding: var(--ui-gap-1); }
+  .fr-acts, .fr-more { display: flex; flex-wrap: nowrap; gap: var(--ui-gap-1); margin-top: var(--ui-gap-1); }
+  .fr-acts > *, .fr-more > * { min-width: 0; }
+  .fr-main { flex: 1 1 auto; }
+  .fr-side { flex: 0 1 auto; }
+  .fr-dots { flex: none; }
+  .fr-quiet { flex: 1 1 0; border-color: color-mix(in srgb, var(--ui-wood) 40%, transparent); }
+}

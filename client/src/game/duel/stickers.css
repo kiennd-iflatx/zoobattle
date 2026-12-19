@@ -1,0 +1,32 @@
+/* The taunt stickers (game/duel/stickers.js): my fan of them over my portrait, the ones said (by the thrower's portrait), a portrait's small marks. */
+.sk-tap { position: absolute; z-index: var(--ui-z-4); inset: -4px; padding: 0; border: 0; border-radius: var(--ui-radius-m); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sk-mark { position: absolute; z-index: var(--ui-z-3); right: -5px; bottom: -5px; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--edge); border-radius: 50%; background: var(--paper); pointer-events: none; }
+.sk-tap[hidden], .sk-mark[hidden] { display: none; }
+.sk-mark .pix { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; }
+.sk-mark.mute { top: -5px; bottom: auto; right: -5px; }
+.sk-mark.mute::after { content: ''; position: absolute; left: -2px; top: 8px; width: 24px; height: 4px; border-radius: var(--ui-radius-2xs); background: var(--ui-roof); transform: rotate(-45deg); }
+
+/* two rows of three: upright over my own plate (my hand stays free), sideways in the strip over it */
+.sk-fan { position: absolute; z-index: var(--ui-z-5); left: calc(var(--left) + 2px); bottom: calc(var(--bottom) + 1px); display: grid; grid-template-columns: repeat(3, 45px) 26px; gap: var(--ui-space-2); transform: scale(var(--u)); transform-origin: left bottom; touch-action: none; }
+.duel.wide .sk-fan { bottom: calc(var(--bottom) + 79px * var(--u)); }
+.sk-fan::before { content: ''; position: absolute; inset: -5px -4px; border-radius: var(--ui-radius); background: color-mix(in srgb, var(--ui-tip-bg) 90%, transparent); }
+.sk-one, .sk-more { position: relative; display: block; flex: none; width: 45px; height: 45px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sk-one { animation: sk-out var(--ui-dur-m) calc(var(--i) * var(--ui-dur-xs) * .37) cubic-bezier(.3, 1.6, .5, 1) backwards; transition: transform var(--ui-dur-s) ease; }
+.sk-one:active { transform: scale(.88); }
+@keyframes sk-out { from { transform: translate(calc(-50px * var(--x)), 20px) scale(.2); opacity: 0; } }
+.sk-pic { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sk-one .sk-pic { position: absolute; left: -4px; top: -4px; width: 53px; height: 53px; filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--ui-ink) 70%, transparent)); }
+.sk-pic.none { box-sizing: border-box; border: 3px solid var(--ui-white); border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 2px var(--edge); }
+.sk-pic.none .pix { position: absolute; left: 20%; top: 20%; width: 60%; height: 60%; }
+.sk-fan.wait .sk-one { opacity: .45; }
+.sk-more { grid-column: 4; grid-row: 1 / 3; width: 26px; height: 100%; }
+.sk-more span { position: absolute; left: 0; right: 0; top: 50%; height: 34px; margin-top: calc(var(--ui-space-3) * -1); border: 2px solid var(--ui-wood-crease); border-radius: var(--ui-radius-s); background: color-mix(in srgb, var(--ui-tip-bg) 90%, transparent); color: var(--ui-seg-top); font: var(--ty-fw-black) var(--ty-title-side-fs)/28px var(--font); }
+.sk-fan.calm .sk-one { animation: none; }
+
+.sk-air { position: absolute; z-index: var(--ui-z-joy); inset: 0; overflow: hidden; pointer-events: none; }
+/* one said: a round of paper by the thrower's own portrait, its tail pointing at the face (over mine, under theirs) */
+.sk-pop { position: absolute; width: calc(84px * var(--u)); height: calc(84px * var(--u)); box-sizing: border-box; padding: calc(var(--ui-space-2) * .75 * var(--u)); border: 3px solid var(--edge); border-radius: 50%; background: var(--paper); box-shadow: 0 4px 0 var(--edge); transform: translate(-50%, -50%); will-change: transform; }
+.sk-pop::after { content: ''; position: absolute; left: clamp(16px, var(--tail, 30%), calc(100% - 16px)); width: 12px; height: 12px; margin-left: calc(var(--ui-space-2) * -1); background: var(--paper); border: solid var(--edge); }
+.sk-pop.me::after { bottom: -9px; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.sk-pop.foe::after { top: -9px; border-width: 3px 0 0 3px; transform: rotate(45deg); }
+.sk-pop .sk-pic { position: relative; z-index: var(--ui-z-1); }

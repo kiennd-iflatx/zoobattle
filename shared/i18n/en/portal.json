@@ -1,0 +1,9 @@
+{
+  "retryTitle": "Can't reach your home",
+  "retryButton": "Retry",
+  "retryDown": "Can't reach the server. Check your connection and try again.",
+  "retrySlow": "The connection is slow, so you are not in yet. Try again.",
+  "retryError": "Could not join: {reason}",
+  "retryKicked": "You were sent out of your home: {reason}",
+  "retryReplaced": "This account is playing somewhere else. Press Retry to play here."
+}

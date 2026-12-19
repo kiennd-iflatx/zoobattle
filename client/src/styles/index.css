@@ -1,0 +1,65 @@
+/* ui-legacy is lowest: every old sheet is wrapped into it (vite legacyLayer), so a newer layer always wins.
+   The old sheets stay in this import order, which is their order inside the one layer. */
+@layer ui-legacy, ui-tokens, ui-legacy-metrics, ui-base, ui-components, ui-features;
+@import '../ui2/index.css';
+@import 'hud/home-metrics.css' layer(ui-legacy-metrics);
+/*
+ * The one stylesheet entry (linked from index.html; Vite inlines the imports).
+ *
+ *   tokens.css      colours, type scale, HUD metrics per screen class (.scr-desk / -tab / -phone / -low)
+ *   base.css        the page, form controls, the 3D stage
+ *   components/     the blocky theme's panels and buttons, accessibility
+ *   features/       one file per feature: panels, games, the Làng, the menu…
+ *   hud/            one file per HUD zone (frame.css explains the 8 zones), then the states that move them
+ *
+ * The order is the cascade: a feature's early rules come before the blocky theme that restyles their surfaces
+ * (components/blocks.css), the later features after it, and the HUD last so a zone's own layout always wins.
+ * Breakpoints are not written here: ui/screen.js sets the screen classes on <html> and the CSS reads them.
+ */
+@import 'fonts.css' layer(ui-legacy);
+@import 'tokens.css' layer(ui-legacy);
+@import 'base.css' layer(ui-legacy);
+
+/* Features whose first rules the blocky theme restyles */
+@import 'features/editor.css' layer(ui-legacy);
+@import 'features/world-menus.css' layer(ui-legacy);
+@import 'features/panels.css' layer(ui-legacy);
+@import 'features/quests.css' layer(ui-legacy);
+@import 'features/duo-photo.css' layer(ui-legacy);
+
+/* The blocky theme: panels, buttons, icons */
+@import 'components/blocks.css' layer(ui-legacy);
+@import 'components/tap-tip.css' layer(ui-legacy);
+
+/* Features in the theme's look */
+@import 'features/notifications.css' layer(ui-legacy);
+@import 'components/a11y.css' layer(ui-legacy);
+@import 'features/bag.css' layer(ui-legacy);
+@import 'features/social.css' layer(ui-legacy);
+@import 'features/hub.css' layer(ui-legacy);
+@import 'features/games/games-card.css' layer(ui-legacy);
+@import 'features/world-fx.css' layer(ui-legacy);
+@import 'features/coins.css' layer(ui-legacy);
+@import 'features/comedy.css' layer(ui-legacy);
+@import 'features/village.css' layer(ui-legacy);
+@import 'features/menu.css' layer(ui-legacy);
+@import 'features/scope.css' layer(ui-legacy);
+@import 'features/guide.css' layer(ui-legacy);
+@import 'features/games/compact.css' layer(ui-legacy);
+@import 'features/type.css' layer(ui-legacy);
+
+/* The HUD: 8 zones, then the states that move them */
+@import 'hud/frame.css' layer(ui-legacy);
+@import 'hud/event.css' layer(ui-legacy);
+@import 'hud/system-bar.css' layer(ui-legacy);
+@import 'hud/cards.css' layer(ui-legacy);
+@import 'hud/hint-lane.css' layer(ui-legacy);
+@import 'hud/news.css' layer(ui-legacy);
+@import 'hud/nametags.css' layer(ui-legacy);
+@import 'hud/states.css' layer(ui-legacy);
+@import 'hud/travel-cover.css' layer(ui-legacy);
+@import 'features/care.css' layer(ui-legacy);
+@import 'features/portal.css' layer(ui-legacy);
+@import 'hud/home.css' layer(ui-legacy); /* the home's own layout of the HUD */
+@import 'features/home-only.css' layer(ui-legacy); /* what hides the old game's static markup (styles/old-game.css has the sheets of the hidden features) */
+@import 'features/short.css' layer(ui-legacy); /* last: the shared shell of a panel on a phone on its side (tokens + the side-by-side primitive) */

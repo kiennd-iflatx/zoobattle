@@ -1,0 +1,16 @@
+/* The photo album (game/album), a tab of the friends menu: a wood-framed grid of polaroids. Buttons hold plain text (Safari 16). */
+.al-note { margin: var(--ui-space-3) var(--ui-space-2); text-align: center; color: var(--muted); font: var(--ty-fw-bold) var(--ty-label-fs)/1.4 var(--font); }
+.al-note + .gp-btn { display: block; margin: 0 auto; }
+.al-count { margin: 0 var(--ui-space-0) var(--ui-space-2); color: var(--muted); font: var(--ty-fw-heavy) var(--ty-caption-fs)/1.2 var(--font); text-align: center; }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--ui-space-2); }
+.al-card { display: block; padding: var(--ui-space-1); border: 3px solid var(--ui-wood-crease); border-radius: var(--ui-radius-xs); background: var(--ui-cream-soft); box-shadow: 0 3px 0 var(--ui-line); cursor: pointer; }
+.al-card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ui-line); }
+.al-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper-2); }
+.al-full { display: block; width: 100%; max-height: min(52vh, 520px); margin: var(--ui-space-2h) 0 var(--ui-space-2); object-fit: contain; border-radius: var(--ui-radius-xs); background: none; box-sizing: border-box; }
+.al-bar { display: flex; justify-content: center; gap: var(--ui-space-2); margin-top: var(--ui-space-2); }
+.al-more { display: block; margin: var(--ui-space-2h) auto var(--ui-space-0); }
+/* a neighbour's photo on the wall, alone: it grows to the middle and goes with a tap */
+.al-lone { position: fixed; inset: 0; z-index: var(--ui-z-veil); display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ui-tip-bg) 55%, transparent); }
+.al-lone img { max-width: min(82vw, 520px); max-height: 78vh; border: 10px solid var(--ui-wood-crease); border-radius: var(--ui-radius-xs); box-shadow: 0 6px 0 var(--ui-line); background: var(--ui-cream-soft); animation: al-grow var(--ui-dur-xl) cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes al-grow { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .al-lone img { animation: none; } }
