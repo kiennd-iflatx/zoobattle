@@ -12,7 +12,7 @@ const semi = n => Math.pow(2, n / 12);
 const DEFS = {
   // a drop: a soft thump and a "bộp" that rises with each drop in a quick run (arg.n)
   bt_drop: (d, a = {}) => { const k = semi(Math.min(14, a.n | 0)); tone(d, { freq: 160 * k, to: 70, dur: 0.12, vol: 0.22, type: 'sine' }); tone(d, { freq: 520 * k, to: 300 * k, dur: 0.07, vol: 0.1, type: 'triangle', at: 0.01 }); noise(d, { dur: 0.08, vol: 0.08, type: 'lowpass', freq: 900 }); },
-  bt_bite: d => { noise(d, { dur: 0.05, vol: 0.18, type: 'bandpass', freq: 2400, q: 1.4 }); tone(d, { freq: 300, to: 140, dur: 0.07, vol: 0.12, type: 'square' }); noise(d, { at: 0.05, dur: 0.04, vol: 0.1, type: 'bandpass', freq: 1800, q: 2 }); },
+  bt_bite: (d, a = {}) => { const k = semi(((a.n | 0) % 3) * 3); noise(d, { dur: 0.05, vol: 0.18, type: 'bandpass', freq: 2400 * k, q: 1.4 }); tone(d, { freq: 300 * k, to: 140, dur: 0.07, vol: 0.12, type: 'square' }); noise(d, { at: 0.05, dur: 0.04, vol: 0.1, type: 'bandpass', freq: 1800, q: 2 }); },
   bt_ram: d => { tone(d, { freq: 120, to: 40, dur: 0.26, vol: 0.32, type: 'sine' }); noise(d, { dur: 0.2, vol: 0.22, type: 'lowpass', freq: 700, to: 120 }); tone(d, { freq: 240, to: 90, dur: 0.12, vol: 0.12, type: 'square' }); },
   bt_spit: d => { noise(d, { dur: 0.12, vol: 0.16, type: 'bandpass', freq: 900, to: 2600, q: 2 }); tone(d, { freq: 420, to: 760, dur: 0.1, vol: 0.06, type: 'triangle' }); },
   bt_splat: (d, a = {}) => { const s = a.small ? 0.6 : 1; noise(d, { dur: 0.22 * s + 0.05, vol: 0.24 * s, type: 'lowpass', freq: 1800, to: 300 }); noise(d, { at: 0.02, dur: 0.12, vol: 0.12 * s, type: 'bandpass', freq: 3200, q: 1.2, to: 1200 }); tone(d, { freq: 260 + Math.random() * 60, to: 110, dur: 0.14, vol: 0.12 * s, type: 'triangle' }); },
@@ -31,6 +31,8 @@ const DEFS = {
   bt_win: d => { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(d, { freq: f, at: i * 0.11, dur: i === 6 ? 0.7 : 0.16, vol: 0.15, type: 'square' })); noise(d, { at: 0.3, dur: 1.2, vol: 0.1, type: 'bandpass', freq: 900, q: 0.6, to: 1400 }); },
   bt_lose: d => [392, 330, 262, 196].forEach((f, i) => tone(d, { freq: f, at: i * 0.18, dur: 0.24, vol: 0.12, type: 'triangle' })),
   bt_slowhit: d => { tone(d, { freq: 60, to: 28, dur: 1.2, vol: 0.45, type: 'sine' }); noise(d, { dur: 1.0, vol: 0.25, type: 'lowpass', freq: 900, to: 90 }); noise(d, { at: 0.05, dur: 0.6, vol: 0.12, type: 'bandpass', freq: 2600, q: 1, to: 600 }); },
+  bt_smite: d => { noise(d, { dur: 0.08, vol: 0.3, type: 'highpass', freq: 3000 }); tone(d, { freq: 1800, to: 120, dur: 0.3, vol: 0.18, type: 'sawtooth' }); tone(d, { freq: 70, to: 30, at: 0.04, dur: 0.5, vol: 0.4, type: 'sine' }); noise(d, { at: 0.04, dur: 0.6, vol: 0.2, type: 'lowpass', freq: 1200, to: 100 }); },
+  bt_frenzy: d => { [262, 330, 392, 523, 659].forEach((f, i) => tone(d, { freq: f, at: i * 0.05, dur: 0.22, vol: 0.13, type: 'sawtooth' })); tone(d, { freq: 55, to: 110, dur: 0.6, vol: 0.3, type: 'sine' }); noise(d, { dur: 0.7, vol: 0.14, type: 'bandpass', freq: 600, to: 2400, q: 0.8 }); },
   bt_tick: d => tone(d, { freq: 1568, dur: 0.05, vol: 0.08, type: 'square' }),
 };
 for (const [k, fn] of Object.entries(DEFS)) Sound.define(k, fn);

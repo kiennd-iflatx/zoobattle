@@ -56,12 +56,16 @@ const texCache = new Map();
 function wordTex(text, color) {
   const key = text + color;
   if (texCache.has(key)) return texCache.get(key);
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const c = document.createElement('canvas'); c.width = text.length > 6 ? 512 : 256; c.height = 128;
   const g = c.getContext('2d');
-  g.font = '900 78px Nunito, "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#3a2410'; g.strokeText(text, 128, 66);
-  g.fillStyle = color; g.fillText(text, 128, 64);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  let px = 78;
+  g.font = `900 ${px}px Nunito, "Arial Black", sans-serif`;
+  const fit = (c.width - 30) / Math.max(1, g.measureText(text).width);
+  if (fit < 1) { px = Math.floor(px * fit); g.font = `900 ${px}px Nunito, "Arial Black", sans-serif`; }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#3a2410'; g.strokeText(text, c.width / 2, 66);
+  g.fillStyle = color; g.fillText(text, c.width / 2, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.wide = c.width / 256;
   texCache.set(key, t);
   return t;
 }
@@ -77,7 +81,7 @@ export function makeWords(root, max) {
       const w = pool.find(p => !p.s.visible) || pool.reduce((a, b) => (a.t / a.life > b.t / b.life ? a : b));
       const word = text || WORDS[Math.floor(Math.random() * WORDS.length)];
       w.s.material.map = wordTex(word, COLORS[Math.floor(Math.random() * COLORS.length)]); w.s.material.needsUpdate = true;
-      w.x = x; w.y = y; w.z = z; w.t = 0; w.life = 0.75; w.k = k; w.s.visible = true;
+      w.x = x; w.y = y; w.z = z; w.t = 0; w.life = 0.75; w.k = k; w.wide = w.s.material.map.userData.wide || 1; w.s.visible = true;
       w.s.material.rotation = (Math.random() - 0.5) * 0.5;
     },
     update(dt) {
@@ -87,7 +91,7 @@ export function makeWords(root, max) {
         const u = w.t / w.life;
         if (u >= 1) { w.s.visible = false; continue; }
         const grow = u < 0.18 ? 0.4 + 3.6 * u : 1.05 - 0.1 * u;
-        w.s.scale.set(2.6 * w.k * grow, 1.3 * w.k * grow, 1);
+        w.s.scale.set(2.6 * w.k * grow * (w.wide || 1), 1.3 * w.k * grow, 1);
         w.s.position.set(w.x, w.y + u * 0.9, w.z);
         w.s.material.opacity = u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1;
       }

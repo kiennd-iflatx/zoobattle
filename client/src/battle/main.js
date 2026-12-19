@@ -29,14 +29,16 @@ import { updateAnimalBatch, animalBatchStats } from '../game/animal-batch.js';
 import { screenShake, shakeCamera, unshakeCamera } from '../game/screen-shake.js';
 import { Sound } from '../audio/sound.js';
 import { cardOf } from '@shared/creature-card';
-import { LAYOUT, MATCH, WAVES, GUARDS, TUNE, LEVELS } from './config.js';
+import { LAYOUT, MATCH, WAVES, GUARDS, TUNE, LEVELS, TAP } from './config.js';
+import { preloadSkillFx, playSkillFx, impact as skillImpact } from '../game/skill-fx/index.js';
 import { buildHouse, HOUSE } from './house.js';
 import { buildGround, buildPost, dropOk, buildFlow } from './field.js';
-import { createUnits } from './units.js';
+import { createUnits, roleOf } from './units.js';
 import { createBrawls } from './brawl.js';
 import { makeOverlays, makeWords } from './overlays.js';
 import { makeSounds, makeMusic } from './sounds.js';
 import { createHud } from './hud.js';
+import { createBot } from './bot.js';
 
 setPersonAI(PersonAI);
 const Q = new URLSearchParams(location.search);
@@ -71,6 +73,7 @@ const music = makeMusic();
 /* ── the match ─────────────────────────────────────────────── */
 const lv = LEVELS[QUALITY];
 const game = {
+  skillOn: true, combo: 0, comboT: 0, frenzy: 0, frenzyStep: 0, bolts: 2, boltT: 0, pick: null,
   t: 0, over: false, won: false, frame: 0, lv, words, wordsOn: lv.words > 0, sound, dropStreak: 0, lastDropAt: -9, colors: new Set(),
   stars: 0, slow: null, push: null, beaten: { atk: 0, def: 0 }, paints: 0,
   shake(a) { screenShake.kick(a * lv.shake); },
@@ -82,7 +85,7 @@ game.brawl = (a, b) => brawls.start(a, b);
 
 // the guards: 3 at each post
 posts.forEach((p, i) => {
-  p.hpMax = p.hp = TUNE.postHp;
+  p.hpMax = p.hp = TUNE.postHp; p.reinfT = 0; p.reinforced = 0; p.i = i;
   GUARDS[i].forEach((sp, k) => {
     const u = units.make(sp, 'def');
     const a = (k / 3) * Math.PI * 2 + i;
@@ -92,32 +95,66 @@ posts.forEach((p, i) => {
   });
 });
 // the attackers wait in their waves
-const waves = WAVES.map((list, i) => ({ i, list: [...list], left: list.length, pack: [], pic: list[0], count: list.length, auto: false }));
+// each wave keeps the beasts not yet dropped (`rest`); the player picks which kind goes next
+const waves = WAVES.map((list, i) => ({ i, list: [...list], rest: [...list], left: list.length, pack: [], pic: list[0], count: list.length, auto: false }));
+const ROLE = sp => roleOf(cardOf(sp));
+// a wave can be dropped from its unlock time on (one at a time, the earliest first)
+const isOpen = v => v.left > 0 && game.t >= MATCH.unlockAt[v.i];
+const openWave = () => waves.find(isOpen);
+function showWaves() { hud.waves(waves, waves.findIndex(isOpen), waves.map(v => Math.max(0, MATCH.unlockAt[v.i] - game.t))); }
 let maxMass = 0;
 for (const sp of WAVES.flat()) { const c = cardOf(sp); if (c && c.role === 'tank') maxMass = Math.max(maxMass, c.base.mass); }
 
-const hud = createHud(document.getElementById('hud'), { waves, onAgain: () => location.reload() });
-hud.waves(waves, 0);
+const hud = createHud(document.getElementById('hud'), { waves, onAgain: () => location.reload(), onPick: r => { game.pick = r; showPick(); } });
+showWaves();
+/** The chips of the wave being dropped: one a kind (the order the wave has them), the picked kind lit. */
+function showPick() {
+  // the open wave, or the next one while it is on its way (the kind can be picked ahead)
+  const w = openWave() || waves.find(v => v.left > 0);
+  if (!w) { hud.pick([], null); return; }
+  const groups = [];
+  for (const sp of w.rest) { const r = ROLE(sp); const g = groups.find(x => x.role === r); if (g) g.n++; else groups.push({ role: r, sp, n: 1 }); }
+  if (!groups.some(g => g.role === game.pick)) game.pick = groups[0].role;
+  hud.pick(groups, game.pick, !isOpen(w));
+}
+showPick();
 
 /** Drop the next beast of the earliest wave with any left (or of wave `wi`) at (x, z). */
-function drop(x, z, wi = null) {
-  const w = wi !== null ? waves[wi] : waves.find(v => v.left > 0);
+function drop(x, z, wi = null, role = undefined) {
+  const w = wi !== null ? waves[wi] : openWave();
   if (!w || !w.left || game.over) return false;
-  const sp = w.list[w.list.length - w.left];
+  // the player's pick (the machine's own drops go in the wave's order)
+  const want = role === undefined ? game.pick : role;
+  let k = want ? w.rest.findIndex(sp => ROLE(sp) === want) : -1;
+  if (k < 0) k = 0;
+  const sp = w.rest.splice(k, 1)[0];
   w.left--;
+  // a pack lands together: the rest of its pack in a little triangle round the same spot
+  if (ROLE(sp) === 'pack' && role === undefined) {
+    let n = 0;
+    for (let j = w.rest.length - 1; j >= 0 && n < 2; j--) if (ROLE(w.rest[j]) === 'pack') {
+      const a = n * 2.1 + Math.random() * 0.4, ox = Math.cos(a) * 1.3, oz = Math.sin(a) * 1.3;
+      if (dropOk(x + ox, z + oz, posts)) { n++; const sp2 = w.rest.splice(j, 1)[0]; w.left--; spawnAtk(w, sp2, x + ox, z + oz, 0.08 * n); }
+    }
+  }
+  spawnAtk(w, sp, x, z, 0);
+  showWaves();
+  showPick();
+  if (!game.dropped) { game.dropped = true; hud.hint(false); }
+  return true;
+}
+function spawnAtk(w, sp, x, z, late) {
   const u = units.make(sp, 'atk');
   units.place(u, x, z, 0);
   u.heading = Math.atan2(z, -x); // facing the house
-  u.state = 'fall'; u.st = 0; u.fallH = u.role === 'bird' ? 6 : 6.5; u.fallT = 0.42; u.y = u.fallH;
+  u.state = 'fall'; u.st = -late; u.fallH = u.role === 'bird' ? 6 : 6.5; u.fallT = 0.42; u.y = u.fallH;
   if (u.role === 'tank' && u.card.base.mass >= maxMass) u.stomper = true;
   if (u.role === 'pack') { w.pack.push(u); u.group = w.pack; }
   game.colors.add(u.color);
   // drops in a quick run climb in pitch
   game.dropStreak = game.t - game.lastDropAt < 0.6 ? game.dropStreak + 1 : 0;
   game.lastDropAt = game.t;
-  hud.waves(waves, waves.findIndex(v => v.left > 0));
-  if (!game.dropped) { game.dropped = true; hud.hint(false); }
-  return true;
+  return u;
 }
 /** The machine's own drop: a wave swept along an arc outside the rings, on a side of the screen with room. */
 const autoQueue = [];
@@ -134,7 +171,7 @@ function autoWave(wi) {
     autoQueue.push({ at: game.t + k * (MATCH.waveSpread / n), x: Math.cos(a) * r, z: Math.sin(a) * r, wi });
   }
 }
-const PAINT_RATE = { k: +(Q.get('paint') || 0.95) };
+const PAINT_RATE = { k: +(Q.get('paint') || 0.68) };
 game.paint = (u, pt, cells, splash = false) => {
   // late in the match each blow paints a little more (a match that drags still ends in time)
   const got = house.paintAt(pt, u.color, cells * PAINT_RATE.k * (1 + Math.max(0, game.t - 50) * 0.035));
@@ -160,11 +197,83 @@ game.takePost = (p, u) => {
   fxBurst(p.x, 4.5, p.z, { colors: [u.color, 0xffffff, 0xffd23f], count: 18, speed: 3, up: 4, size: 0.16 });
   fxRing(p.x, p.z, { color: u.color, from: 0.5, to: LAYOUT.postR + 1, dur: 0.6, width: 0.3 });
   sound('bt_post', u);
+  if (game.bolts < 3) { game.bolts++; hud.bolts(game.bolts, 3, 0); }
   if (game.wordsOn) words.pop(p.x, 5, p.z, 'CHIẾM!', 1.3);
   // the guards of a taken post are knocked silly a moment
   for (const g of p.guards) if (units.alive(g)) { g.freeze = 0.9; g.flash = 0.15; }
 };
 game.onBeaten = u => { game.beaten[u.side]++; };
+
+/* ── the player's hand: drops and bolts in a quick run make a combo; a full run sends the attackers into a frenzy ── */
+function bumpCombo(x, z) {
+  game.combo = game.comboT > 0 ? game.combo + 1 : 1;
+  game.comboT = TAP.window;
+  hud.combo(game.combo, nextFrenzyK(), game.frenzy > 0); hud.comboBump();
+  if (game.combo >= 3 && game.wordsOn) words.pop(x, 3.2, z, `x${game.combo}`, Math.min(1.6, 0.7 + game.combo * 0.05));
+  const at = TAP.frenzyAt[game.frenzyStep];
+  if (at && game.combo >= at) { game.frenzyStep++; frenzy(); }
+}
+const nextFrenzyK = () => { const at = TAP.frenzyAt[game.frenzyStep]; return at ? Math.min(1, game.combo / at) : 1; };
+function frenzy() {
+  game.frenzy = TAP.frenzySec;
+  units.setBoost(1.35);
+  hud.flashGold();
+  sound('bt_frenzy', null);
+  game.shake(0.6);
+  if (game.wordsOn) words.pop(0, HOUSE.ridge + 2, 0, 'CUỒNG NỘ!', 1.8);
+  if (game.skillOn) playSkillFx({ recipe: 'ring', element: 'hoa', tier: 1, from: { x: 0, y: 0, z: 0 }, r: 7 });
+  for (const u of units.units) if (u.side === 'atk' && units.alive(u)) {
+    u.flash = 0.2;
+    fxSparks(u.x, u.h + 0.3, u.z, { count: 6 * lv.sparks, color: 0xffb03a, speed: 2, up: 4, dur: 0.6, size: 1.2 });
+  }
+}
+/** A beast landing on foes knocks them over; the harder the run of drops, the wider and harder. */
+game.onLand = u => {
+  if (u.side !== 'atk') return;
+  const c = Math.min(game.combo, 12), r = 1.3 + u.rad + c * 0.13;
+  fxRing(u.x, u.z, { color: c >= 6 ? 0xffb03a : 0xfff2c0, from: 0.4, to: r + 0.6, dur: 0.4, width: 0.28 + c * 0.02 });
+  if (c >= 4) fxPuffs(u.x, u.z, { count: 8 + c, spread: r * 0.7, color: 0xd9c3a0, dur: 0.6 });
+  let hits = 0;
+  for (const o of units.foes(u)) {
+    if (!units.alive(o) || o.y > 0.4 || Math.hypot(o.x - u.x, o.z - u.z) > r) continue;
+    units.hit(u, o, game, 'land', 1 + c * 0.06); hits++;
+  }
+  if (hits) {
+    game.shake(0.25 + c * 0.03);
+    if (game.wordsOn) words.pop(u.x, 2.6, u.z, hits > 1 ? 'ĐÈ BẸP!' : 'ĐÈ!', 1.1);
+    if (game.skillOn && c >= 5) skillImpact(u.elem, { x: u.x, y: 0, z: u.z }, 1 + c * 0.04);
+  } else if (c >= 6) game.shake(0.12);
+};
+/** The player's bolt: every guard near the spot is struck, knocked up and dizzy-near. */
+const BOLT_SRC = { x: 0, z: 0, mass: 2.2, atk: TAP.smite, side: 'atk', color: 0xffe14a, elem: 'kim', chain: 0, freeze: 0, rad: 0.5 };
+function bolt(p) {
+  game.bolts--; hud.bolts(game.bolts, 3, 0);
+  const s = { ...BOLT_SRC, x: p.x, z: p.z };
+  sound('bt_smite', null, { x: p.x, z: p.z });
+  game.shake(0.5);
+  fxRing(p.x, p.z, { color: 0xffe14a, from: 0.3, to: TAP.smiteR + 0.4, dur: 0.45, width: 0.4 });
+  fxSparks(p.x, 1, p.z, { count: 26 * lv.sparks, color: 0xfff38a, speed: 6, up: 6, dur: 0.6, size: 1.5, glow: 1 });
+  if (game.skillOn) playSkillFx({ recipe: 'strike', element: 'kim', tier: lv.tier, from: { x: p.x, y: 0, z: p.z }, to: { x: p.x, y: 0, z: p.z } });
+  let n = 0;
+  for (const o of units.units) {
+    if (o.side !== 'def' || !units.alive(o) || Math.hypot(o.x - p.x, o.z - p.z) > TAP.smiteR) continue;
+    s.x = p.x + (o.x === p.x ? 0.01 : 0); units.hit(s, o, game, 'smite'); n++;
+  }
+  if (game.wordsOn) words.pop(p.x, 3, p.z, n ? 'SÉT!' : 'HỤT!', n ? 1.4 : 0.8);
+  bumpCombo(p.x, p.z);
+}
+/** No beast left and no bolt: a cheer. Own beasts near the spot run faster a moment. */
+function cheer(p) {
+  sound('bt_bop', null, { x: p.x, z: p.z, n: game.cheers = (game.cheers || 0) + 1 });
+  fxRing(p.x, p.z, { color: 0xffffff, from: 0.2, to: 3.2, dur: 0.35, width: 0.2 });
+  fxSparks(p.x, 0.5, p.z, { count: 5, color: 0xffe14a, speed: 2, up: 3, dur: 0.4 });
+  for (const u of units.units) if (u.side === 'atk' && units.alive(u) && Math.hypot(u.x - p.x, u.z - p.z) < 4) { u.rally = 1.2; u.flash = 0.06; }
+}
+/** Which guard rings the spot is in (or next to a guard): there a tap is a bolt. */
+function guardAt(p) {
+  for (const o of units.units) if (o.side === 'def' && units.alive(o) && Math.hypot(o.x - p.x, o.z - p.z) < 1.4 + o.rad) return true;
+  return posts.some(q => !q.taken && Math.hypot(q.x - p.x, q.z - p.z) < LAYOUT.postR + LAYOUT.ringPad);
+}
 game.onGone = () => {};
 
 /* ── the climax and the end ────────────────────────────────── */
@@ -218,7 +327,26 @@ let finger = null, refusedAt = -9;
 function tryDrop(p, quiet = false) {
   if (!p) return false;
   if (!dropOk(p.x, p.z, posts)) { if (!quiet) refuse(p); return false; }
-  return drop(p.x, p.z);
+  const ok = drop(p.x, p.z);
+  if (ok) bumpCombo(p.x, p.z);
+  return ok;
+}
+/** A tap: on a guard or in a ring a bolt (while one is charged), outside the rings a drop, with nothing left a cheer. */
+function tap(p) {
+  if (!p || game.over) return false;
+  if (guardAt(p) && Math.hypot(p.x, p.z) > LAYOUT.dropFromHouse - 1.5) {
+    if (game.bolts > 0) { bolt(p); return true; }
+    refuse(p); return false;
+  }
+  if (openWave()) return tryDrop(p);
+  const next = waves.find(v => v.left > 0);
+  if (next && dropOk(p.x, p.z, posts)) {
+    // the next wave is not here yet: say when
+    if (game.t - refusedAt > 0.5) { refusedAt = game.t; sound('bt_no', null); if (game.wordsOn) words.pop(p.x, 2.4, p.z, `ĐỢT ${next.i + 1} SAU ${Math.ceil(MATCH.unlockAt[next.i] - game.t)}s`, 0.9); }
+    return false;
+  }
+  if (dropOk(p.x, p.z, posts)) { cheer(p); return true; }
+  refuse(p); return false;
 }
 function refuse(p) {
   if (game.t - refusedAt < 0.35) return;
@@ -232,7 +360,7 @@ canvas.addEventListener('pointerdown', ev => {
   ev.preventDefault();
   const p = groundAt(ev);
   finger = { id: ev.pointerId, p, last: p, moved: 0, streamT: MATCH.streamEvery * 2.2, dragAcc: 0 };
-  tryDrop(p);
+  tap(p);
   try { canvas.setPointerCapture(ev.pointerId); } catch (_) { /* synthetic */ }
 });
 canvas.addEventListener('pointermove', ev => {
@@ -271,7 +399,7 @@ function fitView() {
   let mx = 0, my = 0;
   for (const [x, y, z] of pts) { _v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); mx = Math.max(mx, Math.abs(_v.x)); my = Math.max(my, Math.abs(_v.y)); }
   // the field goes in the band the HUD leaves free (the paint % on top, the waves below), centred in it
-  const H = innerHeight, topEl = document.querySelector('.bt-top'), wavesEl = document.querySelector('.bt-waves');
+  const H = innerHeight, topEl = document.querySelector('.bt-top'), wavesEl = document.querySelector('.bt-dock');
   const topPx = topEl ? topEl.getBoundingClientRect().bottom + 2 : H * 0.15, botPx = wavesEl ? H - wavesEl.getBoundingClientRect().top + 2 : H * 0.15;
   const room = Math.max(0.4, (H - topPx - botPx) / H);
   fitZoom = Math.min((cam.right * 0.97) / mx, (cam.top * room) / my);
@@ -288,7 +416,7 @@ function stepCamera(rdt) {
   for (const u of units.units) if (!u.out && (u.blow || u.state === 'air')) { sx += u.x; sz += u.z; w++; }
   for (const c of brawls.clouds) { sx += c.x * 3; sz += c.z * 3; w += 3; }
   let tx = 0, tz = 0.6, zoom = fitZoom;
-  if (w) { tx = sx / w * 0.28; tz = 0.6 + sz / w * 0.28; const l = Math.hypot(tx, tz); if (l > 2.2) { tx *= 2.2 / l; tz *= 2.2 / l; } }
+  if (w) { tx = sx / w * 0.28; tz = 0.6 + sz / w * 0.28; const l = Math.hypot(tx, tz), cap = innerHeight > innerWidth ? 1.2 : 2.2; if (l > cap) { tx *= cap / l; tz *= cap / l; } }
   if (game.push) { const k = game.push.k; tx += (game.push.x - tx) * k; tz += (game.push.z - tz) * k; zoom *= 1 + 1.1 * k; }
   const e = 1 - Math.exp(-(game.push ? 6 : 1.6) * rdt);
   look.x += (tx - look.x) * e; look.z += (tz - look.z) * e; look.y = game.push ? 0.6 + game.push.y * 0.5 * game.push.k : 0.6;
@@ -340,9 +468,30 @@ function drawOverlays(t, rdt) {
   houseZone.material.opacity = game.warnHouse * 0.3;
 }
 
+/* ── the guards' reinforcements: a post still standing sends out a fresh guard now and then ── */
+function reinforce(dt) {
+  for (const p of posts) {
+    if (p.taken || p.reinforced >= TUNE.reinforceMax) continue;
+    const up = p.guards.filter(g => units.alive(g) && g.state !== 'dizzy').length;
+    if (up >= TUNE.postGuards) { p.reinfT = 0; continue; }
+    p.reinfT += dt;
+    if (p.reinfT < TUNE.reinforce) continue;
+    p.reinfT = 0; p.reinforced++;
+    const sp = GUARDS[p.i][p.reinforced % GUARDS[p.i].length];
+    const u = units.make(sp, 'def');
+    const a = Math.random() * 6.28;
+    units.place(u, p.x + Math.cos(a) * 1.2, p.z + Math.sin(a) * 1.2, 0);
+    u.heading = a; u.home = p; u.target = 'wander';
+    u.state = 'fall'; u.st = 0; u.fallH = 4.2; u.fallT = 0.35; u.y = u.fallH;
+    p.guards.push(u);
+    fxPuffs(p.x, p.z, { count: 6, base: 3.5, y: 0.5, spread: 0.8, color: 0xd9c3a0, dur: 0.5 });
+  }
+}
+
 /* ── one step of the match ─────────────────────────────────── */
 function step(dt) {
   game.t += dt;
+  if (bot) bot.step();
   game.frame++;
   if (!game.over) {
     const left = MATCH.time - game.t;
@@ -361,6 +510,11 @@ function step(dt) {
       }
     }
     holdStep(dt);
+    if (game.comboT > 0) { game.comboT -= dt; if (game.comboT <= 0) { game.combo = 0; } hud.combo(game.combo, nextFrenzyK(), game.frenzy > 0); }
+    if (game.frenzy > 0) { game.frenzy -= dt; if (game.frenzy <= 0) { units.setBoost(1); hud.combo(game.combo, nextFrenzyK(), false); } }
+    if (game.bolts < 3) { game.boltT += dt; if (game.boltT >= TAP.boltEvery) { game.boltT = 0; game.bolts++; } hud.bolts(game.bolts, 3, game.boltT / TAP.boltEvery); }
+    reinforce(dt);
+    if (Math.floor(game.t * 4) !== Math.floor((game.t - dt) * 4)) { showWaves(); showPick(); }
     // the last patches blink so the eye finds them
     if (house.coverage() > 0.88) house.hint(0.5 + 0.5 * Math.sin(game.t * 10));
   }
@@ -413,7 +567,15 @@ function tick(rdt, draw = true) {
   engine.render();
   unshakeCamera(engine.camera);
 }
+// the filmed demo's scripted player (?play=crush)
+const _sp = new THREE.Vector3();
+const bot = Q.get('play') ? createBot({
+  game, hasOpen: () => !!openWave(), units, posts, tap: p => tap(p), pick: r => { game.pick = r; showPick(); }, el: document.getElementById('hud'),
+  screenOf: p => { _sp.set(p.x, 0, p.z).project(engine.camera); return { x: (_sp.x + 1) / 2 * innerWidth, y: (1 - _sp.y) / 2 * innerHeight }; },
+}) : null;
 warmFx();
+try { preloadSkillFx(); } catch (_) { /* the effects come in late */ }
+hud.bolts(game.bolts, 3, 0);
 
 /* ── the headless checks ───────────────────────────────────── */
 window.__battle = {
@@ -434,11 +596,18 @@ window.__battle = {
     return { ...this.state(), log };
   },
   drop: (x, z) => drop(x, z),
+  /** Step the match `sec` seconds without drawing (a scripted player in between). */
+  advance(sec, dts = 1 / 30) { const end = game.t + sec; while (!game.over && game.t < end) step(dts); return game.over; },
+  posts,
   /** A filmed match: `n` frames of `dt` s each (the last one drawn). */
   film(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) tick(dt, i === n - 1); return game.over && game.winAt ? rt : 0; },
   /** A tap on the screen at (px, py) CSS pixels (the filmed match shows a finger). */
-  tapAt(px, py) { const p = groundAt({ clientX: px, clientY: py }); return tryDrop(p); },
+  tapAt(px, py) { const p = groundAt({ clientX: px, clientY: py }); return tap(p); },
+  /** A tap at a spot on the ground (x, z) and a pick of kind (a scripted player). */
+  tapGround: (x, z) => tap({ x, z }),
+  pick: r => { game.pick = r; showPick(); },
+  waveRest: () => waves.map(w => w.rest.map(ROLE)),
   paintRate: v => { PAINT_RATE.k = v; },
-  game, units, house, batchStats: () => animalBatchStats(),
+  game, units, house, hasOpen: () => !!openWave(), batchStats: () => animalBatchStats(),
 };
 if (!FILM) requestAnimationFrame(frame);

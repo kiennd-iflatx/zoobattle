@@ -17,6 +17,7 @@ import { mergeAnimalParts } from '../game/part-merge.js';
 import { rigidSkin } from '../game/rigid-skin.js';
 import { HANH_HEX } from '../game/wild-beast/beast-body.js';
 import { fxImpact, fxPuffs, fxRing, fxSparks, fxStars } from '../game/fx.js';
+import { impact as skillImpact, playSkillFx } from '../game/skill-fx/index.js';
 import { LAYOUT, SIZE, TUNE, PAINT } from './config.js';
 import { HOUSE } from './house.js';
 
@@ -27,17 +28,21 @@ const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a
 const GUARD_RED = 0xd8342a;
 
 /** The blow a beast fights with, by its card. */
-function roleOf(card) {
+export function roleOf(card) {
   if (card.body.way === 'fly') return 'bird';
   return { tank: 'tank', skirmisher: 'runner', pack: 'pack', support: 'support', control: 'ranged' }[card.role] || 'fighter';
 }
 const BLOW = {
   //        windup  strike  recover  dmg×  knock  up   freeze(s)  reach+
-  bite:   { w: 0.20, s: 0.09, r: 0.22, dmg: 1.0, kb: 3.2, up: 0.6, stop: 0.05, sound: 'bt_bite' },
-  ram:    { w: 0.40, s: 0.20, r: 0.30, dmg: 1.45, kb: 7.5, up: 4.5, stop: 0.08, sound: 'bt_ram' },
-  spit:   { w: 0.30, s: 0.05, r: 0.30, dmg: 0.85, kb: 2.2, up: 0.8, stop: 0.05, sound: 'bt_spit' },
-  dive:   { w: 0.34, s: 0.22, r: 0.50, dmg: 1.1, kb: 3.6, up: 1.4, stop: 0.06, sound: 'bt_dive' },
-  stomp:  { w: 0.46, s: 0.12, r: 0.40, dmg: 1.2, kb: 6.5, up: 3.5, stop: 0.08, sound: 'bt_stomp' },
+  bite:   { w: 0.09, s: 0.07, r: 0.07, dmg: 0.8, kb: 1.4, up: 0.4, stop: 0.05, sound: 'bt_bite' },   // ×2 light, then the 3rd is the big one
+  heavy:  { w: 0.09, s: 0.07, r: 0.10, dmg: 2.0, kb: 7.0, up: 3.6, stop: 0.08, sound: 'bt_ram' },    // (the 3rd bite of a chain)
+  charge: { w: 0.10, s: 0.18, r: 0.12, dmg: 1.5, kb: 7.0, up: 3.8, stop: 0.08, sound: 'bt_ram' },    // the first clash: a running crash
+  ram:    { w: 0.22, s: 0.16, r: 0.14, dmg: 1.45, kb: 7.5, up: 4.5, stop: 0.08, sound: 'bt_ram' },
+  spit:   { w: 0.14, s: 0.04, r: 0.12, dmg: 0.85, kb: 2.2, up: 0.8, stop: 0.05, sound: 'bt_spit' },
+  dive:   { w: 0.20, s: 0.16, r: 0.26, dmg: 1.1, kb: 3.6, up: 1.4, stop: 0.06, sound: 'bt_dive' },
+  land:   { w: 0, s: 0, r: 0, dmg: 0.7, kb: 5.0, up: 2.8, stop: 0.05, sound: 'bt_land' },                 // a drop on top of foes
+  smite:  { w: 0, s: 0, r: 0, dmg: 1.0, kb: 6.0, up: 4.2, stop: 0.08, sound: 'bt_land' },                 // the player's bolt
+  stomp:  { w: 0.26, s: 0.10, r: 0.18, dmg: 1.2, kb: 6.5, up: 3.5, stop: 0.08, sound: 'bt_stomp' },
 };
 export { BLOW };
 
@@ -45,6 +50,9 @@ export function createUnits(ctx) {
   const { world, root: sceneRoot, house, flow, posts, sound } = ctx;
   const units = [];
   let nextId = 1;
+  /** The attackers' frenzy (the viewer's combo): faster, harder, quicker blows. */
+  let boost = 1;
+  const boostOf = u => (u.side === 'atk' ? boost : 1);
 
   /* ── build ─────────────────────────────────────────────────── */
   function make(species, side) {
@@ -171,13 +179,15 @@ export function createUnits(ctx) {
   }
   function thinkGuard(u, enemy, game) {
     const p = u.home, R = LAYOUT.postR;
-    const leash = R + LAYOUT.chase + (p.taken ? 3 : 0);
+    // a standing post also guards its corner of the house: its guards go out to whoever paints that corner
+    const leash = R + LAYOUT.chase + (p.taken ? 3 : LAYOUT.houseGuard);
     const fromPost = Math.hypot(u.x - p.x, u.z - p.z);
     const hb = u.hitBy && alive(u.hitBy) && u.hitBy.role !== 'bird' ? u.hitBy : null;
     if (u.target && typeof u.target === 'object' && alive(u.target) && Math.hypot(u.target.x - p.x, u.target.z - p.z) < leash && fromPost < leash) return;
     if (fromPost > leash) { u.target = 'home'; u.hitBy = null; return; }
     if (hb && Math.hypot(hb.x - p.x, hb.z - p.z) < leash) { u.target = hb; return; }
-    const intr = enemy.filter(o => ground(o) && Math.hypot(o.x - p.x, o.z - p.z) < R + 1.2 + (p.taken ? 2 : 0));
+    const intr = enemy.filter(o => ground(o) && (Math.hypot(o.x - p.x, o.z - p.z) < R + 1.2 + (p.taken ? 2 : 0)
+      || (!p.taken && o.target === 'house' && houseDist(o) < 1.6 && Math.hypot(o.x - p.x, o.z - p.z) < leash)));
     // spread over the intruders: the one fewest of us are on, then the nearest
     if (intr.length) {
       let best = null, bs = Infinity;
@@ -196,7 +206,7 @@ export function createUnits(ctx) {
     step(u, dx / l, dz / l, dt, speedK, Math.min(1, l / 0.6));
   }
   function step(u, nx, nz, dt, speedK = 1, ease = 1) {
-    const sp = u.speed * speedK * ease;
+    const sp = u.speed * speedK * ease * (u.side === 'atk' ? 1 + (boost - 1) * 0.8 + (u.rally > 0 ? 0.35 : 0) : 1);
     u.x += nx * sp * dt; u.z += nz * sp * dt;
     face(u, u.x + nx, u.z + nz, dt);
     u.a.vel = sp;
@@ -234,6 +244,8 @@ export function createUnits(ctx) {
   /* ── fighting ──────────────────────────────────────────────── */
   function blowOf(u, tgt) {
     if (u.role === 'bird') return 'dive';
+    // the first clash with a new foe is a running crash (a beast that comes from afar)
+    if (tgt && typeof tgt === 'object' && !tgt.post && u.role !== 'ranged' && u.role !== 'support' && u.charged !== tgt && u.st > 0.4) return 'charge';
     if (u.role === 'ranged') return 'spit';
     if (u.role === 'tank') {
       if (u.stomper && tgt !== 'house' && !tgt.post) {
@@ -247,6 +259,7 @@ export function createUnits(ctx) {
   function startBlow(u, tgt, game) {
     const kind = blowOf(u, tgt);
     u.blow = kind; u.blowT = 0; u.blowTgt = tgt; u.state = 'blow';
+    if (kind === 'charge') u.charged = tgt;
     u.blowFrom = { x: u.x, z: u.z };
     if (kind === 'dive') u.diveFrom = { y: u.y };
     if (kind === 'stomp') sound('bt_rear', u);
@@ -268,12 +281,12 @@ export function createUnits(ctx) {
     if (u.blow !== 'dive') face(u, aim.x, aim.z, dt, 14);
     // the moves of each blow
     switch (u.blow) {
-      case 'bite':
+      case 'bite': case 'heavy':
         if (t < K.w) { u.lean = 0.3 * (t / K.w); u.fwd = -0.35 * (t / K.w); }
         else if (t < K.w + K.s) { const q = (t - K.w) / K.s; u.lean = -0.25 * q; u.fwd = -0.35 + 1.0 * q; }
         else { const q = clamp((t - K.w - K.s) / K.r, 0, 1); u.lean = -0.25 * (1 - q); u.fwd = 0.65 * (1 - q); }
         break;
-      case 'ram': {
+      case 'ram': case 'charge': {
         // back off, run up, crash in
         if (t < K.w) { const q = t / K.w; u.lean = 0.2 * q; u.x -= nx * 2.6 * dt; u.z -= nz * 2.6 * dt; u.a.vel = 2.5; }
         else if (t < K.w + K.s) { const q = (t - K.w) / K.s; u.lean = -0.22; const sp = Math.max(0, l - u.rad * 0.6) / Math.max(0.01, K.w + K.s - t + 0.02); u.x += nx * Math.min(sp, 14) * dt; u.z += nz * Math.min(sp, 14) * dt; u.a.vel = 9; }
@@ -302,8 +315,11 @@ export function createUnits(ctx) {
       if (!gone) land(u, tgt, game);
     }
     if (t >= K.w + K.s + K.r) {
-      u.state = 'go'; u.blow = null; u.struck = false; u.lean = 0; u.fwd = 0; u.lift = 0;
-      u.cdT = u.cd * rnd(0.85, 1.15) * (u.role === 'bird' && tgt === 'house' ? 1.25 : 1);
+      u.state = 'go'; u.struck = false; u.lean = 0; u.fwd = 0; u.lift = 0;
+      // a chain's light blows follow at once; after the big one (or any other blow) it gets its breath back
+      const inChain = u.blow === 'bite' && u.chain % 3 !== 0 && tgt !== 'house';
+      u.cdT = inChain ? TUNE.chainEvery : u.cd * TUNE.cdK * rnd(0.85, 1.15) * (u.role === 'bird' && tgt === 'house' ? 1.25 : 1) / boostOf(u);
+      u.blow = null;
       if (u.role === 'bird' && tgt !== 'house') { u.dives++; }
     }
   }
@@ -316,6 +332,7 @@ export function createUnits(ctx) {
       fxPuffs(u.x, u.z, { count: 14, spread: 2.2, color: 0xd9c3a0, dur: 0.8 });
       game.shake(0.45);
       sound('bt_stomp', u);
+      if (game.skillOn) playSkillFx({ recipe: 'ring', element: u.elem, tier: game.lv.tier, from: { x: u.x, y: 0, z: u.z }, r: 3.8 });
       for (const o of foes(u)) if (ground(o) && d2(o, u) < 3.8 * 3.8) hit(u, o, game, 'stomp');
       u.freeze = K.stop;
       return;
@@ -324,13 +341,16 @@ export function createUnits(ctx) {
     if (tgt && tgt.post) { postHit(u, tgt.post, game); return; }
     const reach = u.reach + u.rad + tgt.rad + (u.blow === 'ram' ? 0.9 : u.blow === 'dive' ? 1.6 : 0.6);
     if (d2(u, tgt) > reach * reach && u.blow !== 'dive') { u.fwd = 0; return; } // it moved away: a miss
-    hit(u, tgt, game, u.blow);
+    if (u.blow === 'bite') {
+      u.chain = u.chainTgt === tgt && u.chainT > 0 ? u.chain + 1 : 1; u.chainTgt = tgt; u.chainT = 0.9;
+      hit(u, tgt, game, u.chain % 3 === 0 ? 'heavy' : 'bite');
+    } else hit(u, tgt, game, u.blow);
   }
   function hit(u, v, game, kind, dmgK = 1) {
     const K = BLOW[kind];
-    const dmg = u.atk * K.dmg * dmgK * rnd(0.85, 1.15);
+    const dmg = u.atk * K.dmg * dmgK * boostOf(u) * rnd(0.85, 1.15);
     v.hp -= dmg; v.showHp = true; v.flash = 0.11;
-    const strong = kind === 'ram' || kind === 'stomp';
+    const strong = kind === 'ram' || kind === 'stomp' || kind === 'heavy' || kind === 'charge' || kind === 'smite';
     v.freeze = Math.max(v.freeze, strong ? 0.08 : 0.05); u.freeze = Math.max(u.freeze, strong ? 0.08 : 0.05);
     v.hitBy = u;
     // knocked away by the weight difference: a light beast hit by a heavy one flies and tumbles
@@ -345,9 +365,19 @@ export function createUnits(ctx) {
     }
     const cx = (u.x + v.x) / 2, cz = (u.z + v.z) / 2, cy = Math.max(0.5, (v.y || 0) + v.h * 0.6);
     fxImpact(v.x - dx * v.rad * 0.5, cy, v.z - dz * v.rad * 0.5, { dir: { x: dx, z: dz }, size: strong ? 1.3 : 0.8, big: strong });
-    if (strong) { fxSparks(cx, cy, cz, { count: 8 * game.lv.sparks, color: 0xffe08a, speed: 4, up: 3, dur: 0.5 }); game.shake(kind === 'ram' ? 0.28 : 0.4); }
-    sound(K.sound, u, { heavy: strong });
-    if (game.wordsOn && Math.random() < (strong ? 0.6 : 0.18)) game.words.pop(cx, cy + 1, cz, strong ? (kind === 'ram' ? 'HÚC!' : 'RẦM!') : null, strong ? 1 : 0.7);
+    if (strong) {
+      fxSparks(cx, cy, cz, { count: 10 * game.lv.sparks, color: u.side === 'def' ? 0xff7a5a : u.color, speed: 5, up: 3.5, dur: 0.55, size: 1.3 });
+      game.shake(kind === 'stomp' ? 0.4 : 0.25);
+      // the big blows burst in the hitter's element (the skill library: a guard's in red fire)
+      if (game.skillOn && kind !== 'stomp' && kind !== 'smite') skillImpact(u.side === 'def' ? 'hoa' : u.elem, { x: v.x, y: 0, z: v.z }, kind === 'heavy' ? 0.9 : 1.1);
+    }
+    sound(K.sound, u, { heavy: strong, n: u.chain || 0 });
+    if (game.wordsOn) {
+      if (kind === 'heavy') game.words.pop(cx, cy + 1.2, cz, 'x3 BỐP!', 1.15);
+      else if (kind === 'charge') { if (Math.random() < 0.7) game.words.pop(cx, cy + 1, cz, 'XÔNG!', 1); }
+      else if (kind === 'ram') { if (Math.random() < 0.6) game.words.pop(cx, cy + 1, cz, 'HÚC!', 1); }
+      else if (kind === 'bite' && u.chain === 2 && Math.random() < 0.5) game.words.pop(cx, cy + 0.9, cz, 'x2', 0.7);
+    }
     if (v.hp <= 0) beaten(v, game);
   }
   function beaten(v, game) {
@@ -418,6 +448,8 @@ export function createUnits(ctx) {
     for (const u of units.slice()) {
       if (u.out) continue;
       if (u.flash > 0) u.flash -= dt;
+      if (u.chainT > 0) u.chainT -= dt;
+      if (u.rally > 0) u.rally -= dt;
       if (u.freeze > 0) { u.freeze -= dt; continue; } // the freeze of a blow: it holds its pose
       u.st += dt;
       if (u.state === 'cloud') continue;
@@ -557,7 +589,7 @@ export function createUnits(ctx) {
   }
   function stepFall(u, dt, game) {
     const T = u.fallT;
-    const q = Math.min(1, u.st / T);
+    const q = Math.min(1, Math.max(0, u.st / T));
     u.y = u.fallH * (1 - q * q);
     if (q >= 1) {
       u.y = u.role === 'bird' ? 0 : 0;
@@ -566,6 +598,7 @@ export function createUnits(ctx) {
       fxRing(u.x, u.z, { color: 0xffffff, from: 0.3, to: 1.2 + u.rad, dur: 0.35, width: 0.2 });
       sound('bt_drop', u, { n: game.dropStreak });
       if (u.role === 'bird') { u.state = 'go'; u.y = 0.5; }
+      if (game.onLand) game.onLand(u);
     }
   }
   function poof(u, game) {
@@ -613,5 +646,5 @@ export function createUnits(ctx) {
     }
   }
 
-  return { units, make, place, remove, update, pose, alive, foes, shots, hit, beaten, houseDist };
+  return { units, make, place, remove, update, pose, alive, foes, shots, hit, beaten, houseDist, setBoost: k => { boost = k; } };
 }
