@@ -32,15 +32,15 @@ import { Settings } from './game/settings.js';
 import { updateFx, clearFx, warmFx } from './game/fx.js';
 import { onFrame, runFrameHooks } from './game/frame-hooks.js';
 import { tickLuxe } from './game/flair/luxe-metal.js';
-import { VFX_NAMES, VFX_ELEMENTS, VFX_PHASES, COMMON, parseVfx, vfxDescribe, travelSec } from './game/skill-fx/vfx-names.js';
+import { VFX_NAMES, VFX_ELEMENTS, VFX_PHASES, VFX_SIGNATURES, COMMON, parseVfx, vfxDescribe, vfxPremium, travelSec } from './game/skill-fx/vfx-names.js';
 import { playVfx, preloadVfx, vfxStats, vfxCost } from './game/skill-fx/vfx-play.js';
 
 const Q = new URLSearchParams(location.search);
 const QUALITIES = ['low', 'medium', 'high'];
 if (QUALITIES.includes(Q.get('fxq'))) { try { Settings.set('quality', Q.get('fxq')); } catch (_) { /* keep */ } }
 
-const EL_VI = { kim: 'Kim', moc: 'Mộc', thuy: 'Thủy', hoa: 'Hỏa', tho: 'Thổ', gio: 'Gió', common: 'Chung' };
-const PHASE_VI = { cast: 'Gồng', travel: 'Bay', impact: 'Trúng', loop: 'Kéo dài' };
+const EL_VI = { kim: 'Kim', moc: 'Mộc', thuy: 'Thủy', hoa: 'Hỏa', tho: 'Thổ', gio: 'Gió', common: 'Chung', sig: 'Chiêu xịn (12)' };
+const PHASE_VI = { cast: 'Gồng', travel: 'Bay', impact: 'Trúng', loop: 'Kéo dài', sig: 'Chiêu xịn' };
 
 const engine = gpuWanted(pageGpuFacts()).want ? await createGameEngine(document.getElementById('stage')) : createEngine(document.getElementById('stage'));
 if (!engine) throw new Error('WebGL không chạy được');
@@ -69,31 +69,34 @@ function beast(id, x, z, toward) {
 }
 const FROM = { x: -3.6, y: 0, z: 2.2 }, TO = { x: 3.6, y: 0, z: -2.2 };
 const caster = beast('tiger', FROM.x, FROM.z, TO), target = beast('wolf', TO.x, TO.z, FROM);
+// two more foes near the target: a chain jumps to them, vines bind all three
+const others = [beast('fox', 6.4, -0.2, FROM), beast('raccoon', 4.9, -5.0, FROM)].filter(Boolean);
 
 /* ── What plays ─────────────────────────────────────────────── */
-let el = VFX_ELEMENTS.includes(Q.get('el')) || Q.get('el') === 'common' ? Q.get('el') : 'hoa';
+let el = VFX_ELEMENTS.includes(Q.get('el')) || Q.get('el') === 'common' || Q.get('el') === 'sig' ? Q.get('el') : 'sig';
 let tier = [1, 2, 3].includes(+Q.get('tier')) ? +Q.get('tier') : 0; // 0: every tier
-let phase = VFX_PHASES.includes(Q.get('phase')) ? Q.get('phase') : ''; // '': every phase
+let phase = VFX_PHASES.includes(Q.get('phase')) || Q.get('phase') === 'sig' ? Q.get('phase') : ''; // '': every phase
 let current = parseVfx(Q.get('name')) ? parseVfx(Q.get('name')).name : null;
 let repeat = true, chainOn = false, night = Q.get('night') === '1';
 let heavy = null, again = 0;
 
 function shown() {
   if (el === 'common') return COMMON.map(c => `common.${c}`);
-  return VFX_NAMES.filter(n => { const v = parseVfx(n); return v.el === el && (!tier || v.tier === tier) && (!phase || v.phase === phase); });
+  if (el === 'sig') return VFX_SIGNATURES;
+  return VFX_NAMES.filter(n => { const v = parseVfx(n); return v.el === el && (v.premium ? !phase || phase === 'sig' : (!tier || v.tier === tier) && (!phase || v.phase === phase)); });
 }
 /** Where a name plays in the lane: casts and auras on the caster, the rest at the target. */
 function optsFor(name) {
   const v = parseVfx(name);
   const onCaster = v.phase === 'cast' || v.phase === 'loop' || v.common === 'cheer' || v.common === 'win';
-  return { from: { ...FROM }, to: { ...TO }, model: onCaster ? caster : target };
+  return { from: { ...FROM }, to: { ...TO }, model: onCaster ? caster : target, targets: [target, ...others], ...beats };
 }
 function play(name) {
   if (!name) return;
   current = name;
   stopHeavy();
   again = 0;
-  if (chainOn && !parseVfx(name).common) chain(parseVfx(name).el, parseVfx(name).tier);
+  if (chainOn && !parseVfx(name).common && !parseVfx(name).premium) chain(parseVfx(name).el, parseVfx(name).tier);
   else playVfx(name, optsFor(name));
   sync();
 }
@@ -132,13 +135,13 @@ function render() {
   panel.innerHTML = `
   <b class="title">Hiệu ứng theo tên mã (${VFX_NAMES.length})</b>
   <h3>Hệ</h3>
-  <div class="btns">${[...VFX_ELEMENTS, 'common'].map(e => `<button type="button" data-el="${e}">${EL_VI[e]}</button>`).join('')}</div>
+  <div class="btns">${['sig', ...VFX_ELEMENTS, 'common'].map(e => `<button type="button" data-el="${e}"${e === 'sig' ? ' class="sig"' : ''}>${EL_VI[e]}</button>`).join('')}</div>
   <h3>Bậc</h3>
   <div class="btns">${[0, 1, 2, 3].map(n => `<button type="button" data-tier="${n}">${n || 'Tất cả'}</button>`).join('')}</div>
   <h3>Giai đoạn</h3>
-  <div class="btns">${['', ...VFX_PHASES].map(p => `<button type="button" data-phase="${p}">${p ? PHASE_VI[p] : 'Tất cả'}</button>`).join('')}</div>
+  <div class="btns">${['', ...VFX_PHASES, 'sig'].map(p => `<button type="button" data-phase="${p}">${p ? PHASE_VI[p] : 'Tất cả'}</button>`).join('')}</div>
   <h3>Tên mã</h3>
-  <div class="btns names">${shown().map(n => `<button type="button" data-name="${n}" title="${vfxDescribe(n)}">${n}</button>`).join('')}</div>
+  <div class="btns names">${shown().map(n => { const s = vfxPremium(n); return `<button type="button" data-name="${n}" title="${vfxDescribe(n)}"${s ? ' class="sig"' : ''}>${s ? `${s.vi} · ` : ''}${n}${s ? ' · xịn' : ''}</button>`; }).join('')}</div>
   <div class="desc" id="desc"></div>
   <h3>Mức đồ họa</h3>
   <div class="btns">${QUALITIES.map(q => `<button type="button" data-q="${q}">${q}</button>`).join('')}</div>
@@ -147,6 +150,7 @@ function render() {
     <button type="button" data-opt="repeat">Lặp lại</button>
     <button type="button" data-opt="chain">Chuỗi gồng → bay → trúng</button>
     <button type="button" data-opt="night">Đêm</button>
+    <button type="button" data-opt="beats">Rung và khựng</button>
     <button type="button" data-opt="heavy">Trường hợp nặng</button>
   </div>`;
   sync();
@@ -155,14 +159,15 @@ panel.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if (d.el) { el = d.el; render(); }
+  if (d.el) { el = d.el; if (el === 'sig') phase = ''; render(); }
   else if (d.tier !== undefined) { tier = +d.tier; render(); }
-  else if (d.phase !== undefined) { phase = d.phase; if (el === 'common') el = 'hoa'; render(); }
+  else if (d.phase !== undefined) { phase = d.phase; if (el === 'common' || (el === 'sig' && phase !== 'sig' && phase)) el = 'hoa'; render(); }
   else if (d.name) play(d.name);
   else if (d.q) { Settings.set('quality', d.q); clearFx(); sync(); }
   else if (d.opt === 'repeat') { repeat = !repeat; sync(); }
   else if (d.opt === 'chain') { chainOn = !chainOn; sync(); }
   else if (d.opt === 'night') { night = !night; applySky(); sync(); }
+  else if (d.opt === 'beats') { beatsOn = !beatsOn; sync(); }
   else if (d.opt === 'heavy') { if (heavy) stopHeavy(); else startHeavy(); sync(); }
 });
 function sync() {
@@ -173,9 +178,10 @@ function sync() {
   panel.querySelectorAll('[data-name]').forEach(b => b.classList.toggle('on', b.dataset.name === current));
   panel.querySelectorAll('[data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === q));
   const on = (k, v) => { const b = panel.querySelector(`[data-opt="${k}"]`); if (b) b.classList.toggle('on', v); };
-  on('repeat', repeat); on('chain', chainOn); on('night', night); on('heavy', !!heavy);
+  on('repeat', repeat); on('chain', chainOn); on('night', night); on('heavy', !!heavy); on('beats', beatsOn);
   const d = document.getElementById('desc');
-  if (d) d.textContent = heavy ? 'Nhiều hiệu ứng ngẫu nhiên cùng lúc ở 12 chỗ (mỗi giây 10 cái).' : current ? `${current}: ${vfxDescribe(current)}` : 'Bấm một tên mã để xem.';
+  const sg = current && vfxPremium(current);
+  if (d) d.textContent = heavy ? 'Nhiều hiệu ứng ngẫu nhiên cùng lúc ở 12 chỗ (mỗi giây 10 cái).' : current ? `${current}: ${vfxDescribe(current)}${sg ? ` Dùng cho: ${sg.use}.` : ''}` : 'Bấm một tên mã để xem.';
 }
 if (Q.get('hud') === '0') { panel.style.display = 'none'; document.getElementById('meter').style.display = 'none'; }
 
@@ -202,6 +208,18 @@ function setCam() {
   engine.followSun(0, 0);
 }
 
+/* ── The game's beats, as a game would answer them: a camera shake and a hit-stop ── */
+let beatsOn = Q.get('beats') !== '0', stopLeft = 0, shakeK = 0;
+const beats = {
+  onShake: s => { if (beatsOn) shakeK = Math.max(shakeK, s); },
+  onHitStop: sec => { if (beatsOn) stopLeft = Math.max(stopLeft, sec); },
+};
+function shakeStep(dt) {
+  shakeK = Math.max(0, shakeK - dt * 2.6);
+  const a = shakeK * shakeK * 0.32;
+  engine.scene.position.set((Math.random() - 0.5) * a, (Math.random() - 0.5) * a * 0.6, (Math.random() - 0.5) * a);
+}
+
 /* ── Frame: the page's one loop runs the frame hooks; the effects step in one ── */
 const meter = { fx: [], frame: [], calls: [], last: 0 };
 let fxMsThisFrame = 0, t = 0;
@@ -211,7 +229,9 @@ onFrame('vfx-lab', (dt0) => {
   if (heavy) heavyTick(dt);
   else if (repeat && current) { again += dt; if (again > (chainOn ? 2.6 : 1.9)) { again = 0; play(current); } }
   for (let i = later.length - 1; i >= 0; i--) { later[i].at -= dt; if (later[i].at <= 0) { const f = later.splice(i, 1)[0]; f.fn(); } }
-  for (const a of [caster, target]) if (a) { a.vel = 0; a.state = 'called'; AnimalAI.pose(a, dt, t); }
+  shakeStep(dt);
+  if (stopLeft > 0) { stopLeft -= dt; fxMsThisFrame = vfxCost(); return; } // hit-stop: the effects and the beasts hold
+  for (const a of [caster, target, ...others]) if (a) { a.vel = 0; a.state = 'called'; AnimalAI.pose(a, dt, t); }
   tickLuxe(t, night ? 1 : 0);
   const t0 = performance.now();
   updateFx(dt);
@@ -272,7 +292,7 @@ window.__vfx = {
   measure, stats: vfxStats, clear: () => clearFx(),
   /** Play `name` (or a chain 'hoa.chain.3') from a clean stage and step `sec` s at 60 fps, paused, then draw: a picture at that moment. */
   shoot(name, sec = 0.3) {
-    paused = true; repeat = false; clearFx(); later.length = 0;
+    paused = true; repeat = false; clearFx(); later.length = 0; stopLeft = 0; shakeK = 0;
     const c = /^(\w+)\.chain\.(\d)$/.exec(name);
     if (c) { chainOn = true; chain(c[1], +c[2]); current = `${c[1]}.cast.${c[2]}`; } else { chainOn = false; current = name; playVfx(name, optsFor(name)); }
     sync();
@@ -281,6 +301,18 @@ window.__vfx = {
     return { calls: engine.drawStats().calls, ...vfxStats() };
   },
   resume() { paused = false; },
+  /** Milliseconds to start each name (`reps` times each, the pools cleared between names): the cost of a start. */
+  bench(reps = 20) {
+    const out = [];
+    for (const n of VFX_NAMES) {
+      clearFx();
+      const t0 = performance.now();
+      for (let i = 0; i < reps; i++) playVfx(n, optsFor(n));
+      out.push([n, +((performance.now() - t0) / reps).toFixed(3)]);
+    }
+    clearFx();
+    return out.sort((a, b) => b[1] - a[1]);
+  },
 };
 warmFx();
 preloadVfx().then(() => {

@@ -17,14 +17,23 @@
  *   swirl  B = [0, rise, 0, dur], D = [size, r0, r1, turn], E = [phase, tumble]   a toon box going round the point A
  *          (angle phase + turn·age, radius r0 → r1 eased out), rising `rise` m/s; pops in over its first 15 %, shrinks
  *          over its last 30 % (a charge swirling in, an aura, embers round a body, a heal spiral)
- *   streak D = [width, length], E = [grav, floor, ease]   an unlit box stretched `length` along its flight: with ease 0
- *          it flies like a spark (gravity grav, ≥ floor, pointing along its velocity), with ease 1 it slows to a stop
- *          over its life (reaching A + B·dur/2) and shortens as it slows (speed lines, rays drawn in, a bolt, rain);
- *          pops in and shrinks like the swirl
+ *   streak D = [width, length, amp, freq], E = [grav, floor, mode, flick]   an unlit box stretched along its way:
+ *          mode 0 flies like a spark (gravity grav, ≥ floor, pointing along its velocity); mode 1 slows to a stop over
+ *          its life (reaching A + B·dur/2) and shortens as it slows (speed lines, rays drawn in, rain); mode 2 is a
+ *          still segment from A to A + B that grows to full length over its first 12 % (a bolt's stroke, a slash's
+ *          arc, a crack on the ground), its width flickering `flick` times a second; mode 3 flies along B weaving
+ *          round its line (sideways amp·sin, up 0.6·amp·cos, `freq` rad/s, phase `flick`: a water dragon's body).
+ *          Pops in and shrinks like the swirl (mode 2: only its width shrinks)
+ *   stake  B = [yaw, from, spin, dur], D = [size, stretch, tilt0, tilt1], E = [inT, outT]   a toon shape standing on
+ *          the point A (a sword, a spike, a crystal, a pillar, a petal: its pool's geometry, base at its origin):
+ *          it comes in over the first inT of its life from `from` metres above (falling, speeding up: a sword) or
+ *          below (rising with an overshoot: a spike), its tilt (about its own x, after turning `yaw` about y, plus
+ *          spin·age) easing tilt0 → tilt1 (petals opening, a cage closing), stretched `stretch` along its height,
+ *          and shrinks away from outT to its end
  * u = age / dur. Outside [0, dur) a particle is drawn at zero size (nothing rasterised).
  */
 
-export const KINDS = { ring: 0, puff: 1, spark: 2, chip: 3, swirl: 4, streak: 5 };
+export const KINDS = { ring: 0, puff: 1, spark: 2, chip: 3, swirl: 4, streak: 5, stake: 6 };
 /** Floats per record: 5 vec4. */
 export const REC = 20;
 /** Gravity of the sparks (m/s², fx.js). */
@@ -83,15 +92,29 @@ export const easeOut = u => 1 - (1 - u) * (1 - u);
 export const popShrink = u => Math.max(0.01, Math.min(1, u / 0.15) * (u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1));
 const a0 = rec => rec[11];
 
+/** Back ease (an overshoot, then settles): a rising spike. */
+export const backOut = k => { const c = 1.70158, m = k - 1; return 1 + (c + 1) * m * m * m + c * m * m; };
+
 /**
- * A streak at `age`: where it is, the way it points (unit {dx, dy, dz}) and how long it is drawn (its length × the
- * share left of its speed with ease 1, never under 0.3).
+ * A streak at `age`: where its middle is, the way it points (unit {dx, dy, dz}), how long it is drawn and the share
+ * of its width shown (mode 2: the flicker).
  */
 export function streakAt(rec, age) {
-  const [x, y, z, , vx, vy, vz, dur, , , , , , d1, , , g, floor, ease] = rec;
+  const [x, y, z, , vx, vy, vz, dur, , , , , , d1, d2, d3, g, floor, mode, flick] = rec;
   const u = age / dur;
-  let px, py, pz, dx = vx, dy = vy, dz = vz, len = d1;
-  if (ease > 0.5) {
+  let px, py, pz, dx = vx, dy = vy, dz = vz, len = d1, wk = 1;
+  if (mode > 2.5) {
+    const n = Math.hypot(vx, vz) || 1, sx = -vz / n, sz = vx / n, ph = d3 * age + flick;
+    const sw = Math.sin(ph) * d2, up = Math.cos(ph) * d2 * 0.6;
+    px = x + vx * age + sx * sw; py = y + vy * age + up; pz = z + vz * age + sz * sw;
+    const ds = Math.cos(ph) * d2 * d3, du = -Math.sin(ph) * d2 * 0.6 * d3;
+    dx = vx + sx * ds; dy = vy + du; dz = vz + sz * ds;
+  } else if (mode > 1.5) {
+    const gk = Math.min(1, u / 0.12);
+    px = x + vx * 0.5 * gk; py = y + vy * 0.5 * gk; pz = z + vz * 0.5 * gk;
+    len = Math.hypot(vx, vy, vz) * gk;
+    if (flick > 0) wk = 0.35 + 0.65 * ((age * flick) % 1 < 0.5 ? 1 : 0);
+  } else if (mode > 0.5) {
     const h = age - age * age / (2 * dur);
     px = x + vx * h; py = y + vy * h; pz = z + vz * h;
     len = d1 * Math.max(0.3, 1 - u);
@@ -100,15 +123,20 @@ export function streakAt(rec, age) {
     py = Math.max(floor, y + vy * age - 0.5 * g * age * age);
     dy = vy - g * age;
   }
+  if (mode < 0.5 || mode > 2.5) len = d1 * popShrink(u);
   const n = Math.hypot(dx, dy, dz) || 1;
-  return { x: px, y: py, z: pz, dx: dx / n, dy: dy / n, dz: dz / n, len };
+  return { x: px, y: py, z: pz, dx: dx / n, dy: dy / n, dz: dz / n, len, wk, still: mode > 1.5 && mode < 2.5 };
 }
 
-/**
- * A chip's height `age` s after its start, falling with `grav` (m/s², down) and bouncing off CHIP_FLOOR
- * (CHIP_BOUNCES times, then it lies there), and `h`: the seconds its sideways speed has carried it (each bounce
- * keeps 0.6 of that speed).
- */
+/** A stake at `age`: its height over its point, tilt, turn about y and size share. */
+export function stakeAt(rec, age) {
+  const [x, y, z, , yaw, from, spin, dur, , , , , d0, d1, d2, d3, inT, outT] = rec;
+  const u = age / dur, k = Math.min(1, Math.max(0, u / Math.max(inT, 1e-3)));
+  const e = from > 0 ? k * k : backOut(k);
+  const out = u > outT ? Math.max(0.001, 1 - (u - outT) / Math.max(1 - outT, 1e-3)) : 1;
+  return { x, y: y + from * (1 - e), z, tilt: d2 + (d3 - d2) * easeOut(k), yaw: yaw + spin * age, s: d0 * out, stretch: d1 };
+}
+
 export function chipFall(y0, vy0, grav, age) {
   if (grav <= 0) return { y: y0 + vy0 * age, h: age };
   let t = age, y = y0, vy = vy0, side = 1, h = 0;
@@ -140,8 +168,12 @@ export function particleAt(kind, rec, age) {
     return { x: x + Math.cos(a) * r, y: y + vy * age, z: z + Math.sin(a) * r, rx: e1 * age, ry: -a, rz: 0, s: d0 * popShrink(u), alpha: a0(rec) };
   }
   if (kind === KINDS.streak) {
-    const st = streakAt(rec, age);
-    return { ...st, rx: 0, ry: 0, rz: 0, s: d0 * popShrink(u), alpha: a0(rec) };
+    const st = streakAt(rec, age), shrink = u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1;
+    return { ...st, rx: 0, ry: 0, rz: 0, s: d0 * st.wk * (st.still ? Math.max(0.01, shrink) : popShrink(u)), alpha: a0(rec) };
+  }
+  if (kind === KINDS.stake) {
+    const st = stakeAt(rec, age);
+    return { ...st, rx: st.tilt, ry: st.yaw, rz: 0, alpha: a0(rec) };
   }
   if (kind === KINDS.spark) {
     return {

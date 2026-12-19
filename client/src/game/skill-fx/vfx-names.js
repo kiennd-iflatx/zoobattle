@@ -4,6 +4,8 @@
  * (skill-fx/vfx-play.js `playVfx('hoa.impact.3', { from, to, model })`).
  *
  *   <element>.<phase>.<tier>   element kim | moc | thuy | hoa | tho | gio, phase cast | travel | impact | loop, tier 1..3
+ *   <element>.sig.<name>       a signature skill (premium: a whole skill with wind-up, main hit and aftermath, hit-stop
+ *                              and shake beats; SIGNATURE says what each is for), built in skill-fx/vfx-signature.js
  *   common.<name>              hit, dust, heal, stun, buff, debuff, freeze, burn, vanish, appear, cheer, win
  *
  * Each name is a list of layers drawn by the libraries the game already has: gpu-particles.js pools (ring, puff,
@@ -16,6 +18,8 @@
  * vfx-play.js scales them by Settings.qualityProfile().vfx. Every name ends within MAX_SEC (VFX.md: ≤ 1.5 s); a
  * `loop` is 1.5 s of an aura on a body, played again by the caller to last longer.
  */
+
+import { SIGNATURE_BUILD } from './vfx-signature.js';
 
 export const VFX_ELEMENTS = ['kim', 'moc', 'thuy', 'hoa', 'tho', 'gio'];
 export const VFX_PHASES = ['cast', 'travel', 'impact', 'loop'];
@@ -34,31 +38,37 @@ const ALIAS = { wind: 'gio', phong: 'gio', metal: 'kim', wood: 'moc', water: 'th
  */
 export const LOOK = {
   hoa: {
+    decal: 0x5a2a1a,
     main: 0xf26b3a, light: 0xffc23d, dark: 0xa83a22, extra: 0xff8a2a, smoke: 0x6a5a52,
     ramps: { outer: [0xff9440, 0xe8622a, 0xa83a1c], mid: [0xffe27a, 0xffc02e, 0xd98a1a], core: [0xffe9a8, 0xffd25a, 0xe8a23a] },
     film: 'hoa',
   },
   thuy: {
+    decal: 0x2f5f80,
     main: 0x4fb3e8, light: 0x9ee4ff, dark: 0x2f6f9f, extra: 0x6cc4ee, smoke: 0xbfe6f6,
     ramps: { outer: [0x6cc4ee, 0x3a8bd8, 0x2c58aa], mid: [0xa6ecff, 0x62c8f4, 0x3a8bd8], core: [0xdcf6ff, 0xa6ecff, 0x62c8f4] },
     film: 'thuy',
   },
   moc: {
+    decal: 0x2c4a1c,
     main: 0x6cc24a, light: 0xc6e87a, dark: 0x3f7420, extra: 0xf2d16b, smoke: 0xa8d88a,
     ramps: { outer: [0x86c84e, 0x5fa836, 0x357a34], mid: [0xc6e87a, 0x86c84e, 0x5fa836], core: [0xf4f0b0, 0xc6e87a, 0x86c84e] },
     film: 'moc',
   },
   kim: {
+    decal: 0x6a4a12,
     main: 0xf2d16b, light: 0xfff0b0, dark: 0x9a6a14, extra: 0xc7950f, smoke: 0xd8d2bc,
     ramps: { outer: [0xffd23f, 0xc7950f, 0x8a5e12], mid: [0xffe98a, 0xffd23f, 0xc7950f], core: [0xfff6cc, 0xffe98a, 0xffd23f] },
     film: 'kim',
   },
   tho: {
+    decal: 0x4a3420,
     main: 0xc99a5b, light: 0xe8c48c, dark: 0x6e4826, extra: 0x938c7c, smoke: 0xd9c3a0,
     ramps: { outer: [0xb8834c, 0x8c5a2e, 0x5e3e22], mid: [0xd9a85a, 0xb8834c, 0x8c5a2e], core: [0xefd3a0, 0xd9a85a, 0xb0834e] },
     film: 'thoLight',
   },
   gio: {
+    decal: 0x7fb0a6,
     main: 0xa8dccf, light: 0xe2f4ee, dark: 0x6fa8a0, extra: 0x8fc23a, smoke: 0xd8ece6,
     ramps: { outer: [0xc8ece2, 0x9fd4c6, 0x6fa8a0], mid: [0xe2f4ee, 0xc8ece2, 0x9fd4c6], core: [0xf0f8f4, 0xe2f4ee, 0xc8ece2] },
     film: 'wind',
@@ -90,7 +100,10 @@ function cast(el, T) {
   if (el === 'tho') out.push({ k: 'chips', at: 'caster', t: 0, dur: 0.9, n: tierN(8, T), colors: [L.main, L.dark, L.extra], speed: 1.2, up: 3.4, size: 0.16 * k, grav: 14, sway: 0, y: 0.1 }, { k: 'puffs', at: 'caster', t: 0.05, dur: 0.7, n: tierN(6, T), colors: [L.smoke], spread: 0.8 * k, rise: 0.5, size: 0.4, mode: 'out', y: 0.1 });
   if (el === 'gio') out.push({ k: 'swirl', at: 'caster', t: 0, dur: sec, n: tierN(8, T), colors: [L.light, L.main], r0: 1.8 * k, r1: 0.8 * k, turn: 10, rise: 1.4, size: 0.1 * k, y: 0.1, stagger: 0.15 }, { k: 'chips', at: 'caster', t: 0, dur: sec, n: tierN(4, T), colors: [L.extra], speed: 1.5, up: 1.2, size: 0.12, grav: 0, sway: 3, y: 0.3 });
   if (T >= 2) out.push({ k: 'sparks', at: 'caster', t: pop, dur: 0.45, n: tierN(6, T), colors: [L.light, L.main], speed: 2.2, up: 2.4, size: 0.8 * k, glow: el === 'hoa' || el === 'kim' ? 0.45 : 0, y: 0.9 });
+  // tier 2: a glowing mark under the caster; tier 3: pillars of the element's light round it
+  if (T >= 2) out.push({ k: 'ring', at: 'caster', t: 0, dur: sec + 0.2, from: 0.9 * k, to: 1.0 * k, width: 1, color: L.decal });
   if (T >= 3) out.push(
+    { k: 'beams', at: 'caster', t: 0.05, dur: sec - 0.05, n: 6, radius: 0.85 * k, h: 2.6 * k, width: 0.07 * k, colors: [L.light, L.main], flick: 12 },
     { k: 'ring', at: 'caster', t: pop, dur: 0.5, from: 0.4 * k, to: 2.2 * k, width: 0.14, color: L.light },
     { k: 'swirl', at: 'caster', t: 0.1, dur: sec - 0.1, n: 8, colors: [L.light, L.main], r0: 0.6 * k, r1: 0.6 * k, turn: -8, rise: 2.4, size: 0.1 * k, y: 0.1, stagger: 0.2 },
     { k: 'streaks', at: 'caster', t: pop, dur: 0.35, n: 8, colors: [L.light, L.main], mode: 'out', width: 0.06 * k, len: 0.6 * k, reach: 1.8 * k, y: 0.9 },
@@ -101,7 +114,8 @@ function cast(el, T) {
 /** travel: a body flying from the caster to the target (stretched along its flight) and its trail. */
 function travel(el, T) {
   const L = LOOK[el], k = tierSize(T), cols = [L.light, L.main, L.dark];
-  const body = { k: 'body', n: tierN(4, T), colors: cols, width: 0.22 * k, len: 0.85 * k, spread: 0.14 * k, y: 0.9 };
+  // tier 1 flies straight, tier 2 weaves, tier 3 adds a second body weaving the other way round it (a double helix)
+  const body = { k: 'body', n: tierN(4, T), colors: cols, width: 0.22 * k, len: 0.85 * k, spread: 0.14 * k, y: 0.9, ...(T >= 2 ? { wave: { amp: 0.25 * k, freq: 10, phase: 0 } } : {}) };
   const trail = { k: 'trail', n: tierN(10, T), y: 0.9 };
   const out = [];
   if (el === 'hoa') out.push(body, { ...trail, piece: 'puff', colors: [L.extra, L.main, L.smoke], size: 0.32 * k, life: 0.5 }, { ...trail, piece: 'sparkGlow', colors: [L.light, L.extra], size: 0.7 * k, life: 0.45, n: tierN(8, T) });
@@ -111,7 +125,7 @@ function travel(el, T) {
   if (el === 'tho') out.push({ ...body, rock: true, n: tierN(3, T), colors: [L.main, L.dark, L.extra], width: 0.3 * k }, { ...trail, piece: 'puff', colors: [L.smoke, L.light], size: 0.3 * k, life: 0.5 });
   if (el === 'gio') out.push({ ...body, colors: [L.light, L.main] }, { ...trail, piece: 'swirl', colors: [L.light, L.main], size: 0.1 * k, life: 0.45, n: tierN(12, T) }, { ...trail, piece: 'puff', colors: [L.smoke], size: 0.22 * k, life: 0.4, n: tierN(5, T) });
   out.push({ k: 'ring', at: 'caster', t: 0, dur: 0.4, from: 0.3 * k, to: 1.1 * k, width: 0.15, color: L.main });
-  if (T >= 3) out.push({ ...body, n: 2, side: 0.35 * k, width: 0.1 * k, len: 0.6 * k, colors: [L.light, L.main] }, { ...body, n: 2, side: -0.35 * k, width: 0.1 * k, len: 0.6 * k, colors: [L.light, L.main] });
+  if (T >= 3) out.push({ ...body, rock: false, n: 3, spread: 0, width: 0.12 * k, len: 0.6 * k, colors: [L.light, L.main], wave: { amp: 0.42 * k, freq: 10, phase: Math.PI } });
   return out;
 }
 
@@ -122,7 +136,8 @@ function impact(el, T) {
     { k: 'splash', at: 'target', t: 0, size: 0.75 * k, big: T >= 3, y: 0.8 },
     { k: 'ring', at: 'target', t: 0, dur: 0.55, from: 0.3 * k, to: 1.9 * k, width: 0.18, color: L.main },
   ];
-  if (T >= 2) out.push({ k: 'ring', at: 'target', t: 0.1, dur: 0.5, from: 0.2 * k, to: 1.3 * k, width: 0.12, color: L.light });
+  // tier 2: a mark left on the ground; tier 3: the element's shapes burst out round the hit (below)
+  if (T >= 2) out.push({ k: 'ring', at: 'target', t: 0.1, dur: 0.5, from: 0.2 * k, to: 1.3 * k, width: 0.12, color: L.light }, { k: 'ring', at: 'target', t: 0, dur: 0.9, from: 0.85 * k, to: 0.95 * k, width: 1, color: L.decal });
   if (el === 'hoa') out.push({ k: 'sparks', at: 'target', t: 0, dur: 0.7, n: tierN(10, T), colors: [L.light, L.extra, L.main], speed: 2.6, up: 3.4, size: 0.9 * k, glow: 0.5, y: 0.6 }, { k: 'puffs', at: 'target', t: 0.08, dur: 0.8, n: tierN(5, T), colors: [L.smoke, L.dark], spread: 0.9 * k, rise: 1.2, size: 0.45, mode: 'up', y: 0.5 });
   if (el === 'thuy') out.push({ k: 'sparks', at: 'target', t: 0, dur: 0.65, n: tierN(12, T), colors: [L.light, L.main], speed: 1.8, up: 4, size: 0.75 * k, glow: 0, y: 0.3 }, { k: 'ring', at: 'target', t: 0.22, dur: 0.5, from: 0.5 * k, to: 1.6 * k, width: 0.08, color: L.light }, { k: 'puffs', at: 'target', t: 0, dur: 0.6, n: tierN(6, T), colors: [L.smoke, L.light], spread: 1 * k, rise: 0.4, size: 0.4, mode: 'out', y: 0.3 });
   if (el === 'moc') out.push({ k: 'chips', at: 'target', t: 0, dur: 1.1, n: tierN(12, T), colors: [L.main, L.light, L.dark], speed: 2.4, up: 2.6, size: 0.17 * k, grav: 3.5, sway: 2.4, y: 0.6 }, { k: 'sparks', at: 'target', t: 0.05, dur: 0.5, n: tierN(6, T), colors: [L.extra], speed: 1.6, up: 2, size: 0.5, glow: 0, y: 0.6 });
@@ -131,9 +146,19 @@ function impact(el, T) {
   if (el === 'gio') out.push({ k: 'swirl', at: 'target', t: 0, dur: 0.6, n: tierN(12, T), colors: [L.light, L.main], r0: 0.3 * k, r1: 2 * k, turn: 9, rise: 0.8, size: 0.11 * k, y: 0.4 }, { k: 'puffs', at: 'target', t: 0, dur: 0.65, n: tierN(8, T), colors: [L.smoke, L.light], spread: 1.4 * k, rise: 0.3, size: 0.4, mode: 'out', y: 0.3 }, { k: 'streaks', at: 'target', t: 0, dur: 0.35, n: tierN(6, T), colors: [L.light], mode: 'side', width: 0.05 * k, len: 0.8 * k, reach: 2.2 * k, y: 0.7 });
   // tier 3: a second, later burst over the blow (particles: `lite`) and a wider ring (the library's leaned films smear
   // sideways at the game camera at this size: none here)
-  if (T >= 3) out.push({ k: 'splash', at: 'target', t: 0.09, size: 0.55 * k, big: false, y: 1.2, lite: true }, { k: 'ring', at: 'target', t: 0.18, dur: 0.6, from: 0.6 * k, to: 2.6 * k, width: 0.1, color: L.light });
+  if (T >= 3) out.push({ k: 'splash', at: 'target', t: 0.09, size: 0.55 * k, big: false, y: 1.2, lite: true }, { k: 'ring', at: 'target', t: 0.18, dur: 0.6, from: 0.6 * k, to: 2.6 * k, width: 0.1, color: L.light }, ...IMPACT_SHAPES[el](L, k));
   return out;
 }
+
+/** Tier 3 hits: the element's own shapes round the target (gpu-particles stakes: one draw call per shape). */
+const IMPACT_SHAPES = {
+  kim: (L, k) => [{ k: 'stakes', shape: 'blade', at: 'target', place: 'ring', t: 0, n: 4, radius: 1.1 * k, size: 0.7 * k, stretch: 1, from: 3, inT: 0.2, outT: 0.75, dur: 0.85, tilt0: 0.35, tilt1: 0.35, face: 'in', stagger: 0.03, colors: [0xe2b23a, 0xc7950f] }],
+  tho: (L, k) => [{ k: 'stakes', shape: 'spike', at: 'target', place: 'ring', t: 0, n: 5, radius: 1.0 * k, size: 0.4 * k, stretch: 2.2, from: -1.4, inT: 0.18, outT: 0.65, dur: 0.85, tilt0: 0.5, tilt1: 0.35, face: 'out', stagger: 0.02, colors: [0xb8834c, 0x8c5a2e] }],
+  thuy: (L, k) => [{ k: 'stakes', shape: 'crystal', at: 'target', place: 'ring', t: 0, n: 5, radius: 0.9 * k, size: 0.4 * k, stretch: 1, from: -1.1, inT: 0.18, outT: 0.65, dur: 0.85, tilt0: 0.5, tilt1: 0.35, face: 'out', stagger: 0.02, colors: [0x9ee4ff, 0x6cc4ee] }],
+  moc: (L, k) => [{ k: 'stakes', shape: 'spike', at: 'target', place: 'ring', t: 0, n: 6, radius: 0.85 * k, size: 0.18 * k, stretch: 4, from: -1.2, inT: 0.2, outT: 0.65, dur: 0.9, tilt0: 0.6, tilt1: 0.3, face: 'out', stagger: 0.02, colors: [L.main, L.dark] }],
+  hoa: (L, k) => [{ k: 'stakes', shape: 'spike', at: 'target', place: 'ring', t: 0, n: 6, radius: 0.9 * k, size: 0.3 * k, stretch: 2.4, from: -1, inT: 0.18, outT: 0.5, dur: 0.7, tilt0: 0.45, tilt1: 0.2, face: 'out', stagger: 0.015, colors: [L.extra, L.main, L.light] }],
+  gio: (L, k) => [{ k: 'swirl', at: 'target', t: 0.05, dur: 0.7, n: 14, colors: [L.light, L.main], r0: 0.2, r1: 1.3 * k, turn: 11, rise: 2.8, size: 0.1 * k, y: 0.05, stagger: 0.25 }],
+};
 
 /** loop: 1.5 s of an aura on a body — bursts every 0.3 s where the body is now (it may move). */
 function loop(el, T) {
@@ -255,26 +280,55 @@ const COMMON_VI = {
 
 const BUILD = { cast, travel, impact, loop };
 
-/** Every code name, in a fixed order: elements × phases × tiers, then the common set. */
+/**
+ * The signature skills (premium): the ones to give a rare beast's ultimate, a boss, or a moment the game wants to
+ * land. `vi` the name shown, `line` what it shows, `use` when to pick it, `targets` how many it reaches.
+ */
+export const SIGNATURE = {
+  'kim.sig.chain': { vi: 'Lôi Xích', targets: 'nhiều (nhảy 3 mục tiêu)', line: 'sét gom ở người đánh rồi nhảy từ mục tiêu này sang mục tiêu khác, mỗi lần trúng chớp sáng, cháy sém và rung', use: 'chiêu cuối Linh Thú Kim hiếm; đánh cả nhóm địch đứng gần nhau' },
+  'kim.sig.swords': { vi: 'Vạn Kiếm Quy Tông', targets: 'vùng', line: 'vòng vàng sáng dưới đất, 8 thanh kiếm từ trời cắm xuống quanh mục tiêu, thanh kiếm lớn rơi giữa làm nứt đất', use: 'chiêu cuối Linh Thú Kim huyền thoại, boss Kim; đòn kết liễu' },
+  'moc.sig.vines': { vi: 'Trói Gai Leo', targets: 'nhiều (mỗi mục tiêu một bụi gai)', line: 'đất dưới mỗi mục tiêu sáng xanh, gai leo trồi lên khép lại trói, lá bay', use: 'chiêu khống chế của Linh Thú Mộc hiếm; trói cả nhóm' },
+  'moc.sig.bloom': { vi: 'Hoa Nở Phấn Bay', targets: 'vùng', line: 'nụ hoa trồi lên, nở thành hoa lớn 2 lớp cánh rồi nổ tung phấn vàng và cánh hoa', use: 'chiêu cuối Linh Thú Mộc huyền thoại; hồi máu cả đội hoặc gây choáng vùng' },
+  'thuy.sig.dragon': { vi: 'Thủy Long', targets: 'một', line: 'nước xoáy quanh người đánh, rồng nước uốn lượn lao tới rồi bùng thành cột nước, gợn nước 3 vòng', use: 'chiêu cuối Linh Thú Thủy huyền thoại, boss Thủy; đòn đơn mạnh nhất' },
+  'thuy.sig.icecage': { vi: 'Băng Lao', targets: 'một', line: 'băng lan dưới chân, pha lê băng mọc lên khép thành lồng, giữ một nhịp rồi vỡ vụn', use: 'chiêu đóng băng của Linh Thú Thủy hiếm; khống chế một mục tiêu' },
+  'hoa.sig.meteor': { vi: 'Thiên Hỏa Lưu Tinh', targets: 'vùng (4 điểm)', line: 'dấu đỏ hiện dưới đất, 4 thiên thạch khối kéo đuôi lửa lần lượt rơi, quả cuối to nhất rơi đúng mục tiêu', use: 'chiêu cuối Linh Thú Hỏa huyền thoại, boss Hỏa; dọn cả vùng' },
+  'hoa.sig.phoenix': { vi: 'Phượng Hoàng Bổ Nhào', targets: 'một (nổ vùng nhỏ)', line: 'lửa xoáy lên người đánh, chim lửa sải cánh bổ nhào xuống mục tiêu, vòng lửa và lưỡi lửa bùng lên', use: 'chiêu cuối Linh Thú Hỏa hiếm; đòn kết liễu' },
+  'tho.sig.spikes': { vi: 'Địa Thích', targets: 'hàng thẳng', line: 'dậm chân nứt đất, gai đá trồi lên thành hàng chạy tới mục tiêu, cụm gai lớn ở cuối', use: 'chiêu Linh Thú Thổ hiếm; đánh cả hàng địch' },
+  'tho.sig.quake': { vi: 'Địa Chấn', targets: 'vùng', line: 'đá nhấc lên, bụi bị hút vào, rồi dậm mạnh: đất nứt, vòng cột đá bung ra, bụi cuộn', use: 'chiêu cuối Linh Thú Thổ huyền thoại, boss Thổ; choáng cả vùng' },
+  'gio.sig.tornado': { vi: 'Cuồng Phong', targets: 'vùng', line: 'lốc xoáy lớn dần trên mục tiêu, hút lá và bụi vào rồi hất văng tất cả', use: 'chiêu cuối Linh Thú Gió huyền thoại; gom địch rồi hất văng' },
+  'gio.sig.xslash': { vi: 'Phong Nhận Thập Tự', targets: 'một', line: 'gió gom ở người đánh, hai lưỡi gió hình trăng khuyết chém chéo thành chữ X qua mục tiêu, nổ gió', use: 'chiêu Linh Thú Gió hiếm; đòn đơn nhanh' },
+};
+export const VFX_SIGNATURES = Object.keys(SIGNATURE);
+
+/** Every code name, in a fixed order: elements × phases × tiers, the signature skills, then the common set. */
 export const VFX_NAMES = [
   ...VFX_ELEMENTS.flatMap(el => VFX_PHASES.flatMap(ph => VFX_TIERS.map(t => `${el}.${ph}.${t}`))),
+  ...VFX_SIGNATURES,
   ...COMMON.map(c => `common.${c}`),
 ];
 
-/** The parts of a code name, or null: { el, phase, tier } or { common }. Accepts the game's aliases (wind, metal…). */
+/** The parts of a code name, or null: { el, phase, tier }, { el, phase: 'sig', sig, premium } or { common }. Accepts the game's aliases (wind, metal…). */
 export function parseVfx(name) {
   const p = String(name || '').split('.');
   if (p[0] === 'common') return COMMON.includes(p[1]) && p.length === 2 ? { common: p[1], name: `common.${p[1]}` } : null;
   const el = VFX_ELEMENTS.includes(p[0]) ? p[0] : ALIAS[p[0]];
+  if (el && p[1] === 'sig' && p.length === 3 && SIGNATURE[`${el}.sig.${p[2]}`]) return { el, phase: 'sig', sig: p[2], tier: 3, premium: true, name: `${el}.sig.${p[2]}` };
   const tier = +p[2];
   if (!el || !VFX_PHASES.includes(p[1]) || !VFX_TIERS.includes(tier) || p.length !== 3) return null;
   return { el, phase: p[1], tier, name: `${el}.${p[1]}.${tier}` };
+}
+
+/** The signature entry of a name (premium), or null for the rest. */
+export function vfxPremium(name) {
+  const v = parseVfx(name);
+  return v && v.premium ? { name: v.name, ...SIGNATURE[v.name] } : null;
 }
 
 /** The layers of a code name (a fresh list each call), or null for an unknown name. */
 export function vfxLayers(name) {
   const v = parseVfx(name);
   if (!v) return null;
+  if (v.premium) return SIGNATURE_BUILD[v.name](LOOK[v.el]);
   return v.common ? COMMON_LAYERS[v.common]() : BUILD[v.phase](v.el, v.tier);
 }
 
@@ -283,12 +337,47 @@ export function vfxDescribe(name) {
   const v = parseVfx(name);
   if (!v) return '';
   if (v.common) return COMMON_VI[v.common];
+  if (v.premium) { const S = SIGNATURE[v.name]; return `Chiêu xịn, ${EL_VI[v.el]}: ${S.vi}. ${S.line[0].toUpperCase()}${S.line.slice(1)}.`; }
   return `${EL_VI[v.el]}, ${v.phase}, bậc ${v.tier} (${TIER_VI[v.tier - 1]}): ${PHASE_VI[v.phase][v.el]}`;
 }
 
 /** Seconds a travel takes over `dist` metres (the body's flight; the target's impact can be played then). */
 export function travelSec(dist, tier = 2) {
   return Math.max(0.28, Math.min(0.85, (dist || 0) / (13 + 2 * tier)));
+}
+
+/** The targets a chain or a group skill reaches when the caller names fewer (the lab, the tests). */
+export const SPARE_TARGETS = 3;
+
+/** When a layer list ends (s), from t0, for a throw `fly` s long. */
+function listEnd(list, t0, fly) {
+  let end = t0;
+  for (const l of list) end = Math.max(end, layerEnd(l, t0 + (l.t || 0), fly));
+  return end;
+}
+function layerEnd(l, t, fly) {
+  switch (l.k) {
+    case 'emit': return listEnd(l.layers, t + l.sec, fly);
+    case 'body': return t + fly * 1.1 + 0.03 * (l.n || 1);
+    case 'trail': return t + fly + l.life;
+    case 'splash': return t + 0.4;
+    case 'stars': return t + l.sec;
+    case 'film': return t + (l.hold || 0.8);
+    case 'beat': return t + (l.stop || 0);
+    case 'stakes': {
+      const last = t + (l.stagger || 0) * ((l.n || 1) - 1);
+      return Math.max(last + l.dur, l.land ? listEnd(l.land, last + (l.inT || 0) * l.dur, fly) : 0);
+    }
+    case 'chain': return Math.max(listEnd(l.hit, t + l.hop * (SPARE_TARGETS - 1), fly), t + l.hop * (SPARE_TARGETS - 1) + l.dur);
+    case 'slash': return t + l.sweep + l.dur;
+    case 'fly': {
+      const tail = Math.max(0, ...l.pieces.map(p => p.lag || 0));
+      return Math.max(t + l.time + tail, ...(l.trail || []).map(r => t + l.time + r.life));
+    }
+    case 'each': return listEnd(l.layers, t, fly);
+    case 'spots': { let e = t; for (let i = 0; i < l.n; i++) e = Math.max(e, listEnd(l.layers(i, l.n), t, fly)); return e; }
+    default: return t + (l.dur || 0) + (l.stagger || 0);
+  }
 }
 
 /**
@@ -298,29 +387,33 @@ export function travelSec(dist, tier = 2) {
 export function vfxSec(name, dist = 7) {
   const v = parseVfx(name), L = vfxLayers(name);
   if (!L) return 0;
-  const fly = travelSec(dist, v.tier || 2);
-  let end = 0;
-  const walk = (list, t0) => {
-    for (const l of list) {
-      const t = t0 + (l.t || 0);
-      if (l.k === 'emit') { walk(l.layers, t + l.sec); continue; }
-      const life = l.k === 'body' ? fly : l.k === 'trail' ? fly + l.life : l.k === 'splash' ? 0.4 : l.k === 'stars' ? l.sec : l.k === 'film' ? (l.hold || 0.8) : (l.dur || 0) + (l.stagger || 0);
-      end = Math.max(end, t + life);
-    }
-  };
-  walk(L, 0);
-  return end;
+  return listEnd(L, 0, travelSec(dist, v.tier || 2));
 }
 
 /** Count of pieces a code name asks for at high quality (the lab, the budget test). */
 export function vfxPieces(name) {
   const L = vfxLayers(name);
   if (!L) return 0;
-  const count = list => list.reduce((s, l) => s + (l.k === 'emit' ? count(l.layers) * Math.floor(l.sec / l.every + 1) : l.n || (l.k === 'ring' ? 1 : 0)), 0);
+  const one = l => {
+    switch (l.k) {
+      case 'emit': return count(l.layers) * Math.floor(l.sec / l.every + 1);
+      case 'ring': return 1;
+      case 'stakes': return (l.n || 1) * (l.rows ? 2 : 1) * (1 + (l.land ? count(l.land) : 0));
+      case 'chain': return SPARE_TARGETS * (l.segs * 2 + count(l.hit));
+      case 'slash': return l.segs;
+      case 'cracks': return l.n * l.segs;
+      case 'beams': return l.n;
+      case 'fly': return l.pieces.length + (l.trail || []).reduce((a, r) => a + r.n, 0);
+      case 'each': return SPARE_TARGETS * count(l.layers);
+      case 'spots': { let n = 0; for (let i = 0; i < l.n; i++) n += count(l.layers(i, l.n)); return n; }
+      default: return l.n || 0;
+    }
+  };
+  const count = list => list.reduce((a, l) => a + one(l), 0);
   return count(L);
 }
 
-/** The list as markdown rows: `| name | description |` (VFX-NAMES.md is written from it). */
+/** The list as markdown rows: `| name | premium | description |` (VFX-NOP.md is written from it). */
 export function vfxTable() {
-  return ['| Tên mã | Mô tả |', '|---|---|', ...VFX_NAMES.map(n => `| \`${n}\` | ${vfxDescribe(n)} |`)].join('\n');
+  return ['| Tên mã | Chiêu xịn | Mô tả |', '|---|---|---|', ...VFX_NAMES.map(n => `| \`${n}\` | ${vfxPremium(n) ? 'xịn' : ''} | ${vfxDescribe(n)} |`)].join('\n');
 }
