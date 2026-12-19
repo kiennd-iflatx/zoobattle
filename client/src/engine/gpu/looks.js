@@ -15,7 +15,7 @@
 import * as THREE from 'three/webgpu';
 import {
   Fn, If, Loop, Break, Discard, vec2, vec3, vec4, float, int, mat3, select, max, abs, dot, mix, smoothstep, step, mod, pow,
-  normalize, clamp, fract, sin, cos, varying, attribute, vertexColor, diffuseColor, materialColor,
+  normalize, cross, clamp, fract, sin, cos, varying, attribute, vertexColor, diffuseColor, materialColor,
   materialReference, referenceBuffer, reference, uniformArray, normalView, positionView, positionWorld, positionLocal, positionGeometry,
   normalLocal, positionViewDirection, modelWorldMatrix, cameraViewMatrix, cameraWorldMatrix, cameraProjectionMatrix, cameraPosition,
   screenCoordinate, texture, uv, ivec2, textureLoad,
@@ -230,6 +230,14 @@ const gpEuler = r => {
     vec3(d, b.mul(c).negate(), a.mul(c)));
 };
 const ID3 = () => mat3(vec3(1, 0, 0), vec3(0, 1, 0), vec3(0, 0, 1));
+// +y turned along d (gpAlign; a still piece stands up)
+const gpAlign = d => {
+  const l = d.length(), y = select(l.lessThan(1e-5), vec3(0, 1, 0), d.div(max(l, 1e-5)));
+  const x = normalize(cross(select(abs(y.y).lessThan(0.99), vec3(0, 1, 0), vec3(1, 0, 0)), y));
+  return mat3(x, y, cross(x, y));
+};
+// grows in over the first 15 %, shrinks over the last 30 % (gpPop)
+const gpPop = u => max(0.01, u.div(0.15).min(1).mul(select(u.greaterThan(0.7), float(1).sub(u.sub(0.7).div(0.3)), float(1))));
 function gpuParticle(kind, glow, ctx) {
   const T = shared(hookUniforms(ctx.material).uGpTime, 'float');
   const A = attribute('gpA', 'vec4'), B = attribute('gpB', 'vec4'), C = attribute('gpC', 'vec4'), D = attribute('gpD', 'vec4'), E = attribute('gpE', 'vec4');
@@ -244,6 +252,20 @@ function gpuParticle(kind, glow, ctx) {
     P = A.xyz.add(vec3(B.x.mul(h), B.y.mul(age), B.z.mul(h)));
     R = gpEuler(vec3(D.w, E.x.add(D.z.mul(age)), 0));
     S = D.x.add(D.y.sub(D.x).mul(float(1).sub(slow.mul(slow)))); AL = C.w.mul(pow(max(slow, 0), 1.4));
+  } else if (kind === GP_KINDS.swirl) {
+    // going round A (gpu-particles.js swirl), radius eased out, rising
+    const ang = E.x.add(D.w.mul(age)), rr = D.y.add(D.z.sub(D.y).mul(float(1).sub(float(1).sub(u).mul(float(1).sub(u)))));
+    P = A.xyz.add(vec3(cos(ang).mul(rr), B.y.mul(age), sin(ang).mul(rr)));
+    R = gpEuler(vec3(E.y.mul(age), ang.negate(), 0));
+    S = D.x.mul(gpPop(u)); AL = C.w;
+  } else if (kind === GP_KINDS.streak) {
+    // flying like a spark (ease 0) or slowing to a stop (ease 1), pointing along its flight (gpu-particles.js streak)
+    const eased = E.z.greaterThan(0.5);
+    const h = age.sub(age.mul(age).div(dur.mul(2)));
+    const ballistic = vec3(A.x.add(B.x.mul(age)), max(E.y, A.y.add(B.y.mul(age)).sub(E.x.mul(0.5).mul(age).mul(age))), A.z.add(B.z.mul(age)));
+    P = select(eased, A.xyz.add(B.xyz.mul(h)), ballistic);
+    R = gpAlign(select(eased, B.xyz, vec3(B.x, B.y.sub(E.x.mul(age)), B.z)));
+    S = D.x.mul(gpPop(u)); AL = C.w;
   } else if (kind === GP_KINDS.spark) {
     P = vec3(A.x.add(B.x.mul(age)), max(E.y, A.y.add(B.y.mul(age)).sub(age.mul(age).mul(SPARK_G / 2))), A.z.add(B.z.mul(age)));
     R = gpEuler(vec3(D.z.add(D.y.mul(age)), D.w.add(D.y.mul(age)), 0));
@@ -280,7 +302,10 @@ function gpuParticle(kind, glow, ctx) {
     position: p => Fn(() => {
       normalLocal.assign(R.mul(normalLocal));
       // a ring's inner edge (made at 0.5) moved to 1 − its width (gpShape)
-      const q = kind === GP_KINDS.ring ? p.mul(float(1).sub(D.z.mul(float(1).sub(p.xz.length())).mul(2)).div(max(p.xz.length(), 1e-4))) : p;
+      // a streak stretched along its y: length / width, shorter as it slows with ease 1 (gpShape)
+      const q = kind === GP_KINDS.ring ? p.mul(float(1).sub(D.z.mul(float(1).sub(p.xz.length())).mul(2)).div(max(p.xz.length(), 1e-4)))
+        : kind === GP_KINDS.streak ? vec3(p.x, p.y.mul(D.y.div(max(D.x, 1e-4)).mul(select(E.z.greaterThan(0.5), max(0.3, float(1).sub(u)), float(1)))), p.z)
+        : p;
       return R.mul(q.mul(S)).add(P);
     })(),
     diffuse: () => {

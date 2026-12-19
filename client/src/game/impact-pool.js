@@ -6,7 +6,7 @@
  * screen, no mesh, material or GPU buffer made per blow, nothing stepped per frame (a blow riding a model only has its
  * place rewritten).
  *
- *   addImpact({ at, size, rate, still, parts })   parts: [{ geo, kind: 0 body | 1 shard | 2 chip, p: [4], q: [4] }]
+ *   addImpact({ at, size, rate, still, parts })   parts: [{ geo, kind: 0 body | 1 shard | 2 chip, p: [4], q: [4], s (× its size) }]
  *       body  p = [0, ox, oy, oz] (the layer's offset), shrinks by the core scale
  *       shard p = [1, angle, from, far], q = [late, spin]
  *       chip  p = [2, angle, far, spin], q = [size]
@@ -107,9 +107,9 @@ export function addImpact({ at, size, rate, still, parts, follow = null }) {
   for (let i = live.length - 1; i >= 0; i--) { const b = live[i]; if (b.start < start + n && b.start + b.count > start) live.splice(i, 1); }
   let o = start * STRIDE;
   for (const p of parts) {
-    const P = p.geo.attributes.position, C = p.geo.attributes.color;
+    const P = p.geo.attributes.position, C = p.geo.attributes.color, k = p.s || 1; // s: a shared piece's size (fx.js shards)
     for (let v = 0; v < P.count; v++, o += STRIDE) {
-      arr[o] = P.getX(v); arr[o + 1] = P.getY(v); arr[o + 2] = P.getZ(v);
+      arr[o] = P.getX(v) * k; arr[o + 1] = P.getY(v) * k; arr[o + 2] = P.getZ(v) * k;
       arr[o + 3] = C.getX(v); arr[o + 4] = C.getY(v); arr[o + 5] = C.getZ(v);
       arr[o + 6] = at.x; arr[o + 7] = at.y; arr[o + 8] = at.z; arr[o + 9] = now;
       arr[o + 10] = size; arr[o + 11] = rate; arr[o + 12] = still ? 1 : 0; arr[o + 13] = 0;

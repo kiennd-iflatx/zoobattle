@@ -153,6 +153,20 @@ function lumpy(geo, by) {
   return geo;
 }
 let chipGeo = null; // shared by every blow
+/**
+ * The shards of a blow: lumps of unit size kept per ramp, way on screen (8 steps: the facets' tones depend on it) and
+ * one of SHARD_KINDS shapes, built once and sized per blow (impact-pool `s`): a blow builds no lump of its own (they
+ * were most of its cost: a crowded fight starts several blows a second).
+ */
+const SHARD_KINDS = 4, shardGeos = new Map();
+function shardGeo(ramp, angle) {
+  const step = ((Math.round(angle / (TAU / 8)) % 8) + 8) % 8, kind = (Math.random() * SHARD_KINDS) | 0;
+  const key = ramp.join() + '|' + step + '|' + kind;
+  let g = shardGeos.get(key);
+  if (!g) { g = facets(lumpy(new THREE.IcosahedronGeometry(1, 0), 0.2).scale(1.5, 0.9, 0.9), ramp, step * TAU / 8); shardGeos.set(key, g); }
+  return g;
+}
+const chipGeos = new Map(); // a recoloured blow's chips (fxImpact `ramps`), one geometry per ramp, kept
 const vCam = new THREE.Vector3(), qCam = new THREE.Quaternion();
 
 /** The way `dir` {x, z} on the ground points on the screen, as an angle (a random one without it). */
@@ -169,28 +183,36 @@ function screenAngle(dir) {
  * Object3D): it rides along with it (a mount knocked away takes it). Its pieces are built here once and played by
  * the GPU in the shared impact pool (game/impact-pool.js: one draw call for every blow, nothing per frame).
  */
-export function fxImpact(x, y, z, { dir = null, size = 0.8, big = false, follow = null } = {}) {
+// ramps { outer, mid, core } (three tones each, light to dark): the splash in other colours (skill-fx/vfx-play.js: an
+// element's hit); default the orange, amber and white of an ordinary blow
+export function fxImpact(x, y, z, { dir = null, size = 0.8, big = false, follow = null, ramps = null } = {}) {
   const w = getWorld();
   if (!w) return;
   chipGeo = chipGeo || facets(new THREE.IcosahedronGeometry(0.1, 0), RAMP.orange);
+  const R = ramps ? { orange: ramps.outer, amber: ramps.mid, white: ramps.core } : RAMP;
+  let chips = chipGeo;
+  if (ramps) {
+    const key = ramps.outer.join();
+    chips = chipGeos.get(key);
+    if (!chips) { chips = facets(new THREE.IcosahedronGeometry(0.1, 0), ramps.outer); chipGeos.set(key, chips); }
+  }
   const to = screenAngle(dir), still = calm(), parts = [];
   const plan = splashPlan(big ? 8 : 6 + (Math.random() < 0.5 ? 1 : 0));
-  for (const [ramp, k, h, z0] of [[RAMP.orange, 1, 0.2, 0], [RAMP.amber, 0.74, 0.24, 0.12], [RAMP.white, 0.48, 0.2, 0.26]]) {
+  for (const [ramp, k, h, z0] of [[R.orange, 1, 0.2, 0], [R.amber, 0.74, 0.24, 0.12], [R.white, 0.48, 0.2, 0.26]]) {
     parts.push({ geo: facets(splash(plan, to, k, h), ramp), p: [0, Math.cos(to) * (1 - k) * 0.12, Math.sin(to) * (1 - k) * 0.12, z0], q: [] });
   }
   // Weak devices (low quality, reduce motion): every other corner throws a shard
   const few = share() < 1;
   plan.filter((_, i) => !few || i % 2 === 0).forEach(([turn, reach]) => {
     const angle = to + turn + between(-0.2, 0.2), front = (Math.cos(turn) + 1) / 2, d = reach * between(0.1, 0.2);
-    const tint = Math.random(), ramp = tint < 0.4 ? RAMP.white : tint < 0.75 ? RAMP.amber : RAMP.orange;
-    const geo = facets(lumpy(new THREE.IcosahedronGeometry(d, 0), 0.2).scale(1.5, 0.9, 0.9), ramp, angle);
+    const tint = Math.random(), ramp = tint < 0.4 ? R.white : tint < 0.75 ? R.amber : R.orange;
     const far = between(0.3, 0.55) + 0.45 * front, late = between(0, 0.25), spin = between(-1.2, 1.2);
-    parts.push({ geo, p: [1, angle, reach * 0.5, far], q: [late, spin] });
+    parts.push({ geo: shardGeo(ramp, angle), s: d, p: [1, angle, reach * 0.5, far], q: [late, spin] });
   });
   const nc = still ? 0 : Math.max(2, Math.round((big ? 8 : 5) * share()));
   for (let i = 0; i < nc; i++) {
     const a = to + between(-1.2, 1.2), far = between(0.6, 1.5), spin = between(6, 14), s = between(0.6, 1.35);
-    parts.push({ geo: chipGeo, p: [2, a, far, spin], q: [s] });
+    parts.push({ geo: chips, p: [2, a, far, spin], q: [s] });
   }
   addImpact({ at: new THREE.Vector3(x, y, z), size, rate: big ? 1 / 1.15 : 1, still, parts, follow });
 }

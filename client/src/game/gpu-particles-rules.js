@@ -14,10 +14,17 @@
  *          (spirit-summon.js parts: CHIP_FLOOR, restitution CHIP_BOUNCE, ×0.6 sideways per bounce) or, without
  *          gravity, sways side to side (confetti); turns about x (spin) and y (0.7 spin), shrinks over its last
  *          30 %; the colour is unlit (MeshBasic)
+ *   swirl  B = [0, rise, 0, dur], D = [size, r0, r1, turn], E = [phase, tumble]   a toon box going round the point A
+ *          (angle phase + turn·age, radius r0 → r1 eased out), rising `rise` m/s; pops in over its first 15 %, shrinks
+ *          over its last 30 % (a charge swirling in, an aura, embers round a body, a heal spiral)
+ *   streak D = [width, length], E = [grav, floor, ease]   an unlit box stretched `length` along its flight: with ease 0
+ *          it flies like a spark (gravity grav, ≥ floor, pointing along its velocity), with ease 1 it slows to a stop
+ *          over its life (reaching A + B·dur/2) and shortens as it slows (speed lines, rays drawn in, a bolt, rain);
+ *          pops in and shrinks like the swirl
  * u = age / dur. Outside [0, dur) a particle is drawn at zero size (nothing rasterised).
  */
 
-export const KINDS = { ring: 0, puff: 1, spark: 2, chip: 3 };
+export const KINDS = { ring: 0, puff: 1, spark: 2, chip: 3, swirl: 4, streak: 5 };
 /** Floats per record: 5 vec4. */
 export const REC = 20;
 /** Gravity of the sparks (m/s², fx.js). */
@@ -72,6 +79,30 @@ export class Slots {
 
 /** The ease of the rings (fx.js): 1 − (1 − u)². */
 export const easeOut = u => 1 - (1 - u) * (1 - u);
+/** Size share of a swirl / streak piece at u: grows in over the first 15 %, shrinks over the last 30 %. */
+export const popShrink = u => Math.max(0.01, Math.min(1, u / 0.15) * (u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1));
+const a0 = rec => rec[11];
+
+/**
+ * A streak at `age`: where it is, the way it points (unit {dx, dy, dz}) and how long it is drawn (its length × the
+ * share left of its speed with ease 1, never under 0.3).
+ */
+export function streakAt(rec, age) {
+  const [x, y, z, , vx, vy, vz, dur, , , , , , d1, , , g, floor, ease] = rec;
+  const u = age / dur;
+  let px, py, pz, dx = vx, dy = vy, dz = vz, len = d1;
+  if (ease > 0.5) {
+    const h = age - age * age / (2 * dur);
+    px = x + vx * h; py = y + vy * h; pz = z + vz * h;
+    len = d1 * Math.max(0.3, 1 - u);
+  } else {
+    px = x + vx * age; pz = z + vz * age;
+    py = Math.max(floor, y + vy * age - 0.5 * g * age * age);
+    dy = vy - g * age;
+  }
+  const n = Math.hypot(dx, dy, dz) || 1;
+  return { x: px, y: py, z: pz, dx: dx / n, dy: dy / n, dz: dz / n, len };
+}
 
 /**
  * A chip's height `age` s after its start, falling with `grav` (m/s², down) and bouncing off CHIP_FLOOR
@@ -104,6 +135,14 @@ export function particleAt(kind, rec, age) {
     return { x: x + vx * h, y: y + vy * age, z: z + vz * h, rx: d3, ry: e0 + d2 * age, rz: 0, s: d0 + (d1 - d0) * (1 - slow * slow), alpha: a * Math.pow(slow, 1.4) };
   }
   const shrink = u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1;
+  if (kind === KINDS.swirl) {
+    const a = e0 + d3 * age, r = d1 + (d2 - d1) * easeOut(u);
+    return { x: x + Math.cos(a) * r, y: y + vy * age, z: z + Math.sin(a) * r, rx: e1 * age, ry: -a, rz: 0, s: d0 * popShrink(u), alpha: a0(rec) };
+  }
+  if (kind === KINDS.streak) {
+    const st = streakAt(rec, age);
+    return { ...st, rx: 0, ry: 0, rz: 0, s: d0 * popShrink(u), alpha: a0(rec) };
+  }
   if (kind === KINDS.spark) {
     return {
       x: x + vx * age, y: Math.max(e1, y + vy * age - 0.5 * SPARK_G * age * age), z: z + vz * age,

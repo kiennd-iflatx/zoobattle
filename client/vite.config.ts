@@ -371,6 +371,7 @@ export default defineConfig({
         spiritLab: path.resolve(__dirname, 'spirit-lab.html'), // dev page: every Linh Thú model, live (src/spirit-lab.js), not linked from the game
         soundLab: path.resolve(__dirname, 'sound-lab.html'), // dev page: every sample sound candidate next to the synth, with its effect (src/sound-lab.js), not linked from the game
         skillFxLab: path.resolve(__dirname, 'skill-fx-lab.html'), // dev page: every skill effect recipe × element × tier (src/skill-fx-lab.js), not linked from the game
+        vfxLab: path.resolve(__dirname, 'vfx-lab.html'), // dev page: every code-name effect of game/skill-fx/vfx-names.js with filters and measures (src/vfx-lab.js), not linked from the game
         characterLab: path.resolve(__dirname, 'character-lab.html'), // dev page: a data-built character (Nana) with every animation and face (src/character-lab), not linked from the game
         skillLab: path.resolve(__dirname, 'skill-lab.html'), // dev page: the 3D approach to a skill on one board (src/skill-lab/), not linked from the game
         reviewLab: path.resolve(__dirname, 'review-lab.html'), // dev page: every 3D creature, idle and its skill (src/review-lab.js), not linked from the game
