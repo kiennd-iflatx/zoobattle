@@ -404,6 +404,7 @@ export default defineConfig({
         soundLab: path.resolve(__dirname, 'sound-lab.html'), // dev page: every sample sound candidate next to the synth, with its effect (src/sound-lab.js), not linked from the game
         skillFxLab: path.resolve(__dirname, 'skill-fx-lab.html'), // dev page: every skill effect recipe × element × tier (src/skill-fx-lab.js), not linked from the game
         vfxLab: path.resolve(__dirname, 'vfx-lab.html'), // dev page: every code-name effect of game/skill-fx/vfx-names.js with filters and measures (src/vfx-lab.js), not linked from the game
+        filmLab: path.resolve(__dirname, 'film-lab.html'), // dev page: the live view's film look (game/live-view/film) on a small homestead, each effect on/off, hour, shot, cost (src/film-lab.js), not linked from the game
         directorLab: path.resolve(__dirname, 'director-lab.html'), // dev page: the live view's film director (game/live-view/director) on the homestead with Nana's made-up day, each shot, the log of cuts, ×4 (src/director-lab.js), not linked from the game
         homeLab: path.resolve(__dirname, 'home-lab.html'), // dev page: the new yard pieces and furniture next to the old ones, day / night, quality, draw calls (src/home-lab.js), not linked from the game
         characterLab: path.resolve(__dirname, 'character-lab.html'), // dev page: a data-built character (Nana) with every animation and face (src/character-lab), not linked from the game

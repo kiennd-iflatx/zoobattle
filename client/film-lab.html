@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Phòng thử chất phim — MadZoo: Spirit Beast Duel</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500..900&display=swap">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #dce5ef; color: #33261a;
+      font-family: Nunito, sans-serif; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+    #stage { position: fixed; inset: 0; background: #000; }
+    #stage canvas { display: block; width: 100%; height: 100%; }
+    #panel { position: fixed; z-index: 20; left: calc(8px + env(safe-area-inset-left, 0px)); top: calc(8px + env(safe-area-inset-top, 0px));
+      width: min(360px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto;
+      background: #fff8e7; border: 3px solid #4a3320; border-radius: 12px;
+      box-shadow: 0 5px 0 #4a3320, 0 12px 18px rgba(50, 35, 20, .2); padding: 8px 10px 10px; }
+    #panel .title { display: block; font-weight: 900; font-size: 16px; }
+    #panel h3 { margin: 8px 0 5px; font-size: 13px; font-weight: 900; }
+    #panel .btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    #panel button { font: 800 13px/1 Nunito, sans-serif; color: #33261a; background: #f3e8cc; border: 2px solid #4a3320;
+      border-radius: 8px; padding: 7px 9px; box-shadow: 0 3px 0 #4a3320; cursor: pointer; min-height: 34px; }
+    #panel button:active { transform: translateY(3px); box-shadow: 0 0 0 #4a3320; }
+    #panel button.on { background: #ffd23f; }
+    #panel button.sig { border-color: #b8860b; box-shadow: 0 3px 0 #b8860b; }
+    #panel .names button { font-size: 12px; min-height: 30px; padding: 6px 7px; }
+    #panel .desc { font-size: 12px; margin-top: 6px; min-height: 16px; }
+    #meter { position: fixed; z-index: 20; right: calc(8px + env(safe-area-inset-right, 0px)); top: calc(8px + env(safe-area-inset-top, 0px));
+      background: #fff8e7; border: 3px solid #4a3320; border-radius: 12px; padding: 6px 10px; font: 800 12px/1.45 Nunito, sans-serif;
+      box-shadow: 0 5px 0 #4a3320; min-width: 200px; max-height: calc(100dvh - 16px); overflow: auto; }
+    #meter table { border-collapse: collapse; font-size: 11px; }
+    #meter td, #meter th { padding: 1px 5px; text-align: right; }
+    #meter td:first-child, #meter th:first-child { text-align: left; }
+    #meter tr.on { background: #ffd23f; }
+    #meter b { font-weight: 900; }
+    @media (max-width: 700px) { #panel { width: calc(100vw - 16px); max-height: 40vh; } #meter { top: auto; bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="panel"></div>
+  
+  <script type="module" src="/src/film-lab.js"></script>
+</body>
+</html>
