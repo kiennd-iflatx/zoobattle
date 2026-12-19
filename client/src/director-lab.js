@@ -28,7 +28,8 @@ import './game/species-extra.js';
 import './game/life-acts.js';
 import { LOOK, glowMats } from './game/ambience.js';
 import { Settings } from './game/settings.js';
-import { runFrameHooks } from './game/frame-hooks.js';
+import { runFrameHooks, onFrame } from './game/frame-hooks.js';
+import { createFilmLook, mountFilmPanel } from './game/live-view/film/index.js';
 import { updateFx } from './game/fx.js';
 import { attachHomestead } from './game/homestead/index.js';
 import { rng, PAL, vary, pick } from './game/homestead/paint.js';
@@ -257,6 +258,17 @@ function drawLog() {
   el.innerHTML = cuts.slice(-16).reverse().map(c => `<li><b>${c.t.toFixed(1)}s</b> ${c.from || '–'} → <b>${c.to}</b> <i>${reasonText(c.reason)}${c.transition !== 'cut' ? ` (${c.transition === 'fade' ? 'mờ dần' : c.transition === 'black' ? 'tối đen' : c.transition})` : ''}${c.turn != null && c.transition === 'cut' ? ` · ${c.turn}°` : ''}${c.wait != null ? ` · chờ ${c.wait}s` : ''}</i></li>`).join('');
 }
 const meter = { ms: 0, calls: 0, tris: 0, n: 0, acc: 0 };
+
+/* ── The film look (game/live-view/film): the live tab's picture; each cut tells it the shot, each part of the day its hour ── */
+const film = createFilmLook(engine); // its own frame hook (runFrameHooks below, before draw)
+const PHASE_HOUR = { morning: 8, noon: 12, afternoon: 16, evening: 18.5, night: 22 };
+let filmPhase = null;
+mountFilmPanel(document.getElementById('film-panel'), film, { measure: () => meter });
+onFrame('dirlab.film', () => {
+  const cur = ctl.director.current;
+  film.setShot(cur ? cur.type : 'WIDE');
+  if (sim.phase !== filmPhase) { filmPhase = sim.phase; if (PHASE_HOUR[sim.phase] !== undefined) film.setHour(PHASE_HOUR[sim.phase]); } // (the panel's hour slider wins until the next part of the day)
+}, { order: 999 });
 function drawNow(out) {
   const cur = ctl.director.current, st = ctl.stats(), b = BEATS[sim.beat];
   const el = document.getElementById('now');
