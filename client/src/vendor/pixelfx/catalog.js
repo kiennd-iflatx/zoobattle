@@ -27,6 +27,7 @@ export const CATALOG = {
   'pickups/heart-pickup': () => import('./src/fx/pickups/heart-pickup.js'),
   'spawn/poof': () => import('./src/fx/spawn/poof.js'),
   'spawn/respawn-beam': () => import('./src/fx/spawn/respawn-beam.js'),
+  'status/bandaged': () => import('./src/fx/status/bandaged.js'),
   'status/burning': () => import('./src/fx/status/burning.js'),
   'status/charmed': () => import('./src/fx/status/charmed.js'),
   'status/confused': () => import('./src/fx/status/confused.js'),

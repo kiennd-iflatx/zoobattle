@@ -10,15 +10,17 @@ jest.mock('../game/fx.js', () => ({ fxImpact: jest.fn(), fxSparks: jest.fn(), fx
 jest.mock('../game/brawl-fx/words.js', () => ({ createWords: () => ({ pop() {}, update() {}, clear() {}, dispose() {}, get live() { return 0; } }) }));
 const mockSkill = { impact: [], ring: [] };
 jest.mock('../game/skill-fx/index.js', () => ({ impact: (el, at, k) => mockSkill.impact.push([el, k]), playSkillFx: o => mockSkill.ring.push(o.element) }));
+const mockVfx = [];
+jest.mock('../game/skill-fx/vfx-play.js', () => ({ playVfx: (name, o) => { mockVfx.push({ name, o }); return {}; } }));
 const { createBrawlFx } = require('../game/brawl-fx/index.js');
 const { createFighters, styleOf } = require('../game/brawl-fx/fighter.js');
 
 const fail = (what, saw, exp) => { if (saw !== exp) throw new Error(`FAIL ${what}: saw ${JSON.stringify(saw)} expected ${JSON.stringify(exp)}`); };
 const toonMat = p => new THREE.MeshBasicMaterial({ color: p.color });
-function setup(quality = 'medium') {
+function setup(quality = 'medium', look = { vfx: { mix: 0, sigChance: 0 } }) { // (the older bursts only, unless a test asks for the new ones)
   const root = new THREE.Group(), world = new THREE.Group(), sounds = [];
   const fx = createBrawlFx({ root, toonMat, quality, onSound: n => sounds.push(n) });
-  const ring = createFighters({ fx, quality });
+  const ring = createFighters({ fx, quality, look });
   const beast = (x, z) => {
     const g = new THREE.Group();
     g.add(new THREE.Mesh(new THREE.BoxGeometry(1, 0.8, 0.6), new THREE.MeshBasicMaterial()));
@@ -33,7 +35,7 @@ function setup(quality = 'medium') {
 }
 
 describe('the fighters', () => {
-  beforeEach(() => { mockSkill.impact.length = 0; mockSkill.ring.length = 0; });
+  beforeEach(() => { mockSkill.impact.length = 0; mockSkill.ring.length = 0; mockVfx.length = 0; });
   it('a card role picks its blow family (the battle\'s roleOf)', () => {
     fail('flier', styleOf('tank', true), 'bird');
     fail('tank', styleOf('tank', false), 'tank');
@@ -70,6 +72,43 @@ describe('the fighters', () => {
     const x = v.g.position.x;
     S.ring.leave(v); S.fx.release(v);
     fail('the slide is its place', v.g.position.x, x);
+  });
+  it('new code-named effects: a strong blow plays <element>.impact.<tier> by rarity (mix 1), the older burst when mix is 0', () => {
+    const S = setup('high', { vfx: { mix: 1, sigChance: 0 } }), g = S.ring.group({ loud: true });
+    const u = S.mk(-1.2, 0), v = S.mk(1, 0);
+    S.ring.enter(g, u, { side: 0, mass: 1, element: 'hoa', rarity: 'legendary', role: 'bruiser' });
+    S.ring.enter(g, v, { side: 1, mass: 1, element: 'moc', role: 'pack' });
+    S.ring.strike(g, u, v, { level: 1 });
+    S.run(2);
+    const names = mockVfx.map(m => m.name);
+    if (!names.length) throw new Error('FAIL new impact: saw none expected hoa.impact.3');
+    for (const n of names) fail('name', n, 'hoa.impact.3');
+    fail('no older burst', mockSkill.impact.length, 0);
+  });
+  it('signature skills: random strong blows of a drawn fight play one of the element\'s two, one per fight each 5 s, 2 at once in the room, none at low or in a far fight', () => {
+    const play = (quality, loud, groups = 1) => {
+      mockVfx.length = 0;
+      const S = setup(quality, { vfx: { mix: 0, sigChance: 1 } }), rs = [];
+      for (let k = 0; k < groups; k++) {
+        const g = S.ring.group({ x: k * 30, loud });
+        const u = S.mk(k * 30 - 1.2, 0), v = S.mk(k * 30 + 1, 0);
+        S.ring.enter(g, u, { side: 0, mass: 1, element: 'tho', role: 'bruiser' });
+        S.ring.enter(g, v, { side: 1, mass: 1, element: 'kim', role: 'pack' });
+        rs.push([g, u, v]);
+      }
+      for (const [g, u, v] of rs) S.ring.strike(g, u, v, { level: 1 });
+      S.run(1.2);
+      for (const [g, u, v] of rs) S.ring.strike(g, u, v, { level: 1 });
+      S.run(1.2);
+      return mockVfx.filter(m => m.name.includes('.sig.'));
+    };
+    const one = play('high', true);
+    fail('one per fight in 5 s', one.length, 1);
+    if (!/^tho\.sig\.(spikes|quake)$/.test(one[0].name)) throw new Error(`FAIL signature of its element: saw ${one[0].name} expected tho.sig.*`);
+    fail('shake hook', typeof one[0].o.onShake, 'function');
+    fail('low quality', play('low', true).length, 0);
+    fail('far fight', play('high', false).length, 0);
+    fail('3 fights at once, 2 on screen', play('high', true, 3).length, 2);
   });
   it('a winner hops, a loser sits; the scale-up eases in and is undone on release; drop lets all go', () => {
     const S = setup(), g = S.ring.group({});

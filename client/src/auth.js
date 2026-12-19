@@ -82,7 +82,7 @@ async function linkPortal() {
 
 /** The CrazyGames user logs in or out while the page is open: link (or drop) and start again on that account. */
 function watchPortal() {
-  Portal.onAccount(async () => { portalRefused = false; await linkPortal(); location.reload(); });
+  Portal.onAccount(async () => { portalRefused = false; await linkPortal(); window.__zooReportIssue?.('reload', 'reload: portal account changed', ''); location.reload(); });
 }
 
 /**
@@ -94,7 +94,7 @@ async function adoptDevice() {
     const res = await fetch('/auth/device/adopt', { method: 'POST', credentials: 'same-origin', headers: authHeaders() });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) return false;
-    if (data.merged) { keepDeviceToken(null); location.reload(); return true; }
+    if (data.merged) { keepDeviceToken(null); window.__zooReportIssue?.('reload', 'reload: device account merged', ''); location.reload(); return true; }
     if (data.reason === 'noDevice') keepDeviceToken(null); // the server does not know it (any more)
     else if (!localStorage.getItem(DEVICE_KEY + '.noted')) { deviceNote = 'kept'; localStorage.setItem(DEVICE_KEY + '.noted', '1'); }
     return false;

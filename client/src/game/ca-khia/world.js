@@ -1,7 +1,7 @@
 /**
  * Cà khịa in the world (downloaded by ./plugin.js the first time one is in Sở Thú, or bandaged at home): the fights acted out
- * (./show.js on game/brawl-fx and its fighters), the people round them (./crowd.js), my own fight's camera (./camera.js), the bandage look on every bandaged squad here (./bandage.js: in Sở Thú anyone's from the room's
- * marks, at home my own Linh Thú while my bandage lasts; a poof when it comes off), the titles under the names (./titles.js), the
+ * (./show.js on game/brawl-fx and its fighters), the people round them (./crowd.js), the bandage look on every bandaged squad here (./bandage.js: in Sở Thú anyone's from the room's
+ * marks, in a home its Linh Thú while the owner's bandage lasts (mine from op 'me', a visited owner's from op 'home'); a poof when it comes off), the titles under the names (./titles.js), the
  * "Giúp {tên}" buttons by a fight still open to helpers, the walk of a "Trả đũa". One frame hook, after the game's poses.
  *   start(where) · reset(where) · heard(what, data) · revenge(agent, go)
  */
@@ -24,13 +24,13 @@ import { el } from '../../ui2/dom.js';
 import { listen } from '../../ui2/live.js';
 import { t, shownName } from '../../i18n.js';
 import { worldNow } from '../server-clock.js';
-import { HELP_SHOW_M } from './rules.js';
+import { HELP_SHOW_M, homeBandOf } from './rules.js';
 import { createShow } from './show.js';
 import { createBandages } from './bandage.js';
 import { createTitles } from './titles.js';
-import { cameraStep, cameraRelease } from './camera.js';
 import { createCrowd } from './crowd.js';
 import { warmSkillFx, ELEMENTS } from '../skill-fx/index.js';
+import { preloadVfx } from '../skill-fx/vfx-play.js';
 import { S } from './state.js';
 import './sounds.js';
 
@@ -56,6 +56,7 @@ function build(w) {
     setTimeout(() => {
       if (builtFor !== w || getWorld() !== w) return;
       warmFx(); // (the new instanced pieces' shaders compiled before the first fight)
+      if (quality !== 'low') preloadVfx().catch(() => {}); // (the code-named effects' films, loaded and baked ahead)
       warmSkillFx(ELEMENTS.map(element => ({ recipe: 'ring', element }))).catch(() => {}); // (the element bursts of the big blows, loaded and baked a slice at a time)
     }, 600);
   }
@@ -66,7 +67,7 @@ function drop() {
   if (crowd) { crowd.clear(); crowd = null; }
   if (titles) titles.clear();
   banded = []; owners.clear(); builtFor = null;
-  hideHelp(); cameraRelease();
+  hideHelp();
 }
 
 /* ── The "Giúp" buttons by a fight open to helpers ───────── */
@@ -132,10 +133,13 @@ function look(now) {
       next.set(`a:${agent}`, { band: mk.band || 0, beasts: squad, mine: agent === me() });
       if (mk.band > now) for (const a of squad) if (!show || !show.busy(a)) list.push(a);
     }
-  } else if (where === 'home' && w && S.me) {
-    const mine = (w.animals || []).filter(a => a.isSpirit && a.g && (!S.mySquad.length || S.mySquad.includes(a.type)));
-    next.set('me', { band: S.me.band || 0, beasts: mine, mine: true });
-    if (S.me.band > now) list.push(...mine);
+  } else {
+    const hb = homeBandOf(where, S.me, S.home, now); // a home: its Linh Thú (the yard, the pen) wear the owner's bandage
+    if (hb) {
+      const beasts = w ? (w.animals || []).filter(a => a.isSpirit && a.g) : [];
+      next.set(hb.key, { band: hb.band, beasts, mine: hb.mine });
+      if (hb.on) list.push(...beasts);
+    }
   }
   // a bandage that came off since: a poof on each of its beasts
   for (const [key, was] of owners) {
@@ -160,7 +164,6 @@ function frame(dt) {
   if (performance.now() >= nextLook) { nextLook = performance.now() + LOOK_MS; look(now); }
   if (show) show.frame(dt);
   if (show && crowd && where === 'zoo') crowd.frame(dt, show.runs(), now);
-  cameraStep(dt, where === 'zoo' && show ? show.mine() : null);
   if (bands) bands.update(banded, dt, time);
   const eng = getEngine();
   if (where === 'zoo' && eng && eng.camera) {
@@ -201,7 +204,7 @@ export function reset(w) {
   if (show) show.release();
   if (titles) titles.clear();
   if (crowd) crowd.clear();
-  hideHelp(); cameraRelease();
+  hideHelp();
   nextLook = 0;
 }
 export function heard(what, d) {

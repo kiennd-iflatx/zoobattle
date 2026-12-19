@@ -15,7 +15,7 @@
 import * as THREE from 'three/webgpu';
 import {
   Fn, If, Loop, Break, Discard, vec2, vec3, vec4, float, int, mat3, select, max, abs, dot, mix, smoothstep, step, mod, pow,
-  normalize, clamp, fract, sin, cos, varying, attribute, vertexColor, diffuseColor, materialColor,
+  normalize, cross, clamp, fract, sin, cos, varying, attribute, vertexColor, diffuseColor, materialColor,
   materialReference, referenceBuffer, reference, uniformArray, normalView, positionView, positionWorld, positionLocal, positionGeometry,
   normalLocal, positionViewDirection, modelWorldMatrix, cameraViewMatrix, cameraWorldMatrix, cameraProjectionMatrix, cameraPosition,
   screenCoordinate, texture, uv, ivec2, textureLoad,
@@ -230,13 +230,26 @@ const gpEuler = r => {
     vec3(d, b.mul(c).negate(), a.mul(c)));
 };
 const ID3 = () => mat3(vec3(1, 0, 0), vec3(0, 1, 0), vec3(0, 0, 1));
+// +y turned along d (gpAlign; a still piece stands up)
+const gpAlign = d => {
+  const l = d.length(), y = select(l.lessThan(1e-5), vec3(0, 1, 0), d.div(max(l, 1e-5)));
+  const x = normalize(cross(select(abs(y.y).lessThan(0.99), vec3(0, 1, 0), vec3(1, 0, 0)), y));
+  return mat3(x, y, cross(x, y));
+};
+// a stake's turn: yaw about y, then tilt about its own x (gpYawTilt)
+const gpYawTilt = (y, t) => {
+  const cy = cos(y), sy = sin(y), ct = cos(t), st = sin(t);
+  return mat3(vec3(cy, 0, sy.negate()), vec3(0, 1, 0), vec3(sy, 0, cy)).mul(mat3(vec3(1, 0, 0), vec3(0, ct, st), vec3(0, st.negate(), ct)));
+};
+// grows in over the first 15 %, shrinks over the last 30 % (gpPop)
+const gpPop = u => max(0.01, u.div(0.15).min(1).mul(select(u.greaterThan(0.7), float(1).sub(u.sub(0.7).div(0.3)), float(1))));
 function gpuParticle(kind, glow, ctx) {
   const T = shared(hookUniforms(ctx.material).uGpTime, 'float');
   const A = attribute('gpA', 'vec4'), B = attribute('gpB', 'vec4'), C = attribute('gpC', 'vec4'), D = attribute('gpD', 'vec4'), E = attribute('gpE', 'vec4');
   const age = T.sub(A.w), dur = B.w, u = age.div(dur);
   const alive = age.greaterThanEqual(0).and(age.lessThan(dur));
   const shrink = select(u.greaterThan(0.7), float(1).sub(u.sub(0.7).div(0.3)), float(1));
-  let P, R, S, AL;
+  let P, R, S, AL, STREAK_L = float(0);
   if (kind === GP_KINDS.ring) {
     P = A.xyz; R = ID3(); S = D.x.add(D.y.sub(D.x).mul(float(1).sub(float(1).sub(u).mul(float(1).sub(u))))); AL = C.w.mul(float(1).sub(u));
   } else if (kind === GP_KINDS.puff) {
@@ -244,6 +257,34 @@ function gpuParticle(kind, glow, ctx) {
     P = A.xyz.add(vec3(B.x.mul(h), B.y.mul(age), B.z.mul(h)));
     R = gpEuler(vec3(D.w, E.x.add(D.z.mul(age)), 0));
     S = D.x.add(D.y.sub(D.x).mul(float(1).sub(slow.mul(slow)))); AL = C.w.mul(pow(max(slow, 0), 1.4));
+  } else if (kind === GP_KINDS.swirl) {
+    // going round A (gpu-particles.js swirl), radius eased out, rising
+    const ang = E.x.add(D.w.mul(age)), rr = D.y.add(D.z.sub(D.y).mul(float(1).sub(float(1).sub(u).mul(float(1).sub(u)))));
+    P = A.xyz.add(vec3(cos(ang).mul(rr), B.y.mul(age), sin(ang).mul(rr)));
+    R = gpEuler(vec3(E.y.mul(age), ang.negate(), 0));
+    S = D.x.mul(gpPop(u)); AL = C.w;
+  } else if (kind === GP_KINDS.streak) {
+    // gpu-particles.js streak, by mode: 0 a spark's flight, 1 slowing to a stop, 2 a still segment A → A + B growing in
+    // and flickering, 3 weaving round its line; pointing along its way
+    const m = E.z, h = age.sub(age.mul(age).div(dur.mul(2)));
+    const isWeave = m.greaterThan(2.5), isSeg = m.greaterThan(1.5).and(m.lessThan(2.5)), isEase = m.greaterThan(0.5).and(m.lessThan(1.5));
+    const ballistic = vec3(A.x.add(B.x.mul(age)), max(E.y, A.y.add(B.y.mul(age)).sub(E.x.mul(0.5).mul(age).mul(age))), A.z.add(B.z.mul(age)));
+    const side = normalize(vec3(B.z.negate(), 0, B.x).add(vec3(1e-5, 0, 0))), ph = D.w.mul(age).add(E.w);
+    const weave = A.xyz.add(B.xyz.mul(age)).add(side.mul(sin(ph).mul(D.z))).add(vec3(0, cos(ph).mul(D.z).mul(0.6), 0));
+    const weaveDir = B.xyz.add(side.mul(cos(ph).mul(D.z).mul(D.w))).sub(vec3(0, sin(ph).mul(D.z).mul(0.6).mul(D.w), 0));
+    const grow = u.div(0.12).min(1);
+    P = select(isWeave, weave, select(isSeg, A.xyz.add(B.xyz.mul(grow.mul(0.5))), select(isEase, A.xyz.add(B.xyz.mul(h)), ballistic)));
+    R = gpAlign(select(isWeave, weaveDir, select(isSeg.or(isEase), B.xyz, vec3(B.x, B.y.sub(E.x.mul(age)), B.z))));
+    const flick = select(E.w.greaterThan(0), float(0.35).add(float(0.65).mul(step(fract(age.mul(E.w)), 0.5))), float(1));
+    S = select(isSeg, D.x.mul(max(0.01, shrink)).mul(flick), D.x.mul(gpPop(u))); AL = C.w;
+    STREAK_L = select(isSeg, B.xyz.length().mul(grow), select(isEase, D.y.mul(max(0.3, float(1).sub(u))), D.y.mul(gpPop(u))));
+  } else if (kind === GP_KINDS.stake) {
+    // gpu-particles.js stake: in from above (speeding up) or below (an overshoot), tilt eased, shrinking from outT
+    const k = clamp(u.div(max(E.x, 1e-3)), 0, 1), m = k.sub(1);
+    const e = select(B.y.greaterThan(0), k.mul(k), float(1).add(m.mul(m).mul(m).mul(2.70158)).add(m.mul(m).mul(1.70158)));
+    P = A.xyz.add(vec3(0, B.y.mul(float(1).sub(e)), 0));
+    R = gpYawTilt(B.x.add(B.z.mul(age)), D.z.add(D.w.sub(D.z).mul(float(1).sub(float(1).sub(k).mul(float(1).sub(k))))));
+    S = D.x.mul(select(u.greaterThan(E.y), max(0.001, float(1).sub(u.sub(E.y).div(max(float(1).sub(E.y), 1e-3)))), float(1))); AL = C.w;
   } else if (kind === GP_KINDS.spark) {
     P = vec3(A.x.add(B.x.mul(age)), max(E.y, A.y.add(B.y.mul(age)).sub(age.mul(age).mul(SPARK_G / 2))), A.z.add(B.z.mul(age)));
     R = gpEuler(vec3(D.z.add(D.y.mul(age)), D.w.add(D.y.mul(age)), 0));
@@ -279,9 +320,13 @@ function gpuParticle(kind, glow, ctx) {
   return {
     position: p => Fn(() => {
       normalLocal.assign(R.mul(normalLocal));
-      // a ring's inner edge (made at 0.5) moved to 1 − its width (gpShape)
-      const q = kind === GP_KINDS.ring ? p.mul(float(1).sub(D.z.mul(float(1).sub(p.xz.length())).mul(2)).div(max(p.xz.length(), 1e-4))) : p;
-      return R.mul(q.mul(S)).add(P);
+      // gpShape: a ring's inner edge (made at 0.5) moved to 1 − its width; a streak S wide and STREAK_L long; a stake
+      // stretched D.y along its height
+      const q = kind === GP_KINDS.ring ? p.mul(float(1).sub(D.z.mul(float(1).sub(p.xz.length())).mul(2)).div(max(p.xz.length(), 1e-4))).mul(S)
+        : kind === GP_KINDS.streak ? vec3(p.x.mul(S), p.y.mul(STREAK_L), p.z.mul(S))
+        : kind === GP_KINDS.stake ? vec3(p.x, p.y.mul(D.y), p.z).mul(S)
+        : p.mul(S);
+      return R.mul(q).add(P);
     })(),
     diffuse: () => {
       const vc = varying(C.xyz);

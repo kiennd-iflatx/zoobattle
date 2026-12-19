@@ -8,7 +8,7 @@ import * as THREE from 'three';
 const mockSaid = [];
 jest.mock('../ui/hud.js', () => ({ UI: { say: (m, text) => mockSaid.push([m.id, text]) } }));
 jest.mock('../i18n.js', () => ({ t: k => k }));
-const { createCrowd } = require('../game/ca-khia/crowd.js');
+const { createCrowd, turnToward, centreOf } = require('../game/ca-khia/crowd.js');
 const { Registry } = require('../engine/registry.js');
 const { RUN_MS } = require('../game/ca-khia/rules.js');
 
@@ -61,5 +61,38 @@ describe('the people round a fight', () => {
     fail('a watcher claps', clapped, true);
     fail('a far one does not', W.people.get(6).overlay, null);
     fail('walking me untouched', B.people.get(99).overlay, null);
+  });
+});
+
+describe('facing the fight', () => {
+  it('turnToward: the short way round, capped by the step, exact when close', () => {
+    fail('cap', turnToward(0, 2, 0.5), 0.5);
+    fail('short way over the seam', Math.round(turnToward(3, -3, 0.1) * 100) / 100, 3.1);
+    fail('arrives', turnToward(1, 1.2, 0.5), 1.2);
+  });
+  it('centreOf: the middle of the beasts as drawn, else the stand point', () => {
+    const b = (x, z) => ({ g: { position: { x, z } } });
+    const R = { stand: { x: 0, z: 0 }, beasts: new Map([[b(2, 0), {}], [b(6, 4), {}]]) };
+    fail('centroid', JSON.stringify(centreOf(R)), JSON.stringify({ x: 4, z: 2 }));
+    fail('none: stand', JSON.stringify(centreOf({ stand: { x: 1, z: 2 }, beasts: new Map() })), JSON.stringify({ x: 1, z: 2 }));
+  });
+  it('owners and watchers turn to the drifting centre at a capped rate; a walking player is not turned', () => {
+    const S = setup();
+    const b = { g: { position: { x: 0, z: 0 } } };
+    const runs = new Map([['f', { f: S.f, stand: { x: 0, z: 0 }, drawn: true, beasts: new Map([[b, {}]]) }]]);
+    const owner = S.people.get(1), me = S.people.get(99), watcher = S.people.get(5);
+    me.vel = 2;
+    owner.g.rotation.y = 0;
+    S.crowd.frame(0.05, runs, 8000); // (past the start run)
+    const first = owner.g.rotation.y;
+    if (Math.abs(first) > 6 * 0.05 + 1e-6) throw new Error(`FAIL turn cap: saw ${first} expected at most ${6 * 0.05}`);
+    for (let i = 1; i < 40; i++) S.crowd.frame(0.05, runs, 8000 + i * 50);
+    const want = Math.atan2(0, 0 - owner.g.position.x); // (the beast is at the origin, the owner at x = -3: heading 0)
+    fail('owner faces the centre', Math.round(owner.g.rotation.y * 100) / 100, Math.round(want * 100) / 100);
+    b.g.position.x = 0; b.g.position.z = -10; // (the fight drifts away along -z)
+    for (let i = 0; i < 80; i++) S.crowd.frame(0.05, runs, 10000 + i * 50);
+    fail('owner follows the drift', Math.round(owner.g.rotation.y * 100) / 100, Math.round(Math.atan2(10, 3) * 100) / 100);
+    fail('watcher faces it too', Math.round(watcher.g.rotation.y * 100) / 100, Math.round(Math.atan2(-(-10 - watcher.g.position.z), 0 - watcher.g.position.x) * 100) / 100);
+    fail('a walking player is not turned', me.g.rotation.y, 0);
   });
 });

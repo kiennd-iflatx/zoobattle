@@ -34,14 +34,35 @@
   .kh-note-up { color: var(--ui-sun-d); }
   .kh-note-acts { display: flex; flex-wrap: wrap; gap: var(--ui-gap-1); justify-content: center; }
 
-  /* My titles and history (a side panel). */
-  .kh-panel { width: min(calc(100vw - 2 * var(--ui-margin)), var(--ui-panel-side)); }
-  .kh-scroll { display: flex; flex-direction: column; gap: var(--ui-space-1); max-height: calc(100dvh - var(--ui-hud-row-h) - 160 * var(--ui-u)); overflow: auto; overscroll-behavior: contain; }
-  .kh-head { margin: var(--ui-space-2) 0 var(--ui-space-1); font: var(--ty-fw-heavy) var(--ty-row-fs)/1.2 var(--ui-font); }
-  .kh-titles { display: flex; flex-direction: column; gap: var(--ui-gap-1); }
-  .kh-title-row { justify-content: flex-start; text-align: start; }
-  .kh-hist { display: flex; flex-direction: column; gap: var(--ui-space-1); }
-  .kh-hist-row, .kh-empty { margin: 0; padding: var(--ui-space-1) var(--ui-space-2); border-radius: var(--ui-radius-s); background: var(--ui-paper-2); font: var(--ty-fw-medium) var(--ty-caption-fs)/1.3 var(--ui-font); overflow-wrap: anywhere; }
+  /* My titles and history: two tabs of the Xã hội panel (game/ca-khia/panel.js in game/home-friends' box .fr-page). The grid,
+     stars, bars, switch, empty line and row card are the kit's; this file only places, dims and marks. */
+  .kh-page { display: flex; flex-direction: column; gap: var(--ui-space-2); min-width: 0; padding-top: var(--ui-space-1); }
+  .kh-wearing { display: flex; align-items: center; gap: var(--ui-space-1); min-width: 0; margin: 0; color: var(--ui-ink); font: var(--ty-fw-heavy) var(--ty-row-fs)/1.25 var(--ui-font); white-space: nowrap; }
+  .kh-wlabel { flex: none; }
+  .kh-wname { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .kh-wstars { flex: none; }
+  .kh-wstars.is-hidden { display: none; }
+  .kh-wearing.is-none { color: var(--ui-muted); font-weight: var(--ty-fw-bold); }
+  .kh-badges { --ui-tile-name-lines: 2; --ui-tile-md-cols: auto-fill; --ui-tile-md-min: calc(88 * var(--ui-u)); --ui-tile-md-max: 1fr; max-width: calc(4 * (88 * var(--ui-u) + var(--ui-space-1))); margin-inline: auto; } /* 4 across at most, 3 where the panel is narrow (its own width decides, no screen rule); two titles share their first words: "Vua Cà Khịa", "Vua Lỳ Đòn" */
+  .kh-badges > .kh-badge { padding: var(--ui-space-1); gap: calc(var(--ui-space-1) / 2); }
+  .kh-bstars { align-self: center; }
+  .kh-badge-sub { display: flex; flex-direction: column; gap: calc(var(--ui-space-1) / 2); min-width: 0; }
+  .kh-bbar { width: 100%; }
+  .kh-badge-n { color: var(--ui-ink-2); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--ui-font); text-align: center; overflow-wrap: anywhere; }
+  .kh-badge.kh-tier-2 { --tile-bg: var(--ui-paper-lit); }
+  .kh-badge.kh-tier-3 { --tile-bg: var(--ui-sun-soft); }
+  /* not earned yet: the badge is there, faded (a collection to fill), never the grey look of a locked button */
+  .kh-badge.kh-not .kh-bpic, .kh-badge.kh-not .kh-bstars { opacity: 0.6; filter: saturate(0.35); }
+  .kh-hist { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .kh-hrow { display: flex; gap: var(--ui-space-2); align-items: flex-start; min-width: 0; padding: var(--ui-space-2); }
+  .kh-hrow + .kh-hrow { border-top: var(--ui-border-hair) solid var(--ui-depth); }
+  .kh-hico { display: grid; flex: none; place-items: center; width: calc(28 * var(--ui-u)); height: calc(28 * var(--ui-u)); border-radius: var(--ui-radius-s); }
+  .kh-hico.kh-won { background: var(--ui-sun-soft); }
+  .kh-hico.kh-lost { background: var(--ui-paper-2); }
+  .kh-hpix { width: 75%; height: 75%; }
+  .kh-htext { display: flex; flex-direction: column; gap: calc(var(--ui-space-1) / 2); min-width: 0; }
+  .kh-hline { margin: 0; color: var(--ui-ink); font: var(--ty-fw-semi) var(--ty-caption-fs)/1.3 var(--ui-font); overflow-wrap: anywhere; }
+  .kh-hmeta { margin: 0; color: var(--ui-muted); font: var(--ty-fw-bold) var(--ty-badge-fs)/1.2 var(--ui-font); }
 
   /* "Giúp {tên}" over a fight still open to helpers. */
   .kh-help { position: fixed; top: 0; left: 0; z-index: var(--ui-z-anchor); display: flex; gap: var(--ui-gap-1); pointer-events: auto; }

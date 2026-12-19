@@ -1,4 +1,6 @@
-import { KINDS, REC, Slots, packRecord, particleAt, chipFall, easeOut, CHIP_FLOOR, CHIP_BOUNCE } from '../game/gpu-particles-rules.js';
+import { KINDS, REC, Slots, packRecord, particleAt, chipFall, easeOut, popShrink, streakAt, CHIP_FLOOR, CHIP_BOUNCE } from '../game/gpu-particles-rules.js';
+import fs from 'fs';
+import path from 'path';
 
 const rec = o => { const a = new Float32Array(REC); packRecord(a, 0, o); return Array.from(a); };
 const near = (a, b, tol) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);
@@ -97,5 +99,43 @@ describe('gpu particle motion = the old per-frame stepping (fx.js, spirit-summon
     for (let i = 0; i < 60; i++) { t += dt; life -= dt; x += Math.sin(life * 6 + 1.3) * 0.8 * dt; }
     const m = particleAt(KINDS.chip, r, t);
     near(m.x, x, 0.01); near(m.y, 5 - t, 1e-4);
+  });
+});
+
+describe('swirl and streak (skill-fx/vfx-play.js code-name effects)', () => {
+  it('swirl: goes round its point, radius r0 → r1 eased out, rising; pops in and shrinks away', () => {
+    const r = rec({ x: 1, y: 0.2, z: -1, vy: 1.5, dur: 1, a: 1, d: [0.12, 1.2, 0.4, 6], e: [0.5, 3] });
+    expect(particleAt(KINDS.swirl, r, -0.01)).toBeNull();
+    const u = 0.4, m = particleAt(KINDS.swirl, r, u), ang = 0.5 + 6 * u, rr = 1.2 + (0.4 - 1.2) * easeOut(u);
+    near(m.x, 1 + Math.cos(ang) * rr, 1e-6); near(m.z, -1 + Math.sin(ang) * rr, 1e-6); near(m.y, 0.2 + 1.5 * u, 1e-6);
+    near(m.s, 0.12, 1e-6);
+    near(particleAt(KINDS.swirl, r, 0.05).s, 0.12 * popShrink(0.05), 1e-6);
+    expect(popShrink(0.05)).toBeLessThan(0.5);
+    expect(particleAt(KINDS.swirl, r, 0.99).s).toBeLessThan(0.01);
+  });
+  it('streak, ease 1: slows to a stop at A + B·dur/2, points along B, shortens as it slows', () => {
+    const r = rec({ x: 0, y: 1, z: 0, vx: 4, vy: 0, vz: -2, dur: 0.5, a: 1, d: [0.05, 0.6], e: [0, 0, 1] });
+    const end = streakAt(r, 0.5);
+    near(end.x, 4 * 0.25, 1e-6); near(end.z, -2 * 0.25, 1e-6);
+    const m = streakAt(r, 0.1), n = Math.hypot(4, 2);
+    near(m.dx, 4 / n, 1e-6); near(m.dz, -2 / n, 1e-6);
+    expect(streakAt(r, 0.4).len).toBeLessThan(streakAt(r, 0.1).len);
+    near(streakAt(r, 0.49).len, 0.6 * 0.3, 0.01);
+  });
+  it('streak, ease 0: flies with its gravity, points down its fall, never under its floor', () => {
+    const r = rec({ x: 0, y: 2, z: 0, vx: 1, vy: 0, vz: 0, dur: 1, a: 1, d: [0.05, 0.6], e: [3, 0.05, 0] });
+    const m = streakAt(r, 0.5);
+    near(m.x, 0.5, 1e-6); near(m.y, 2 - 1.5 * 0.25, 1e-6);
+    expect(m.dy).toBeLessThan(0);
+    expect(streakAt(r, 0.99).y).toBeGreaterThanOrEqual(0.05);
+    expect(particleAt(KINDS.streak, r, 0.5).s).toBeCloseTo(0.05);
+  });
+  it('the shaders have both kinds: the GLSL pose and the WebGPU twin', () => {
+    const src = f => fs.readFileSync(path.resolve(__dirname, '..', f), 'utf8');
+    const glsl = src('game/gpu-particles.js'), tsl = src('engine/gpu/looks.js');
+    expect(glsl).toMatch(/GP_KIND == \$\{KINDS\.swirl\}/);
+    expect(glsl).toMatch(/GP_KIND == \$\{KINDS\.streak\}/);
+    expect(tsl).toMatch(/kind === GP_KINDS\.swirl/);
+    expect(tsl).toMatch(/kind === GP_KINDS\.streak/);
   });
 });

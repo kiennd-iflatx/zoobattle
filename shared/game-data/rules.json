@@ -51,7 +51,7 @@
     "safariMacUa": "^(?=.*macintosh)(?=.*safari)(?!.*(chrome|chromium|crios|edg|opr|firefox|fxios))"
   },
   "fpv": {
-    "_doc": "Góc nhìn sau lưng (3rd person; Cài đặt > Đồ hoạ; app.js, fpv-sky.js, fpv-horizon.js; khoá vẫn tên `fpv` vì mọi nơi đọc): camera chạy phía sau và cao hơn người chơi, nhìn ra trước, bầu trời + đường chân trời hiện. near = mặt phẳng gần (mét), zoom = độ zoom ống kính (lớn = hẹp, ảnh hưởng FOV; màn dọc điện thoại engine tự nới), dist = camera lùi sau người bao nhiêu mét, focus = điểm camera nhìn vào cao hơn chân (mét; nhân vật cỡ 1), pitch = góc camera nhìn xuống mặc định (rad, âm = nhìn xuống; kéo trong pitchMin..pitchMax), lift = camera ngẩng hơn đường tới người chừng này rad để chân trời lọt khung, look = độ mượt kéo xoay (càng lớn càng bám tay). Vật chắn (tường nhà, hàng rào, cây): camera kéo vào trước vật cản; minDist = gần nhất (trong nhà chật), camR = bề dày tia, obstH = vật cản coi như cao tới mét này (camera cao hơn thì bay qua), roomDist / roomPitch = trong nhà camera gần hơn và nhìn xuống dốc hơn để đồ đạc không che người, nearR / nearDrop = camera không lơ lửng sát mái hay tường: tới nearR mét quanh nó và nearDrop mét phía dưới mà có vật thì kéo vào, sideR = hai tia phụ lệch trái phải người chừng này mét (không vật nào che một phần người), pullTilt = bị kéo vào thì camera nhấc lên (rad, tối đa) để nhìn qua vật thấp, roomInset = trong nhà (mái mở, tường gần hạ thấp) camera không bị vật cản chặn mà bị kẹp trong phòng, cách tường chừng này mét, floor = camera luôn cao hơn mặt đất chừng này; pullIn / pullOut = tốc độ kéo vào / thả ra, pullHold = kéo vào ít hơn chừng này mét thì bỏ qua (tia lấy mẫu từng bước nên khoảng cách nhảy bậc, camera khỏi giật), lineDelay = vật chắn giữa người và camera phải cản liên tục chừng này giây thì camera mới lùi vào (góc tường, cột lướt qua vài khung hình không làm gì), nearDelay = vòng soi quanh camera (nearR) phải cản liên tục chừng này giây thì camera mới lùi vào (cây, quầy, cột đi ngang mép vòng không làm camera nhúc nhích, tường đứng yên thì có), outGap + holdOut = thả ra chậm: đường phải thoáng hơn khoảng hiện tại outGap mét và giữ thoáng holdOut giây thì camera mới lùi ra (đi qua cột, hành lang, vật chắn chớp nháy không làm camera ra vào liên tục), fastSpeed = đi nhanh hơn m/s này (cưỡi, chạy) thì thời gian giữ chỉ còn fastHold lần (camera khỏi kẹt gần lâu), indoor = bộ số cho lối hẹp (xem _doc của nó), focusEase = độ mượt của độ cao điểm nhìn (nhịp bước chân của thú và người không làm khung hình nhấp nhô; lớn = bám sát), focusLag = điểm nhìn chậm hơn người nhiều nhất chừng này mét (nhảy, bay vút, lên dốc vẫn theo kịp). Đang cưỡi: chase theo dáng thú (dist, focus, pitch; minY = thú bay luôn cao hơn mặt đất chừng này mét để không lọt vào khán đài) lùi xa và cao hơn để thấy trọn thú cưỡi. far = tầm vẽ xa nhất, fogNear/fogFar = sương bắt đầu và kín (mét), theo mức đồ hoạ; clouds, stars, twinkle (sao nhấp nháy chỉ ở mức cao), rainClouds; zoo = số riêng ở Sở Thú (nhiều người và thú nên tầm vẽ ngắn hơn).",
+    "_doc": "Góc nhìn sau lưng (3rd person; Cài đặt > Đồ hoạ; app.js, fpv-sky.js, fpv-horizon.js; khoá vẫn tên `fpv` vì mọi nơi đọc): camera chạy phía sau và cao hơn người chơi, nhìn ra trước, bầu trời + đường chân trời hiện. near = mặt phẳng gần (mét), zoom = độ zoom ống kính (lớn = hẹp, ảnh hưởng FOV; màn dọc điện thoại engine tự nới), dist = camera lùi sau người bao nhiêu mét, focus = điểm camera nhìn vào cao hơn chân (mét; nhân vật cỡ 1), pitch = góc camera nhìn xuống mặc định (rad, âm = nhìn xuống; kéo trong pitchMin..pitchMax), lift = camera ngẩng hơn đường tới người chừng này rad để chân trời lọt khung, look = độ mượt kéo xoay (càng lớn càng bám tay). Vật chắn (tường nhà, hàng rào, cây): camera kéo vào trước vật cản; minDist = gần nhất (trong nhà chật), camR = bề dày tia, obstH = vật cản coi như cao tới mét này (camera cao hơn thì bay qua), roomDist / roomPitch = trong nhà camera gần hơn và nhìn xuống dốc hơn để đồ đạc không che người, sideR = hai tia phụ lệch trái phải người chừng này mét (không vật nào che một phần người), pullTilt = bị kéo vào thì camera nhấc lên (rad, tối đa) để nhìn qua vật thấp, roomInset = trong nhà (mái mở, tường gần hạ thấp) camera không bị vật cản chặn mà bị kẹp trong phòng, cách tường chừng này mét, floor = camera luôn cao hơn mặt đất chừng này; pullIn / pullOut = tốc độ kéo vào / thả ra, pullHold = kéo vào ít hơn chừng này mét thì bỏ qua (tia lấy mẫu từng bước nên khoảng cách nhảy bậc, camera khỏi giật), lineDelay = vật chắn giữa người và camera phải cản liên tục chừng này giây thì camera mới lùi vào (góc tường, cột lướt qua vài khung hình không làm gì), maxIn / maxOut = camera đổi khoảng cách nhanh nhất chừng này mét/giây (vào / ra), accel = tốc độ đổi khoảng cách tăng hoặc giảm nhiều nhất chừng này m/s mỗi giây (đổi nhẹ nhàng, không giật). Camera chỉ lùi vào khi có vật vẽ thật sự nằm giữa người và camera; vật bên cạnh camera hay lưới đi bộ (bờ sông, ao) không kéo nó, outGap + holdOut = thả ra chậm: đường phải thoáng hơn khoảng hiện tại outGap mét và giữ thoáng holdOut giây thì camera mới lùi ra (đi qua cột, hành lang, vật chắn chớp nháy không làm camera ra vào liên tục), fastSpeed = đi nhanh hơn m/s này (cưỡi, chạy) thì thời gian giữ chỉ còn fastHold lần (camera khỏi kẹt gần lâu), indoor = bộ số cho lối hẹp (xem _doc của nó), focusEase = độ mượt của độ cao điểm nhìn (nhịp bước chân của thú và người không làm khung hình nhấp nhô; lớn = bám sát), focusLag = điểm nhìn chậm hơn người nhiều nhất chừng này mét (nhảy, bay vút, lên dốc vẫn theo kịp). Đang cưỡi: chase theo dáng thú (dist, focus, pitch; minY = thú bay luôn cao hơn mặt đất chừng này mét để không lọt vào khán đài) lùi xa và cao hơn để thấy trọn thú cưỡi. far = tầm vẽ xa nhất, fogNear/fogFar = sương bắt đầu và kín (mét), theo mức đồ hoạ; clouds, stars, twinkle (sao nhấp nháy chỉ ở mức cao), rainClouds; zoo = số riêng ở Sở Thú (nhiều người và thú nên tầm vẽ ngắn hơn).",
     "near": 0.3,
     "zoom": 1.0,
     "dist": 5.2,
@@ -70,25 +70,23 @@
     "roomPitch": -0.75,
     "pullTilt": 0.7,
     "sideR": 0.55,
-    "nearR": 1.4,
-    "nearDrop": 1.5,
     "pullIn": 20,
     "pullOut": 1.3,
+    "maxIn": 2.5,
+    "maxOut": 1.5,
+    "accel": 6,
     "focusEase": 4,
     "focusLag": 0.7,
     "pullHold": 0.35,
     "lineDelay": 0.25,
-    "nearDelay": 1.0,
     "outGap": 0.4,
     "holdOut": 0.6,
     "fastSpeed": 6,
     "fastHold": 0.35,
     "indoor": {
-      "_doc": "Lối đi hẹp trong nhà kính (Thủy cung: hành lang rộng 3,6 m, kính cao 3,34 m): vùng zones thì camera dùng bộ số nhỏ hơn: dist = lùi gần hơn, nearR / nearDrop = vòng soi tường quanh camera nhỏ hơn. ease = tốc độ trượt vào / ra bộ số (mỗi giây), vào hay ra vùng đều trượt, không giật. Thú cưỡi lấy số nhỏ hơn giữa dist riêng và dist này.",
+      "_doc": "Lối đi hẹp trong nhà kính (Thủy cung: hành lang rộng 3,6 m, kính cao 3,34 m): vùng zones thì camera dùng bộ số nhỏ hơn: dist = lùi gần hơn. ease = tốc độ trượt vào / ra bộ số (mỗi giây), vào hay ra vùng đều trượt, không giật. Thú cưỡi lấy số nhỏ hơn giữa dist riêng và dist này.",
       "zones": ["aquarium"],
       "dist": 3.2,
-      "nearR": 0.5,
-      "nearDrop": 1.0,
       "ease": 1.5
     },
     "chase": {

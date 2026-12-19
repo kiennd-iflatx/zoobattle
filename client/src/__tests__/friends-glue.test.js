@@ -319,4 +319,26 @@ describe('friends glue', () => {
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     expect(isOpen()).toBe(false);
   });
+  it('a plug-in\'s tabs (hook friends.tabs) join the tab row; choosing one draws it once into its own box, no foot; a guest\'s (no answer yet) shows too', () => {
+    const draw = jest.fn((id, host) => { host.textContent = 'PAGE ' + id; });
+    Hooks.define('friends.tabs', { list: () => [{ id: 'xTitles', label: 'Titles' }, { id: 'xHist', label: 'History' }], draw });
+    closeAllOverlays();
+    openFriends(btnEl, 'xHist'); // (no server answer yet: the plug-in's page is there all the same)
+    expect(draw).toHaveBeenCalledTimes(1);
+    expect(draw.mock.calls[0][0]).toBe('xHist');
+    expect(ui('friends').textContent).toContain('PAGE xHist');
+    expect(tabBtn('xTitles')).not.toBeNull();
+    expect(tabBtn('xHist').getAttribute('aria-selected')).toBe('true');
+    feed();
+    expect(draw).toHaveBeenCalledTimes(1); // (a friends change redraws the list, not the plug-in's page)
+    expect(ui('friends-invite')).toBeNull();
+    tabBtn('friends').click();
+    expect(q('row', 12)).not.toBeNull();
+    expect(ui('friends').textContent).not.toContain('PAGE');
+    tabBtn('xTitles').click();
+    expect(draw).toHaveBeenCalledTimes(2);
+    expect(ui('friends').textContent).toContain('PAGE xTitles');
+    Hooks.define('friends.tabs', null);
+    closeAllOverlays();
+  });
 });

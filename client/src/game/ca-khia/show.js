@@ -6,21 +6,26 @@
  * blows land as the big ones of the moment, a dust cloud swallows the lead pair round the lock (and any pair locked long enough),
  * the losers are knocked flying by the script's last blows and sit dizzy, the winners hop and cheer, then everybody goes home.
  * Only a fight near me (or mine) is drawn; the element bursts only for one near (LOUD_M) or mine; the others are only on the map.
- * My own fight: its beasts grow a little (GROW) and `mine()` says where it is (./camera.js eases the view there).
+ * My own fight: its beasts grow a little (GROW) (the view is never touched).
  * One frame: the script, the fighters' step, fx.update, fx.apply (after the game's poses).
- *   createShow({ root, quality, modelOf, me, onShake }) → { add(f), join(f, side), lock(f), frame(dt), mine(), busy(a), release(), stats(), dispose() }
+ *   createShow({ root, quality, modelOf, me, onShake }) → { add(f), join(f, side), lock(f), frame(dt), busy(a), release(), stats(), dispose() }
  */
 import { createBrawlFx } from '../brawl-fx/index.js';
 import { createFighters } from '../brawl-fx/fighter.js';
+import { LOOK } from '../brawl-fx/look.js';
 import { kit } from '../../engine/kit.js';
 import { Sound } from '../../audio/sound.js';
 import { cardOf } from '@shared/creature-card';
+import gameData from '@shared/game-data';
 import { worldNow } from '../server-clock.js';
-import { t } from '../../i18n.js';
+import { t, shownName } from '../../i18n.js';
 import { phaseAt, cloudOf, dueBlows, standOf, slotSpot, DRAW_M, AFTER_MS } from './rules.js';
 import { brawlSound } from './sounds.js';
+import { sideColors, cssOf } from './team.js';
+import { createMarks } from './scarf.js';
+import { createBanner, MARK_A, MARK_B } from './banner.js';
 
-const LOUD_M = 18, GROW = 1.2, DIN = 'khia_din';
+const LOUD_M = 18, GROW = 1.2, BANNER_MS = 2600; // (BANNER_MS: a fight seen this soon after it began gets its banner)
 export const WORDS = ['khia.w_1', 'khia.w_2', 'khia.w_3', 'khia.w_4', 'khia.w_5'];
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
@@ -40,8 +45,9 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
     onShake: k => { if (mineNow && onShake) onShake(k); }, // (others' blows never shake my screen)
   });
   const ring = createFighters({ fx, quality });
+  const marks = createMarks(root), banner = createBanner(root);
   const runs = new Map(); // id → the fight's run
-  let din = 0, dinAt = 0;
+  let crowdAt = 0;
 
   /** Who is in it: each beast of each side's squad and helpers' squads, with its place. */
   function resolve(R) {
@@ -61,7 +67,7 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
             R.beasts.set(a, b);
             a.held = true;
             a._khiaMass = (c && c.base && c.base.mass) || 1;
-            ring.enter(R.g, a, { side, mass: a._khiaMass, element: c ? c.element : null, role: c ? c.role : null, fly: !!(c && c.body && c.body.way === 'fly'),
+            ring.enter(R.g, a, { side, mass: a._khiaMass, element: c ? c.element : null, rarity: ((gameData.spirits.species || {})[a.type] || {}).rarity, role: c ? c.role : null, fly: !!(c && c.body && c.body.way === 'fly'),
               spot: slotSpot(R.stand, side, i, squad.length, b.back), face: R.stand.sides[1 - side] });
             if (mine) fx.grow(a, GROW);
           }
@@ -76,10 +82,13 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
     if (runs.has(f.id)) { runs.get(f.id).f = f; return; }
     const from = modelOf(f.sides[0].a), to = modelOf(f.sides[1].a);
     const stand = standOf(f, from && from.g.position, to && to.g.position);
-    runs.set(f.id, { f, stand, g: ring.group({ x: stand.x, z: stand.z, words }), beasts: new Map(), slots: [[], []], lockCloud: false, lastT: worldNow(), drawn: false, ended: false, nextLook: 0 });
+    const R = { f, stand, g: null, cols: sideColors(f, me()), beasts: new Map(), slots: [[], []], lockCloud: false, lastT: worldNow(), drawn: false, ended: false, nextLook: 0, banner: false };
+    R.g = ring.group({ x: stand.x, z: stand.z, words, tint: side => cssOf(R.cols[side]) }); // (a word is tinted in its hitter's side colour)
+    runs.set(f.id, R);
   }
   function join(f, side) {
     const R = runs.get(f.id);
+    if (R) R.cols = sideColors(f, me()); // (someone helped: if it is me, the colours turn to mine)
     if (!R || !R.drawn) return;
     const s = R.stand.sides[side];
     fx.word(t('khia.reinforce'), s.x, 2.6, s.z, 1.15);
@@ -112,6 +121,11 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
       if (!want && R.drawn) { for (const a of R.beasts.keys()) free(a); R.beasts.clear(); }
       R.drawn = want;
       R.mine = mine;
+      R.cols = sideColors(f, me());
+      if (want && !R.banner && now < f.at + BANNER_MS) { // the banner "{A} ⚔ {B}" over the middle, each name in its side's colour
+        R.banner = true;
+        banner.pop(t('khia.banner', { a: MARK_A, b: MARK_B }), shownName(f.sides[0].name || ''), shownName(f.sides[1].name || ''), cssOf(R.cols[0]), cssOf(R.cols[1]), R.stand.x, 4.4, R.stand.z);
+      }
       ring.loud(R.g, mine || d < LOUD_M);
       if (want) resolve(R);
     }
@@ -149,13 +163,26 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
     runs.delete(R.f.id);
   }
 
-  /** The din of the fights near me: a noise bed that swells with the blows (4 times a second). */
-  function dinStep(now) {
-    if (now < dinAt) return;
-    dinAt = now + 250;
-    let lv = 0;
-    for (const R of runs.values()) if (R.drawn) { const d = R.mine ? 0 : myDist(R); lv = Math.max(lv, Math.min(1, ring.heat(R.g) / 5) * Math.max(0, 1 - d / DRAW_M)); }
-    if (lv > 0.02) { din = lv; Sound.bed(DIN, lv, { lo: 420, hi: 1500, min: 0.012, max: 0.085 }); } else if (din) { din = 0; Sound.bed(DIN, null); }
+  /** Who wears a mark now: every beast of a fight drawn, in its side's colour (a helper's beasts also bear a "+"). */
+  const _marks = [];
+  function markList() {
+    _marks.length = 0;
+    for (const R of runs.values()) if (R.drawn) for (const [a, b] of R.beasts) _marks.push({ a, color: R.cols[b.side], helper: b.helper });
+    return _marks;
+  }
+
+  /** The crowd of a fight near me: now and then one short sound (an "o!", a whistle, a few claps), one per 1.5-3 s per fight; never a bed. */
+  const CROWD = ['khia_oh', 'khia_whistle', 'khia_clap'];
+  function crowdStep(now) {
+    if (now < crowdAt) return;
+    crowdAt = now + 250;
+    for (const R of runs.values()) {
+      if (!R.drawn || (!R.mine && myDist(R) >= LOUD_M) || ring.heat(R.g) <= 0.5) continue;
+      if (!R.crowdAt) R.crowdAt = now + 1500 + Math.random() * 1500;
+      if (now < R.crowdAt) continue;
+      R.crowdAt = now + 1500 + Math.random() * 1500;
+      Sound.at(pick(CROWD), R.stand.x, R.stand.z);
+    }
   }
 
   return {
@@ -167,12 +194,9 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
       ring.step(dt);
       fx.update(dt);
       fx.apply();
-      dinStep(performance.now());
-    },
-    /** My own fight now ({ x, z, done }), or null: the camera eases toward it. */
-    mine() {
-      for (const R of runs.values()) if (R.drawn && R.mine) return { x: R.stand.x, z: R.stand.z, done: phaseAt(R.f, worldNow()) === 'done' };
-      return null;
+      marks.update(markList(), performance.now() / 1000); // (after the blows' offsets: the scarf and the ring follow the beast as drawn)
+      banner.update(dt);
+      crowdStep(performance.now());
     },
     /** The beasts in fights now (the bandage look leaves them alone). */
     busy: a => !!a.held && [...runs.values()].some(R => R.beasts.has(a)),
@@ -180,9 +204,12 @@ export function createShow({ root, quality, modelOf, me, onShake }) {
     /** The fight's run (its stand, phase, beasts by side), for the people round it (./crowd.js). */
     runs: () => runs,
     /** Words of the show compiled once (their pictures are made the first time: done here, off screen, at the entry of Sở Thú). */
-    warm() { for (const w of [...words, t('khia.win'), t('khia.loss'), t('khia.reinforce'), 'x3']) for (let i = 0; i < 2; i++) fx.word(w, 0, -60, 0, 1); },
-    release() { for (const R of [...runs.values()]) finish(R); if (din) { din = 0; Sound.bed(DIN, null); } },
-    stats: () => ({ fights: runs.size, ...fx.stats(), ...ring.stats() }),
-    dispose() { this.release(); fx.dispose(); },
+    warm() {
+      for (const w of [...words, t('khia.win'), t('khia.loss'), t('khia.reinforce'), 'x3']) for (let i = 0; i < 2; i++) fx.word(w, 0, -60, 0, 1);
+      for (const c of [LOOK.team.mine, LOOK.team.foe, LOOK.team.a, LOOK.team.b]) for (const w of words) fx.word(w, 0, -60, 0, 1, cssOf(c)); // (the tinted words)
+    },
+    release() { for (const R of [...runs.values()]) finish(R); marks.clear(); banner.clear(); },
+    stats: () => ({ fights: runs.size, marks: marks.count, ...fx.stats(), ...ring.stats() }),
+    dispose() { this.release(); marks.dispose(); banner.dispose(); fx.dispose(); },
   };
 }

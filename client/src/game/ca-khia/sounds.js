@@ -2,7 +2,7 @@
  * Cà khịa's own synth sounds (audio/sound.js define: tone / noise, no files), made like the battle demo's (battle-dev
  * client/src/battle/sounds.js): one per blow kind of brawl-fx (a hit sounds by the weight of the one hit: arg.k, a heavy one thuds
  * lower and louder), the cloud's rumble and bops, a dizzy whistle, a landing thud, the cheer of a win and the boo of a loss, the
- * bandage coming off. The din of a fight is a Sound.bed (./show.js). `brawlSound(name)` turns brawl-fx's onSound names into these.
+ * bandage coming off. The crowd round a fight (an "o!", a whistle, claps) is short entries played now and then (./show.js). `brawlSound(name)` turns brawl-fx's onSound names into these.
  */
 import { Sound } from '../../audio/sound.js';
 
@@ -23,6 +23,9 @@ const DEFS = {
   khia_land: d => { tone(d, { freq: 130, to: 60, dur: 0.12, vol: 0.15 }); noise(d, { dur: 0.1, vol: 0.08, type: 'lowpass', freq: 600 }); },
   khia_cheer: d => { noise(d, { dur: 0.75, vol: 0.12, type: 'bandpass', freq: 900, q: 0.6, to: 1500 }); [523, 659, 784, 1047].forEach((f, i) => tone(d, { freq: f, at: 0.06 + i * 0.09, dur: i === 3 ? 0.3 : 0.14, vol: 0.07, type: 'square' })); },
   khia_boo: d => { [392, 330, 262, 196].forEach((f, i) => tone(d, { freq: f, at: i * 0.16, dur: 0.2, vol: 0.08, type: 'triangle' })); noise(d, { dur: 0.7, vol: 0.05, type: 'lowpass', freq: 500, to: 300 }); },
+  khia_oh: d => { tone(d, { freq: 330, to: 520, dur: 0.12, vol: 0.05, type: 'triangle' }); tone(d, { freq: 520, to: 280, at: 0.12, dur: 0.22, vol: 0.05, type: 'triangle' }); },
+  khia_whistle: d => { tone(d, { freq: 1900, to: 2500, dur: 0.14, vol: 0.04, type: 'sine' }); tone(d, { freq: 2500, to: 2300, at: 0.14, dur: 0.16, vol: 0.04, type: 'sine' }); },
+  khia_clap: d => { for (let i = 0; i < 4; i++) noise(d, { at: i * 0.11 + Math.random() * 0.04, dur: 0.03, vol: 0.05, type: 'bandpass', freq: 1800 + Math.random() * 800, q: 1 }); },
   khia_unwrap: d => { noise(d, { dur: 0.2, vol: 0.14, type: 'bandpass', freq: 2200, to: 800 }); tone(d, { freq: 480, to: 960, at: 0.1, dur: 0.1, vol: 0.1, type: 'triangle' }); },
 };
 for (const [name, fn] of Object.entries(DEFS)) Sound.define(name, fn);

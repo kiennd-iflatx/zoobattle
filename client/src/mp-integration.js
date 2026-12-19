@@ -640,6 +640,7 @@ export function initMultiplayer() {
     // Reload like login does: the socket re-does its handshake WITHOUT the cleared JWT cookie, so
     // a guest afterwards is a real guest (server was still treating the old socket as the account,
     // keeping the account name even when a guest name was typed).
+    window.__zooReportIssue?.('reload', 'reload: logout', '');
     location.reload();
   }
 

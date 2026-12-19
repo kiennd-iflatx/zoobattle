@@ -29,11 +29,11 @@ export function createWords(root, max, look) {
     pool.push({ s, t: 0, life: 0, x: 0, y: 0, z: 0, k: 1, wide: 1 });
   }
   return {
-    /** Pop `text` at a point; k = size. A full pool recycles the oldest. Empty text pops nothing. */
-    pop(text, x, y, z, k = 1) {
+    /** Pop `text` at a point; k = size; tint = a CSS colour (else one of the look's colours at random). A full pool recycles the oldest. Empty text pops nothing. */
+    pop(text, x, y, z, k = 1, tint = null) {
       if (!text || !pool.length) return;
       const w = pool.find(p => !p.s.visible) || pool.reduce((a, b) => (a.t / a.life > b.t / b.life ? a : b));
-      const color = W.colors[Math.floor(Math.random() * W.colors.length)];
+      const color = tint || W.colors[Math.floor(Math.random() * W.colors.length)];
       w.s.material.map = textureOf(String(text), color); w.s.material.needsUpdate = true;
       Object.assign(w, { x, y, z, t: 0, life: W.life, k, wide: w.s.material.map.userData.wide || 1 });
       w.s.visible = true;

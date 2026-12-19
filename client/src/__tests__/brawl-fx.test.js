@@ -122,7 +122,22 @@ describe('the scene', () => {
     expect(S.calls.sound).toContain('ram');
     expect(mockPopped).toContain('BOP'); // the word is the host's text, passed through
   });
-  it('dizzy stars show over a beaten beast, then go; a spit blob flies and calls onLand once', () => {
+  it('no knock carries a beast beyond 4 m (every blow kind, the heaviest hitter on the lightest beast); a light one tumbles', () => {
+    let far = 0, worst = '', spun = 0;
+    for (const kind of BLOW_KINDS) {
+      const S = scene(), u = S.add(beast(0, 0, 2)), v = S.add(beast(1.5, 0, 0.5));
+      S.fx.weigh(u, 50); S.fx.weigh(v, 0.05);
+      const k = S.fx.hit(v, u, kind);
+      let maxTilt = 0;
+      for (let i = 0; i < 180; i++) { S.fx.update(1 / 60); S.fx.apply(); maxTilt = Math.max(maxTilt, Math.abs(v.g.rotation.z)); }
+      const d = Math.hypot(v.g.position.x - 1.5, v.g.position.z);
+      if (d > far) { far = d; worst = kind; }
+      if (k.tumble) spun = Math.max(spun, maxTilt);
+    }
+    if (far > 4) throw new Error(`FAIL knock distance: saw ${far.toFixed(2)} m (${worst}) expected ≤ 4`);
+    expect(spun).toBeGreaterThan(1.5); // (it turns over in the air)
+  });
+    it('dizzy stars show over a beaten beast, then go; a spit blob flies and calls onLand once', () => {
     const S = scene(), a = S.add(beast(0, 0));
     S.fx.dizzy(a, 0.5);
     run(S.fx, 0.2);

@@ -182,6 +182,8 @@ export function checkKhia(data: G): string[] {
   if (!(T.grudgeMin >= 0)) bad.push('caKhia.bots.grudgeMin: minutes ≥ 0 (0: a beaten bot forgets)');
   const Wt = T.watch || {};
   if (!pos(Wt.m) || !pos(Wt.r) || !whole(Wt.max, 0, 12) || !(Wt.chance >= 0 && Wt.chance <= 1)) bad.push('caKhia.bots.watch: { m > 0, r > 0, max 0..12, chance 0..1 }');
+  const Rg = T.ring || {};
+  if (!pos(Rg.from) || !pos(Rg.to) || !(Rg.to >= Rg.from) || !pos(Rg.everySec)) bad.push('caKhia.bots.ring: { 0 < from <= to, everySec > 0 }');
   if (!whole(T.maxFights, 1, 50) || !whole(T.maxBotFights, 0, T.maxFights) || !whole(T.personPerHour, 0, 60) || !whole(T.helpMax, 0, 20)) bad.push('caKhia.bots: maxFights 1..50, maxBotFights ≤ maxFights, personPerHour, helpMax');
   for (const k of ['preferBots', 'helpChance']) if (!(T[k] >= 0 && T[k] <= 1)) bad.push(`caKhia.bots.${k}: 0..1`);
   const KINDS = ['start', 'startWin', 'loss', 'targetLoss', 'help', 'rescue', 'gangWin', 'cockyLoss'];

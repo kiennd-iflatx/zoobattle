@@ -28,7 +28,20 @@ Registry.defineActBody('khia_facepalm', () => ({ rz: -0.2 }));
 
 const N = { tease: 5, startle: 4, shout: 6, ouch: 5, brag: 5, grumble: 5, watch: 4 };
 const SHOUT_MS = 4800, SHOUT_JITTER = 2200, WATCH_M = 7.5, WATCH_MAX = 6, CLAP_MS = [2200, 4200], BUBBLE_GAP_MS = 2500;
+const TURN = 6; // rad/s: how fast a person turns to the fight (never a snap)
 const headingTo = (dx, dz) => Math.atan2(-dz, dx);
+/** The angle after turning from `cur` toward `want` by at most `step` (the short way round). */
+export function turnToward(cur, want, step) {
+  let d = (want - cur) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2; else if (d < -Math.PI) d += Math.PI * 2;
+  return Math.abs(d) <= step ? want : cur + Math.sign(d) * step;
+}
+/** Where the fight is now: the middle of its beasts as drawn (they drift apart as they brawl), else the stand point. */
+export function centreOf(R) {
+  let x = 0, z = 0, n = 0;
+  if (R.beasts) for (const a of R.beasts.keys()) { const p = a && a.g && a.g.position; if (p) { x += p.x; z += p.z; n++; } }
+  return n ? { x: x / n, z: z / n } : R.stand;
+}
 /** A number 0..1 from the fight's seed and a few more (the same on every screen). */
 function hash(...n) {
   let x = 2166136261;
@@ -38,6 +51,7 @@ function hash(...n) {
 const lineOf = (kind, seed, k) => t(`khia.p_${kind}_${1 + Math.floor(hash(seed, k, kind.length) * N[kind])}`);
 
 export function createCrowd({ modelOf, me }) {
+  const heads = new WeakMap(); // model → the heading it is turning (the pose sets its own each frame)
   const runs = new Map(); // fight id → { last, began, ended, saidAt: Map(agent → ms), watchers: [model], lookAt }
 
   /** Only while it stands (a real player walking is never taken over). */
@@ -113,25 +127,27 @@ export function createCrowd({ modelOf, me }) {
         }
       }
       // everybody in it or watching faces the fight while standing (the target faces the one who picked on it at first)
-      const early = now - f.at < RUN_MS + 1000;
+      const early = now - f.at < RUN_MS + 1000, mid = centreOf(R);
       for (let s = 0; s < 2; s++) {
         const o = sideOf(f, s);
         for (const a of [o.owner, ...o.helpers]) {
           const m = modelOf(a);
-          const at = early && s === 1 && from ? from.g.position : early && s === 0 && to ? to.g.position : R.stand;
-          face(m, at);
+          const at = early && s === 1 && from ? from.g.position : early && s === 0 && to ? to.g.position : mid;
+          face(m, at, dt);
         }
       }
-      for (const w of S.watchers) face(w.m, R.stand);
+      for (const w of S.watchers) face(w.m, mid, dt);
       S.last = now;
     }
     for (const id of [...runs.keys()]) if (!seen.has(id)) runs.delete(id);
   }
-  function face(m, at) {
-    if (!still(m) || !at) return;
+  function face(m, at, dt) {
+    if (!still(m) || !at) { if (m) heads.delete(m); return; } // (walking: never turned; it starts from its own heading when it stops)
     const p = m.g.position, dx = at.x - p.x, dz = at.z - p.z;
     if (dx * dx + dz * dz < 0.25) return;
-    m.g.rotation.y = headingTo(dx, dz); // (after the pose: next frame the pose sets its own heading again)
+    const h = turnToward(heads.has(m) ? heads.get(m) : m.g.rotation.y, headingTo(dx, dz), TURN * Math.max(0, dt || 0));
+    heads.set(m, h);
+    m.g.rotation.y = h; // (after the pose: next frame the pose sets its own heading again)
   }
   /** The nearest few people standing near the fight who are not in it. */
   function watchersOf(R) {

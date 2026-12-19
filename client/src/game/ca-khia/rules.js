@@ -47,16 +47,21 @@ export function scriptFor(data, f) {
   return f.win === null || f.win === undefined ? head : head.concat(scriptOf(data, f.seed, f.lockAt - f.at, f.endAt - f.at, sizes, f.win));
 }
 
-/** Where each side stands: the middle of the fight and the two ends of the line between the owners (`from` side 0's owner, `to` side 1's). */
-export function standOf(f, from, to, gap = 1.4) {
+/** Where each side stands: the middle of the fight (the server puts it half way between the owners) and a point on each side of it,
+ *  on the line between the owners (`from` side 0's owner, `to` side 1's), `gap` m out: the room the two squads face each other across. */
+export const RING_GAP = 2.2;
+export function standOf(f, from, to, gap = RING_GAP) {
   let dx = (to ? to.x : f.x + 1) - (from ? from.x : f.x - 1), dz = (to ? to.z : f.z) - (from ? from.z : f.z);
   const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
   return { x: f.x, z: f.z, dx, dz, sides: [{ x: f.x - dx * gap, z: f.z - dz * gap }, { x: f.x + dx * gap, z: f.z + dz * gap }] };
 }
-/** The spot of the i-th of n beasts of a side (a row across the line; a helper's beasts a step further back). */
+/** The spot of the i-th of n beasts of a side: on a ring round the middle, its side's half (an arc about 1 m a beast, facing the other
+ *  side across the room), a helper's beasts on a wider ring behind. */
+const ARC_STEP = 0.45; // rad between two beasts of a row (≈ 1 m on the ring)
 export function slotSpot(stand, side, i, n, back = 0) {
-  const s = stand.sides[side], away = side === 0 ? -1 : 1, across = (i - (n - 1) / 2) * 0.95, out = back * 1.1;
-  return { x: s.x - stand.dz * across + stand.dx * away * out, z: s.z + stand.dx * across + stand.dz * away * out };
+  const r = Math.hypot(stand.sides[side].x - stand.x, stand.sides[side].z - stand.z) + back * 1.1, away = side === 0 ? -1 : 1;
+  const ang = Math.atan2(stand.dz * away, stand.dx * away) + away * (i - (n - 1) / 2) * ARC_STEP * (RING_GAP / Math.max(1, r)); // (slot i faces the other side's slot i)
+  return { x: stand.x + Math.cos(ang) * r, z: stand.z + Math.sin(ang) * r };
 }
 
 /** The Cà khịa section of the Tương tác card, from the server's `look` answer (null: not asked yet). */
@@ -73,6 +78,9 @@ export const bandLeftMin = (band, now) => (band > now ? Math.ceil((band - now) /
 export function historyRow(row) {
   return { key: `khia.h_${row.k}_${row.v}`, params: { name: row.name || '', min: row.min || 0 }, at: row.at };
 }
+
+/** Did I win the fight of this history row (k: startWin / targetWin / helpWin …)? */
+export const historyWon = row => /Win$/.test(String((row && row.k) || ''));
 
 /**
  * What a result notice holds (op 'result'): its title key and params, the history line, the bandage minutes, the revenge button.
@@ -102,6 +110,16 @@ export function titleRows(K, me) {
     const got = have.get(id), n = counts[d.counts] || 0, tier = got ? got.tier : 0, need = d.tiers[Math.min(tier, d.tiers.length - 1)];
     return { id, tier, n, need, max: tier >= d.tiers.length, chosen: !!(me && me.title === id) };
   });
+}
+
+/**
+ * The bandage of a home's Linh Thú: in my home mine (op 'me'), in a visited one its owner's (op 'home'); null elsewhere or not known.
+ * { key, band (server ms), mine, on: band > now } — `on` turns off by itself when the time comes (a poof then).
+ */
+export function homeBandOf(where, me, home, now) {
+  if (where === 'home' && me) return { key: 'me', band: me.band || 0, mine: true, on: (me.band || 0) > now };
+  if (where === 'visit' && home) return { key: `h:${home.owner}`, band: home.band || 0, mine: false, on: (home.band || 0) > now };
+  return null;
 }
 
 /** The live fights as the map's marks: [{ id, x, z }]. */

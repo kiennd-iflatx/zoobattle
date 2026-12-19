@@ -1,29 +1,40 @@
-import { clearDistance, placeChaseCamera, resetChaseCam } from '../game/chase-cam.js';
+import { clearDistanceDrawn, easeDist, placeChaseCamera, resetChaseCam } from '../game/chase-cam.js';
 import gameData from '@shared/game-data';
 
-const C = { minDist: 0.9, camR: 0.25, obstH: 3.2 };
-
-describe('chase camera: something solid between the player and the camera', () => {
-  const wall = { rect: [-5, 2, 5, 2.4] }; // a wall 2 m behind the player (z = 2)
-  test('open ground: the wanted distance', () => {
-    expect(clearDistance([], 0, 0, 1.2, 0, 0.3, 0.95, 4.4, C)).toBe(4.4);
-  });
-  test('a wall behind pulls the camera in before it', () => {
-    const d = clearDistance([wall], 0, 0, 1.2, 0, 0.3, 0.95, 4.4, C);
+describe('chase camera: only a drawn solid really between the player and the camera pulls it in', () => {
+  const F = gameData.fpv, by = 0.3, bz = 0.95; // the camera line runs back along +z
+  const clear = (solid) => clearDistanceDrawn(0, 0, 1.2, 0.45, 0, by, bz, 4.4, F, solid);
+  test('open ground: the wanted distance', () => { expect(clear(() => false)).toBe(4.4); });
+  test('a wall behind pulls the camera in before it, never under minDist', () => {
+    const d = clear((x, y, z) => z > 2 && z < 2.4);
     expect(d).toBeLessThan(2.1);
-    expect(d).toBeGreaterThanOrEqual(C.minDist);
+    expect(d).toBeGreaterThanOrEqual(F.minDist);
   });
-  test('right at the wall: never closer than minDist', () => {
-    expect(clearDistance([{ rect: [-5, 0.5, 5, 1] }], 0, 0, 1.2, 0, 0.3, 0.95, 4.4, C)).toBe(C.minDist);
+  test('a solid beside the camera (a tree, a wall off the line) does NOT pull it in', () => {
+    expect(clear((x, y, z) => Math.abs(x) > 1 && z > 3)).toBe(4.4);
+    expect(clear((x, y, z) => y < 1 && z > 3.5 && Math.abs(x) < 1.4)).toBe(4.4);
   });
-  test('a camera above everything flies over the blocker', () => {
-    expect(clearDistance([wall], 0, 0, 3.5, 0, 0.3, 0.95, 4.4, C)).toBe(4.4);
+});
+
+describe('chase camera: the distance never jolts', () => {
+  const F = gameData.fpv;
+  const run = (S, free, want, secs, dt = 1 / 60) => {
+    const out = [S.dist];
+    for (let t = 0; t < secs; t += dt) out.push(easeDist(S, free, want, dt, F));
+    return out;
+  };
+  test('no step bigger than maxIn * dt (in) or maxOut * dt (out), and it ends at the goal', () => {
+    const dt = 1 / 60, S = { dist: 5, hold: 0, releasing: false, speed: 0 };
+    const inn = run(S, 2, 5, 3);
+    for (let i = 1; i < inn.length; i++) expect(inn[i - 1] - inn[i]).toBeLessThanOrEqual(F.maxIn * dt + 1e-9);
+    expect(inn[inn.length - 1]).toBeLessThan(2 + F.pullHold + 0.01); // (a pull under pullHold is held off)
+    const out = run(S, 5, 5, 8);
+    for (let i = 1; i < out.length; i++) expect(out[i] - out[i - 1]).toBeLessThanOrEqual(F.maxOut * dt + 1e-9);
+    expect(out[out.length - 1]).toBeCloseTo(5, 1);
   });
-  test('a wall to the side of the line does not block', () => {
-    expect(clearDistance([{ rect: [4, -5, 5, 5] }], 0, 0, 1.2, 0, 0.3, 0.95, 4.4, C)).toBe(4.4);
-  });
-  test('the river does not block (water)', () => {
-    expect(clearDistance([{ rect: [-5, 2, 5, 2.4], water: true }], 0, 0, 1.2, 0, 0.3, 0.95, 4.4, C)).toBe(4.4);
+  test('it starts gently: the first frames move far less than the cap', () => {
+    const d = run({ dist: 5, hold: 0, releasing: false, speed: 0 }, 2, 5, 0.25);
+    expect(5 - d[3]).toBeLessThan(F.maxIn * 3 / 60 * 0.5);
   });
 });
 

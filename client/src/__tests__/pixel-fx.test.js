@@ -207,3 +207,17 @@ test('lean: none by default, up to the camera\'s height angle; a leaned block ti
   writeBlock(c, 0, 0, 0, 0, 0, 0, 1, 0, 1, Math.PI / 2);
   expect(c[13]).toBeCloseTo(0, 6); expect(c[14]).toBeCloseTo(1, 6); // 1 m up now lies 1 m towards the camera
 });
+
+test('the bandaged film (ours, status/bandaged) loads by its catalog id, loops, and bakes into blocks with a red cross in them', async () => {
+  registerPixelFx('status/bandaged', await CATALOG['status/bandaged']());
+  expect(hasPixelFx('status/bandaged')).toBe(true);
+  const m = metaOf('status/bandaged');
+  expect(m.loop).toBe(true);
+  const film = bakeFilm('status/bandaged', { cap: 100000 });
+  if (!(film.duration > 0)) throw new Error(`FAIL bandaged film length: saw ${film.duration} expected > 0`);
+  const first = film.frames[0], n = first.length / STRIDE;
+  if (!(n > 20)) throw new Error(`FAIL bandaged film blocks in the first frame: saw ${n} expected > 20`);
+  let red = 0;
+  for (let i = 0; i < n; i++) { const r = first[i * STRIDE + 2], g = first[i * STRIDE + 3]; if (r > 180 && g < 90) red++; }
+  if (!(red > 0)) throw new Error(`FAIL the red cross is in the film: saw ${red} red blocks expected > 0`);
+});

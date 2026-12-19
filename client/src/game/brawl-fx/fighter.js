@@ -9,8 +9,8 @@
  * tier). No THREE objects of its own, no text, no sound (the brawl-fx callbacks carry them).
  *
  *   const ring = createFighters({ fx, quality, look })            fx = createBrawlFx(...) (the same quality)
- *   const g = ring.group({ x, z, words, loud })                    one fight: its middle, its pop words, loud = skill bursts on
- *   ring.enter(g, a, { side, mass, element, role, fly, spot, face })  a beast joins (the host stops moving it: held)
+ *   const g = ring.group({ x, z, words, loud, tint })              one fight: its middle, its pop words, loud = skill bursts on, tint(side) = a CSS colour for that side's hit words
+ *   ring.enter(g, a, { side, mass, element, rarity, role, fly, spot, face })  a beast joins (the host stops moving it: held)
  *   ring.leave(a)                                                   it is out (the host releases it from fx)
  *   ring.strike(g, u, v, { level: 0|1|2, word, onHit })            a scripted blow: light | big | knock-out (onHit(kind) when it lands)
  *   ring.spar(g, on) · ring.place(a, spot, face) · ring.cheer(a) · ring.sit(a) · ring.cloud(g, [a], sec) · ring.foe(a, v)
@@ -20,6 +20,8 @@
  * own pose (AnimalAI.pose), which runs before fx.apply() adds the blow offsets.
  */
 import { impact as skillImpact, playSkillFx } from '../skill-fx/index.js';
+import { playVfx } from '../skill-fx/vfx-play.js';
+import { VFX_SIGNATURES } from '../skill-fx/vfx-names.js';
 import { mergeLook, budgetFor } from './look.js';
 import { BLOW } from './blows.js';
 
@@ -39,9 +41,12 @@ export function createFighters({ fx, quality = 'medium', look: over } = {}) {
   const L = mergeLook(over), F = L.fight, B = budgetFor(quality);
   const fighters = new Map(), groups = new Set();
   let blows = 0;
+  const V = L.vfx, sigEnds = []; // the signature skills on screen (their end times, s): the cap is for the whole room
+  const clock = () => performance.now() / 1000;
+  const newLook = f => !!f.el && !!F.elementColor[f.el] && Math.random() < V.mix; // this blow plays the new effect, not the older one
 
-  function group({ x = 0, z = 0, words = [], loud = false } = {}) {
-    const g = { x, z, words, loud: !!loud, spar: false, members: new Set(), heat: 0, clouds: [] };
+  function group({ x = 0, z = 0, words = [], loud = false, tint = null } = {}) {
+    const g = { x, z, words, loud: !!loud, tint, spar: false, members: new Set(), heat: 0, clouds: [] };
     groups.add(g);
     return g;
   }
@@ -53,7 +58,7 @@ export function createFighters({ fx, quality = 'medium', look: over } = {}) {
     if (f && f.g !== g) leave(a);
     f = fighters.get(a);
     if (!f) {
-      f = { a, g, side: o.side | 0, style: styleOf(o.role, o.fly), el: o.element || null, rad: radOf(a), spot: o.spot || null, face: o.face || null,
+      f = { a, g, side: o.side | 0, style: styleOf(o.role, o.fly), el: o.element || null, rad: radOf(a), spot: o.spot || null, face: o.face || null, tier: V.tierOf[o.rarity] || 1,
         foe: null, want: null, blow: null, cd: rnd(0.2, 0.9), chain: 0, chainT: 0, mode: 'go', orbit: Math.random() < 0.5 ? -1 : 1, hopT: rnd(...F.hopEvery),
         lockT: 0, charged: null, came: 0, cheerT: 0 };
       fighters.set(a, f);
@@ -168,7 +173,11 @@ export function createFighters({ fx, quality = 'medium', look: over } = {}) {
       return;
     }
     if (kind === 'stomp') {
-      if (f.g.loud && Math.random() < B.skill) playSkillFx({ recipe: 'ring', element: f.el, tier: B.tier, from: { x: pos(f).x, y: 0, z: pos(f).z }, r: F.stompR + 0.4 });
+      if (f.g.loud && Math.random() < B.skill) {
+        if (newLook(f)) playVfx(`${f.el}.impact.${f.tier}`, { from: pos(f), to: { x: pos(f).x, y: 0, z: pos(f).z }, scale: V.stompScale });
+        else playSkillFx({ recipe: 'ring', element: f.el, tier: B.tier, from: { x: pos(f).x, y: 0, z: pos(f).z }, r: F.stompR + 0.4 });
+      }
+      signature(f, v);
       let any = false;
       for (const o2 of foesOf(f)) if (dist(f, o2) < F.stompR) { hit(f, o2, 'stomp', o2 === v ? o : {}); any = true; }
       if (!any && o.onHit) hit(f, v, 'stomp', o); // (a scripted blow always lands on its own)
@@ -178,6 +187,20 @@ export function createFighters({ fx, quality = 'medium', look: over } = {}) {
     if (dist(f, v) > reach && !o.onHit) return; // it stepped away: a miss (a scripted blow always lands)
     hit(f, v, kind, o);
   }
+  /** Now and then a strong blow of a drawn fight plays one of its element's signature skills (never at low quality; capped per fight and room). */
+  function signature(f, v) {
+    const g = f.g, now = clock();
+    if (!g.loud || quality === 'low' || !f.el || !F.elementColor[f.el] || Math.random() >= V.sigChance || now < (g.sigAt || 0)) return;
+    while (sigEnds.length && sigEnds[0] <= now) sigEnds.shift();
+    if (sigEnds.length >= V.sigMax) return;
+    const name = pick(VFX_SIGNATURES.filter(n => n.startsWith(`${f.el}.sig.`)));
+    const p = pos(f), vp = pos(v);
+    const extra = foesOf(f).filter(o => o !== v && dist(o, v) < V.extraR).slice(0, V.extraFoes).map(o => ({ x: pos(o).x, y: 0, z: pos(o).z }));
+    g.sigAt = now + V.sigEvery;
+    sigEnds.push(now + V.sigSec); sigEnds.sort((a, b) => a - b);
+    playVfx(name, { from: { x: p.x, y: 0, z: p.z }, to: { x: vp.x, y: 0, z: vp.z }, model: f.a, targets: extra,
+      onShake: k => fx.shake(k), onHitStop: sec => { fx.stop(v.a, sec); fx.stop(f.a, sec); } });
+  }
   function hit(f, v, kind, o = {}) {
     const strong = STRONG.has(kind), vp = pos(v), g = f.g;
     let word = o.word || null;
@@ -185,8 +208,13 @@ export function createFighters({ fx, quality = 'medium', look: over } = {}) {
       if (kind === 'heavy' && f.chain >= F.chainN) word = Math.random() < B.wordChance ? `x${F.chainN}` : null;
       else if (strong && Math.random() < B.wordChance * 0.6) word = pick(g.words);
     }
-    fx.hit(v.a, f.a, kind, { word, sparkColor: F.elementColor[f.el] || 0xffd23f });
-    if (strong && g.loud && kind !== 'stomp' && Math.random() < B.skill) skillImpact(f.el, { x: vp.x, y: 0, z: vp.z }, kind === 'heavy' ? 0.9 : 1.1);
+    fx.hit(v.a, f.a, kind, { word, wordColor: f.g.tint ? f.g.tint(f.side) : null, sparkColor: F.elementColor[f.el] || 0xffd23f });
+    if (strong && g.loud && kind !== 'stomp' && Math.random() < B.skill) {
+      const size = kind === 'heavy' ? 0.9 : 1.1;
+      if (newLook(f)) playVfx(`${f.el}.impact.${f.tier}`, { from: pos(f), to: { x: vp.x, y: 0, z: vp.z }, scale: size });
+      else skillImpact(f.el, { x: vp.x, y: 0, z: vp.z }, size);
+    }
+    if (strong && kind !== 'stomp') signature(f, v);
     g.heat += strong ? 2 : 1; blows++;
     if (!v.blow && !v.want) v.foe = f; // it turns on whoever hit it
     if (o.onHit) o.onHit(kind);

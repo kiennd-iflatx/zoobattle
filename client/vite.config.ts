@@ -7,6 +7,7 @@ import crypto from 'crypto';
 import postcss from 'postcss';
 import { ringCss } from './ring-css';
 import { versionPublicRefs } from './public-versions';
+import { keepBuilds, type BuildManifest } from './keep-builds';
 
 // ZOO_API lets a second dev copy (a worktree) proxy to its own server port
 const API = process.env.ZOO_API || 'http://localhost:3456';
@@ -203,6 +204,37 @@ function cssFirst(): Plugin {
 }
 
 /**
+ * The build keeps the hashed files of the last 3 builds under dist/assets (a tab still on the previous build asks for its
+ * lazy chunks by name). dist/.builds.json lists each build's files; the older builds' files go (with their .br/.gz).
+ * Everything outside assets/ is rewritten by every build, so it is cleared first (no stale page or public copy stays).
+ */
+function keepBuildAssets(): Plugin {
+  const out = path.resolve(__dirname, PORTAL ? 'dist-crazygames' : 'dist');
+  const file = path.join(out, '.builds.json');
+  let written: string[] = [];
+  return {
+    name: 'keep-build-assets',
+    apply: 'build',
+    buildStart() {
+      if (!fs.existsSync(out)) return;
+      for (const e of fs.readdirSync(out)) if (e !== 'assets' && e !== '.builds.json') fs.rmSync(path.join(out, e), { recursive: true, force: true });
+    },
+    writeBundle(_o, bundle) {
+      written = Object.keys(bundle).filter(f => f.startsWith('assets/'));
+    },
+    closeBundle() {
+      if (!written.length) return; // a failed build wrote nothing: keep the manifest as it is
+      let old: BuildManifest | null = null;
+      try { old = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first build */ }
+      const { manifest, remove } = keepBuilds(old, { id: String(Date.now()), files: written });
+      for (const f of remove) for (const suffix of ['', '.br', '.gz']) fs.rmSync(path.join(out, f + suffix), { force: true });
+      fs.writeFileSync(file, JSON.stringify(manifest));
+      written = [];
+    },
+  };
+}
+
+/**
  * Precompressed copies of the text files of the web build: `<file>.br` and `<file>.gz` next to each, served by
  * server/src/client-static.js (a request costs no compression). Not for the portal's zip (it hosts the files itself).
  */
@@ -324,7 +356,7 @@ export default defineConfig({
     __GAME_DATA_HASHES__: gameDataHashes(),
     __QA_TRACE__: JSON.stringify(process.env.VITE_QA === '1' && !PORTAL), // qa:smoke --trace's client half (client/src/qa-trace.js): false in every other build, so the module is dropped
   },
-  plugins: [clientDataOnly(), i18nLangs(), assetVersions(), publicVersions(), CHUNKS.plugin, cssFirst(), ...(PORTAL ? [crazyGamesPage()] : [precompress()])],
+  plugins: [clientDataOnly(), i18nLangs(), assetVersions(), publicVersions(), CHUNKS.plugin, cssFirst(), ...(PORTAL ? [crazyGamesPage()] : [precompress()]), keepBuildAssets()],
   base: PORTAL ? './' : '/',
   // Module workers (game/film-worker.js loads pixel effects lazily: code-split, so not the default iife)
   worker: { format: 'es' },
@@ -357,7 +389,7 @@ export default defineConfig({
   },
   build: {
     outDir: path.resolve(__dirname, PORTAL ? 'dist-crazygames' : 'dist'),
-    emptyOutDir: true,
+    emptyOutDir: false, // keepBuildAssets() clears what is not assets/ and keeps the last 3 builds' assets
     sourcemap: process.env.VITE_QA === '1', // a QA build only: qa:smoke --trace turns bundle positions back into source lines
     rolldownOptions: {
       // Modules register content as a side effect (content.js defines the characters that hud.js lists when it
@@ -371,6 +403,7 @@ export default defineConfig({
         spiritLab: path.resolve(__dirname, 'spirit-lab.html'), // dev page: every Linh Thú model, live (src/spirit-lab.js), not linked from the game
         soundLab: path.resolve(__dirname, 'sound-lab.html'), // dev page: every sample sound candidate next to the synth, with its effect (src/sound-lab.js), not linked from the game
         skillFxLab: path.resolve(__dirname, 'skill-fx-lab.html'), // dev page: every skill effect recipe × element × tier (src/skill-fx-lab.js), not linked from the game
+        vfxLab: path.resolve(__dirname, 'vfx-lab.html'), // dev page: every code-name effect of game/skill-fx/vfx-names.js with filters and measures (src/vfx-lab.js), not linked from the game
         characterLab: path.resolve(__dirname, 'character-lab.html'), // dev page: a data-built character (Nana) with every animation and face (src/character-lab), not linked from the game
         skillLab: path.resolve(__dirname, 'skill-lab.html'), // dev page: the 3D approach to a skill on one board (src/skill-lab/), not linked from the game
         reviewLab: path.resolve(__dirname, 'review-lab.html'), // dev page: every 3D creature, idle and its skill (src/review-lab.js), not linked from the game

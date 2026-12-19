@@ -5,11 +5,24 @@
 export const LOOK = {
   dust: { colors: [0xffffff, 0xfff3dc, 0xf2e4c8], puffs: 10, grow: 5, ring: 0.55, base: 0.42, puffColor: 0xeadfc8 },
   cloud: { maxMembers: 7, minR: 1, perMember: 0.22, maxR: 2.2, blowEvery: 0.28, limbLife: [0.3, 0.55], limbLen: [0.6, 1.0], hop: 4, hopOut: 3 },
-  hit: { flash: 0.11, flashK: 0.9, freeze: 0.05, freezeStrong: 0.08, ratio: [0.35, 3.2], tumbleUp: 1.2, spin: [8, 13], gravity: 24, drag: 5, shake: 0.25, shakeStomp: 0.4 },
+  // a knock never carries a beast more than 4 m (flight + slide, the heaviest blow on the lightest beast: the weight ratio capped at
+  // ratio[1], a fast fall, a short slide); a light one tumbles harder instead (spin) — test brawl-fx "no knock carries … beyond 4 m"
+  hit: { flash: 0.11, flashK: 0.9, freeze: 0.05, freezeStrong: 0.08, ratio: [0.35, 1.5], tumbleUp: 1.0, spin: [18, 26], gravity: 32, drag: 10, shake: 0.25, shakeStomp: 0.4 },
   dizzy: { sec: 2.4, stars: 3, radius: 0.55, spin: 4, sway: 0.12 },
   word: { life: 0.75, rise: 0.9, colors: ['#ffd23f', '#ff7a3a', '#ffffff', '#7fe0ff', '#ff5a8a'], size: [2.6, 1.3] },
   spit: { sec: 0.45, arc: 1.2, size: 1 },
   star: 0xffe14a,
+  // the sides of a fight (the host picks which pair): mine / the foe (my fight: leaf green vs roof red), a / b (a fight I only watch:
+  // blue vs orange: never green or red, so a watcher never takes it for their own); the game's muted toon tones (C.LEAF, C.ROOF, water, sand)
+  team: { mine: 0x5fa836, foe: 0xc8322f, a: 0x3f86c8, b: 0xe8863a, plus: 0xfff8e7 },
+  // the foot ring of a side: thicker band (in = inner radius of 1), a dark-brown outline just outside (out wide), the fill lightened toward white;
+  // my side's ring pulses slowly (pulseSec, between pulseLow and 1 of its brightness)
+  ring: { in: 0.68, out: 0.13, outline: 0x3a281a, outlineOpacity: 0.9, lighten: 0.22, pulseSec: 1.2, pulseLow: 0.72 },
+  // the new code-named effects (game/skill-fx/vfx-play.js) mixed with the older ones: `mix` = the share of strong blows / stomps that play
+  // the new `<element>.impact.<tier>` (tier by the beast's rarity, `tierOf`; none: 1); `sigChance` = the chance a strong blow also plays one of
+  // its element's 2 signature skills (any blow of a fight that is drawn, not only the last), at most one per fight each `sigEvery` s and
+  // `sigMax` at once in the whole room; none at low quality. `sigSec` = how long one counts as on screen; `stompScale` sizes the stomp's burst.
+  vfx: { mix: 0.5, tierOf: { rare: 1, epic: 2, legendary: 3 }, sigChance: 0.12, sigEvery: 5, sigMax: 2, sigSec: 1.5, stompScale: 1.6, extraFoes: 2, extraR: 3.4 },
   gravityAir: 24,
   // the fighters (./fighter.js): the battle demo's moves (battle-dev client/src/battle units.js / config.js TUNE)
   fight: {

@@ -9,6 +9,8 @@
  *
  * Built only from the kit (panel, tabs, row, avatar, hint, empty, reward, line, switch, button, count). The foot
  * (Invite + gift line + prank switch line) is pinned under the scrolling list.
+ * The panel is "Xã hội": besides its own tabs (Bạn bè, Ai tới đánh) it shows tabs a plug-in fills (data `extra`: [{ id, label,
+ * dot }], the chosen one's content node in `page`; the view only places that node under the tab row).
  */
 import { panel } from '../ui2/panel.js';
 import { button } from '../ui2/button.js';
@@ -106,18 +108,23 @@ export function createFriendsView({
   const hostBtn = button(hostData(null));
   const hostBox = btnGroup({ items: [hostBtn.el] });
 
-  /* Tabs: two equal tabs, a red dot on the inactive tab that has news */
+  /* Tabs: equal tabs, a red dot on the inactive tab that has news. "Ai tới đánh" only once someone came (or it is chosen);
+     a plug-in's tabs (`extra`) after them. */
+  const extraOf = (d) => (Array.isArray(d.extra) ? d.extra.filter((x) => x && x.id) : []);
+  const tabOf = (d) => (d.tab === 'fights' || extraOf(d).some((x) => x.id === d.tab) ? d.tab : 'friends');
   const tabsData = (d) => {
-    const tab = d.tab === 'fights' ? 'fights' : 'friends';
+    const tab = tabOf(d);
     const reqs = Array.isArray(d.incoming) ? d.incoming.length : 0;
     const news = Number(d.news && d.news.fights && d.news.fights.n) || 0;
+    const fightsOn = (Array.isArray(d.fights) && d.fights.length > 0) || tab === 'fights';
     return {
       ui: 'friends-tabs',
       even: true,
       items: [
         { id: 'friends', label: t('friends.tabFriends'), selected: tab === 'friends', dot: tab !== 'friends' && reqs > 0 },
-        { id: 'fights', label: t('friends.tabFights'), selected: tab === 'fights', dot: tab !== 'fights' && news > 0 },
-      ],
+        fightsOn ? { id: 'fights', label: t('friends.tabFights'), title: t('friends.tabFights'), selected: tab === 'fights', dot: tab !== 'fights' && news > 0 } : null,
+        ...extraOf(d).map((x) => ({ id: x.id, label: x.label || '', title: x.label || '', selected: tab === x.id, dot: tab !== x.id && !!x.dot })),
+      ].filter(Boolean),
       onPick: (id) => fire(setTab, id),
     };
   };
@@ -358,7 +365,7 @@ export function createFriendsView({
 
   /** The foot holds Invite + gift line + the prank switch, only on the Friends tab once data arrived. */
   function frameData(d) {
-    const tab = d.tab === 'fights' ? 'fights' : 'friends';
+    const tab = tabOf(d);
     const footOn = !!d.ready && tab === 'friends';
     const friendsN = Array.isArray(d.friends) ? d.friends.length : 0;
     const key = (footOn ? 'F' : '-') + (d.hasAlbum ? 'A' : '-') + (friendsN >= 1 ? 'P' : '-');
@@ -370,14 +377,21 @@ export function createFriendsView({
 
   function render(d) {
     frameData(d);
-    if (!d.ready) { place(list, [wait]); return; }
-    const tab = d.tab === 'fights' ? 'fights' : 'friends';
+    const tab = tabOf(d);
+    if (tab !== 'friends' && tab !== 'fights') { // a plug-in's tab: its own page, whether the friends have come or not (a guest too)
+      tabBar.update(tabsData(d));
+      place(list, [tabBar.el, node(d.page) || wait]);
+      return;
+    }
+    const tabsOn = (Array.isArray(d.fights) && d.fights.length > 0) || tab === 'fights' || extraOf(d).length > 0;
+    if (tabsOn) tabBar.update(tabsData(d));
+    if (!d.ready) { place(list, tabsOn ? [tabBar.el, wait] : [wait]); return; }
     const friends = Array.isArray(d.friends) ? d.friends : [];
     const fightList = Array.isArray(d.fights) ? d.fights : [];
     const incoming = Array.isArray(d.incoming) ? d.incoming.slice(0, 20) : [];
     const kids = [];
+    if (tabsOn) kids.push(tabBar.el);
     if (tab === 'friends' && d.host) { hostBtn.update(hostData(d.host)); kids.push(hostBox.el); }
-    if (fightList.length > 0 || tab === 'fights') { tabBar.update(tabsData(d)); kids.push(tabBar.el); }
     if (tab === 'friends') {
       const seenR = new Set();
       for (const r of incoming) { seenR.add(r.userId); kids.push(reqRow(r)); }

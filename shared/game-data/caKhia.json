@@ -43,7 +43,8 @@
       "walkM": 4,
       "walkSec": 14,
       "grudgeMin": 60,
-      "watch": { "m": 14, "max": 4, "chance": 0.6, "r": 5.5 }
+      "watch": { "m": 14, "max": 4, "chance": 0.6, "r": 5.5 },
+      "ring": { "from": 4, "to": 5, "everySec": 3 }
     },
     "titles": {
       "king": { "counts": "startWin", "tiers": [10, 50, 200], "achievements": ["khia_king_1", "khia_king_2", "khia_king_3"] },

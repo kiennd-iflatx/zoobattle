@@ -1,7 +1,7 @@
 /** Cà khịa on the screen, the pure part (game/ca-khia/rules.js): the show's phases and blows, the card's section, the notice, titles. */
 import gameData from '@shared/game-data';
 import { scriptOf } from '@shared/ca-khia';
-import { phaseAt, cloudOf, dueBlows, scriptFor, standOf, slotSpot, sectionOf, bandLeftMin, historyRow, noticeOf, titleLabel, titleRows, mapMarks, RUN_MS, AFTER_MS, LATE_MS } from '../game/ca-khia/rules.js';
+import { phaseAt, cloudOf, dueBlows, scriptFor, standOf, slotSpot, RING_GAP, historyWon, homeBandOf, sectionOf, bandLeftMin, historyRow, noticeOf, titleLabel, titleRows, mapMarks, RUN_MS, AFTER_MS, LATE_MS } from '../game/ca-khia/rules.js';
 
 const fight = (o = {}) => ({ id: 'r:1', at: 1000, lockAt: 1000 + 9000, endAt: 1000 + 20000, seed: 77, x: 5, z: 6, sides: [{ a: 1, squad: [{ id: 'a' }, { id: 'b' }] }, { a: 2, squad: [{ id: 'c' }] }], helpers: [[], []], win: null, ...o });
 const sawExpect = (saw, exp) => { if (saw !== exp) throw new Error(`FAIL saw ${JSON.stringify(saw)} expected ${JSON.stringify(exp)}`); };
@@ -31,14 +31,30 @@ describe('the show timeline', () => {
     expect(scriptFor(gameData, won)).toEqual(scriptOf(gameData, 77, 0, 9000, [2, 1]).concat(scriptOf(gameData, 77, 9000, 20000, [2, 1], 1)));
     expect(scriptFor(gameData, won).filter(h => h[4] === 2).length).toBe(2); // (each loser knocked flying once)
   });
-  it('stands the sides on the line between the owners, a row each, helpers a step back', () => {
+  it('stands the sides on a ring round the middle, each its own half facing the other, helpers on a wider ring behind', () => {
     const st = standOf(fight(), { x: 0, z: 6 }, { x: 10, z: 6 });
     expect(st.sides[0].x).toBeLessThan(st.x); expect(st.sides[1].x).toBeGreaterThan(st.x);
-    const a = slotSpot(st, 0, 0, 2), b = slotSpot(st, 0, 1, 2), h = slotSpot(st, 0, 0, 1, 1);
-    expect(a.x).toBeCloseTo(b.x); expect(Math.abs(a.z - b.z)).toBeCloseTo(0.95);
-    expect(h.x).toBeLessThan(st.sides[0].x); // (side 0's helper stands further from the middle)
+    const d = p => Math.hypot(p.x - st.x, p.z - st.z);
+    const row = [0, 1, 2, 3].map(i => slotSpot(st, 0, i, 4)), foe = [0, 1, 2].map(i => slotSpot(st, 1, i, 3));
+    for (const p of [...row, ...foe]) if (Math.abs(d(p) - RING_GAP) > 1e-6) throw new Error(`FAIL on the ring: saw ${d(p)} expected ${RING_GAP}`);
+    for (let i = 1; i < row.length; i++) { const gap = Math.hypot(row[i].x - row[i - 1].x, row[i].z - row[i - 1].z); if (gap < 0.9) throw new Error(`FAIL room between two beasts: saw ${gap.toFixed(2)} expected ≥ 0.9`); }
+    expect(row.every(p => p.x < st.x)).toBe(true); expect(foe.every(p => p.x > st.x)).toBe(true); // (each side on its own half)
+    expect(slotSpot(st, 0, 0, 3).z).toBeCloseTo(slotSpot(st, 1, 0, 3).z); // (slot i faces the other side's slot i)
+    const h = slotSpot(st, 0, 0, 1, 1);
+    expect(d(h)).toBeGreaterThan(RING_GAP + 1); // (side 0's helper stands further from the middle)
     const none = standOf(fight(), null, null);
     expect(Number.isFinite(none.dx)).toBe(true);
+  });
+});
+
+describe('the bandage in a home', () => {
+  it('mine at home, the owner\'s on a visit, on until its end and off by itself after; nothing in Sở Thú or unknown', () => {
+    const visit = homeBandOf('visit', null, { owner: 9, band: 10000 }, 9999);
+    expect(visit).toEqual({ key: 'h:9', band: 10000, mine: false, on: true });
+    expect(homeBandOf('visit', null, { owner: 9, band: 10000 }, 10000).on).toBe(false); // (ends on time)
+    expect(homeBandOf('home', { band: 5000 }, { owner: 9, band: 10000 }, 100)).toEqual({ key: 'me', band: 5000, mine: true, on: true });
+    expect(homeBandOf('visit', { band: 5000 }, null, 100)).toBe(null);
+    expect(homeBandOf('zoo', { band: 5000 }, { owner: 9, band: 10000 }, 100)).toBe(null);
   });
 });
 
@@ -67,6 +83,7 @@ describe('the card section and the notice', () => {
   });
   it('a history row is its pack line', () => {
     expect(historyRow({ at: 5, k: 'helpWin', v: 3, name: 'An', min: 0 })).toEqual({ key: 'khia.h_helpWin_3', params: { name: 'An', min: 0 }, at: 5 });
+    expect(['startWin', 'targetWin', 'helpWin', 'startLoss', 'targetLoss', 'helpLoss', ''].map(k => historyWon({ k }))).toEqual([true, true, true, false, false, false, false]);
   });
 });
 

@@ -6,9 +6,9 @@
  *   fx.cloud(members, { x, z, words, onBlow })  the Tom & Jerry dust cloud over a set of beasts (members vanish into it,
  *        limbs / stars / words pop out); handle { join(a, color), leave(a), burst(), alive, size }; leaving restores the beast
  *   fx.blow(a, kind, { toward, onStrike })      wind-up -> strike -> recover of bite|ram|spit|dive|stomp (onStrike fires once)
- *   fx.hit(victim, hitter, kind, { word })      white flash + freeze + dust/sparks + knock by the weight difference (+ tumble)
+ *   fx.hit(victim, hitter, kind, { word, wordColor })  white flash + freeze + dust/sparks + knock by the weight difference (+ tumble)
  *   fx.dizzy(a, sec)                            stars circling over a beaten one, a slow sway
- *   fx.word(text, x, y, z, k)                   a pop word          fx.spit(from, to, { sec, onLand })  a blob in flight
+ *   fx.word(text, x, y, z, k, tint)             a pop word (tint: a CSS colour)          fx.spit(from, to, { sec, onLand })  a blob in flight
  *   fx.update(dt)  once a frame, then the host poses its beasts (AnimalAI.pose), then fx.apply(): our offsets on top
  *   fx.frozen(a)                                the host may skip a's pose for the hit-freeze frames
  *   fx.release(a)                               a beast left (removed from the room): it is undone and forgotten
@@ -83,7 +83,7 @@ export function createBrawlFx({ root, toonMat, quality = 'medium', look: over, o
       fxSparks((vp.x + up.x) / 2, cy, (vp.z + up.z) / 2, { count: Math.round(10 * B.sparks), color: o.sparkColor || 0xffd23f, speed: 5, up: 3.5, dur: 0.55, size: 1.3, min: 0 });
       shake(kind === 'stomp' ? H.shakeStomp : H.shake);
     }
-    if (o.word) words.pop(o.word, (vp.x + up.x) / 2, cy + 1, (vp.z + up.z) / 2, K.strong ? 1.1 : 0.8);
+    if (o.word) words.pop(o.word, (vp.x + up.x) / 2, cy + 1, (vp.z + up.z) / 2, K.strong ? 1.1 : 0.8, o.wordColor || null);
     sound(K.sound, { strong: K.strong, hitter: u, victim: v });
     return { ...kn, strong: K.strong };
   }
@@ -95,7 +95,7 @@ export function createBrawlFx({ root, toonMat, quality = 'medium', look: over, o
     sound('dizzy', { victim: a });
   }
 
-  const word = (text, x, y, z, k = 1) => { if (!dead) words.pop(text, x, y, z, k); };
+  const word = (text, x, y, z, k = 1, tint = null) => { if (!dead) words.pop(text, x, y, z, k, tint); };
 
   function spit(from, to, o = {}) {
     if (dead || shots.length >= B.shots) return false;
@@ -317,6 +317,8 @@ export function createBrawlFx({ root, toonMat, quality = 'medium', look: over, o
   }
 
   return {
+    /** The camera shake of a code-named skill's beat (0..1) and a hit-stop of `sec` on a beast. */
+    shake, stop: (a, sec) => { const s = beasts.get(a); if (s) s.freeze = Math.max(s.freeze, Math.min(0.12, sec || 0)); },
     cloud, blow, hit, dizzy, word, spit, update, apply, release, dispose, blowSeconds, weigh, grow, hop, fold,
     frozen: a => { const s = beasts.get(a); return !!s && s.freeze > 0; },
     busy: a => { const s = beasts.get(a); return !!s && (!!s.blow || s.dizzy > 0 || !!s.cloud || (s.oy > 0 && !s.hopping)); },

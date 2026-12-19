@@ -47,14 +47,15 @@ const DEFAULTS = {
  * camera sees (metres, the haze closing in before it; null = the usual 400); zoomOut / zoomIn: how far the player may zoom out / in, as a factor on the usual zoom (game/view-zoom.js); scenery: trees outside the wall;
  * waterAnim: the water caustics drift and wobble (off = still water, nothing per frame);
  * spirits: Linh Thú drawn behind each OTHER player (your own team is always drawn whole);
- * pixelFx: pixel-effect blocks drawn at once over every effect (game/pixel-fx.js).
+ * pixelFx: pixel-effect blocks drawn at once over every effect (game/pixel-fx.js);
+ * vfx: share of the pieces a code-name effect draws (skill-fx/vfx-play.js), its films and 3D blocks only from medium up.
  */
 const QUALITY = {
   // Thấp: made for a 2015 iPad (A9X) to hold 30 fps: no shadow pass (a third of the draw calls), 1 pixel per CSS
   // pixel, the perspective camera seeing 150 m
-  low:    { shadows: 0, shadowEvery: 1, pixelRatio: 1, viewFar: 150, zoomOut: 0.62, zoomIn: 2.2, bubbles: 20, scenery: 45, waterAnim: false, spirits: 1, pixelFx: 1500 },
-  medium: { shadows: 1024, shadowEvery: 1, pixelRatio: 1.5, zoomOut: 0.5, zoomIn: 2.2, bubbles: 35, scenery: 70, waterAnim: false, spirits: 3, pixelFx: 3500 },
-  high:   { shadows: 2048, shadowEvery: 1, pixelRatio: 2, zoomOut: 0.5, zoomIn: 2.2, bubbles: 50, scenery: 90, waterAnim: true, spirits: 5, pixelFx: 7000 },
+  low:    { shadows: 0, shadowEvery: 1, pixelRatio: 1, viewFar: 150, zoomOut: 0.62, zoomIn: 2.2, bubbles: 20, scenery: 45, waterAnim: false, spirits: 1, pixelFx: 1500, vfx: 0.35 },
+  medium: { shadows: 1024, shadowEvery: 1, pixelRatio: 1.5, zoomOut: 0.5, zoomIn: 2.2, bubbles: 35, scenery: 70, waterAnim: false, spirits: 3, pixelFx: 3500, vfx: 0.75 },
+  high:   { shadows: 2048, shadowEvery: 1, pixelRatio: 2, zoomOut: 0.5, zoomIn: 2.2, bubbles: 50, scenery: 90, waterAnim: true, spirits: 5, pixelFx: 7000, vfx: 1 },
 };
 
 let values = { ...DEFAULTS };

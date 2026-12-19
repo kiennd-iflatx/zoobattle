@@ -1,8 +1,10 @@
 /**
- * Friends in the home game: one small panel at the side. Friends (a tap opens what can be done: visit, challenge, chat), requests,
+ * Friends in the home game: one small panel at the side (named "Xã hội"). Friends (a tap opens what can be done: visit, challenge, chat), requests,
  * who came to hunt at my home, "Mời bạn"; and, in the same panel, the talk with one friend and the photo album.
  * The screens are pure views (ui/friends-view.js, ui/invitefriend-view.js via ./invite-screen.js, ui/chat-view.js via ./chat-page.js);
  * this file is the glue: the open/close shell (ui/side-shell.js), which page is on screen, and what each button does.
+ * A plug-in adds its own tabs to the list through the hook 'friends.tabs' (game/feature-hooks.js): { list() → [{ id, label, dot }],
+ * draw(id, host) } fills `host` (a box this file keeps per tab) when its tab is chosen; this file never knows what is in it.
  */
 import { MSG } from '@shared/protocol';
 import { Network } from '../../network.js';
@@ -26,11 +28,25 @@ let tab = 'friends', openRow = 0, moreRow = 0, talkTo = null, button = null; // 
 let chat = null, invite = null, albumPage = null, shown = null; // the pages: the talk, the invite screen (loaded on first use), the album's; the one on screen
 
 const hasAlbum = () => !!Hooks.get('album.draw') && !Profile.guest; // (the plug-in is there, and this is an account)
+/** A plug-in's tabs (the hook 'friends.tabs'), each with the box its page is drawn into. */
+const pages = new Map(); // tab id → its box
+let drawn = null; // the plug-in tab last drawn while the panel is open (drawn again only when it is chosen anew)
+function extraTabs() {
+  const h = Hooks.get('friends.tabs');
+  try { return h && typeof h.list === 'function' ? (h.list() || []).filter(x => x && x.id) : []; } catch (e) { console.error(e); return []; }
+}
+function pageOf(id) {
+  let box = pages.get(id);
+  if (!box) { box = document.createElement('div'); box.className = 'fr-page'; pages.set(id, box); }
+  const h = Hooks.get('friends.tabs');
+  if (drawn !== id && h && typeof h.draw === 'function') { drawn = id; try { h.draw(id, box); } catch (e) { console.error(e); } }
+  return box;
+}
 const list = createFriendsView({
   t, tn, icon: pixelIcon,
   close: () => panel.close(),
   openAlbum: () => { tab = 'album'; talkTo = null; render(); },
-  setTab: id => { tab = id; panel.refresh(); },
+  setTab: id => { tab = id; drawn = null; panel.refresh(); },
   toggleRow: id => { openRow = openRow === id ? 0 : id; moreRow = 0; panel.refresh(); },
   toggleMore: id => { moreRow = moreRow === id ? 0 : id; panel.refresh(); },
   challenge: id => { panel.close(); challenge(id); },
@@ -55,12 +71,12 @@ Network.on('onJoined', () => panel.close());
 export function openFriends(from, at) {
   button = from;
   if (panel.isOpen && !at) { panel.close(); return; }
-  tab = at === 'album' && !hasAlbum() ? 'friends' : at || 'friends'; openRow = moreRow = 0; F.said = null; dropChat();
+  tab = at === 'album' && !hasAlbum() ? 'friends' : at || 'friends'; openRow = moreRow = 0; F.said = null; drawn = null; dropChat();
   panel.open();
 }
 
 /** However the panel is shut: the album's pages go, the talk is dropped. */
-function shut() { Hooks.call('album.leave', null); dropChat(); shown = null; }
+function shut() { Hooks.call('album.leave', null); dropChat(); shown = null; drawn = null; }
 function dropChat() { talkTo = null; if (chat) { chat.destroy(); chat = null; } if (shown === 'chat') shown = null; }
 
 /* ── What the buttons of the list do ────────────────────── */
@@ -88,7 +104,8 @@ function put(page, el) {
 
 function paintList(shownTab) {
   put('list', list.el);
-  list.update(listData({ tab: shownTab, openRow, moreRow, hasAlbum: hasAlbum(), noChat: Portal.chatDisabled() }));
+  const extra = extraTabs(), own = extra.some(x => x.id === shownTab);
+  list.update({ ...listData({ tab: shownTab, openRow, moreRow, hasAlbum: hasAlbum(), noChat: Portal.chatDisabled() }), ...(own ? { tab: shownTab, page: pageOf(shownTab) } : {}), extra });
 }
 function showList() {
   if (tab === 'fights' && F.data && F.news.fights.n) { F.news.fights = { n: 0, held: 0, coins: 0 }; send({ op: 'seen' }); Promise.resolve().then(changed); } // (the dot clears in this very redraw)

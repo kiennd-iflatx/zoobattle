@@ -4,7 +4,7 @@ import { createFriendsView } from '../../ui/friends-view.js';
 import { faceNode, hold, icon, words } from './_fake.js';
 
 const W = {
-  'friends.title': 'Friends', 'friends.close': 'Close', 'album.title': 'Album', 'friends.none': 'No friends yet', 'friends.noFights': 'No fights yet',
+  'friends.title': 'Social', 'friends.close': 'Close', 'album.title': 'Album', 'friends.none': 'No friends yet', 'friends.noFights': 'No fights yet',
   'friends.tabFriends': 'Friends', 'friends.tabFights': 'Fights', 'friends.accept': 'Accept', 'friends.decline': 'Decline', 'friends.wants': 'wants to be your friend',
   'friends.fight': 'Fight', 'friends.visit': 'Visit', 'friends.chat': 'Chat', 'friends.more': 'More', 'friends.remove': 'Remove', 'friends.block': 'Block', 'friends.report': 'Report',
   'friends.removeSure': 'Really remove?', 'friends.blockSure': 'Really block?', 'friends.reportSure': 'Really report?', 'friends.online': 'Online', 'friends.offline': 'Offline',

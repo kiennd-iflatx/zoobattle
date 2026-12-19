@@ -3,7 +3,9 @@
  */
 // Cà khịa's always-there plug-in (game/ca-khia/plugin.js) with the real play-together glue: its section at the end of the Tương
 // tác card (asks `look`, the button acts at once, grey with the server's reason), the fights' life from the room's messages
-// (start / join / lock / end, a reload's `fights`), the hooks (khia.mine, khia.fights), a refusal shown, a room change.
+// (start / join / lock / end, a reload's `fights`), the hook khia.fights, a visitor told of the home owner's bandage, a refusal shown,
+// a room change; no bandage hook for the duel's cards (the bandage is only in the world); my Danh hiệu and
+// Lịch sử as two tabs of the Xã hội panel (hook friends.tabs: the badge grid, wear, the auto switch, rows, the empty line, "Xem lịch sử").
 jest.mock('../ui/pack-icon.js', () => ({ viewIcon: () => null }));
 jest.mock('../ui-packs/loader.js', () => ({ loadFeature: () => Promise.resolve(), iconUrl: (n) => n, iconSprite: () => null }));
 jest.mock('../i18n.js', () => ({ t: (k, p) => k + (p ? JSON.stringify(p) : ''), tn: (k, n) => k + n, shownName: (n) => n, localeOf: () => 'vi' }));
@@ -55,6 +57,7 @@ describe('the section of the Tương tác card', () => {
     go.click();
     expect(sent()).toContainEqual({ op: 'start', who: 42 });
     expect(closeCard).toHaveBeenCalled();
+    fail('no history link left in the card', sec.querySelector('.kh-more'), null);
   });
   it('greys the button with the server\'s reason (no squad, bandaged, done for today)', () => {
     PlayTogether.set({ card: null });
@@ -108,16 +111,110 @@ describe('the fights from the room\'s messages', () => {
   });
 });
 
-describe('hooks', () => {
-  it('khia.mine: my squad\'s beast while my bandage lasts (the duel\'s VS pictures)', () => {
-    emit('onPlaza', { op: 'pets', list: [{ a: 7, id: 'lion', s: 2, sq: [{ id: 'fox', s: 1 }] }] });
-    khia({ op: 'me', band: 0, title: null, shown: null, titles: [], counts: {}, left: {}, targetLeft: 6 });
-    expect(Hooks.call('khia.mine', false, 'lion')).toBe(false);
-    khia({ op: 'me', band: mockNow + 60000, title: null, shown: null, titles: [], counts: {}, left: {}, targetLeft: 6 });
-    expect(Hooks.call('khia.mine', false, 'lion')).toBe(true);
-    expect(Hooks.call('khia.mine', false, 'fox')).toBe(true);
-    expect(Hooks.call('khia.mine', false, 'eagle')).toBe(false); // (not of my squad)
-    mockNow += 120000;
-    expect(Hooks.call('khia.mine', false, 'lion')).toBe(false);
+describe('the bandage in homes, never on the duel\'s cards', () => {
+  it('no khia.mine hook (the duel\'s cards draw no bandage)', () => {
+    fail('khia.mine', Hooks.get('khia.mine'), null);
+  });
+  it('a visitor in someone\'s home hears the owner\'s bandage (op home) and the world part is loaded for it; another room forgets it', () => {
+    const world = require('../game/ca-khia/world.js');
+    world.reset.mockClear(); world.heard.mockClear();
+    emit('onJoined', { meta: { isWorld: true, worldOwnerId: 9 } }); // (Auth user 5: a visit)
+    fail('where', S.where, 'visit');
+    expect(world.reset).toHaveBeenCalledWith('visit'); // (the world part, loaded in Sở Thú before, now draws this home)
+    khia({ op: 'home', owner: 9, band: mockNow + 60000 });
+    expect(S.home).toEqual({ owner: 9, band: mockNow + 60000 });
+    return new Promise(r => setTimeout(r, 0)).then(() => {
+      expect(world.heard).toHaveBeenCalledWith('marks', undefined);
+      emit('onJoined', { meta: { isWorld: true, worldOwnerId: 5 } }); // (back in my own home)
+      fail('where at home', S.where, 'home');
+      fail('owner\'s bandage forgotten', S.home, null);
+      khia({ op: 'home', owner: 9, band: mockNow + 60000 }); // (late: not a visit any more)
+      fail('ignored at home', S.home, null);
+    });
+  });
+});
+
+describe('Danh hiệu and Lịch sử: two tabs of the Xã hội panel (hook friends.tabs)', () => {
+  const tick = () => new Promise(r => setTimeout(r, 0));
+  const tabs = () => Hooks.get('friends.tabs');
+  const meData = (o = {}) => ({ op: 'me', band: 0, title: null, shown: { id: 'king', tier: 1 }, titles: [{ id: 'king', tier: 1, n: 12 }], counts: { startWin: 12, start: 6 }, left: {}, targetLeft: 6, ...o });
+  it('lists two tabs; drawing one asks the server and puts its page into the box', async () => {
+    fail('tab ids', tabs().list().map(x => x.id).join(), 'khiaTitles,khiaHistory');
+    fail('tab labels', tabs().list().map(x => x.label).join(), 'khia.titles,khia.tabHistory');
+    const host = document.createElement('div');
+    Network.send.mockClear();
+    tabs().draw('khiaTitles', host);
+    expect(sent()).toEqual([{ op: 'me' }]);
+    await tick(); await tick();
+    fail('titles page in the box', !!host.querySelector('.kh-titles-page'), true);
+  });
+  it('the grid: 8 badges, each its own pixel icon, 3 stars, a bar with n/need; earned bright, others dimmed; the worn one marked', async () => {
+    const host = document.createElement('div');
+    tabs().draw('khiaTitles', host);
+    await tick(); await tick();
+    khia(meData());
+    const tiles = [...host.querySelectorAll('.kh-badges > .ui-tile')];
+    fail('badge count', tiles.length, 8);
+    fail('icons', tiles.every(x => x.querySelector('.ui-tile-pic svg, .ui-tile-pic .pix')), true);
+    fail('stars per badge', tiles[0].querySelectorAll('.ui-star').length, 3);
+    const king = host.querySelector('.ui-tile[data-id="king"]'), starter = host.querySelector('.ui-tile[data-id="starter"]');
+    fail('king stars on', king.querySelectorAll('.ui-star.is-on').length, 1);
+    fail('king progress', king.querySelector('.kh-badge-n').textContent, 'khia.progress{"n":12,"need":50}');
+    fail('king worn', king.classList.contains('is-selected'), true);
+    fail('king not dimmed', king.classList.contains('kh-not'), false);
+    fail('starter dimmed', starter.classList.contains('kh-not'), true);
+    fail('starter progress', starter.querySelector('.kh-badge-n').textContent, 'khia.progress{"n":6,"need":20}');
+    fail('wearing line', host.querySelector('.kh-wearing').textContent.startsWith('khia.wearing'), true);
+    require('../ui2/live.js').listen(host);
+    Network.send.mockClear();
+    starter.click();
+    expect(sent()).toEqual([]); // (not earned: nothing)
+  });
+  it('a tap on an earned badge wears it; the auto switch goes back to the highest; a new title redraws', async () => {
+    const host = document.createElement('div');
+    require('../ui2/live.js').listen(host); // (the Xã hội panel's own click listener, as in the game)
+    tabs().draw('khiaTitles', host);
+    await tick(); await tick();
+    khia(meData({ titles: [{ id: 'king', tier: 1, n: 12 }, { id: 'tough', tier: 1, n: 15 }], counts: { startWin: 12, loss: 15 } }));
+    Network.send.mockClear();
+    host.querySelector('.ui-tile[data-id="tough"]').click();
+    expect(sent()).toEqual([{ op: 'title', id: 'tough' }]);
+    khia(meData({ title: 'tough', shown: { id: 'tough', tier: 1 }, titles: [{ id: 'king', tier: 1, n: 12 }, { id: 'tough', tier: 1, n: 15 }], counts: { startWin: 12, loss: 15 } }));
+    fail('tough worn now', host.querySelector('.ui-tile[data-id="tough"]').classList.contains('is-selected'), true);
+    const sw = host.querySelector('.kh-auto input');
+    fail('auto off when chosen', sw.checked, false);
+    Network.send.mockClear();
+    sw.checked = true; sw.dispatchEvent(new Event('change'));
+    expect(sent()).toEqual([{ op: 'title', id: null }]);
+    khia(meData({ titles: [{ id: 'king', tier: 2, n: 60 }], counts: { startWin: 60 } })); // (earned while open)
+    fail('king tier 2 now', host.querySelector('.ui-tile[data-id="king"]').querySelectorAll('.ui-star.is-on').length, 2);
+  });
+  it('the history: the empty line before any fight, then rows (win / lose icon, the line, date and bandage)', async () => {
+    const host = document.createElement('div');
+    Network.send.mockClear();
+    tabs().draw('khiaHistory', host);
+    expect(sent()).toEqual([{ op: 'history' }]);
+    await tick(); await tick();
+    khia({ op: 'history', list: [] });
+    fail('empty line', host.querySelector('.ui-empty-text').textContent, 'khia.historyEmpty');
+    khia({ op: 'history', list: [{ at: 5000, k: 'startWin', v: 1, name: 'Bo', min: 0 }, { at: 4000, k: 'targetLoss', v: 2, name: 'Mi', min: 7 }] });
+    const rows = host.querySelectorAll('.kh-hrow');
+    fail('rows', rows.length, 2);
+    fail('row 1 won', !!rows[0].querySelector('.kh-hico.kh-won'), true);
+    fail('row 2 lost', !!rows[1].querySelector('.kh-hico.kh-lost'), true);
+    fail('row 2 line', rows[1].querySelector('.kh-hline').textContent, 'khia.h_targetLoss_2{"name":"Mi","min":7}');
+    fail('row 2 bandage', rows[1].querySelector('.kh-hmeta').textContent.includes('khia.bandMin{"min":7}'), true);
+  });
+  it('a result: the notice\'s "Xem lịch sử" opens the Xã hội panel on Lịch sử; the seen tabs ask again', async () => {
+    const opened = jest.fn(() => true);
+    Hooks.define('friends.open', opened);
+    Network.send.mockClear();
+    khia({ op: 'result', id: 'r:z', role: 'start', won: true, gain: {}, band: 0, line: { k: 'startWin', v: 1, name: 'Bo' } });
+    expect(sent()).toEqual(expect.arrayContaining([{ op: 'me' }, { op: 'history' }]));
+    await tick(); await tick(); await tick();
+    const btn = [...document.querySelectorAll('.kh-note .kh-more')].pop();
+    fail('see history label', btn.textContent, 'khia.seeHistory');
+    btn.click();
+    expect(opened).toHaveBeenCalledWith('khiaHistory');
   });
 });

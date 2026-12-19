@@ -7,7 +7,7 @@
  * Two HUD anchors (ui2 anchor, screen corner + margin + safe area):
  * - top-left: ONE player card (face · "Lv N" + XP strip · coins; portrait = two rows in the same card) as high as the
  *   button row (--ui-hud-row-h), then the quest line right under it (--ui-hud-line-h); notices hang under that.
- * - top-right: the button row, right-aligned. Túi · Tủ đồ · Bạn bè · Cài đặt keep this order at the right end;
+ * - top-right: the button row, right-aligned. Túi · Tủ đồ · Xã hội · Cài đặt keep this order at the right end;
  *   every other button (place buttons such as Bản đồ / Về nhà, the game's `extras`) is inserted on their LEFT, so
  *   the four never move. On a narrow phone the added buttons shrink first (the four keep their size), the card keeps
  *   its minimum and drops the face when the row is crowded (5+ buttons in portrait); never a second row, never an

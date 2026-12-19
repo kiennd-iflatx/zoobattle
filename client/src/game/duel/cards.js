@@ -11,7 +11,7 @@ import { makeBeast } from './beast.js';
 import { pictureUrl, pictureLargeUrl, bigArt, uiUrl } from './art.js';
 import { writeTrick } from './trick-face.js';
 import { TRICK_ICON, isSpirit } from './pics.js';
-import { stached, drawStache, bandaged, drawBandage } from './stache.js';
+import { stached, drawStache } from './stache.js';
 
 /** Safari keeps a canvas's pixels (counted against its ~384 MB canvas budget, after which new canvases come out blank until a reload) until the page is collected: a canvas that leaves is emptied at once. */
 const releaseCanvas = c => { if (c && c.getContext) c.width = c.height = 0; };
@@ -316,7 +316,6 @@ class CardObject {
       const iw = pic.naturalWidth || pic.width, ih = pic.naturalHeight || pic.height, sw = ih * AW / AH, k = AH / ih; // (the middle of the square painting, cover-fitted)
       g.drawImage(pic, (iw - sw) / 2, 0, sw, ih, X, Y, AW, AH);
       if (stached(c.id)) drawStache(g, W / 2, Y + AH * 0.64, 70 * k * 1.25);
-      if (this.mine && bandaged(c.id)) drawBandage(g, W / 2, Y + AH * 0.64, 70 * k * 1.25); // (my own Linh Thú bandaged after a Cà khịa)
     } else { // (on its way, or it could not be had: the element's stone on a round patch, never a hole; painted again when the picture does come)
       const d = drawingOf(c.id);
       if (d.none) d.again.add(this);

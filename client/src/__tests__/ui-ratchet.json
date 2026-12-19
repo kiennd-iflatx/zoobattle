@@ -7,7 +7,7 @@
     "features/duellose.css": 4783,
     "features/flags.css": 1148,
     "features/gamebooth.css": 6202,
-    "features/hud.css": 12134,
+    "features/hud.css": 12046,
     "features/hunt.css": 6179,
     "features/huntmap.css": 21306,
     "features/mybeasts.css": 9151,
@@ -22,11 +22,13 @@
     "features/touchcard.css": 3115,
     "features/wardrobe.css": 7349,
     "features/friends.css": 599,
-    "features/invitefriend.css": 389
+    "features/invitefriend.css": 389,
+    "features/khia.css": 6788,
+    "features/ride.css": 1007
   },
   "scrClasses": 59,
   "orientationMedia": 17,
   "viewElFunctions": 0,
   "tokensUsedAtMostOnce": 54,
-  "totalBytes": 187921
+  "totalBytes": 195628
 }

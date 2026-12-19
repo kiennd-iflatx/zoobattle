@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhân Vật Kiểm Lâm Voxel 3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #f4f1ea;
+      color: #1f2937;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glass-panel {
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(120, 113, 108, 0.18);
+      box-shadow: 0 10px 30px -10px rgba(41, 37, 36, 0.14);
+    }
+
+    .preset-btn.active {
+      background-color: #4d7c0f;
+      color: #ffffff;
+      border-color: #4d7c0f;
+      box-shadow: 0 4px 12px rgba(77, 124, 15, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <!-- Vùng hiển thị Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- Thanh tiêu đề phía trên -->
+  <header class="fixed top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 z-20 pointer-events-none flex flex-wrap items-start justify-between gap-3">
+    <div class="glass-panel rounded-2xl px-4 py-3 pointer-events-auto max-w-md">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-lime-700 text-white font-bold text-sm shadow-sm">
+          🐾
+        </span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-stone-800 leading-tight">
+            Kiểm Lâm Voxel 3D
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500">
+            Kéo chuột/chạm để xoay 360° • Cuộn để thu phóng • Kéo 2 ngón/chuột phải để di chuyển
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nút điều khiển trạng thái hoạt ảnh & tự xoay -->
+    <div class="glass-panel rounded-2xl p-1.5 pointer-events-auto flex items-center gap-1.5">
+      <button
+        id="toggle-idle-btn"
+        type="button"
+        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-lime-700 text-white hover:bg-lime-800 cursor-pointer flex items-center gap-1.5"
+        aria-pressed="true"
+      >
+        <span>✨</span>
+        <span>Nhịp thở</span>
+      </button>
+      <button
+        id="toggle-rotate-btn"
+        type="button"
+        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer flex items-center gap-1.5"
+        aria-pressed="false"
+      >
+        <span>🔄</span>
+        <span>Tự xoay</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bảng điều khiển góc nhìn ở dưới -->
+  <footer class="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto z-20 pointer-events-none flex justify-center">
+    <div class="glass-panel rounded-2xl p-1.5 sm:p-2 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <button
+        type="button"
+        data-preset="front"
+        class="preset-btn px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-stone-200/80 bg-white/90 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer"
+      >
+        Chính diện
+      </button>
+      <button
+        type="button"
+        data-preset="threeQuarter"
+        class="preset-btn active px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-stone-200/80 bg-white/90 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer"
+      >
+        Góc 3/4
+      </button>
+      <button
+        type="button"
+        data-preset="side"
+        class="preset-btn px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-stone-200/80 bg-white/90 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer"
+      >
+        Góc ngang
+      </button>
+      <button
+        type="button"
+        data-preset="back"
+        class="preset-btn px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-stone-200/80 bg-white/90 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer"
+      >
+        Phía sau
+      </button>
+      <button
+        type="button"
+        data-preset="reset"
+        class="preset-btn px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border border-amber-200/90 bg-amber-50/90 text-amber-900 hover:bg-amber-100 transition-all cursor-pointer"
+      >
+        Đặt lại
+      </button>
+    </div>
+  </footer>
+
+  <!-- Thông báo lỗi nếu có sự cố khởi tạo -->
+  <div id="error-toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-30 glass-panel border-red-300 bg-red-50/95 text-red-800 px-4 py-3 rounded-2xl text-xs sm:text-sm max-w-md text-center"></div>
+
+  <script>
+    (function () {
+      const container = document.getElementById('canvas-container');
+      const errorToast = document.getElementById('error-toast');
+
+      // Hiển thị hộp thông báo lỗi thay vì dùng alert()
+      function showError(msg) {
+        if (!errorToast) return;
+        errorToast.textContent = msg;
+        errorToast.classList.remove('hidden');
+      }
+
+      if (typeof THREE === 'undefined' || typeof THREE.OrbitControls === 'undefined') {
+        showError('Không thể tải thư viện Three.js hoặc OrbitControls. Vui lòng kiểm tra kết nối mạng.');
+        return;
+      }
+
+      // Khởi tạo Scene, Camera và Renderer
+      let scene, camera, renderer, controls;
+      let characterRoot, headPivot, leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot, whistleGroup;
+      let idleEnabled = true;
+      let autoRotateEnabled = false;
+      let isTransitioningCamera = false;
+      const targetCameraPos = new THREE.Vector3(3.6, 3.1, 4.6);
+      const targetControlsLookAt = new THREE.Vector3(0, 1.85, 0);
+
+      // Bảng màu đậm đà, rõ sắc độ hơn theo ảnh gốc nhân vật kiểm lâm voxel
+      const PALETTE = {
+        skin: 0xe9b38a,
+        skinShadow: 0xd4976b,
+        cheek: 0xe68c77,
+        eyeBrown: 0x2b1810,
+        eyeWhite: 0xffffff,
+        hair: 0x6e4124,
+        hairDark: 0x543019,
+        hairHighlight: 0x87522e,
+        hatGreen: 0x558b3b,
+        hatGreenDark: 0x3d6b29,
+        hatGreenLight: 0x75a84e,
+        emblemTan: 0xeedbb2,
+        emblemPaw: 0x7a4b2a,
+        shirtCream: 0xe8d5ae,
+        shirtCuff: 0xcfb88c,
+        vestGreen: 0x558b3b,
+        vestTrim: 0x3d6b29,
+        vestDark: 0x2f541f,
+        beltBrown: 0x5c3d24,
+        beltBuckle: 0xb88956,
+        shortsTan: 0xc7a976,
+        shortsCuff: 0x9e8153,
+        sockCream: 0xdfc9a6,
+        bootBrown: 0x7d4e2d,
+        bootDark: 0x59361e,
+        whistleGrey: 0x9ba3ab,
+        whistleDark: 0x6e767d,
+        cordTan: 0x4a321f
+      };
+
+      // Tạo vật liệu nhám mịn, rõ khối và giữ độ bão hòa màu tốt
+      function makeMat(color, roughness = 0.82, metalness = 0.03) {
+        return new THREE.MeshStandardMaterial({
+          color,
+          roughness,
+          metalness,
+          flatShading: false
+        });
+      }
+
+      // Tạo một khối hộp và gắn vào nhóm cha
+      function addBox(parent, w, h, d, material, x = 0, y = 0, z = 0, castShadow = true, receiveShadow = true) {
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geo, material);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = castShadow;
+        mesh.receiveShadow = receiveShadow;
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // Dựng đầu nhân vật, khuôn mặt, tóc búi hai bên và mũ kiểm lâm
+      function buildHeadAndHat() {
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 2.75, 0);
+
+        const skinMat = makeMat(PALETTE.skin);
+        const cheekMat = makeMat(PALETTE.cheek, 0.85, 0.0);
+        const eyeBrownMat = makeMat(PALETTE.eyeBrown, 0.45, 0.05);
+        const eyeWhiteMat = makeMat(PALETTE.eyeWhite, 0.3, 0.05);
+        const hairMat = makeMat(PALETTE.hair);
+        const hairDarkMat = makeMat(PALETTE.hairDark);
+        const hairLightMat = makeMat(PALETTE.hairHighlight);
+
+        // Khối đầu vuông đặc trưng voxel (kích thước 1.24 x 1.24 x 1.24)
+        const headSize = 1.24;
+        addBox(headPivot, headSize, headSize, headSize, skinMat, 0, 0.62, 0);
+
+        // Mắt nâu to có điểm sáng trắng & lông mi nhỏ
+        const faceZ = headSize / 2 + 0.012;
+        // Mắt trái
+        addBox(headPivot, 0.2, 0.28, 0.03, eyeBrownMat, -0.31, 0.65, faceZ);
+        addBox(headPivot, 0.075, 0.085, 0.036, eyeWhiteMat, -0.265, 0.72, faceZ);
+        addBox(headPivot, 0.05, 0.05, 0.035, eyeWhiteMat, -0.355, 0.59, faceZ);
+        addBox(headPivot, 0.06, 0.045, 0.035, eyeBrownMat, -0.20, 0.76, faceZ);
+
+        // Mắt phải
+        addBox(headPivot, 0.2, 0.28, 0.03, eyeBrownMat, 0.31, 0.65, faceZ);
+        addBox(headPivot, 0.075, 0.085, 0.036, eyeWhiteMat, 0.265, 0.72, faceZ);
+        addBox(headPivot, 0.05, 0.05, 0.035, eyeWhiteMat, 0.355, 0.59, faceZ);
+        addBox(headPivot, 0.06, 0.045, 0.035, eyeBrownMat, 0.41, 0.76, faceZ);
+
+        // Má hồng dịu nhẹ
+        addBox(headPivot, 0.16, 0.08, 0.025, cheekMat, -0.43, 0.45, faceZ);
+        addBox(headPivot, 0.16, 0.08, 0.025, cheekMat, 0.43, 0.45, faceZ);
+
+        // Nụ cười cong nhẹ tạo từ các khối nhỏ
+        addBox(headPivot, 0.14, 0.035, 0.026, hairDarkMat, 0, 0.36, faceZ);
+        addBox(headPivot, 0.045, 0.045, 0.026, hairDarkMat, -0.085, 0.395, faceZ);
+        addBox(headPivot, 0.045, 0.045, 0.026, hairDarkMat, 0.085, 0.395, faceZ);
+
+        // Mái tóc trước kiểu voxel bậc thang
+        const hairZ = headSize / 2 + 0.025;
+        addBox(headPivot, 1.28, 0.16, 0.07, hairMat, 0, 1.02, hairZ);
+        addBox(headPivot, 0.24, 0.18, 0.07, hairMat, -0.48, 0.89, hairZ);
+        addBox(headPivot, 0.22, 0.12, 0.07, hairMat, -0.24, 0.92, hairZ);
+        addBox(headPivot, 0.16, 0.22, 0.07, hairMat, -0.02, 0.87, hairZ);
+        addBox(headPivot, 0.22, 0.13, 0.07, hairMat, 0.21, 0.915, hairZ);
+        addBox(headPivot, 0.24, 0.18, 0.07, hairMat, 0.48, 0.89, hairZ);
+
+        // Tóc mai hai bên viền khuôn mặt
+        addBox(headPivot, 0.13, 0.66, 0.22, hairMat, -0.65, 0.56, 0.53);
+        addBox(headPivot, 0.13, 0.66, 0.22, hairMat, 0.65, 0.56, 0.53);
+
+        // Tóc phía sau và hai bên thân đầu
+        addBox(headPivot, 1.28, 1.12, 0.16, hairMat, 0, 0.64, -headSize / 2 - 0.05);
+        addBox(headPivot, 0.06, 0.96, 1.05, hairDarkMat, -headSize / 2 - 0.01, 0.72, -0.06);
+        addBox(headPivot, 0.06, 0.96, 1.05, hairDarkMat, headSize / 2 + 0.01, 0.72, -0.06);
+
+        // Hai búi tóc vuông nhô ra bên trái và bên phải đầu
+        const leftBun = new THREE.Group();
+        leftBun.position.set(-0.78, 0.92, -0.05);
+        leftBun.rotation.z = 0.22;
+        addBox(leftBun, 0.38, 0.38, 0.38, hairMat, 0, 0, 0);
+        addBox(leftBun, 0.26, 0.26, 0.26, hairDarkMat, -0.14, 0, 0);
+        addBox(leftBun, 0.24, 0.10, 0.24, hairLightMat, 0.02, 0.21, 0.02);
+        headPivot.add(leftBun);
+
+        const rightBun = new THREE.Group();
+        rightBun.position.set(0.78, 0.92, -0.05);
+        rightBun.rotation.z = -0.22;
+        addBox(rightBun, 0.38, 0.38, 0.38, hairMat, 0, 0, 0);
+        addBox(rightBun, 0.26, 0.26, 0.26, hairDarkMat, 0.14, 0, 0);
+        addBox(rightBun, 0.24, 0.10, 0.24, hairLightMat, -0.02, 0.21, 0.02);
+        headPivot.add(rightBun);
+
+        // Mũ kiểm lâm màu xanh lá kiểu voxel có đỉnh giật cấp, vành mũ và huy hiệu dấu chân
+        const hatGroup = new THREE.Group();
+        hatGroup.position.set(0, 1.18, 0.02);
+
+        const hatMat = makeMat(PALETTE.hatGreen);
+        const hatDarkMat = makeMat(PALETTE.hatGreenDark);
+        const hatLightMat = makeMat(PALETTE.hatGreenLight);
+        const emblemMat = makeMat(PALETTE.emblemTan);
+        const pawMat = makeMat(PALETTE.emblemPaw);
+
+        // Thân mũ chính + đỉnh giật cấp voxel
+        addBox(hatGroup, 1.34, 0.38, 1.34, hatMat, 0, 0.19, 0);
+        addBox(hatGroup, 1.02, 0.11, 1.02, hatLightMat, 0, 0.42, 0);
+        addBox(hatGroup, 0.34, 0.07, 0.34, hatLightMat, 0, 0.50, 0);
+
+        // Vành mũ phía trước hơi vươn ra
+        addBox(hatGroup, 1.44, 0.09, 0.42, hatMat, 0, 0.04, 0.78);
+        addBox(hatGroup, 1.46, 0.045, 0.06, hatDarkMat, 0, 0.015, 0.99);
+
+        // Chi tiết quai chỉnh ở phía sau mũ
+        addBox(hatGroup, 0.46, 0.12, 0.07, hatDarkMat, 0, 0.08, -0.69);
+        addBox(hatGroup, 0.22, 0.08, 0.08, hatLightMat, 0, 0.08, -0.70);
+
+        // Huy hiệu vuông màu kem nhạt với hình dấu chân màu nâu ở mặt trước mũ
+        const emblemZ = 0.685;
+        addBox(hatGroup, 0.36, 0.34, 0.045, emblemMat, 0, 0.21, emblemZ);
+        // Đệm lòng bàn chân
+        addBox(hatGroup, 0.15, 0.12, 0.055, pawMat, 0, 0.16, emblemZ);
+        // 3 ngón chân phía trên
+        addBox(hatGroup, 0.055, 0.065, 0.055, pawMat, -0.095, 0.255, emblemZ);
+        addBox(hatGroup, 0.055, 0.075, 0.055, pawMat, 0, 0.275, emblemZ);
+        addBox(hatGroup, 0.055, 0.065, 0.055, pawMat, 0.095, 0.255, emblemZ);
+
+        headPivot.add(hatGroup);
+        characterRoot.add(headPivot);
+      }
+
+      // Dựng thân áo, áo gile kiểm lâm mở ngực, dây còi và thắt lưng
+      function buildTorsoAndVest() {
+        const torsoGroup = new THREE.Group();
+        torsoGroup.position.set(0, 1.88, 0);
+
+        const skinMat = makeMat(PALETTE.skin);
+        const shirtMat = makeMat(PALETTE.shirtCream);
+        const cuffMat = makeMat(PALETTE.shirtCuff);
+        const vestMat = makeMat(PALETTE.vestGreen);
+        const vestTrimMat = makeMat(PALETTE.vestTrim);
+        const vestDarkMat = makeMat(PALETTE.vestDark);
+        const beltMat = makeMat(PALETTE.beltBrown);
+        const buckleMat = makeMat(PALETTE.beltBuckle);
+        const cordMat = makeMat(PALETTE.cordTan);
+        const whistleMat = makeMat(PALETTE.whistleGrey, 0.45, 0.2);
+        const whistleDarkMat = makeMat(PALETTE.whistleDark, 0.5, 0.2);
+
+        // Cổ nhỏ nối đầu và thân
+        addBox(torsoGroup, 0.46, 0.16, 0.46, skinMat, 0, 0.82, 0);
+
+        // Áo thun tay ngắn màu kem
+        addBox(torsoGroup, 0.96, 0.78, 0.56, shirtMat, 0, 0.38, 0);
+
+        // Áo gile màu xanh ô liu/xanh lá mặc ngoài (để hở vạt trước lộ áo kem)
+        // Lưng gile
+        addBox(torsoGroup, 1.01, 0.79, 0.14, vestMat, 0, 0.385, -0.24);
+        // Hai vạt trước gile trái và phải
+        addBox(torsoGroup, 0.33, 0.79, 0.10, vestMat, -0.33, 0.385, 0.255);
+        addBox(torsoGroup, 0.33, 0.79, 0.10, vestMat, 0.33, 0.385, 0.255);
+
+        // Viền gile và túi hộp nhỏ phía dưới
+        addBox(torsoGroup, 0.045, 0.79, 0.11, vestTrimMat, -0.17, 0.385, 0.258);
+        addBox(torsoGroup, 0.045, 0.79, 0.11, vestTrimMat, 0.17, 0.385, 0.258);
+        addBox(torsoGroup, 0.22, 0.18, 0.05, vestTrimMat, -0.34, 0.16, 0.305);
+        addBox(torsoGroup, 0.22, 0.18, 0.05, vestTrimMat, 0.34, 0.16, 0.305);
+        addBox(torsoGroup, 0.24, 0.04, 0.06, vestDarkMat, -0.34, 0.25, 0.308);
+        addBox(torsoGroup, 0.24, 0.04, 0.06, vestDarkMat, 0.34, 0.25, 0.308);
+
+        // Dây đeo cổ và chiếc còi nhỏ màu xám treo phía trước
+        whistleGroup = new THREE.Group();
+        whistleGroup.position.set(0, 0.52, 0.33);
+
+        // Dây vòng qua cổ
+        addBox(torsoGroup, 0.045, 0.34, 0.045, cordMat, -0.13, 0.62, 0.295);
+        addBox(torsoGroup, 0.045, 0.34, 0.045, cordMat, 0.13, 0.62, 0.295);
+        addBox(torsoGroup, 0.30, 0.045, 0.045, cordMat, 0, 0.46, 0.305);
+        addBox(torsoGroup, 0.045, 0.34, 0.56, cordMat, -0.49, 0.64, 0);
+        addBox(torsoGroup, 0.045, 0.34, 0.56, cordMat, 0.49, 0.64, 0);
+        addBox(torsoGroup, 0.98, 0.045, 0.045, cordMat, 0, 0.47, -0.285);
+
+        // Thân còi và đầu thổi
+        addBox(whistleGroup, 0.14, 0.17, 0.10, whistleMat, 0, -0.08, 0.02);
+        addBox(whistleGroup, 0.11, 0.08, 0.09, whistleDarkMat, 0, -0.19, 0.03);
+        addBox(whistleGroup, 0.05, 0.05, 0.11, whistleDarkMat, 0, -0.07, 0.02);
+        torsoGroup.add(whistleGroup);
+
+        // Thắt lưng nâu ngang eo với khóa nhỏ
+        addBox(torsoGroup, 1.00, 0.11, 0.60, beltMat, 0, -0.03, 0);
+        addBox(torsoGroup, 0.14, 0.13, 0.04, buckleMat, 0, -0.03, 0.305);
+
+        // Tay áo ngắn xắn gấu hai bên vai
+        addBox(torsoGroup, 0.28, 0.26, 0.46, shirtMat, -0.58, 0.60, 0);
+        addBox(torsoGroup, 0.30, 0.09, 0.48, cuffMat, -0.59, 0.48, 0);
+
+        addBox(torsoGroup, 0.28, 0.26, 0.46, shirtMat, 0.58, 0.60, 0);
+        addBox(torsoGroup, 0.30, 0.09, 0.48, cuffMat, 0.59, 0.48, 0);
+
+        characterRoot.add(torsoGroup);
+      }
+
+      // Dựng hai cánh tay hơi chếch ra ngoài kiểu tư thế thân thiện (A-pose)
+      function buildArms() {
+        const skinMat = makeMat(PALETTE.skin);
+
+        // Tay trái
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.62, 2.34, 0);
+        leftArmPivot.rotation.z = 0.24;
+        addBox(leftArmPivot, 0.34, 0.86, 0.34, skinMat, -0.06, -0.36, 0);
+        characterRoot.add(leftArmPivot);
+
+        // Tay phải
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.62, 2.34, 0);
+        rightArmPivot.rotation.z = -0.24;
+        addBox(rightArmPivot, 0.34, 0.86, 0.34, skinMat, 0.06, -0.36, 0);
+        characterRoot.add(rightArmPivot);
+      }
+
+      // Dựng quần short kaki, chân da màu đào và ủng cổ ngắn có gấu tất màu kem
+      function buildLegsAndBoots() {
+        const shortsMat = makeMat(PALETTE.shortsTan);
+        const shortsCuffMat = makeMat(PALETTE.shortsCuff);
+        const skinMat = makeMat(PALETTE.skin);
+        const sockMat = makeMat(PALETTE.sockCream);
+        const bootMat = makeMat(PALETTE.bootBrown);
+        const bootDarkMat = makeMat(PALETTE.bootDark);
+
+        function createLeg(isLeft) {
+          const sign = isLeft ? -1 : 1;
+          const legPivot = new THREE.Group();
+          legPivot.position.set(sign * 0.25, 1.82, 0);
+
+          // Quần short kaki có gấu quần
+          addBox(legPivot, 0.46, 0.44, 0.54, shortsMat, 0, -0.22, 0);
+          addBox(legPivot, 0.49, 0.09, 0.57, shortsCuffMat, 0, -0.42, 0);
+
+          // Phần chân lộ ra giữa quần short và ủng
+          addBox(legPivot, 0.36, 0.46, 0.36, skinMat, 0, -0.66, 0);
+
+          // Gấu tất màu kem nhạt ngay trên cổ ủng
+          addBox(legPivot, 0.40, 0.14, 0.40, sockMat, 0, -0.88, 0);
+
+          // Ủng cổ ngắn màu nâu với chi tiết bậc/dây giày
+          addBox(legPivot, 0.43, 0.46, 0.44, bootMat, 0, -1.16, 0);
+          // Mũi ủng vươn ra phía trước
+          addBox(legPivot, 0.43, 0.24, 0.18, bootMat, 0, -1.27, 0.26);
+          // Đế ủng đậm màu
+          addBox(legPivot, 0.45, 0.07, 0.62, bootDarkMat, 0, -1.365, 0.07);
+          // Chi tiết vạch/khuy giày phía trước cổ ủng
+          addBox(legPivot, 0.22, 0.14, 0.04, bootDarkMat, 0, -1.06, 0.225);
+
+          characterRoot.add(legPivot);
+          return legPivot;
+        }
+
+        leftLegPivot = createLeg(true);
+        rightLegPivot = createLeg(false);
+      }
+
+      // Tạo đĩa nền studio nhẹ nhàng bên dưới nhân vật
+      function buildStudioBase() {
+        const discGeo = new THREE.CylinderGeometry(1.75, 1.82, 0.14, 64);
+        const discMat = new THREE.MeshStandardMaterial({
+          color: 0xd8d1c3,
+          roughness: 0.88,
+          metalness: 0.04
+        });
+        const disc = new THREE.Mesh(discGeo, discMat);
+        disc.position.set(0, -0.07, 0);
+        disc.receiveShadow = true;
+        scene.add(disc);
+
+        // Vòng viền trang trí mỏng trên mặt đĩa
+        const ringGeo = new THREE.RingGeometry(1.32, 1.35, 64);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xc2b9a7,
+          side: THREE.DoubleSide
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(0, 0.002, 0);
+        scene.add(ring);
+      }
+
+      // Thiết lập ánh sáng studio cân bằng để màu sắc nhân vật nổi bật, không bị cháy sáng
+      function setupLights() {
+        const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0xc7bba6, 0.68);
+        hemiLight.position.set(0, 10, 0);
+        scene.add(hemiLight);
+
+        // Ánh sáng chính (Key light) từ phía trước-trên-phải có đổ bóng
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 0.92);
+        keyLight.position.set(4.5, 7.5, 5.2);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 22;
+        const d = 4.2;
+        keyLight.shadow.camera.left = -d;
+        keyLight.shadow.camera.right = d;
+        keyLight.shadow.camera.top = d;
+        keyLight.shadow.camera.bottom = -d;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        // Ánh sáng phụ (Fill light) tiết chế để giữ độ sâu màu ở vùng tối
+        const fillLight = new THREE.DirectionalLight(0xe6effa, 0.24);
+        fillLight.position.set(-5, 4, 3);
+        scene.add(fillLight);
+
+        // Ánh sáng viền (Rim light) nhẹ tách khối nhân vật khỏi nền
+        const rimLight = new THREE.DirectionalLight(0xffecc9, 0.25);
+        rimLight.position.set(-2.5, 5, -5.5);
+        scene.add(rimLight);
+      }
+
+
+      // portrait screens: widen the lens so the whole character fits
+      function fitFov(w, h) { const a = w / h; camera.fov = a < 1 ? Math.min(75, 38 / a * 0.7) : 38; camera.updateProjectionMatrix(); }
+      // Khởi tạo toàn bộ scene 3D
+      function initScene() {
+        try {
+          scene = new THREE.Scene();
+          scene.background = new THREE.Color(0xeae5da);
+
+          const width = container.clientWidth || window.innerWidth;
+          const height = container.clientHeight || window.innerHeight;
+
+          camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+          camera.position.copy(targetCameraPos);
+          fitFov(width, height);
+
+          renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          renderer.outputEncoding = THREE.LinearEncoding;
+          renderer.toneMapping = THREE.NoToneMapping;
+          renderer.toneMappingExposure = 0.95;
+
+          container.innerHTML = '';
+          container.appendChild(renderer.domElement);
+
+          controls = new THREE.OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.065;
+          controls.target.copy(targetControlsLookAt);
+          controls.minDistance = 2.4;
+          controls.maxDistance = 12.0;
+          controls.maxPolarAngle = Math.PI / 2 - 0.03; // Giữ camera không chui xuống dưới mặt sàn
+          controls.update();
+
+          // Khi người dùng tự thao tác chuột/chạm, dừng nội suy camera tự động để ưu tiên người dùng
+          const cancelTransition = () => {
+            isTransitioningCamera = false;
+          };
+          controls.addEventListener('start', cancelTransition);
+
+          setupLights();
+          buildStudioBase();
+
+          characterRoot = new THREE.Group();
+          characterRoot.position.set(0, 1.40, 0); // Đặt đáy ủng nằm sát mặt đĩa studio (y = 0)
+          scene.add(characterRoot);
+
+          buildHeadAndHat();
+          buildTorsoAndVest();
+          buildArms();
+          buildLegsAndBoots();
+
+          bindUIEvents();
+          window.addEventListener('resize', handleResize);
+        } catch (err) {
+          console.error(err);
+          showError('Đã xảy ra lỗi khi khởi tạo khung cảnh 3D.');
+        }
+      }
+
+      // Thiết lập các góc nhìn chuẩn: Chính diện, Góc 3/4, Góc ngang, Phía sau, Đặt lại
+      function applyCameraPreset(presetName) {
+        const presets = {
+          front: {
+            pos: new THREE.Vector3(0, 2.05, 6.2),
+            lookAt: new THREE.Vector3(0, 1.88, 0)
+          },
+          threeQuarter: {
+            pos: new THREE.Vector3(3.6, 3.1, 4.6),
+            lookAt: new THREE.Vector3(0, 1.85, 0)
+          },
+          side: {
+            pos: new THREE.Vector3(6.2, 2.05, 0),
+            lookAt: new THREE.Vector3(0, 1.88, 0)
+          },
+          back: {
+            pos: new THREE.Vector3(0, 2.05, -6.2),
+            lookAt: new THREE.Vector3(0, 1.88, 0)
+          },
+          reset: {
+            pos: new THREE.Vector3(3.6, 3.1, 4.6),
+            lookAt: new THREE.Vector3(0, 1.85, 0)
+          }
+        };
+
+        const chosen = presets[presetName] || presets.threeQuarter;
+        targetCameraPos.copy(chosen.pos);
+        targetControlsLookAt.copy(chosen.lookAt);
+        isTransitioningCamera = true;
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const isMatch = btn.dataset.preset === presetName;
+          btn.classList.toggle('active', isMatch);
+        });
+      }
+
+      // Gắn sự kiện cho các nút điều khiển UI
+      function bindUIEvents() {
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyCameraPreset(btn.dataset.preset);
+          });
+        });
+
+        const idleBtn = document.getElementById('toggle-idle-btn');
+        if (idleBtn) {
+          idleBtn.addEventListener('click', () => {
+            idleEnabled = !idleEnabled;
+            idleBtn.setAttribute('aria-pressed', String(idleEnabled));
+            if (idleEnabled) {
+              idleBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-lime-700 text-white hover:bg-lime-800 cursor-pointer flex items-center gap-1.5';
+            } else {
+              idleBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer flex items-center gap-1.5';
+            }
+          });
+        }
+
+        const rotateBtn = document.getElementById('toggle-rotate-btn');
+        if (rotateBtn) {
+          rotateBtn.addEventListener('click', () => {
+            autoRotateEnabled = !autoRotateEnabled;
+            rotateBtn.setAttribute('aria-pressed', String(autoRotateEnabled));
+            controls.autoRotate = autoRotateEnabled;
+            controls.autoRotateSpeed = 1.6;
+            if (autoRotateEnabled) {
+              isTransitioningCamera = false;
+              rotateBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-amber-600 text-white hover:bg-amber-700 cursor-pointer flex items-center gap-1.5';
+            } else {
+              rotateBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer flex items-center gap-1.5';
+            }
+          });
+        }
+      }
+
+      // Cập nhật kích thước canvas khi thay đổi kích thước màn hình hoặc xoay ngang/dọc
+      function handleResize() {
+        if (!camera || !renderer) return;
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
+        camera.aspect = width / height;
+        fitFov(width, height);
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      }
+
+      // Vòng lặp render và hoạt ảnh nhẹ nhàng
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!renderer || !scene || !camera) return;
+
+        const elapsed = clock.getElapsedTime();
+
+        if (characterRoot) {
+          if (idleEnabled) {
+            const breathe = Math.sin(elapsed * 2.2);
+            characterRoot.position.y = 1.40 + breathe * 0.022;
+            if (headPivot) {
+              headPivot.rotation.y = Math.sin(elapsed * 1.15) * 0.055;
+              headPivot.rotation.x = Math.cos(elapsed * 2.2) * 0.018;
+            }
+            if (leftArmPivot && rightArmPivot) {
+              leftArmPivot.rotation.z = 0.24 + breathe * 0.025;
+              rightArmPivot.rotation.z = -0.24 - breathe * 0.025;
+            }
+            if (whistleGroup) {
+              whistleGroup.rotation.x = Math.sin(elapsed * 2.2 + 0.5) * 0.04;
+            }
+          } else {
+            characterRoot.position.y = 1.40;
+            if (headPivot) {
+              headPivot.rotation.set(0, 0, 0);
+            }
+            if (leftArmPivot && rightArmPivot) {
+              leftArmPivot.rotation.z = 0.24;
+              rightArmPivot.rotation.z = -0.24;
+            }
+            if (whistleGroup) {
+              whistleGroup.rotation.set(0, 0, 0);
+            }
+          }
+        }
+
+        if (isTransitioningCamera) {
+          camera.position.lerp(targetCameraPos, 0.08);
+          controls.target.lerp(targetControlsLookAt, 0.08);
+          if (
+            camera.position.distanceTo(targetCameraPos) < 0.015 &&
+            controls.target.distanceTo(targetControlsLookAt) < 0.015
+          ) {
+            camera.position.copy(targetCameraPos);
+            controls.target.copy(targetControlsLookAt);
+            isTransitioningCamera = false;
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('load', () => {
+        initScene();
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>

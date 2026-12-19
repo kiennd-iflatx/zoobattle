@@ -39,7 +39,7 @@
     pointer-events: auto;
   }
   .hd-card.is-tap { cursor: pointer; }
-  /* the "tap opens the wardrobe" mark: a small framed badge on the face's lower-left corner (the count badge's look), never near the coins */
+  /* "tap opens the wardrobe" mark: small badge, face lower-left */
   .hd-shirt {
     position: absolute;
     left: calc(var(--hd-b) * 0.08);
@@ -137,7 +137,7 @@
     white-space: nowrap;
   }
 
-  /* is-compact (hud-glue: phone, short or upright screen): two rows, the face spans both */
+  /* is-compact: two rows, the face spans both */
   .hd.is-compact { --hd-cmin: calc(var(--hd-b) * 2.1); }
   .hd.is-compact .hd-card {
     grid-template-columns: auto minmax(0, 1fr);
@@ -300,7 +300,9 @@
     gap: var(--hd-gap);
     min-width: 0;
     --ui-iconbtn: var(--hd-b);
+    pointer-events: none;
   }
+  .hd-row > * { pointer-events: auto; }
   .hd-btn { flex: none; min-width: 0; }
   /* place buttons and extras shrink first when a landscape row is crowded */
   .hd-btn.hd-flex {
@@ -312,7 +314,7 @@
     to { opacity: 1; transform: scale(1); }
   }
 
-  /* portrait: the card beside the four fixed buttons; added buttons form a second row, same size and gap */
+  /* portrait: card beside the 4 fixed buttons; extras form a 2nd row */
   @media (orientation: portrait) {
     .hd-card { max-width: max(var(--hd-cmin), calc(var(--hd-room) - 4 * var(--hd-b) - 4 * var(--hd-gap))); }
     .hd-row {

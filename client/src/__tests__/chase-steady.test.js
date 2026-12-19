@@ -1,5 +1,5 @@
 import gameData from '@shared/game-data';
-import { clearDistanceDrawn, easeDist, split } from '../game/chase-cam.js';
+import { clearDistanceDrawn, easeDist } from '../game/chase-cam.js';
 import { makeAside, asideStep } from '../game/chase-aside.js';
 import { Games } from '../game/games.js';
 import * as THREE from 'three';
@@ -16,7 +16,7 @@ function walk(C, want, sway, hz = 0.5) {
   for (let i = 0; i < 600; i++) {
     const z = sway * Math.sin(2 * Math.PI * hz * i * dt);
     const free = clearDistanceDrawn(i * dt * 3, z, 1.15, 0.45, bx, by, 0, want, C, corridor);
-    out.push(easeDist(S, free, want, dt, F, split.line));
+    out.push(easeDist(S, free, want, dt, F));
   }
   return out;
 }
@@ -31,34 +31,17 @@ const reversals = (a, min = 0.15) => {
 };
 
 describe('chase camera in a narrow corridor', () => {
-  const C = Object.assign(Object.create(F), { nearR: F.indoor.nearR, nearDrop: F.indoor.nearDrop });
+  const C = F;
   test('swaying ±0.3 m does not pump the camera in and out', () => {
     const d = walk(C, F.indoor.dist, 0.3);
     expect(reversals(d)).toBeLessThanOrEqual(1);
-  });
-  test('the near check has no cliff: a wall at the edge cuts only a step', () => {
-    const wall = (x, y) => y < 3.3 && x < -3.5; // a wall across the way, 3.5 m behind
-    const far = clearDistanceDrawn(0, 0, 1.15, 0.45, bx, by, 0, 5.2, Object.assign(Object.create(F), { nearR: 0.5 }), wall);
-    expect(far).toBeGreaterThan(2.8);
-  });
-});
-
-describe('something passed at the edge of the ring', () => {
-  test('a tree beside the camera for 0.4 s moves it not at all; a wall that stays does', () => {
-    const run = (secs) => {
-      const S = { dist: 5, hold: 0, releasing: false, speed: 0 };
-      for (let t = 0; t < secs; t += 1 / 60) easeDist(S, 3.5, 5, 1 / 60, F, 5);
-      return S.dist;
-    };
-    expect(run(0.4)).toBeCloseTo(5, 3);
-    expect(run(2.2)).toBeLessThan(3.9);
   });
 });
 
 describe('release is held and slow', () => {
   test('pull in at once, release only after holdOut', () => {
     const S = { dist: 5, hold: 0, releasing: false, speed: 0 };
-    for (let i = 0; i < 8; i++) easeDist(S, 3, 5, 0.05, F); // (a cut counts after lineDelay)
+    for (let i = 0; i < 40; i++) easeDist(S, 3, 5, 0.05, F); // (a cut counts after lineDelay, then glides at most maxIn m/s)
     expect(S.dist).toBeLessThan(4);
     const d0 = S.dist;
     for (let t = 0; t < F.holdOut - 0.1; t += 0.05) easeDist(S, 5, 5, 0.05, F);
@@ -123,9 +106,9 @@ describe('the thin-post filter never hides a real blocker', () => {
   });
   test('the line player→camera uses the plain test: even the lone post blocks it', () => {
     // the player at x = 3, the camera line runs back (-x) through the post's cell at height 1.5
-    const d = clearDistanceDrawn(3, c(0), 1.5, 0.45, -1, 0, 0, 5, Object.assign(Object.create(F), { nearR: 0.01 }), solidAt, solidWideAt);
+    const d = clearDistanceDrawn(3, c(0), 1.5, 0.45, -1, 0, 0, 5, F, solidAt);
     expect(d).toBeLessThan(5);
-    const wall = clearDistanceDrawn(c(36), c(0), 1.5, 0.45, -1, 0, 0, 6, Object.assign(Object.create(F), { nearR: 0.01 }), solidAt, solidWideAt);
+    const wall = clearDistanceDrawn(c(36), c(0), 1.5, 0.45, -1, 0, 0, 6, F, solidAt);
     expect(wall).toBeLessThan(6);
   });
 });
@@ -133,8 +116,8 @@ describe('the thin-post filter never hides a real blocker', () => {
 describe('delays: a flicker does not keep the player hidden', () => {
   test('a line cut on and off every 0.1 s pulls the camera in', () => {
     const S = { dist: 5, hold: 0, releasing: false, speed: 0 };
-    for (let i = 0; i < 150; i++) easeDist(S, (i % 6 < 3) ? 2 : 5, 5, 1 / 60, F, (i % 6 < 3) ? 2 : 5);
-    expect(S.dist).toBeLessThan(4);
+    for (let i = 0; i < 300; i++) easeDist(S, (i % 6 < 3) ? 2 : 5, 5, 1 / 60, F);
+    expect(S.dist).toBeLessThan(4.7) // it moves in (gently, capped), it is not left at the full distance;
   });
 });
 

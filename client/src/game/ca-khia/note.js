@@ -20,7 +20,7 @@ let box = null, timer = 0, ctx = null;
 function build() {
   const line = el('p', 'kh-note-line'), band = el('p', 'kh-note-band'), up = el('p', 'kh-note-up'), acts = el('div', 'kh-note-acts');
   const revengeBtn = button({ kind: 'primary', label: t('khia.revenge'), className: 'kh-go', onClick: () => { if (ctx && ctx.revenge && ctx.revenge.can) { const a = ctx.revenge.agent; hide(); ctx.on.revenge(a); } } });
-  const historyBtn = button({ kind: 'ghost', label: t('khia.historyBtn'), className: 'kh-more', onClick: () => { hide(); if (ctx) ctx.on.history(); } });
+  const historyBtn = button({ kind: 'ghost', label: t('khia.seeHistory'), className: 'kh-more', onClick: () => { hide(); if (ctx) ctx.on.history(); } });
   const close = button({ kind: 'icon', glyph: '✕', className: 'ui-x', label: t('social.close'), act: 'close', onClick: () => hide() });
   const frame = card({ title: t('khia.noteTitle'), band: true, section: true, action: close.el, className: 'kh-note', content: [line, band, up, acts] });
   frame.el.setAttribute('role', 'status');

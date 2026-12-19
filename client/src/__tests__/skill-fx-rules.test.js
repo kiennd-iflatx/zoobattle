@@ -33,8 +33,8 @@ test('every recipe has a plan in every element, naming only effects and parts th
   expect(() => planOf('nope', 'hoa')).toThrow();
 });
 
-test('the vendored library: 44 effects, no gun or sci-fi effect', () => {
-  expect(CATALOG_IDS.length).toBe(44);
+test('the vendored library: 44 upstream effects + our bandaged one, no gun or sci-fi effect', () => {
+  expect(CATALOG_IDS.length).toBe(45); // (44 upstream + status/bandaged, ours)
   for (const id of CATALOG_IDS) {
     expect(id).toMatch(/^[a-z]+\/[a-z0-9-]+$/);
     expect(id.startsWith('scifi/')).toBe(false);
