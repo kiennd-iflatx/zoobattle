@@ -10,7 +10,14 @@
     "replyEffort": "medium",
     "reflectEffort": "high",
     "replyMaxTokens": 6000,
-    "reflectMaxTokens": 20000
+    "reflectMaxTokens": 20000,
+    "plan": "claude-sonnet-5-5",
+    "planEffort": "medium",
+    "planMaxTokens": 8000,
+    "research": "claude-sonnet-5-5",
+    "researchEffort": "low",
+    "researchMaxTokens": 6000,
+    "answerEffort": "low"
   },
   "prices": {
     "claude-haiku-5-5": {
@@ -30,7 +37,8 @@
       "output": 20.0,
       "cacheWrite": 5.0,
       "cacheRead": 0.2
-    }
+    },
+    "webSearchPerRequest": 0.01
   },
   "budget": {
     "dailyUsd": 5.0,
@@ -47,6 +55,22 @@
     "visitorCooldownMin": 10,
     "reflectGameHour": 23,
     "reflectMinGapHours": 12
+  },
+  "scenes": {
+    "enabled": true,
+    "answerMaxWaitSec": 25,
+    "chatterBatchSec": 20,
+    "chatterMaxLines": 8,
+    "chatterAnswerLines": 2,
+    "requestQueueMax": 3,
+    "requestMaxAgeMin": 60,
+    "requestsPerHour": 3,
+    "visitorCooldownMin": 10,
+    "weatherLineGapSec": 120,
+    "crisisPauseSec": 90,
+    "fillerAfterSec": 3,
+    "homesteadSpots": true,
+    "aiPlanEveryMin": 20
   },
   "limits": {
     "maxCmdsPerCall": 6,
@@ -88,7 +112,11 @@
     "life_sit_porch",
     "life_dance",
     "life_clap",
-    "life_cover_face"
+    "life_cover_face",
+    "life_wave",
+    "life_cheer",
+    "life_balloon",
+    "life_shock"
   ],
   "actPrefixes": [
     "home_"
@@ -173,5 +201,6 @@
     "url": "http://127.0.0.1:3600",
     "reconnectMinMs": 1000,
     "reconnectMaxMs": 15000
-  }
+  },
+  "knowledgeDir": "knowledge"
 }

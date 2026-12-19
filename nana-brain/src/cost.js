@@ -6,8 +6,9 @@ export function callCost(prices, model, u = {}) {
   const p = prices[model];
   if (!p) return 0;
   const m = 1e6;
+  const searches = (u.server_tool_use?.web_search_requests || 0) * (prices.webSearchPerRequest ?? 0.01);
   return ((u.input_tokens || 0) * p.input + (u.output_tokens || 0) * p.output
-    + (u.cache_creation_input_tokens || 0) * p.cacheWrite + (u.cache_read_input_tokens || 0) * p.cacheRead) / m;
+    + (u.cache_creation_input_tokens || 0) * p.cacheWrite + (u.cache_read_input_tokens || 0) * p.cacheRead) / m + searches;
 }
 
 export class CostMeter {

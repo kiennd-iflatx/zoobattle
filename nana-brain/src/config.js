@@ -15,6 +15,7 @@ export function loadConfig(file = path.join(BRAIN_DIR, 'config.json'), overrides
     music: path.resolve(base, cfg.musicDir),
     data: path.resolve(base, cfg.dataDir),
     persona: path.resolve(base, cfg.personaDir),
+    knowledge: path.resolve(base, cfg.knowledgeDir || 'knowledge'),
   };
   return cfg;
 }

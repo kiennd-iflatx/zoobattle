@@ -1,0 +1,16 @@
+{
+  "title": "Bánh bông lan",
+  "summary": "Bánh bông lan nướng cơ bản: trứng đánh bông với đường, trộn nhẹ bột mì, nướng lửa vừa.",
+  "ingredients": ["4 quả trứng gà", "100 g đường", "100 g bột mì số 8", "30 ml sữa tươi", "30 g bơ lạt đun chảy", "1 chút muối"],
+  "steps": [
+    { "text": "Đánh trứng với đường cho bông lên, màu vàng nhạt", "wait": false, "min": 8 },
+    { "text": "Rây bột mì cho mịn, không bị vón", "wait": false, "min": 3 },
+    { "text": "Trộn bột vào trứng thật nhẹ tay, từng chút một", "wait": false, "min": 4 },
+    { "text": "Cho sữa và bơ chảy vào, đảo đều", "wait": false, "min": 2 },
+    { "text": "Đổ bột vào khuôn, gõ nhẹ cho bọt khí thoát ra", "wait": false, "min": 2 },
+    { "text": "Nướng khoảng 30 phút ở lửa vừa", "wait": true, "min": 30 },
+    { "text": "Lấy bánh ra để nguội rồi cắt", "wait": false, "min": 5 }
+  ],
+  "sources": ["seed: viết tay làm mẫu cho chế độ --mock (không tra web)"],
+  "savedAt": "2026-12-19T00:00:00.000Z"
+}

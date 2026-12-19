@@ -1,0 +1,14 @@
+{
+  "title": "Canh bí đỏ",
+  "summary": "Canh bí đỏ nấu đơn giản: phi hành, cho bí vào xào sơ, thêm nước, nêm nhẹ.",
+  "ingredients": ["nửa quả bí đỏ", "1 củ hành tím", "rau mùi", "chút muối"],
+  "steps": [
+    { "text": "Gọt vỏ bí đỏ, cắt miếng vừa ăn", "wait": false, "min": 6 },
+    { "text": "Phi thơm hành tím trong nồi", "wait": false, "min": 3 },
+    { "text": "Cho bí vào đảo sơ cho thấm", "wait": false, "min": 3 },
+    { "text": "Thêm nước, nấu lửa nhỏ cho bí mềm", "wait": true, "min": 15 },
+    { "text": "Nêm nếm vừa ăn, rắc rau mùi", "wait": false, "min": 2 }
+  ],
+  "sources": ["seed: viết tay làm mẫu cho chế độ --mock (không tra web)"],
+  "savedAt": "2026-12-19T00:00:00.000Z"
+}

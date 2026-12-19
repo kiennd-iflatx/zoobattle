@@ -11,14 +11,29 @@ export function loadCatalog(musicDir) {
     if (cells.length < 6 || !/\.mp3$/i.test(cells[1])) continue;
     const fileName = cells[1];
     if (!fs.existsSync(path.join(musicDir, fileName))) continue;
-    tracks.push({ file: fileName, title: cells[2], feel: cells[3], fits: cells[4] });
+    tracks.push({ file: fileName, title: cells[2], feel: cells[3], fits: cells[4], tags: moodTags(cells[6]) });
   }
   return tracks;
 }
 
+// "Không khí" column of the catalog (êm / mưa / đêm / sáng vui / tập trung) -> the scene layer's tags.
+const TAGS = { 'êm': 'calm', 'mưa': 'rain', 'đêm': 'night', 'sáng vui': 'bright', 'vui': 'bright', 'tập trung': 'focus' };
+export function moodTags(cell) {
+  if (!cell) return [];
+  return [...new Set(cell.split(/[,;/]/).map((x) => TAGS[x.trim().toLowerCase()]).filter(Boolean))];
+}
+
 // Which track suits the situation. Keys match file-name stems of the catalog.
-export function chooseTrack(tracks, { hour = 12, weather = '', act = '', mood = null, want = null } = {}) {
+export function chooseTrack(tracks, { hour = 12, weather = '', act = '', mood = null, want = null, tag = null } = {}) {
   if (!tracks.length) return null;
+  if (tag && !want) {
+    const fit = tracks.filter((t) => (t.tags || []).includes(tag));
+    if (fit.length) {
+      // among the tracks of the mood, the house rule's pick if it is one of them, else the first
+      const house = chooseTrack(tracks, { hour, weather, act, mood });
+      return fit.includes(house) ? house : fit[0];
+    }
+  }
   const by = (stem) => tracks.find((t) => t.file.startsWith(stem));
   const rain = /rain|storm|mua|mưa|drizzle/i.test(weather || '');
   const a = act || '';

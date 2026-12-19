@@ -1,0 +1,15 @@
+{
+  "title": "Bánh flan",
+  "summary": "Bánh flan hấp: thắng caramen, trộn trứng sữa, hấp lửa nhỏ.",
+  "ingredients": ["4 quả trứng", "400 ml sữa tươi", "60 g đường", "đường làm caramen"],
+  "steps": [
+    { "text": "Thắng đường thành caramen vàng nâu, đổ vào khuôn", "wait": false, "min": 6 },
+    { "text": "Đánh tan trứng nhẹ tay, không cho nổi bọt", "wait": false, "min": 3 },
+    { "text": "Hâm sữa với đường rồi đổ từ từ vào trứng", "wait": false, "min": 4 },
+    { "text": "Lọc hỗn hợp qua rây cho mịn", "wait": false, "min": 2 },
+    { "text": "Hấp lửa nhỏ khoảng 25 phút", "wait": true, "min": 25 },
+    { "text": "Để nguội rồi úp bánh ra đĩa", "wait": false, "min": 5 }
+  ],
+  "sources": ["seed: viết tay làm mẫu cho chế độ --mock (không tra web)"],
+  "savedAt": "2026-12-19T00:00:00.000Z"
+}

@@ -14,6 +14,7 @@ import { validateCommands, SayLimiter, TAB_OPS } from './commands.js';
 import { parseTabMessage, makeCmd } from './protocol.js';
 import { MockMind } from './mind/mock.js';
 import { appendJsonl, guessLang, clip, dayStamp } from './util.js';
+import { SceneLayer } from './scene/index.js';
 
 const BODY_IDLE_SEC = 30;
 
@@ -46,7 +47,10 @@ export class Brain {
     this.musicNow = null;
     this.lastRealAt = null;
     this.sent = []; // every command sent (for tests / replay)
+    this.seed = seed;
     this.memory.backup(now());
+    // The scene layer (SCENES-DEV): Nana always has a job; the gate/think loop then only runs the nightly reflection.
+    this.scenes = cfg.scenes?.enabled ? new SceneLayer(this) : null;
   }
 
   attach(send) { this.send = send; }
@@ -68,7 +72,12 @@ export class Brain {
       this.limiter.start(now);
       this.queue = []; this.inFlight = null; this.bodyOn = null; this.musicNow = null;
       this.gate.push({ ev: m }, now);
-      for (const rec of this.inbox.recover(now)) this.gate.push(rec, now); // events from before a restart
+      if (this.scenes) {
+        this.scenes.onHello(now);
+        for (const rec of this.inbox.recover(now)) if (rec.ev.kind === 'chat') this.scenes.onChat(rec, now); else this.inbox.ack([rec.seq]);
+      } else {
+        for (const rec of this.inbox.recover(now)) this.gate.push(rec, now); // events from before a restart
+      }
       this.sendNow('body', { on: true });
       return;
     }
@@ -92,6 +101,7 @@ export class Brain {
         this.mood.apply('chat', now);
         if (this.safety.isCrisis(ev.text)) { this.onCrisis(rec, now); return; }
         this.memory.seePerson(ev.from, now);
+        if (this.scenes) { this.scenes.onChat(rec, now); return; }
         break;
       case 'visitor': case 'near':
         this.mood.apply(ev.kind, now);
@@ -103,6 +113,7 @@ export class Brain {
       case 'khia': this.mood.apply(`khia_${ev.what}`, now); this.memory.journal(now, { kind: 'khia', what: ev.what }); break;
       default: break;
     }
+    if (this.scenes) { this.scenes.onEvent(rec, now); this.inbox.ack([rec.seq]); return; }
     this.gate.push(rec, now);
   }
 
@@ -112,18 +123,20 @@ export class Brain {
     this.queue.unshift({ op: 'say', text, bypass: true });
     appendJsonl(path.join(this.dataDir, 'owner-alerts.jsonl'), { at: now, day: dayStamp(now), from: rec.ev.from, text: rec.ev.text, src: rec.ev.src, replied: text });
     this.inbox.ack([rec.seq]);
+    if (this.scenes) this.scenes.onCrisis(rec, now);
     this.log('crisis words seen: fixed reply sent, logged in owner-alerts.jsonl');
   }
 
   onDone(ev, now) {
+    const mine = this.scenes ? this.scenes.runner.onDone(ev.id, ev.ok, ev.why, now) : false;
     if (this.inFlight && this.inFlight.id === ev.id) {
       this.inFlight = null;
       if (this.queue.length === 0) this.idleSince = now;
     }
     if (!ev.ok) {
       this.mood.apply('act_failed', now);
-      this.gate.push({ ev }, now);
-      this.log(`command ${ev.id} failed: ${ev.why || '?'}`);
+      if (!this.scenes) this.gate.push({ ev }, now);
+      this.log(`command ${ev.id} failed: ${ev.why || '?'}${mine ? ' (scene runner picks another way)' : ''}`);
     }
   }
 
@@ -142,6 +155,12 @@ export class Brain {
     this.mood.decay(now);
     if (!this.send) return;
     this.stepOutbox(now);
+    if (this.scenes) {
+      if (!this.busy && this.gate.reflectDue(this.state.hour, now, this.memory.meta.lastReflectAt)) { await this.reflect(); return; }
+      this.scenes.step(now);
+      this.stepOutbox(now); // what the scene just queued (a reply, the beat's line) goes out in the same tick
+      return;
+    }
     const outboxEmpty = !this.inFlight && this.queue.length === 0;
     if (this.busy) return;
     if (this.gate.reflectDue(this.state.hour, now, this.memory.meta.lastReflectAt)) {
@@ -151,6 +170,27 @@ export class Brain {
     const wake = this.gate.poll(now, { busy: this.busy, outboxEmpty, idleSince: outboxEmpty ? this.idleSince : null, hasState: this.state.t === 'state' });
     if (wake) { await this.think(wake); return; }
     if (outboxEmpty && this.bodyOn === false && now - this.idleSince >= BODY_IDLE_SEC * 1000) this.sendNow('body', { on: true });
+  }
+
+  // Scene layer: a body command (goto / act) sent at once; the runner waits for its done. Returns the id.
+  sendHeavy(op, fields) {
+    if (!this.send) return null;
+    if (this.bodyOn !== false) this.sendNow('body', { on: false });
+    const c = this.sendNow(op, fields);
+    if (!c) return null;
+    this.inFlight = { id: c.id, op, sec: fields.sec, sentAt: this.now() };
+    return c.id;
+  }
+
+  // Music by the scene's mood tag (calm, rain, night, bright, focus); same 8-minute rule unless the scene is new.
+  queueMusicTag(tag, act, now) {
+    const gapOk = !this.musicNow || now - this.musicNow.at >= this.cfg.limits.musicMinGapMin * 60e3;
+    if (!gapOk && this.musicNow?.tag === tag) return;
+    if (!gapOk && now - this.musicNow.at < 2 * 60e3) return;
+    const t = chooseTrack(this.tracks, { hour: this.state.hour ?? 12, weather: this.state.weather, act, mood: this.mood.snapshot(), tag });
+    if (!t || (this.musicNow && this.musicNow.file === t.file)) return;
+    this.queue.push({ op: 'music', url: trackUrl(this.cfg, t), title: t.title, volume: this.cfg.limits.musicVolume });
+    this.musicNow = { file: t.file, at: now, tag };
   }
 
   // Outbox: act/goto move the body, so they run one at a time (wait for done or a timeout).

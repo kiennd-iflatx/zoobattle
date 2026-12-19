@@ -19,9 +19,10 @@ const until = (fn, ms = 15000) => new Promise((resolve, reject) => {
   tick();
 });
 
+// (scenes off: these two check the gate/think loop; the scene layer has its own tests in scenes.test.js)
 test('mock loop over the game link: hello -> state -> chat -> say, done mapped, music served, crisis gets the fixed reply', { timeout: 40000 }, async () => {
   const game = await startFakeGame({ key: KEY });
-  const cfg = tmpCfg({ port: 0, limits: { startQuietSec: 0 }, gate: { chatBatchSec: 1, chatBatchMaxSec: 2 }, game: { url: game.url, reconnectMinMs: 100, reconnectMaxMs: 300 } });
+  const cfg = tmpCfg({ port: 0, scenes: { enabled: false }, limits: { startQuietSec: 0 }, gate: { chatBatchSec: 1, chatBatchMaxSec: 2 }, game: { url: game.url, reconnectMinMs: 100, reconnectMaxMs: 300 } });
   const brain = new Brain({ cfg });
   const srv = await startServer({ cfg, brain, key: KEY, gameUrl: game.url });
   const cmds = () => game.got.filter((m) => m.t === 'cmd');
@@ -94,7 +95,7 @@ test('the link: a wrong key is refused and retried, no key = no connection, a dr
 
 test('replay of the sample: dedupe, fair answers, weather music, khia', async () => {
   const lines = readJsonl(path.join(BRAIN_DIR, 'replays', 'sample.jsonl'));
-  const { out, brain } = await replay(lines, { tailSec: 30 });
+  const { out, brain } = await replay(lines, { tailSec: 30, cfgOverrides: { scenes: { enabled: false } } });
   const says = out.filter((o) => o.cmd.op === 'say').map((o) => o.cmd.text);
   assert.equal(says.filter((s) => s.includes('Bin')).length, 1, 'duplicate chat answered once');
   assert.ok(says.some((s) => s.includes('Mia') && /AI/.test(s)), 'honest AI answer');

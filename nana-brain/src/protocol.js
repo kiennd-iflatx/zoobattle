@@ -89,7 +89,7 @@ export function makeCmd(op, fields = {}, id = nextCmdId()) {
     case 'act': c.name = String(fields.name); c.sec = fields.sec; break;
     case 'goto': c.spot = String(fields.spot); break;
     case 'face': c.name = String(fields.name); if (fields.sec != null) c.sec = fields.sec; break;
-    case 'activity': c.text = String(fields.text); break;
+    case 'activity': c.text = String(fields.text); if (fields.cam) c.cam = String(fields.cam); if (fields.mood) c.mood = String(fields.mood); break;
     case 'music': c.url = fields.url ?? null; c.title = fields.title ?? null; c.volume = fields.volume ?? null; break;
     case 'body': c.on = !!fields.on; break;
     case 'chatEcho': c.name = String(fields.name); c.text = String(fields.text); break;
