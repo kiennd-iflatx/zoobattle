@@ -26,6 +26,7 @@ import { buildParts } from './parts.js';
 import { buildCrops } from './crops.js';
 import { makeHeightFn } from './ground-height.js';
 import { attachActions } from './actions.js';
+import { linkYoung } from './young.js';
 import { buildSwing, startSwings } from './swing.js';
 import { buildSeesaw, buildCarousel, startToys } from './toys.js';
 import { runWorldLeave } from '../../engine/world-leave.js';
@@ -242,6 +243,7 @@ export function* attachHomesteadSteps(world, meta, ctx = {}) {
       if (an) { mine.animals.push(an); if (world.watchAnimals) world.watchAnimals.push(an); }
     }
   }
+  linkYoung(mine.animals);
 
   // door points
   const door = (dir, spot) => { const q = { kind: 'building_door', building: 'cabin', dir, x: origin.x + spot[0], z: origin.z + spot[1], face: 0, occ: null }; world.points.push(q); mine.points.push(q); };
@@ -314,3 +316,4 @@ export function detachHomestead() {
   live = null;
 }
 export const homesteadState = () => live;
+

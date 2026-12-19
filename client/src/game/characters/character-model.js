@@ -17,7 +17,7 @@
  */
 import * as THREE from 'three';
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
-import { grp, vertexColorMat } from '../../engine/kit.js';
+import { grp, vertexColorMat, kit } from '../../engine/kit.js';
 import { STD, shapeAnchors } from '../body-shapes.js';
 import nana from './nana.js';
 import baNana from './ba-nana.js';
@@ -221,6 +221,13 @@ function rig(m, dt, t) {
     for (const k in cx.faces) cx.faces[k].visible = k === name;
     cx.shown = name;
   }
+  // the sleepy face: a small z and a big Z float up beside the head, grow, fade (shrink) and start again
+  const dozing = name === 'sleepy' && cx.mood === 'sleepy';
+  if (dozing && !cx.zz) cx.zz = makeZz(cx.headG, cx.def.scale);
+  if (cx.zz) {
+    cx.zz.visible = dozing;
+    if (dozing) cx.zz.children.forEach((z, i) => floatZ(z, t, i, cx.def.scale));
+  }
   // the cap: a worn hat takes its place
   if (cx.hat) cx.hat.visible = !!hatShown(m);
 }
@@ -240,6 +247,36 @@ export function setFace(model, mood) {
 }
 /** The moods a character has a face for (beside neutral and its blink). */
 export const moodsOf = id => Object.keys((CHARACTERS[id] && CHARACTERS[id].faces) || {}).filter(k => k !== 'neutral' && k !== 'blink');
+
+/** The zZ of a sleepy face, in head-local game units (the head faces +x). */
+export const ZZ = { colour: 0x3e3a5c, sizes: [0.09, 0.14], rise: 0.5, period: 2.4, from: [0.05, 0.55, -0.42] };
+/** One Z letter as one mesh (three thin boxes: top, slash, bottom), `s` tall. */
+function zMesh(s) {
+  const th = s * 0.22, parts = [
+    new THREE.BoxGeometry(th, th, s).translate(0, s / 2 - th / 2, 0),
+    new THREE.BoxGeometry(th, th, s).translate(0, -s / 2 + th / 2, 0),
+    new THREE.BoxGeometry(th, th, s * 1.25).rotateX(Math.atan2(s - th, s - th)), // from the top right to the bottom left as seen from the front (+x)
+  ];
+  const m = new THREE.Mesh(BufferGeometryUtils.mergeGeometries(parts), kit.mat(ZZ.colour));
+  m.castShadow = false; m.receiveShadow = false; m.name = 'zz';
+  return m;
+}
+/** The two letters, built the first time the sleepy face shows (own meshes: two more draws while dozing). */
+function makeZz(headG, scale) {
+  const g = new THREE.Group();
+  g.name = 'zz';
+  const k = scale / 0.46; // sized for Nana's head; a bigger or smaller character scales them
+  ZZ.sizes.forEach(sz => g.add(zMesh(sz * k)));
+  headG.add(g);
+  return g;
+}
+/** Letter `i` at time `t`: rises from beside the head, drifts back, grows in and shrinks out (no transparency: batch-safe). */
+function floatZ(z, t, i, scale) {
+  const k = scale / 0.46, p = ((t / ZZ.period) + i * 0.5) % 1, grow = Math.sin(Math.PI * p);
+  z.position.set(ZZ.from[0] * k, (ZZ.from[1] + p * ZZ.rise) * k, (ZZ.from[2] - p * 0.18) * k);
+  z.rotation.set(Math.sin(t * 2 + i) * 0.25, 0, 0);
+  z.scale.setScalar(Math.max(0.001, grow));
+}
 
 /** Her own hat is on: not taken off, and no worn hat in its place (a worn cap only repaints it: wear.js). */
 function hatShown(m) {

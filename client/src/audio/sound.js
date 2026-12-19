@@ -577,6 +577,13 @@ const CALLS = {
   clatter: d => { for (let i = 0; i < 7; i++) { noise(d, { at: i * 0.055, dur: 0.03, vol: 0.22, type: 'bandpass', freq: 1800 + (i % 2) * 500, q: 3 }); tone(d, { freq: 900 + (i % 2) * 250, to: 600, at: i * 0.055, dur: 0.03, vol: 0.08, type: 'square' }); } },
   hiss: d => noise(d, { dur: 0.55, vol: 0.09, type: 'highpass', freq: 3200, to: 2400 }),
   dook: d => [0, 0.09, 0.18, 0.27].forEach((at, i) => tone(d, { freq: 520 + (i % 2) * 90, to: 380, at, dur: 0.06, vol: 0.09, type: 'triangle' })),
+  // The cat's "mee-ow": the voice rises on "mee" and falls on "ow", a soft nasal overtone an octave up rides along
+  meow: d => {
+    const o = tone(d, { type: 'triangle', freq: 560, to: 860, glide: 0.2, dur: 0.6, vol: 0.11, attack: 0.03 });
+    o.frequency.exponentialRampToValueAtTime(470 * pitchMul, ctx.currentTime + 0.58);
+    const h = tone(d, { type: 'sawtooth', freq: 1120, to: 1720, glide: 0.2, dur: 0.55, vol: 0.022, attack: 0.04 });
+    h.frequency.exponentialRampToValueAtTime(940 * pitchMul, ctx.currentTime + 0.53);
+  },
 };
 const FAMILY = {
   lion: 'roar', tiger: 'roar', cub: 'squeak', bear: 'grunt', polar_bear: 'grunt', hippo: 'grunt',
@@ -594,7 +601,7 @@ const FAMILY = {
   pygmy_elephant: 'trumpet', proboscis_monkey: 'monkey', orangutan: 'monkey', aye_aye: 'squeak', gharial: 'grunt',
   okapi: 'whinny', whooping_crane: 'honk', javan_rhino: 'grunt', amur_leopard: 'roar', kakapo: 'squawk', philippine_eagle: 'squawk',
   cow: 'moo', pig: 'oink', sheep: 'baa', goat: 'baa', chicken: 'cluck', duck: 'quack', horse: 'whinny',
-  chick: 'chirp', rooster: 'cluck', dog: 'bark', cat: 'squeak', piglet: 'oink', duckling: 'quack',
+  chick: 'chirp', rooster: 'cluck', dog: 'bark', cat: 'meow', piglet: 'oink', duckling: 'quack',
   // Wild rare species (species-wild.js, the Săn Ảnh Thú Hiếm event)
   cheo_cheo: 'squeak', cao_vit_gibbon: 'howl', snub_nosed_monkey: 'monkey', owston_civet: 'squeak',
   swinhoe_turtle: 'hiss', sarus_crane: 'honk', shoebill: 'clatter', malayan_tapir: 'squeak', sifaka: 'squeak',

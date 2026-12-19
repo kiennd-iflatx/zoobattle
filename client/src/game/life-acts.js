@@ -11,6 +11,7 @@
  *   LIFE_ACTS: the ids, in the order the character lab lists them.
  */
 import { Registry } from '../engine/registry.js';
+import { onFrame } from './frame-hooks.js';
 
 const ph = a => (a && a.ph) || 0;
 /** 0..1..0 bump that peaks once every `period` s for `width` s (a flick, a toss, a page turn). */
@@ -65,6 +66,56 @@ Registry.defineActBody('life_dance', (t, a) => ({ y: Math.abs(Math.sin(t * 6 + p
 // vỗ tay: both hands out in front, clapping together
 Registry.defineArmPose('life_clap', (t, a) => { const s = 1.45 + Math.sin(t * 14 + ph(a)) * 0.12; return [s, s]; });
 Registry.defineActBody('life_clap', (t, a) => ({ y: Math.abs(Math.sin(t * 7 + ph(a))) * 0.02 }));
-// che mặt: both hands over the face, hunched forward, shaking a little
-Registry.defineArmPose('life_cover_face', t => { const w = Math.sin(t * 16) * 0.04; return [2.3 + w, 2.3 - w]; });
+// che mặt: both hands up and turned in to meet over the face (a swing alone leaves them at the sides of the head),
+// hunched forward, shaking a little. The turn in is about the arm's forward axis (rotation.x), added on top of what
+// else turns it (a data character's rig leans a raised arm out: the turn is a delta, so the two add up)
+export const COVER = { swing: 2.47, meet: 0.05, ease: 10, duck: 0.7, back: 0.2 }; // the arm's swing; how far from the middle the hands stop (m); s⁻¹; a data character's head down and back (× her scale)
+const covering = new Set(); // people whose arms are turned in, or easing back
+/** The turn in (rad, about x) that brings the hand of arm `i` to COVER.meet from the middle at swing `sw`. */
+export function coverTurn(a, i, sw = COVER.swing) {
+  const arm = a.arms[i], hand = a.hand, len = Math.abs(hand ? hand.position.y : 0.66) * (arm.scale.y || 1);
+  const out = Math.abs(arm.position.z), reach = len * Math.abs(Math.cos(sw));
+  if (!reach || out <= COVER.meet) return 0;
+  const th = Math.asin(Math.min(1, (out - COVER.meet) / reach));
+  return arm.position.z > 0 ? -th : th; // the +z arm turns toward -z and the other the other way
+}
+function turnArms(a, k) {
+  const done = a._coverIn || (a._coverIn = [0, 0, 0, 0]), cx = a.cx;
+  for (let i = 0; i < 2; i++) {
+    // a data character's rig leans a raised arm out from her big head (cx.lean): the turn in takes that back too
+    const want = (coverTurn(a, i) - (cx ? cx.lean[i] : 0)) * k;
+    a.arms[i].rotation.x += want - done[i];
+    done[i] = want;
+  }
+  // her arms are short (a chibi): the hands reach her chin, so she pulls her head down and back into them (a cower)
+  if (cx && a.headG) {
+    const s = cx.def.scale || 0.46, dy = -COVER.duck * s * k, dx = -COVER.back * s * k;
+    a.headG.position.y += dy - done[2]; a.headG.position.x += dx - done[3];
+    done[2] = dy; done[3] = dx;
+  }
+}
+Registry.defineArmPose('life_cover_face', (t, a) => {
+  if (a && a.arms && a.arms[1]) {
+    a._coverK = a._coverK === undefined ? 0 : a._coverK;
+    a._coverSeen = t;
+    if (!covering.size) startEase();
+    covering.add(a);
+  }
+  const w = Math.sin(t * 16) * 0.04;
+  return [COVER.swing + w, COVER.swing - w];
+});
 Registry.defineActBody('life_cover_face', t => ({ rz: -0.12, rx: Math.sin(t * 16) * 0.02 }));
+/** Each frame: the turn in eases in while the act plays and back out after it (no other code turns a person's arm about x). */
+let stopEase = null;
+function startEase() {
+  if (stopEase) return;
+  stopEase = onFrame('lifeCoverFace', dt => {
+    for (const a of covering) {
+      const on = ((a.overlay && a.overlay.act) || a.act) === 'life_cover_face';
+      a._coverK += ((on ? 1 : 0) - a._coverK) * Math.min(1, (dt || 1 / 60) * COVER.ease);
+      if (!on && a._coverK < 0.01) { a._coverK = 0; turnArms(a, 0); covering.delete(a); continue; }
+      turnArms(a, a._coverK);
+    }
+    if (!covering.size) { stopEase(); stopEase = null; }
+  });
+}
