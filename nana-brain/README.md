@@ -71,6 +71,14 @@ Health: `http://127.0.0.1:7788/health` (link up, mind, mood, cost today).
 - **Logs**: every mind call (reasons, inputs summary, outputs, dropped, tokens, ms, USD) in
   `data/calls.jsonl`.
 
+## Scene layer (SCENES-DEV.md, `src/scene/`)
+
+With `config.json` `scenes.enabled` (default on) Nana always has a job of 5-30 minutes with a beginning and an end:
+`intent.js` picks it (hour, weather, mood, projects, novelty, viewer requests), `planner.js` writes its beats (Sonnet
+once per job, web search once per recipe into `knowledge/`; templates offline or over budget), `runner.js` plays the
+beats in real time with plain code, `attention.js` + `index.js` let viewers cut in (P0-P4). The gate/think loop then
+only runs the nightly reflection. Numbers and what the game should add: `SCENES-NOP.md`. `npm run scenes:sim` = 24 h fast-forward.
+
 ## What the owner edits
 
 | What | File |
