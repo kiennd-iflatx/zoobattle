@@ -1,0 +1,16 @@
+{
+  "name": "nana-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sample": "node scripts/sample-refs.mjs",
+    "detail": "node scripts/sample-detail.mjs",
+    "preview3d": "vite --host 127.0.0.1 --port 5321 --strictPort",
+    "brain": "node brain/src/main.js",
+    "brain:replay": "node brain/src/replay.js",
+    "brain:test": "cd brain && node --test test/*.test.js",
+    "brain:fake-game": "node brain/scripts/fake-game.js",
+    "brain:install": "npm install --prefix brain --no-audit --no-fund"
+  }
+}

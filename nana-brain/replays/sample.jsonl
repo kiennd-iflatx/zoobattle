@@ -1,0 +1,8 @@
+{"t":"hello","who":"nana","build":"dev","lang":"vi","dt":0}
+{"t":"state","at":0,"place":"home","spot":"porch","x":0,"z":0,"act":null,"moving":false,"riding":false,"weather":"clear","hour":8,"night":false,"people":[],"khia":null,"dt":500}
+{"t":"event","kind":"chat","from":"Bin","text":"chào Nana!","src":"dev","dt":30000}
+{"t":"event","kind":"chat","from":"Bin","text":"chào Nana!","src":"dev","dt":500}
+{"t":"event","kind":"chat","from":"Mia","text":"hello Nana, are you a bot?","src":"dev","dt":1500}
+{"t":"event","kind":"visitor","who":{"id":"p7","name":"Tí","bot":false},"dt":20000}
+{"t":"event","kind":"weather","from":"clear","to":"rain","dt":30000}
+{"t":"event","kind":"khia","what":"lost","by":"Tèo","dt":30000}

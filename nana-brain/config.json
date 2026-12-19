@@ -1,0 +1,177 @@
+{
+  "host": "127.0.0.1",
+  "port": 7788,
+  "musicDir": "../music",
+  "dataDir": "data",
+  "personaDir": "persona",
+  "models": {
+    "reply": "claude-sonnet-5-5",
+    "reflect": "claude-sonnet-5-5",
+    "replyEffort": "medium",
+    "reflectEffort": "high",
+    "replyMaxTokens": 6000,
+    "reflectMaxTokens": 20000
+  },
+  "prices": {
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cacheWrite": 0.125,
+      "cacheRead": 0.01
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cacheWrite": 2.5,
+      "cacheRead": 0.1
+    },
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cacheWrite": 5.0,
+      "cacheRead": 0.2
+    }
+  },
+  "budget": {
+    "dailyUsd": 5.0,
+    "frugalEveryMin": 15
+  },
+  "gate": {
+    "chatBatchSec": 5,
+    "chatBatchMaxSec": 10,
+    "chatBatchMaxLines": 10,
+    "dedupeSec": 30,
+    "idleWakeSec": 45,
+    "tickMin": 8,
+    "minWakeGapSec": 3,
+    "visitorCooldownMin": 10,
+    "reflectGameHour": 23,
+    "reflectMinGapHours": 12
+  },
+  "limits": {
+    "maxCmdsPerCall": 6,
+    "sayMaxChars": 140,
+    "sayMinGapSec": 3,
+    "sayPerMin": 6,
+    "startQuietSec": 20,
+    "startQuietSays": 1,
+    "perPersonLinesPer10Min": 6,
+    "perPersonPerBatch": 2,
+    "activityMaxChars": 60,
+    "actSecMin": 2,
+    "actSecMax": 60,
+    "actSecDefault": 8,
+    "musicMinGapMin": 8,
+    "musicVolume": 0.6,
+    "noteMaxChars": 120,
+    "cmdTimeoutSec": {
+      "say": 8,
+      "face": 5,
+      "activity": 5,
+      "music": 8,
+      "body": 5,
+      "goto": 60,
+      "act": 15
+    }
+  },
+  "acts": [
+    "life_cook",
+    "life_stir",
+    "life_sweep",
+    "life_water",
+    "life_feed_hens",
+    "life_write",
+    "life_read",
+    "life_yawn",
+    "life_sulk",
+    "life_hug_pet",
+    "life_sit_porch",
+    "life_dance",
+    "life_clap",
+    "life_cover_face"
+  ],
+  "actPrefixes": [
+    "home_"
+  ],
+  "faces": [
+    "neutral",
+    "happy",
+    "angry",
+    "sad",
+    "love",
+    "scared",
+    "sleepy"
+  ],
+  "spots": [],
+  "safety": {
+    "crisisWords": [
+      "tự tử",
+      "muốn chết",
+      "muon chet",
+      "không muốn sống",
+      "khong muon song",
+      "tự sát",
+      "rạch tay",
+      "cắt tay",
+      "kill myself",
+      "suicide",
+      "want to die",
+      "end my life",
+      "self harm",
+      "self-harm",
+      "hurt myself"
+    ],
+    "crisisReply": {
+      "vi": "Nana nghe bạn rồi. Bạn không một mình đâu. Hãy nói với người lớn bạn tin, hoặc gọi 111 / 115 nếu nguy cấp nha.",
+      "en": "I hear you, and you're not alone. Please talk to someone you trust, or call your local crisis line or emergency number."
+    },
+    "blockedWords": [
+      "địt",
+      "đụ",
+      "lồn",
+      "cặc",
+      "buồi",
+      "đéo",
+      "fuck",
+      "shit",
+      "bitch",
+      "porn",
+      "sex",
+      "nude",
+      "dick",
+      "pussy",
+      "nigger",
+      "faggot"
+    ],
+    "personalDataPatterns": [
+      "\\b\\d{9,11}\\b",
+      "@[a-z0-9-]+\\.[a-z]",
+      "địa chỉ",
+      "dia chi",
+      "số điện thoại",
+      "so dien thoai",
+      "sđt",
+      "trường",
+      "lớp \\d",
+      "\\btuổi\\b",
+      "sống ở",
+      "nhà ở",
+      "address",
+      "phone",
+      "school",
+      "years old",
+      "i live in",
+      "password",
+      "mật khẩu"
+    ]
+  },
+  "fallbackLine": {
+    "vi": "Ơ… Nana lơ đãng xíu, đợi Nana chút nha~",
+    "en": "Oops, Nana spaced out a little, one sec~"
+  },
+  "game": {
+    "url": "http://127.0.0.1:3600",
+    "reconnectMinMs": 1000,
+    "reconnectMaxMs": 15000
+  }
+}

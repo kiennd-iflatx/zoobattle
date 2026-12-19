@@ -1,0 +1,13 @@
+[
+  {
+    "id": "luong-hoa",
+    "goal": "Trồng một luống hoa nhỏ cạnh chuồng gà",
+    "steps": [
+      { "text": "Dọn cỏ chỗ đất cạnh chuồng gà", "done": false },
+      { "text": "Tưới đất cho mềm", "done": false },
+      { "text": "Gieo hạt hoa", "done": false },
+      { "text": "Tưới mỗi sáng và kể người xem nghe hoa lớn tới đâu", "done": false }
+    ],
+    "progress": "chưa bắt đầu"
+  }
+]
