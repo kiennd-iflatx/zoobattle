@@ -7,9 +7,35 @@
  * Box: [w, h, d, paletteKey, x, y, z, [rx, ry, rz]?]. Group: { pos, rot, boxes } (its boxes in its own frame).
  * Parts: `body` (the origin the legs and arms swing from is the part's `at`), `head` (turns on the neck; its `hat`
  * is a part of its own so it can come off or hide under another hat), `arm` / `leg` (the first one is on the
- * character's -x side; the second is the mirror image, made by the loader), `faces` (neutral and its blink).
+ * character's -x side; the second is the mirror image, made by the loader), `faces` (neutral and its blink, then the moods setFace shows).
  */
-import { eye, cheeks, smile, glints, lash, line } from './face-kit.js';
+import { eye, cheeks, smile, glints, lash, line, FZ } from './face-kit.js';
+
+// The pieces of the mood faces (head-local, as face-kit.js: s = -1 her right eye on the page's left, +1 the other)
+const ex = s => 0.31 * s;
+/** A laughing eye shut into an arch (^). */
+const arch = s => [[0.1, 0.05, 0.03, 'eyeBrown', ex(s) - 0.075, 0.62, FZ], [0.1, 0.05, 0.03, 'eyeBrown', ex(s), 0.67, FZ], [0.1, 0.05, 0.03, 'eyeBrown', ex(s) + 0.075, 0.62, FZ]];
+/** A narrowed eye (the top of it gone) with one glint. */
+const narrow = s => [[0.2, 0.17, 0.03, 'eyeBrown', ex(s), 0.6, FZ], [0.06, 0.06, 0.036, 'eyeWhite', ex(s) - 0.04 * s, 0.63, FZ]];
+/** A brow over the eye; `tilt` > 0 slants it down toward the middle (cross), < 0 up toward the middle (sad, worried). */
+const brow = (s, tilt) => [[0.26, 0.05, 0.035, 'hairDark', ex(s), 0.75, FZ + 0.05, [0, 0, tilt * s]]];
+/** A heart in place of the eye, with a light spot. */
+const heart = s => [[0.12, 0.1, 0.03, 'heart', ex(s) - 0.06, 0.7, FZ], [0.12, 0.1, 0.03, 'heart', ex(s) + 0.06, 0.7, FZ],
+  [0.24, 0.08, 0.03, 'heart', ex(s), 0.63, FZ], [0.14, 0.06, 0.03, 'heart', ex(s), 0.56, FZ], [0.06, 0.05, 0.03, 'heart', ex(s), 0.515, FZ],
+  [0.05, 0.05, 0.036, 'heartLight', ex(s) - 0.08, 0.71, FZ]];
+/** A wide-open eye: white, a small brown pupil, a glint. */
+const wide = s => [[0.22, 0.28, 0.03, 'eyeWhite', ex(s), 0.64, FZ], [0.1, 0.13, 0.034, 'eyeBrown', ex(s), 0.63, FZ], [0.04, 0.04, 0.038, 'eyeWhite', ex(s) - 0.02, 0.66, FZ],
+  [0.24, 0.035, 0.034, 'eyeBrown', ex(s), 0.785, FZ]];
+/** Round blushes under the eyes, larger and pinker than the everyday cheeks. */
+const blushOf = y => [[0.2, 0.1, 0.025, 'blush', -0.43, y, FZ], [0.2, 0.1, 0.025, 'blush', 0.43, y, FZ]];
+/** An open mouth: dark inside, a rim on top, the tongue at the bottom (y its middle, w its width, h its height). */
+const openMouth = (y, w, h) => [[w, h, 0.026, 'mouthIn', 0, y, FZ], [w + 0.04, 0.035, 0.03, 'mouth', 0, y + h / 2, FZ], [w * 0.6, h * 0.35, 0.03, 'tongue', 0, y - h * 0.3, FZ]];
+/** The corners of the mouth turned down (the everyday smile upside down). */
+const frown = [[0.14, 0.035, 0.026, 'mouth', 0, 0.37, FZ], [0.045, 0.045, 0.026, 'mouth', -0.085, 0.335, FZ], [0.045, 0.045, 0.026, 'mouth', 0.085, 0.335, FZ]];
+/** A tear streaming down from each eye. */
+const tears = () => [-1, 1].flatMap(s => [[0.06, 0.2, 0.03, 'tear', ex(s) + 0.07 * s, 0.42, FZ], [0.08, 0.06, 0.03, 'tear', ex(s) + 0.07 * s, 0.31, FZ]]);
+/** A box moved down by `d` (the glints follow an eye set lower). */
+const down = (b, d) => { const c = b.slice(); c[5] -= d; return c; };
 
 const PALETTE = {
   skin: 0xe9b38a, cheek: 0xe68c77, eyeBrown: 0x2b1810, eyeWhite: 0xffffff,
@@ -30,6 +56,23 @@ const FACES = {
   neutral: [eye(-1), ...glints(-1), ...lash(-1), eye(1), ...glints(1), ...lash(1), ...cheeks(), ...smile],
   // A blink (and what she shows lying down): the eyes shut to a line, the rest as it was
   blink: [...line(-1, 0.6), ...line(1, 0.6), ...cheeks(), ...smile],
+  // The moods (ref-nana/expressions.png), shown by setFace (character-model.js); each keeps her eyes' place and size
+  // happy: laughing, the eyes shut into arches, the mouth wide open with the tongue, rosy cheeks
+  happy: [...arch(-1), ...arch(1), ...blushOf(0.47), ...openMouth(0.3, 0.26, 0.15)],
+  // angry: narrowed eyes under brows slanting down to the middle, a small pout
+  angry: [...narrow(-1), ...narrow(1), ...brow(-1, 0.25), ...brow(1, 0.25), ...cheeks(0.44),
+    [0.1, 0.04, 0.026, 'mouth', -0.02, 0.37, FZ], [0.05, 0.04, 0.026, 'mouth', 0.05, 0.345, FZ], [0.05, 0.04, 0.026, 'mouth', -0.08, 0.345, FZ]],
+  // sad: wet eyes under brows lifted in the middle, a tear running down each cheek, the mouth turned down
+  sad: [eye(-1, 0.62), ...glints(-1).map(b => down(b, 0.03)), eye(1, 0.62), ...glints(1).map(b => down(b, 0.03)), ...brow(-1, -0.22), ...brow(1, -0.22),
+    ...tears(), ...cheeks(0.44), ...frown],
+  // love: heart eyes, an open smile, blushing
+  love: [...heart(-1), ...heart(1), ...blushOf(0.46), ...openMouth(0.33, 0.2, 0.1)],
+  // scared: wide white eyes with small pupils, worried brows, a wobbly open mouth, a drop of sweat
+  scared: [...wide(-1), ...wide(1), ...brow(-1, -0.18), ...brow(1, -0.18),
+    [0.22, 0.1, 0.026, 'mouthIn', 0, 0.32, FZ], [0.08, 0.04, 0.03, 'mouth', -0.08, 0.38, FZ], [0.08, 0.04, 0.03, 'mouth', 0.06, 0.365, FZ], [0.06, 0.035, 0.03, 'mouth', 0.12, 0.38, FZ],
+    [0.06, 0.1, 0.03, 'tear', 0.47, 0.55, FZ], [0.04, 0.05, 0.03, 'tear', 0.47, 0.62, FZ]],
+  // sleepy: the eyes shut low and soft, a small round mouth (the zZ is the game's sleepy sticker over the head)
+  sleepy: [...line(-1, 0.56), ...line(1, 0.56), ...cheeks(0.44), [0.08, 0.08, 0.026, 'mouthIn', 0.02, 0.35, FZ], [0.1, 0.025, 0.028, 'mouth', 0.02, 0.4, FZ]],
 };
 
 export default {

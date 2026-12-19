@@ -55,9 +55,9 @@ describe('faces', () => {
   it('the wacky faces: fifteen more, each its own picture, every one with something in both eye areas', () => {
     const WACKY = ['cross', 'dizzy', 'oddeyes', 'bulgy', 'crying', 'drool', 'derp', 'unibrow', 'bigmoustache', 'gaptooth', 'panic', 'stars', 'cat', 'shades', 'clown'];
     expect(Object.keys(FACE_STYLES)).toEqual(expect.arrayContaining(WACKY));
-    expect(Object.keys(FACE_STYLES)).toHaveLength(27);
+    expect(Object.keys(FACE_STYLES)).toHaveLength(29); // + the two moods angry and love (NANA-ASSETS §2)
     const pics = new Set(Object.keys(FACE_STYLES).map(id => faceRows(id, false).join('/')));
-    expect(pics.size).toBe(27); // no two faces the same
+    expect(pics.size).toBe(29); // no two faces the same
     for (const id of WACKY) {
       const rows = faceRows(id, false);
       const area = (x0, x1) => rows.slice(4, 11).some(r => r.slice(x0, x1).replace(/\./g, ''));

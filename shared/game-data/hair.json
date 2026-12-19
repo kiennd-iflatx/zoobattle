@@ -79,7 +79,9 @@
    "stars": { "name": "Mắt sao", "price": 400000 },
    "bigmoustache": { "name": "Ria mép khổng lồ", "price": 450000 },
    "shades": { "name": "Kính đen vẽ", "price": 500000 },
-   "clown": { "name": "Mặt hề", "price": 600000 }
+   "clown": { "name": "Mặt hề", "price": 600000 },
+   "angry": { "name": "Giận dỗi", "price": 0 },
+   "love": { "name": "Mắt tim", "price": 150000 }
   },
   "shapes": {
    "normal": { "name": "Mặc định", "price": 0 },
