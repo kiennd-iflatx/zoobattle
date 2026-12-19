@@ -939,6 +939,72 @@
    },
    "personality": "Proud"
   },
+  "chick": {
+   "name": "Chick",
+   "facts": {
+    "0": "A chick breaks its shell with a tiny bump on the tip of its beak, called an egg tooth.",
+    "1": "A newly hatched chick can already walk and peck at grain by itself.",
+    "2": "A chick's yellow fluff is slowly replaced by real feathers after a few weeks.",
+    "3": "Chicks peep loudly to call their mother when they are lost or cold.",
+    "4": "A mother hen spreads her wings over all her chicks to keep them warm while they sleep."
+   },
+   "personality": "Chirpy"
+  },
+  "rooster": {
+   "name": "Rooster",
+   "facts": {
+    "0": "A rooster crows every morning thanks to a clock inside its body, even before the sky is light.",
+    "1": "A big red comb and wattles show that a rooster is healthy.",
+    "2": "When a rooster finds tasty food, it clucks to call the hens over to eat.",
+    "3": "A rooster's crow can be heard more than a kilometre away.",
+    "4": "A rooster's long shiny tail feathers are only for show; they don't help it fly."
+   },
+   "personality": "Dashing"
+  },
+  "dog": {
+   "name": "Dog",
+   "facts": {
+    "0": "A dog's nose is tens of thousands of times more sensitive than a human's.",
+    "1": "Dogs wag their tails to show they are happy, curious or waiting.",
+    "2": "Every dog's nose has its own print, like a human fingerprint.",
+    "3": "Dogs were the first animals people kept at home.",
+    "4": "The Shiba breed has golden fur, upright ears and a tail curled over its back."
+   },
+   "personality": "Loyal"
+  },
+  "cat": {
+   "name": "Cat",
+   "facts": {
+    "0": "Cats sleep for twelve hours or more a day.",
+    "1": "Cats purr when they feel comfortable and safe.",
+    "2": "A cat's whiskers help it tell whether a gap is wide enough to squeeze through.",
+    "3": "A falling cat twists in the air to land on all four paws.",
+    "4": "Cats lick their fur all day to keep themselves clean."
+   },
+   "personality": "Graceful"
+  },
+  "piglet": {
+   "name": "Piglet",
+   "facts": {
+    "0": "A newborn piglet weighs only about one kilo.",
+    "1": "Each piglet has its own favourite spot to nurse and keeps it all through nursing time.",
+    "2": "A piglet knows its mother's grunt among the whole herd.",
+    "3": "Piglets love to run around and play-wrestle with their brothers and sisters.",
+    "4": "Piglets grow very fast: in a few months they weigh many times what they did at birth."
+   },
+   "personality": "Playful"
+  },
+  "duckling": {
+   "name": "Duckling",
+   "facts": {
+    "0": "Ducklings follow the first moving thing they see after hatching.",
+    "1": "Ducklings can swim just a day or two after hatching.",
+    "2": "A duckling's fluff has no oil yet, so its mother keeps it from getting wet and cold.",
+    "3": "Ducklings often walk in a long line behind their mother.",
+    "4": "Ducklings peep; only when they grow up do they quack like their mother."
+   },
+   "personality": "Lively"
+  },
   "pygmy_hippo": {
    "name": "Pygmy hippo",
    "facts": {

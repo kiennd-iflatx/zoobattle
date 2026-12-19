@@ -1204,3 +1204,240 @@ Registry.defineAnimal({
     }
   })
 });
+
+
+/* ── Farm newcomers for the homestead (NANA-ASSETS item 3): chick, rooster, dog, cat, piglet, duckling.
+ * Drawn like the farm animals the game shows (the voxel set, species-voxel.js): plain shared-colour boxes, patches
+ * standing a hair off the face they sit on, eyes with a white glint, feet and paws in their own colour. Sized against
+ * those adults: a chick is about 40% of the hen, a piglet about half a pig, the rooster a head taller than the hen.
+ * Babies keep near an adult of their kind (`follows`). */
+const FP = 0.006, GLINT = 0xf4f3ef;
+/** Eyes on the head's front face (x = its front): a dark square and a glint above it, towards the middle. */
+const frontEyes = (h, x, y, gap, w, hh) => pairZ(gap, z => {
+  B(0.012, hh, w, EYE, x + FP, y, z, h);
+  B(0.012, hh * 0.4, w * 0.4, GLINT, x + FP * 2, y + hh * 0.5, z - Math.sign(z) * w * 0.2, h);
+});
+/** Eyes on the head's side faces (|z| = half), a glint towards the front. */
+const sideEyes = (h, x, y, half, size) => pairZ(half, z => {
+  B(size, size, 0.012, EYE, x, y, z, h);
+  B(size * 0.4, size * 0.4, 0.012, GLINT, x + size * 0.18, y + size * 0.45, z + Math.sign(z) * FP, h);
+});
+/** Two folded wings as flapWings wants them: groups at the body sides, `draw(w, side)` adds the boxes. */
+const wingPair = (g, x, y, z, draw) => [z, -z].map((zz, i) => {
+  const w = grp(x, y, zz, 0, 1, g), side = i ? -1 : 1;
+  w.userData.side = side;
+  draw(w, side);
+  return w;
+});
+
+Registry.defineAnimal({
+  id: 'chick', speed: 0.8, r: 0.12, reach: 0.25, follows: 'chicken', editor: editor('#f4c542', null),
+  behavior: () => [['wander', 4], ['graze', 4], ['idle', 2], ['run', 0.6]],
+  headPose: (a, m, t) => [0.2, a.state === 'graze' ? -0.8 + Math.sin(t * 11 + a.ph) * 0.3 : m ? Math.sin(t * 11 + a.ph) * 0.12 : 0],
+  pose(a, moving, t) { flapWings(a, t, moving ? 16 : 2, moving ? 0.25 : 0.04, 0.1); },
+  model(s) {
+    const g = grp(0, 0, 0, 0, s, null), Y = 0xf4c542, Yl = 0xf9de86, Yd = 0xe2ac2c, O = 0xe8893c, LH = 0.06;
+    const legs = [0.035, -0.035].map(z => {
+      const l = limb(g, 0, z, 0.022, LH, O);
+      B(0.05, 0.012, 0.035, O, 0.012, -LH, 0, l);                      // toes
+      return l;
+    });
+    B(0.17, 0.12, 0.15, Y, 0, LH, 0, g);                               // fluffy body: y 0.06..0.18
+    B(0.13, 0.025, 0.12, Y, -0.01, 0.18, 0, g);                        // rounded back
+    B(0.012, 0.08, 0.11, Yl, 0.085 + FP, 0.07, 0, g);                  // pale breast
+    B(0.04, 0.04, 0.06, Yd, -0.095, 0.15, 0, g).rotation.z = 0.6;      // tail tuft
+    const h = grp(0.06, 0.17, 0, 0, 1, g);
+    B(0.13, 0.12, 0.13, Y, 0.005, 0, 0, h);                            // big head: a baby (y 0.17..0.29)
+    B(0.03, 0.03, 0.03, Y, 0.0, 0.12, 0.012, h);                       // fluff on top
+    B(0.025, 0.04, 0.025, Y, -0.025, 0.12, -0.01, h);
+    B(0.04, 0.025, 0.05, O, 0.085, 0.05, 0, h);                        // beak
+    B(0.03, 0.015, 0.04, 0xd8762c, 0.08, 0.035, 0, h);
+    sideEyes(h, 0.035, 0.065, 0.065 + FP, 0.03);
+    const wings = wingPair(g, -0.005, 0.165, 0.075, (w, sd) => B(0.1, 0.07, 0.02, Yd, -0.005, -0.08, sd * 0.008, w));
+    return { g, head: h, legs, wings, legH: LH, s };
+  }
+});
+Registry.defineAnimal({
+  id: 'rooster', speed: 0.95, r: 0.28, reach: 0.5, editor: editor('#c0582c', null),
+  // 'sing' is his crow: head thrown back, wings beating
+  behavior: () => [['graze', 4], ['wander', 3], ['idle', 2.5], ['run', 0.4], ['sing', 0.5]],
+  headPose: (a, m, t) => [0.15, a.state === 'sing' ? 0.65 : a.state === 'graze' ? -0.85 + Math.sin(t * 8 + a.ph) * 0.3 : m ? Math.sin(t * 8 + a.ph) * 0.15 : 0],
+  pose(a, moving, t) { const crow = a.state === 'sing'; flapWings(a, t, crow ? 18 : moving ? 13 : 2, crow ? 0.4 : moving ? 0.16 : 0.03, crow ? 0.3 : 0.1); },
+  model(s) {
+    // taller than the hen: a cream bib over a dark green breast and thighs, orange wings, a red face and a tall comb,
+    // and long teal sickle feathers arching over the tail
+    const g = grp(0, 0, 0, 0, s, null), Rb = 0xc0582c, Gd = 0xe8a23e, Gn = 0x2f5442, Tq = 0x2f6a5e, Wg = 0xd27a34, Cr = 0xf2e6cc;
+    const R = 0xd8342c, Y = 0xf2b13c, LH = 0.22;
+    const legs = [0.08, -0.08].map(z => {
+      const l = limb(g, 0, z, 0.05, LH, Y);
+      B(0.13, 0.025, 0.07, Y, 0.035, -LH, 0, l);                       // toes
+      return l;
+    });
+    pairZ(0.1, z => B(0.14, 0.1, 0.1, Gn, -0.01, 0.17, z, g));         // feathered thighs
+    B(0.42, 0.3, 0.32, Rb, 0, 0.2, 0, g);                              // body: y 0.2..0.5
+    B(0.32, 0.06, 0.3, Gn, -0.02, 0.18, 0, g);                         // dark belly
+    B(0.08, 0.1, 0.26, Gn, 0.18, 0.2, 0, g);                           // dark lower breast
+    B(0.08, 0.14, 0.24, Cr, 0.18, 0.3, 0, g);                          // cream bib
+    B(0.26, 0.035, 0.26, Gd, -0.05, 0.5, 0, g);                        // golden saddle
+    B(0.12, 0.1, 0.24, Gd, -0.17, 0.44, 0, g);
+    const tail = grp(-0.19, 0.46, 0, 0, 1, g);                         // sickle tail rising from the rump
+    tail.rotation.z = 0.35;
+    B(0.1, 0.22, 0.2, Gn, -0.02, 0, 0, tail);
+    B(0.07, 0.42, 0.05, Tq, -0.06, 0.06, 0, tail);
+    pairZ(0.06, z => B(0.06, 0.34, 0.05, Gn, -0.05, 0.04, z, tail));
+    B(0.16, 0.06, 0.05, Tq, -0.13, 0.44, 0, tail);                     // the arching tip
+    const h = grp(0.18, 0.48, 0, 0, 1, g);
+    B(0.2, 0.2, 0.22, Gd, 0, -0.08, 0, h);                             // golden neck hackles
+    B(0.17, 0.16, 0.17, 0xc8402e, 0.035, 0.1, 0, h);                   // red head: y 0.58..0.74 world
+    B(0.08, 0.04, 0.07, Y, 0.15, 0.16, 0, h);                          // beak
+    B(0.16, 0.03, 0.045, R, 0.03, 0.26, 0, h);                         // comb: a base and three tall points
+    [[0.08, 0.08], [0.03, 0.11], [-0.025, 0.08]].forEach(([x, hh]) => B(0.045, hh, 0.045, R, x, 0.28, 0, h));
+    B(0.045, 0.1, 0.05, R, 0.12, 0.03, 0, h);                          // wattle
+    sideEyes(h, 0.07, 0.17, 0.085 + FP, 0.035);
+    const wings = wingPair(g, -0.01, 0.46, 0.165, (w, sd) => {
+      B(0.3, 0.16, 0.04, Wg, 0, -0.17, sd * 0.02, w);                  // folded orange wing
+      B(0.12, 0.07, 0.045, Tq, -0.1, -0.17, sd * 0.02, w);             // dark flight feathers
+    });
+    return { g, head: h, legs, wings, legH: LH, s };
+  }
+});
+Registry.defineAnimal({
+  id: 'dog', speed: 1.1, r: 0.4, reach: 0.7, editor: editor('#d98a44', null),
+  behavior: (a, w) => [['wander', 3], ['idle', 2.5], ['run', 0.9], ['rest', 2], ['hop', 0.7], ['goDrink', 0.6 * w]],
+  headPose: (a, m, t) => [0.6, a.state === 'drinking' ? -0.9 : a.state === 'hop' ? 0.2 : m ? -0.05 : Math.sin(t * 1.3 + a.ph) * 0.06],
+  pose(a, moving, t) { if (a.state === 'hop') a.g.position.y += Math.abs(Math.sin(t * 8 + a.ph)) * 0.16 * a.s; },
+  model(s) {
+    // a shiba: fox-red, the pale cheeks, chest, belly and socks, pricked ears, the tail curled up over the back
+    const g = grp(0, 0, 0, 0, s, null), Or = 0xd98a44, Od = 0xc0702e, Cr = 0xf3e2c4, In = 0xf3d0a8, Nk = 0x3a2a20, LH = 0.28;
+    const legs = [[0.22, 0.1], [0.22, -0.1], [-0.22, 0.1], [-0.22, -0.1]].map(([x, z]) => {
+      const l = limb(g, x, z, 0.09, LH, Or);
+      B(0.095, 0.07, 0.095, Cr, 0, -LH, 0, l);                         // cream sock
+      return l;
+    });
+    B(0.6, 0.26, 0.28, Or, 0, 0.24, 0, g);                             // body: y 0.24..0.5
+    B(0.46, 0.03, 0.24, Od, -0.03, 0.5, 0, g);                         // darker back
+    B(0.44, 0.03, 0.24, Cr, 0, 0.225, 0, g);                           // pale belly
+    B(0.05, 0.22, 0.22, Cr, 0.3, 0.25, 0, g);                          // pale chest
+    B(0.16, 0.2, 0.22, Or, 0.24, 0.42, 0, g);                          // neck
+    const tail = grp(-0.3, 0.46, 0, 0, 1, g);                          // tail curled over the back
+    B(0.08, 0.14, 0.1, Or, -0.02, 0, 0, tail);
+    B(0.14, 0.08, 0.1, Or, 0.03, 0.13, 0, tail);
+    B(0.06, 0.05, 0.1, Cr, 0.08, 0.09, 0, tail);
+    const h = grp(0.34, 0.64, 0, 0, 1, g);
+    B(0.26, 0.22, 0.26, Or, 0, -0.08, 0, h);                           // head: y 0.56..0.78 world, front x 0.13
+    B(0.1, 0.1, 0.27, Cr, 0.085, -0.085, 0, h);                        // the pale cheeks
+    B(0.12, 0.1, 0.15, Cr, 0.18, -0.08, 0, h);                         // muzzle
+    B(0.1, 0.03, 0.12, Or, 0.17, 0.015, 0, h);                         // its red bridge
+    B(0.04, 0.04, 0.07, Nk, 0.235, -0.005, 0, h);                      // nose
+    frontEyes(h, 0.13, 0.01, 0.065, 0.035, 0.04);
+    pairZ(0.065, z => B(0.012, 0.02, 0.035, Cr, 0.13 + FP, 0.07, z, h)); // pale eyebrow dots
+    pairZ(0.08, z => {                                                 // pricked ears, narrowing to a point
+      const e = grp(-0.02, 0.14, z, 0, 1, h);
+      e.rotation.x = Math.sign(z) * 0.15;
+      B(0.09, 0.1, 0.06, Or, 0, 0, 0, e);
+      B(0.05, 0.05, 0.04, Or, -0.01, 0.1, 0, e);
+      B(0.012, 0.07, 0.035, In, 0.045 + FP, 0.015, 0, e);
+    });
+    return { g, head: h, legs, tail, legH: LH, s };
+  }
+});
+Registry.defineAnimal({
+  id: 'cat', speed: 0.9, r: 0.3, reach: 0.5, editor: editor('#e39a52', null),
+  // 'hop' is a playful pounce; a cat rests a lot
+  behavior: (a, w) => [['rest', 4], ['idle', 3], ['wander', 2], ['hop', 0.5], ['goDrink', 0.5 * w]],
+  headPose: (a, m, t) => [0.7, a.state === 'drinking' ? -0.8 : m ? 0 : Math.sin(t * 0.9 + a.ph) * 0.08],
+  pose(a, moving, t) { if (a.state === 'hop') a.g.position.y += Math.max(0, Math.sin(t * 5 + a.ph)) * 0.14 * a.s; },
+  model(s) {
+    // an orange tabby: darker bands over the back, a pale chest, belly and paws, the "M" on the brow, the tail held up
+    const g = grp(0, 0, 0, 0, s, null), T = 0xe39a52, Td = 0xb8662e, Cr = 0xf6e6cc, Pk = 0xe8808f, In = 0xf4b0b4, LH = 0.18;
+    const legs = [[0.15, 0.07], [0.15, -0.07], [-0.15, 0.07], [-0.15, -0.07]].map(([x, z]) => {
+      const l = limb(g, x, z, 0.07, LH, T);
+      B(0.075, 0.04, 0.075, Cr, 0, -LH, 0, l);                         // pale paw
+      return l;
+    });
+    B(0.42, 0.18, 0.2, T, 0, 0.17, 0, g);                              // body: y 0.17..0.35
+    [-0.02, -0.1, -0.18].forEach(x => B(0.045, 0.12, 0.206, Td, x, 0.236, 0, g)); // tabby bands
+    B(0.32, 0.025, 0.18, Cr, 0.01, 0.16, 0, g);                        // pale belly
+    B(0.04, 0.14, 0.16, Cr, 0.2, 0.18, 0, g);                          // pale chest
+    const tail = grp(-0.2, 0.32, 0, 0, 1, g);                          // tail held up, its tip bent forward
+    B(0.05, 0.18, 0.05, T, -0.03, 0, 0, tail).rotation.z = 0.35;
+    B(0.05, 0.14, 0.05, T, -0.07, 0.15, 0, tail);
+    B(0.055, 0.05, 0.055, Td, -0.07, 0.27, 0, tail);
+    const h = grp(0.24, 0.44, 0, 0, 1, g);
+    B(0.2, 0.17, 0.22, T, 0, -0.07, 0, h);                             // head: y 0.37..0.54 world, front x 0.1
+    B(0.012, 0.05, 0.02, Td, 0.1 + FP, 0.04, 0, h);                    // the "M" on the brow
+    pairZ(0.05, z => B(0.012, 0.04, 0.015, Td, 0.1 + FP, 0.045, z, h));
+    B(0.04, 0.06, 0.11, Cr, 0.11, -0.065, 0, h);                       // muzzle
+    B(0.012, 0.02, 0.03, Pk, 0.13 + FP, -0.015, 0, h);                 // pink nose
+    frontEyes(h, 0.1, -0.005, 0.055, 0.03, 0.04);
+    pairZ(0.065, z => {                                                // pointed ears
+      const e = grp(-0.01, 0.1, z, 0, 1, h);
+      e.rotation.x = Math.sign(z) * 0.2;
+      B(0.07, 0.07, 0.05, T, 0, 0, 0, e);
+      B(0.035, 0.04, 0.035, T, -0.005, 0.07, 0, e);
+      B(0.012, 0.05, 0.03, In, 0.035 + FP, 0.005, 0, e);
+    });
+    return { g, head: h, legs, tail, legH: LH, s };
+  }
+});
+Registry.defineAnimal({
+  id: 'piglet', speed: 0.85, r: 0.3, reach: 0.5, follows: 'pig', editor: editor('#f6b8b2', null),
+  behavior: () => [['wander', 3], ['graze', 2.5], ['idle', 2], ['rest', 2], ['run', 0.6]],
+  headPose: (a, m, t) => [0.5, a.state === 'graze' ? -0.9 + Math.sin(t * 6 + a.ph) * 0.1 : m ? -0.1 : 0],
+  model(s) {
+    // the pig, little: rounder, a bigger head for its body, clean pink trotters
+    const g = grp(0, 0, 0, 0, s, null), P = 0xf6b8b2, Pl = 0xfad0ca, P2 = 0xe49c98, Sn = 0xec909a, Sr = 0xd67a82, N = 0x7a3a3e, Hf = 0xb07a72, LH = 0.12;
+    const legs = [[0.15, 0.08], [0.15, -0.08], [-0.15, 0.08], [-0.15, -0.08]].map(([x, z]) => {
+      const l = limb(g, x, z, 0.08, LH, P2);
+      B(0.085, 0.03, 0.085, Hf, 0, -LH, 0, l);                         // trotter
+      return l;
+    });
+    B(0.44, 0.2, 0.28, P, -0.01, 0.12, 0, g);                          // body: y 0.12..0.32
+    B(0.36, 0.04, 0.22, P, -0.01, 0.32, 0, g);                         // rounded back
+    B(0.24, 0.015, 0.1, Pl, -0.02, 0.36, 0, g);                        // the light along the spine
+    B(0.38, 0.03, 0.25, P2, -0.01, 0.11, 0, g);                        // darker belly
+    B(0.03, 0.15, 0.22, P, -0.245, 0.14, 0, g);                        // rounded rump
+    B(0.03, 0.15, 0.22, P, 0.225, 0.14, 0, g);                         // rounded chest
+    [[-0.27, 0.26, 0], [-0.29, 0.29, 0], [-0.28, 0.32, 0.02], [-0.26, 0.31, 0.03]].forEach(([x, y, z]) => B(0.03, 0.03, 0.03, Sr, x, y, z, g)); // curly tail
+    const h = grp(0.2, 0.42, 0, 0, 1, g);
+    B(0.22, 0.22, 0.27, P, 0.03, -0.2, 0, h);                          // head: y 0.22..0.44 world, front x 0.14
+    B(0.05, 0.11, 0.15, Sn, 0.16, -0.17, 0, h);                        // the snout disc
+    B(0.02, 0.12, 0.16, Sr, 0.14, -0.175, 0, h);                       // its darker rim
+    pairZ(0.035, z => B(0.012, 0.04, 0.03, N, 0.185 + FP, -0.135, z, h)); // nostrils
+    pairZ(0.09, z => {                                                 // ears flopping forward
+      const e = grp(0.02, 0.0, z, 0, 1, h);
+      e.rotation.z = -0.8; e.rotation.x = -Math.sign(z) * 0.25;
+      B(0.04, 0.08, 0.1, P, 0, 0, 0, e);
+      B(0.035, 0.08, 0.09, P2, 0.004, 0.07, 0, e);
+    });
+    frontEyes(h, 0.14, -0.09, 0.065, 0.03, 0.04);
+    pairZ(0.1, z => B(0.012, 0.03, 0.04, Pl, 0.14 + FP, -0.15, z, h));  // cheeks
+    return { g, head: h, legs, legH: LH, s };
+  }
+});
+Registry.defineAnimal({
+  id: 'duckling', speed: 0.7, r: 0.13, reach: 0.25, follows: 'duck', editor: editor('#f6d866', null),
+  behavior: (a, w) => [['wander', 4], ['graze', 3], ['idle', 2], ['goDrink', 1.2 * w]],
+  headPose: (a, m, t) => [0.3, a.state === 'graze' || a.state === 'drinking' ? -0.7 + Math.sin(t * 6 + a.ph) * 0.15 : Math.sin(t * 1.1 + a.ph) * 0.08],
+  pose(a, moving, t) { a.g.rotation.x = moving ? Math.sin(t * 11 + a.ph) * 0.1 : 0; }, // waddle
+  model(s) {
+    const g = grp(0, 0, 0, 0, s, null), D = 0xf6d866, Dl = 0xfbe8a0, Dd = 0xe6be44, O = 0xf09a32, LH = 0.06;
+    const legs = [0.04, -0.04].map(z => {
+      const l = limb(g, -0.01, z, 0.03, LH, O);
+      B(0.06, 0.012, 0.05, O, 0.015, -LH, 0, l);                       // webbed foot
+      return l;
+    });
+    B(0.22, 0.11, 0.16, D, 0, LH, 0, g);                               // body: y 0.06..0.17
+    B(0.16, 0.025, 0.13, D, -0.01, 0.17, 0, g);                        // rounded back
+    B(0.012, 0.08, 0.12, Dl, 0.11 + FP, 0.07, 0, g);                   // pale breast
+    B(0.05, 0.05, 0.09, Dd, -0.115, 0.13, 0, g).rotation.z = 0.6;      // tail
+    pairZ(0.08 + FP, z => B(0.12, 0.06, 0.012, Dd, -0.03, 0.1, z, g)); // little wings
+    const h = grp(0.08, 0.16, 0, 0, 1, g);
+    B(0.13, 0.12, 0.12, D, 0.005, 0, 0, h);                            // round head: y 0.16..0.28
+    B(0.03, 0.035, 0.03, D, -0.01, 0.12, 0, h);                        // fluff on top
+    B(0.075, 0.025, 0.08, O, 0.1, 0.035, 0, h);                        // flat bill
+    B(0.06, 0.015, 0.07, 0xd8822a, 0.095, 0.02, 0, h);
+    sideEyes(h, 0.04, 0.075, 0.06 + FP, 0.028);
+    return { g, head: h, legs, legH: LH, s };
+  }
+});
