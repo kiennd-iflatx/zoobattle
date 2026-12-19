@@ -369,3 +369,139 @@ export function crateSmall(g, p, r) {
   if (r() < 0.6) { bx(g, 0xd8362e, p.x - 0.12, 0.55, p.z, 0.2, 0.2, 0.2); bx(g, 0xe0902f, p.x + 0.14, 0.55, p.z + 0.05, 0.2, 0.2, 0.2); }
 }
 
+
+/* ── Pieces for the animals' corner and the yard's everyday things (doghouse, cat bed, trough, water bowl, mailbox,
+ *    woodpile, flower box). Sized to the game's people (1.8 m) and the old pieces next to them; static, so baked. ── */
+
+const SHINGLE_RED = [0xc9453a, 0xb83c32, 0xc24a3c]; // the birdhouse's red roof
+
+/** A dog's kennel facing +z (as the hutch does): plank walls on a low skirt, a red shingled gable over the door end, a dark doorway and a bone over it. */
+export function doghouse(g, p, r) {
+  const x = p.x, z = p.z, w = 1.1, d = 1.3, h = 0.8, y0 = 0.1, rise = 0.55, over = 0.16;
+  bx(g, PAL.woodD, x, 0, z, w + 0.12, y0, d + 0.12);
+  bx(g, PAL.core, x, y0, z, w - 0.08, h, d - 0.08);
+  // planks: four across the front and back, three along each side
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 4; i++) bx(g, vary(PAL.plank[i % 4], r, 0.04), x - w / 2 + (i + 0.5) * w / 4, y0, z + s * (d / 2 - 0.03), w / 4 - 0.02, h, 0.06);
+    for (let i = 0; i < 3; i++) bx(g, vary(PAL.plank[(i + 2) % 4], r, 0.04), x + s * (w / 2 - 0.03), y0, z - d / 2 + 0.06 + (i + 0.5) * (d - 0.12) / 3, 0.06, h, (d - 0.12) / 3 - 0.02);
+    // the gable triangle at each end, three stepped boards under the roof
+    for (let k = 0; k < 3; k++) bx(g, vary(PAL.plank[k % 4], r, 0.04), x, y0 + h + k * rise / 3, z + s * (d / 2 - 0.03), Math.min(w, 2 * (w / 2 + over) * (1 - (k + 0.75) / 3)), rise / 3, 0.06);
+  }
+  // doorway with a frame, a little arch on top
+  const fz = z + d / 2 + 0.01;
+  bx(g, 0x2a1c12, x, y0, fz, 0.46, 0.5, 0.04); bx(g, 0x2a1c12, x, y0 + 0.5, fz, 0.3, 0.08, 0.04);
+  for (const s of [-1, 1]) bx(g, PAL.woodD, x + s * 0.27, y0, fz + 0.01, 0.07, 0.56, 0.05);
+  bx(g, PAL.woodD, x, y0 + 0.56, fz + 0.01, 0.4, 0.07, 0.05);
+  // a bone on the gable
+  bx(g, PAL.cream, x, y0 + h + 0.12, fz, 0.22, 0.05, 0.03);
+  for (const s of [-1, 1]) bx(g, PAL.cream, x + s * 0.12, y0 + h + 0.1, fz, 0.06, 0.09, 0.03);
+  gableRoof(g, r, x, y0 + h, z, w, d, rise, SHINGLE_RED, over);
+}
+
+/** A wicker cat bed with a red checked cushion and a handle at each end (long side along z). */
+export function catBed(g, p, r) {
+  const x = p.x, z = p.z, w = 0.62, d = 0.82, h = 0.22, wick = vary(0xc89a5a, r, 0.04);
+  bx(g, tint(wick, 0.85), x, 0, z, w - 0.04, 0.05, d - 0.04);
+  for (const s of [-1, 1]) {
+    bx(g, wick, x + s * (w / 2 - 0.035), 0.02, z, 0.07, h, d);
+    bx(g, tint(wick, 1.06), x, 0.02, z + s * (d / 2 - 0.035), w - 0.14, h, 0.07);
+    // handle: two posts and a bar over the end
+    for (const k of [-1, 1]) bx(g, wick, x + k * 0.14, 0.02 + h, z + s * (d / 2 - 0.035), 0.05, 0.1, 0.05);
+    bx(g, tint(wick, 1.1), x, 0.12 + h, z + s * (d / 2 - 0.035), 0.33, 0.05, 0.06);
+  }
+  bx(g, tint(wick, 0.78), x, 0.1, z, w + 0.012, 0.05, d + 0.012); // the woven band round it
+  bx(g, 0xc8553d, x, 0.05, z, w - 0.14, 0.15, d - 0.14);
+  for (const s of [-1, 1]) {
+    bx(g, PAL.cream, x + s * 0.1, 0.2, z, 0.05, 0.012, d - 0.15);
+    bx(g, PAL.cream, x, 0.202, z + s * 0.14, w - 0.15, 0.012, 0.05);
+  }
+}
+
+/** A feeding trough for the hens and the pigs: a slanted plank box of grain on splayed legs, long side along z. */
+export function trough(g, p, r) {
+  const x = p.x, z = p.z, L = 1.7, W = 0.6, y0 = 0.3, h = 0.3;
+  for (const s of [-1, 1]) {
+    const zz = z + s * (L / 2 - 0.18);
+    for (const k of [-1, 1]) cb(g, PAL.woodD, x + k * 0.14, y0 / 2, zz, 0.09, y0 + 0.08, 0.09, 0, 0, k * 0.4);
+  }
+  bx(g, PAL.woodD, x, 0.12, z, 0.06, 0.07, L - 0.3); // the stretcher between the legs
+  bx(g, vary(PAL.wood[1], r, 0.05), x, y0, z, W * 0.6, 0.07, L - 0.08);
+  for (const s of [-1, 1]) cb(g, vary(PAL.wood[s > 0 ? 2 : 0], r, 0.05), x + s * W * 0.38, y0 + h / 2 + 0.03, z, 0.07, h + 0.08, L, 0, 0, -s * 0.38);
+  for (const s of [-1, 1]) bx(g, PAL.woodD, x, y0, z + s * (L / 2 - 0.02), W + 0.04, h + 0.06, 0.07);
+  // grain heaped in it
+  bx(g, vary(0xe4c45a, r, 0.04), x, y0 + 0.06, z, W * 0.72, h - 0.08, L - 0.14);
+  for (let i = 0; i < 3; i++) bx(g, vary(0xe8cc66, r, 0.06), x + (r() - 0.5) * 0.12, y0 + h - 0.04, z - 0.5 + i * 0.5, 0.26, 0.05, 0.34, r() * 0.6);
+}
+
+/** A blue tin water bowl for the pets: four walls with a lighter lip round a pool of water. */
+export function waterBowl(g, p, r) {
+  const x = p.x, z = p.z, w = 0.6, d = 0.44, h = 0.2, c = 0x4f7ea6;
+  bx(g, tint(c, 0.85), x, 0, z, w - 0.06, 0.04, d - 0.06);
+  for (const s of [-1, 1]) {
+    bx(g, c, x + s * (w / 2 - 0.025), 0.03, z, 0.05, h, d);
+    bx(g, tint(c, 1.06), x, 0.03, z + s * (d / 2 - 0.025), w - 0.1, h, 0.05);
+    bx(g, tint(c, 1.22), x + s * (w / 2 - 0.025), 0.03 + h, z, 0.08, 0.03, d + 0.02);
+    bx(g, tint(c, 1.22), x, 0.03 + h, z + s * (d / 2 - 0.025), w - 0.06, 0.03, 0.08);
+  }
+  bx(g, PAL.water, x, 0.03, z, w - 0.1, h - 0.05, d - 0.1);
+  bx(g, 0x7fb8d8, x + 0.08, 0.03 + h - 0.05, z - 0.05, 0.14, 0.006, 0.05);
+}
+
+/** A wooden mailbox on a post, its door facing +x and a red flag on its +z side. */
+export function mailbox(g, p, r) {
+  const x = p.x, z = p.z, c = vary(PAL.wood[2], r, 0.04), y = 1.0;
+  bx(g, PAL.stone[1], x, 0, z, 0.34, 0.12, 0.34);
+  bx(g, PAL.woodD, x, 0, z, 0.12, y, 0.12);
+  cb(g, PAL.woodD, x - 0.12, y - 0.12, z, 0.05, 0.3, 0.05, 0, 0, 0.75);
+  bx(g, PAL.wood[1], x, y - 0.03, z, 0.6, 0.04, 0.22);
+  // the box, its top stepped like a rounded roof
+  bx(g, c, x, y, z, 0.56, 0.24, 0.32); bx(g, tint(c, 1.07), x, y + 0.24, z, 0.56, 0.06, 0.25); bx(g, tint(c, 1.13), x, y + 0.3, z, 0.56, 0.035, 0.14);
+  bx(g, tint(c, 0.86), x + 0.285, y + 0.02, z, 0.03, 0.27, 0.27); bx(g, PAL.iron, x + 0.305, y + 0.15, z, 0.03, 0.05, 0.05);
+  bx(g, PAL.iron, x - 0.06, y + 0.06, z + 0.175, 0.03, 0.36, 0.03); bx(g, 0xd8362e, x + 0.04, y + 0.3, z + 0.175, 0.17, 0.11, 0.025);
+}
+
+/** Split firewood stacked in a low rack (cut ends toward +x), a chopping stump with an axe in it beside. */
+export function woodpile(g, p, r, ctx = {}) {
+  const x = p.x, z = p.z, dn = ctx.density || 1;
+  for (const s of [-1, 1]) bx(g, PAL.woodD, x + s * 0.24, 0, z, 0.09, 0.08, 1.4);
+  for (const s of [-1, 1]) for (const k of [-1, 1]) bx(g, PAL.woodD, x + k * 0.24, 0, z + s * 0.64, 0.08, 0.92, 0.08);
+  [4, 3, 2].forEach((n, row) => {
+    for (let i = 0; i < n; i++) {
+      const zz = z + (i - (n - 1) / 2) * 0.29, y = 0.08 + row * 0.26, len = 0.66 + r() * 0.08;
+      bx(g, vary(pick(PAL.wood, r), r, 0.08), x, y, zz, len, 0.25, 0.26);
+      bx(g, vary(0xe2b778, r, 0.05), x + len / 2, y + 0.03, zz, 0.02, 0.19, 0.2);
+    }
+  });
+  // the stump and its axe (the handle leans toward +x, the head sunk in the top)
+  const sx = x + 0.15, sz = z + 1.08;
+  bx(g, PAL.trunk, sx, 0, sz, 0.46, 0.38, 0.46); bx(g, 0xe2b778, sx, 0.38, sz, 0.4, 0.02, 0.4);
+  cb(g, PAL.wood[2], sx + 0.12, 0.64, sz, 0.05, 0.5, 0.05, 0, 0, -0.5); cb(g, PAL.ironL, sx, 0.44, sz, 0.2, 0.1, 0.04, 0, 0, -0.5);
+  if (dn > 0.6) for (const [dx, dz, ry] of [[0.55, 0.9, 0.5], [0.5, 1.4, -0.3]]) { // two split pieces left on the ground
+    bx(g, vary(pick(PAL.wood, r), r, 0.08), x + dx, 0, z + dz, 0.5, 0.18, 0.2, ry);
+  }
+}
+
+/** A raised plank planter of tulips and daisies (the flower pieces' own shapes), long side along z. */
+export function flowerBox(g, p, r, ctx = {}) {
+  const x = p.x, z = p.z, w = 0.52, d = 1.5, h = 0.42, top = 0.08 + h, dn = ctx.density || 1;
+  for (const s of [-1, 1]) bx(g, PAL.woodD, x, 0, z + s * (d / 2 - 0.16), w + 0.08, 0.08, 0.12);
+  for (const s of [-1, 1]) {
+    bx(g, vary(PAL.wood[0], r, 0.05), x + s * (w / 2 - 0.03), 0.08, z, 0.06, h, d);
+    bx(g, vary(PAL.wood[1], r, 0.05), x, 0.08, z + s * (d / 2 - 0.03), w - 0.12, h, 0.06);
+    bx(g, tint(PAL.wood[2], 1.08), x + s * (w / 2 - 0.03), top, z, 0.09, 0.04, d + 0.04);
+  }
+  bx(g, PAL.soil[0], x, 0.1, z, w - 0.1, h - 0.03, d - 0.1);
+  const n = dn > 0.6 ? 6 : 4;
+  for (let i = 0; i < n; i++) {
+    const zz = z - d / 2 + 0.2 + i * (d - 0.4) / (n - 1), xx = x + (i % 2 ? 0.08 : -0.08), y = top - 0.02;
+    if (i % 2 === 0) {
+      const c = [0xd8362e, 0xf2b81c, 0xe86e8f][(i / 2) % 3], hh = 0.42 + r() * 0.08;
+      bx(g, 0x4c8a36, xx, y, zz, 0.04, hh, 0.04); bx(g, 0x5c9a42, xx + 0.06, y, zz, 0.09, 0.2, 0.03);
+      bx(g, c, xx, y + hh - 0.02, zz, 0.14, 0.16, 0.14);
+    } else {
+      const hh = 0.3 + r() * 0.06;
+      bx(g, 0x4c8a36, xx, y, zz, 0.04, hh, 0.04);
+      bx(g, 0xfaf6ea, xx, y + hh, zz, 0.2, 0.04, 0.07); bx(g, 0xfaf6ea, xx, y + hh, zz, 0.07, 0.04, 0.2); bx(g, 0xf5c21b, xx, y + hh + 0.01, zz, 0.09, 0.05, 0.09);
+    }
+  }
+}
