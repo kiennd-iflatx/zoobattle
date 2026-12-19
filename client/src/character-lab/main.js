@@ -1,7 +1,8 @@
 /**
  * Phòng xem nhân vật (dev, không vào bản build): một nhân vật dựng từ dữ liệu (game/characters) quay trên bãi cỏ,
  * có nút cho từng động tác của người trong game và từng nét mặt. Dùng được bằng cảm ứng.
- * ?char=nana|ba_nana  &anim=walk    &night=1  &cam=game|front|3q|side|back|turn  &hud=0  &turn=0|1
+ * char=normal: một người thường của game (mặt pixel), để so động tác và mặt với Nana.
+ * ?char=nana|ba_nana|normal  &anim=walk|life_cook…    &night=1  &cam=game|front|3q|side|back|turn  &hud=0  &turn=0|1
  * cmp=1: khung hình của trang bản vẽ (so sánh cạnh nhau, compare.png). __charlab.* cho kịch bản chụp ảnh.
  */
 import '../engine/look.js'; // three draws as r128 did (colours, lights): before anything makes a colour
@@ -23,6 +24,7 @@ import '../game/species-extra.js';
 import '../game/world-life-npc.js';
 import '../game/zone-props.js';
 import '../game/duo.js';
+import { LIFE_ACTS } from '../game/life-acts.js';
 import { setMount, placeRider, settleRider } from '../game/mounts.js';
 import { Registry } from '../engine/registry.js';
 import { LOOK } from '../game/ambience.js';
@@ -48,7 +50,9 @@ world.finalize();
 world.mount(engine.scene);
 setWorld(world);
 
-const IDS = Object.keys(CHARACTERS);
+// a person of the game (not a data character): pixel face, the usual joints
+const NORMAL = { shirt: 0x4f86c6, pants: 0x46506b, hair: 0x3b2716, hairStyle: 'short', skin: 0xe2ad83, girl: false, eyes: 'brown', face: 'plain' };
+const IDS = [...Object.keys(CHARACTERS), 'normal'];
 let charId = IDS.includes(Q.get('char')) ? Q.get('char') : IDS[0];
 let night = Q.get('night') === '1', cam = Q.get('cam') || 'game', turning = Q.get('turn') ? Q.get('turn') === '1' : cam === 'game';
 let outfit = {}, hairColour = null;
@@ -63,6 +67,8 @@ const ANIMS = {
   wave: { act: 'life_wave' }, cheer: { act: 'life_cheer' }, point: { act: 'point', pointing: 1 }, feed: { act: 'feed' }, toss: { act: 'lab_toss' }, pet: { act: 'pet_animal' },
   carry: { carry: 'icecream', vel: SPEED.walk }, hold: { carry: 'icecream' }, sit: { posture: 'sit' }, lie: { posture: 'lie' }, dance: { posture: 'dance' }, jump: { posture: 'jump' }, pray: { act: 'pray' }, eat: { act: 'eat' }, shock: { act: 'life_shock' },
   ride: { ride: 'horse' },
+  // the everyday acts at home (game/life-acts.js); sitting on the porch is a posture as well
+  ...Object.fromEntries(LIFE_ACTS.map(id => [id, id === 'life_sit_porch' ? { act: id, posture: id } : { act: id }])),
 };
 // the feeding acts live in modules that need the game's screen (animal-actions.js, feed-toss.js): the same arm angles here
 const lab = (id, fn) => { if (!Registry.armPoses.has(id)) Registry.defineArmPose(id, fn); };
@@ -74,7 +80,8 @@ Registry.defineArmPose('lab_toss', (t0, a) => Registry.armPoses.get('toss')(t0 %
 function make() {
   if (person) { if (person._mount && person._mount.g.parent) person._mount.g.parent.remove(person._mount.g); person._mount = null; world.dynamicRoot.remove(person.g); }
   const def = CHARACTERS[charId];
-  person = Object.assign(personModel({ character: charId, ...def.look, skin: def.skin }), {
+  const look = def ? { character: charId, ...def.look, skin: def.skin } : { ...NORMAL };
+  person = Object.assign(personModel(look), {
     sp: { y: 0 }, r: 0.36, heading: 0, vel: 0, stride: 0, amp: 0, state: 'stand', act: null, posture: null, place: null,
     overlay: null, tempItem: null, carry: null, seat: null, groundY: 0, ph: 0.4, name: 'Lab', _rigid: true,
   });
@@ -157,7 +164,7 @@ function applySky() {
 const VIEWS = { front: [0, 0.04, 1], '3q': [0.55, 0.3, 0.75], side: [1, 0.04, 0], back: [0, 0.04, -1], head: [0.55, 0.3, 0.75] };
 const CMP = { dist: 8.8, mid: 2.0, fov: 38 };
 function setCam() {
-  const def = CHARACTERS[charId], s = def.scale;
+  const def = CHARACTERS[charId] || { scale: 0.46 }, s = def.scale; // a person of the game is as tall as Nana (~1.9)
   if (VIEWS[cam]) {
     engine.setCameraType('perspective');
     engine.controls.enabled = false;
