@@ -35,7 +35,7 @@ const RAF_ALLOWED = {
   // map editor redraw, coalesced
   // dev lab pages (not the game): their own page, their own frame
   'character-lab/main.js': 4,
-  'skill-fx-lab.js': 3, 'vfx-lab.js': 3, 'sound-lab.js': 3, 'spirit-lab.js': 2, 'review-lab.js': 2, 'skill-lab/main.js': 2,
+  'skill-fx-lab.js': 3, 'vfx-lab.js': 3, 'sound-lab.js': 3, 'spirit-lab.js': 2, 'review-lab.js': 2, 'skill-lab/main.js': 2, 'home-lab.js': 2,
 };
 
 describe('one frame loop', () => {
