@@ -34,7 +34,7 @@ import {
   ANIMAL_INST, SCHUNK, TEX_W, texRows, slotFloat, instAnimalsMode, batchable, batchableMat, slotsFor, pickCopies,
   nextState, ChunkPool, chunksFor, poolIndex, VCHUNK, ICHUNK, lodWanted, LOD_SWAPS, focalPx, projectedPx, castWanted, poseStride, pxSaveMode, cameraFocal, slowPoseOk,
 } from './animal-batch-rules.js';
-import { animVertexHook, animEmissiveHook, animRecvHook, animTintHook } from './animal-batch-shader.js';
+import { animVertexHook, animEmissiveHook, animRecvHook, animTintHook, animFlashHook } from './animal-batch-shader.js';
 
 const SAVE = pxSaveMode(typeof location !== 'undefined' ? location.search : '');
 const MODE = instAnimalsMode(typeof location !== 'undefined' ? location.search : '');
@@ -92,8 +92,8 @@ function setup() {
   // material has no flatShading: the boxes' own normals, the same picture)
   const mat = kit.toonMat({ color: 0xffffff, vertexColors: true, flatShading: false });
   const tint = MODE === 'tint';
-  mat.onBeforeCompile = sh => { animVertexHook(sh, uniforms); animEmissiveHook(sh); animRecvHook(sh); if (tint) animTintHook(sh); };
-  mat.customProgramCacheKey = () => 'animInst' + (tint ? 'T' : '');
+  mat.onBeforeCompile = sh => { animVertexHook(sh, uniforms); animEmissiveHook(sh); animRecvHook(sh); if (tint) animTintHook(sh); animFlashHook(sh); };
+  mat.customProgramCacheKey = () => 'animInstF' + (tint ? 'T' : '');
   const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   depth.onBeforeCompile = sh => { animVertexHook(sh, uniforms, true); };
   depth.customProgramCacheKey = () => 'animInstDepth2';
@@ -359,7 +359,7 @@ function write() {
     const h = slotFloat(r.head), g = r.a.g;
     if (r.state !== 'on' || !shown(g)) { D[h + 2] = 0; continue; }
     const m = r.skins[0].material;
-    D[h] = m !== origin(m) && m.emissiveIntensity ? m.emissiveIntensity : 0; D[h + 1] = tint; D[h + 2] = 1; D[h + 3] = (r.skins[0].receiveShadow ? 1 : 0) + (r.skins[0].castShadow && !r.noCast ? 2 : 0);
+    D[h] = m !== origin(m) && m.emissiveIntensity ? m.emissiveIntensity : 0; D[h + 1] = tint || -Math.min(1, r.a._flash || 0); D[h + 2] = 1; // (a._flash: a white flash, battle page) D[h + 3] = (r.skins[0].receiveShadow ? 1 : 0) + (r.skins[0].castShadow && !r.noCast ? 2 : 0);
     const bones = r.bones;
     for (let b = 0; b < bones.length; b++) {
       const o = slotFloat(poolIndex(r.s, 1 + b, SCHUNK));

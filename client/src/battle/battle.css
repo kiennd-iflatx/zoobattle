@@ -1,0 +1,75 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #8fc6e0; font-family: Nunito, 'Arial Rounded MT Bold', sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; --ink: #3a2410; }
+
+.bt-top { position: absolute; top: calc(6px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bt-paint { display: flex; flex-direction: column; align-items: center; }
+.bt-pct { font-weight: 900; font-size: clamp(34px, 9vmin, 56px); line-height: 1; letter-spacing: -1px;
+  text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink), 0 6px 0 rgba(0,0,0,.25); }
+.bt-pct small { font-size: .55em; margin-left: 2px; }
+.bt-pct.bump { animation: bt-bump .28s ease-out; }
+@keyframes bt-bump { 0% { transform: scale(1.28); color: #ffe66b; } 100% { transform: scale(1); } }
+.bt-bar { position: relative; width: clamp(150px, 42vmin, 260px); height: 12px; margin-top: 4px; background: rgba(40, 24, 10, .55);
+  border: 3px solid var(--ink); border-radius: 10px; }
+.bt-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px;
+  background: linear-gradient(90deg, #f26b3a, #f2d16b 35%, #6cc24a 60%, #4fb3e8 85%, #c99a5b); transition: width .25s; }
+.bt-star { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; }
+.bt-star span { display: block; font-size: 26px; line-height: 26px; text-align: center; color: #6e6152;
+  text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); }
+.bt-star:last-child { transform: translate(-80%, -50%); }
+.bt-star.on span { color: #ffd23f; animation: bt-pop .5s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes bt-pop { 0% { transform: scale(2.4) rotate(-40deg); } 100% { transform: scale(1) rotate(0); } }
+.bt-clock { font-weight: 900; font-size: clamp(16px, 4.4vmin, 24px); padding: 1px 12px; border-radius: 12px; background: rgba(40, 24, 10, .5);
+  border: 2px solid var(--ink); margin-top: 6px; }
+.bt-clock.hurry { background: #d8342a; animation: bt-blink .5s steps(2) infinite; }
+@keyframes bt-blink { 50% { background: #8a1d16; } }
+
+.bt-hint { position: absolute; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); white-space: nowrap;
+  font-weight: 800; font-size: clamp(12px, 3.3vmin, 16px); padding: 4px 12px; border-radius: 12px; background: rgba(40, 24, 10, .55); transition: opacity .4s; }
+.bt-hint.off { opacity: 0; }
+
+.bt-waves { position: absolute; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 8px; }
+.bt-wave { position: relative; width: 68px; height: 72px; border-radius: 12px; background: #5b4630; border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink); opacity: .55; transform: scale(.88); transition: transform .2s, opacity .2s, background .2s; }
+.bt-wave.on { opacity: 1; transform: scale(1); background: #ffcf3f; box-shadow: 0 4px 0 var(--ink), 0 0 0 4px rgba(255, 230, 120, .55); }
+.bt-wave.done { opacity: .3; filter: grayscale(1); }
+.bt-pic { position: absolute; inset: 4px 4px 16px; background: center/contain no-repeat; }
+.bt-left { position: absolute; right: 3px; top: 1px; font-weight: 900; font-size: 16px;
+  text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); }
+.bt-label { position: absolute; left: 0; right: 0; bottom: 1px; text-align: center; font-weight: 900; font-size: 11px; color: #fff; text-shadow: 0 1px 0 var(--ink); }
+
+.bt-banner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(circle, rgba(40, 24, 10, .25), rgba(40, 24, 10, .55)); pointer-events: auto; animation: bt-fade .4s; }
+.bt-banner[hidden] { display: none; }
+@keyframes bt-fade { from { opacity: 0; } }
+.bt-big { font-weight: 900; font-size: clamp(56px, 17vmin, 120px); color: #ffd23f; letter-spacing: 2px; animation: bt-slam .6s cubic-bezier(.2, 1.6, .4, 1);
+  text-shadow: 0 5px 0 var(--ink), 5px 0 0 var(--ink), -5px 0 0 var(--ink), 0 -5px 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 4px -4px 0 var(--ink), -4px -4px 0 var(--ink), 0 12px 0 rgba(0,0,0,.3); }
+.bt-banner:not(.win) .bt-big { color: #ff8a6a; }
+@keyframes bt-slam { 0% { transform: scale(3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.bt-stars span { font-size: clamp(40px, 11vmin, 64px); color: #6e6152; margin: 0 4px; display: inline-block;
+  text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); }
+.bt-stars span.on { color: #ffd23f; animation: bt-pop .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+.bt-sub { font-weight: 800; font-size: clamp(14px, 4vmin, 20px); text-shadow: 0 2px 0 var(--ink); }
+.bt-again { margin-top: 10px; font: 900 18px Nunito, sans-serif; color: var(--ink); background: #ffd23f; border: 3px solid var(--ink); border-radius: 14px;
+  padding: 10px 22px; box-shadow: 0 5px 0 var(--ink); cursor: pointer; }
+.bt-again:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.bt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.bt-flash.go { animation: bt-white .5s ease-out; }
+@keyframes bt-white { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+/* a phone on its side: the top in one row, the waves smaller */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bt-top { flex-direction: row; gap: 10px; top: calc(4px + env(safe-area-inset-top, 0px)); }
+  .bt-paint { flex-direction: row; gap: 8px; }
+  .bt-pct { font-size: 30px; }
+  .bt-bar { margin-top: 0; width: 150px; }
+  .bt-clock { margin-top: 0; font-size: 16px; }
+  .bt-wave { width: 50px; height: 52px; border-radius: 10px; }
+  .bt-left { font-size: 14px; }
+  .bt-label { font-size: 10px; }
+  .bt-hint { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); font-size: 12px; }
+  .bt-big { font-size: 64px; }
+}

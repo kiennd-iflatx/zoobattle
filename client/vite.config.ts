@@ -374,6 +374,7 @@ export default defineConfig({
         characterLab: path.resolve(__dirname, 'character-lab.html'), // dev page: a data-built character (Nana) with every animation and face (src/character-lab), not linked from the game
         skillLab: path.resolve(__dirname, 'skill-lab.html'), // dev page: the 3D approach to a skill on one board (src/skill-lab/), not linked from the game
         reviewLab: path.resolve(__dirname, 'review-lab.html'), // dev page: every 3D creature, idle and its skill (src/review-lab.js), not linked from the game
+        battle: path.resolve(__dirname, 'battle.html'), // demo page: the paint-the-house battle (src/battle/), no server, not linked from the game
       },
     },
   },
