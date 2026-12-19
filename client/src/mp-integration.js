@@ -11,6 +11,7 @@ import { onSessionSlow, firstLoadRetry, startRoute, troubleRoute, retryMessageKe
 import { showPortalRetry } from './ui/portal-retry.js';
 import { PortalRooms } from './game/portal-rooms.js';
 import { app } from './game/player.js';
+import * as Hooks from './game/feature-hooks.js';
 import { getEngine } from './game/state.js';
 import { UI } from './ui/hud.js';
 import { roomsData, onlineText } from './ui/room-list.js';
@@ -445,7 +446,10 @@ export function initMultiplayer() {
   function autoPlay() {
     if (autoPlayDone) return;
     autoPlayDone = true;
-    const route = startRoute({ portal, wantsMenu: wantsMenu(), needsLock: needsLock(), serverDown: server === 'down', firstVisit: !account && !Auth.deviceToken() });
+    // A resident of the live channel (game/live-view) goes straight in: no start card; with no character fixed yet she is Nana
+    const resident = !!Hooks.call('live.resident', false);
+    if (resident && account && !account.character) app.character = startCharacter();
+    const route = startRoute({ portal, wantsMenu: wantsMenu(), needsLock: needsLock() && !resident, serverDown: server === 'down', firstVisit: !account && !Auth.deviceToken() });
     if (route !== 'join') { if (portal) trouble('down'); else revealMenu(); return; }
     // A join that fails (or hangs) brings the menu back with its message (the portal: the retry overlay)
     clearTimeout(joinGuard);

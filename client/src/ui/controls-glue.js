@@ -28,6 +28,7 @@ function plankWord(label, kind, tr) {
   return out || (words[0] || '').slice(0, PLANK_MAX - 1) + '…';
 }
 import { t } from '../i18n.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const has = (c) => document.body.classList.contains(c);
 const root = () => document.documentElement;
@@ -83,7 +84,6 @@ function createControls({ mount = true } = {}) {
   }
 
   let queued = false;
-  const later = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
   function flush() {
     queued = false;
     try { view.update(data()); } catch (e) { console.error('[controls]', e); }
@@ -91,7 +91,7 @@ function createControls({ mount = true } = {}) {
   function schedule() {
     if (queued) return;
     queued = true;
-    later(flush);
+    nextFrame(flush);
   }
 
   Profile.on((p) => { S.online = !!p; schedule(); });

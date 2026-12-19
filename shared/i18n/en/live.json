@@ -1,0 +1,17 @@
+{
+  "badge": "LIVE",
+  "chat": "Chat",
+  "chatEmpty": "No messages yet. Say the first hello!",
+  "doing": "{name} is…",
+  "idle": "Looking around home…",
+  "music": "Now playing: {song}",
+  "musicNone": "No song playing",
+  "walkPorch": "Heading to the porch…",
+  "walkGarden": "Strolling through the garden…",
+  "walkCoop": "Dropping by the hen coop…",
+  "walkBench": "Wandering over to the bench…",
+  "atPorch": "Watching the sky from the porch…",
+  "atGarden": "Watering the vegetable beds…",
+  "atCoop": "Checking on the hens…",
+  "atBench": "Resting on the bench…"
+}

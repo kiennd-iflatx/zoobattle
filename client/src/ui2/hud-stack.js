@@ -1,3 +1,4 @@
+import { nextFrame } from '../game/frame-hooks.js';
 /**
  * Measures the bottom edge of the HUD's top-left stack (player card + quest line, 1-2 lines) once per change into
  * --ui-hud-stack-b (px from the top of the screen), so a portrait side panel starts below all of it.
@@ -30,7 +31,7 @@ function measure() {
 function queue() {
   if (queued) return;
   queued = true;
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(measure); else measure();
+  nextFrame(measure, 'sync');
 }
 
 function attach() {

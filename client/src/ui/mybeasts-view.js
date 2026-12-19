@@ -18,6 +18,7 @@ import { loadFeature } from '../ui-packs/loader.js';
 import { el } from '../ui2/dom.js';
 import { rowEl } from '../ui2/list.js';
 import { beastCard } from '../ui2/beast.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const ELS = ['hoa', 'thuy', 'moc', 'kim', 'tho'];
 const EL_ICON = { hoa: 'stone_fire', thuy: 'stone_water', moc: 'stone_wood', kim: 'stone_metal', tho: 'stone_rock' };
@@ -185,7 +186,7 @@ export function createMyBeastsView({
     };
     const later = () => {
       if (raf) return;
-      raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(paint) : setTimeout(paint, 16);
+      raf = nextFrame(paint);
     };
     box.addEventListener('scroll', later, { passive: true });
     const obs = [];
@@ -198,7 +199,7 @@ export function createMyBeastsView({
     cues.push(() => {
       box.removeEventListener('scroll', later);
       for (const o of obs) o.disconnect();
-      if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+      if (raf) raf();
     });
     return { box, cue };
   }

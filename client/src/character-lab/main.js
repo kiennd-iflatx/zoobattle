@@ -1,7 +1,8 @@
 /**
  * Phòng xem nhân vật (dev, không vào bản build): một nhân vật dựng từ dữ liệu (game/characters) quay trên bãi cỏ,
  * có nút cho từng động tác của người trong game và từng nét mặt. Dùng được bằng cảm ứng.
- * ?char=nana|ba_nana  &anim=walk    &night=1  &cam=game|front|3q|side|back|turn  &hud=0  &turn=0|1
+ * char=normal: một người thường của game (mặt pixel), để so động tác và mặt với Nana.
+ * ?char=nana|ba_nana|normal  &anim=walk|life_cook…  &mood=happy|angry|sad|love|scared|sleepy    &night=1  &cam=game|front|3q|side|back|turn  &hud=0  &turn=0|1
  * cmp=1: khung hình của trang bản vẽ (so sánh cạnh nhau, compare.png). __charlab.* cho kịch bản chụp ảnh.
  */
 import '../engine/look.js'; // three draws as r128 did (colours, lights): before anything makes a colour
@@ -23,6 +24,7 @@ import '../game/species-extra.js';
 import '../game/world-life-npc.js';
 import '../game/zone-props.js';
 import '../game/duo.js';
+import { LIFE_ACTS } from '../game/life-acts.js';
 import { setMount, placeRider, settleRider } from '../game/mounts.js';
 import { Registry } from '../engine/registry.js';
 import { LOOK } from '../game/ambience.js';
@@ -32,7 +34,7 @@ import { FEELINGS } from '../game/feelings.js';
 import { runFrameHooks } from '../game/frame-hooks.js';
 import { applyOutfit, applyHair } from '../game/outfits.js';
 import gameData from '@shared/game-data';
-import { CHARACTERS, characterLook, detachHat, restoreHat } from '../game/characters/character-model.js';
+import { CHARACTERS, characterLook, detachHat, restoreHat, setFace } from '../game/characters/character-model.js';
 
 setPersonAI(PersonAI);
 const Q = new URLSearchParams(location.search);
@@ -48,10 +50,14 @@ world.finalize();
 world.mount(engine.scene);
 setWorld(world);
 
-const IDS = Object.keys(CHARACTERS);
+// a person of the game (not a data character): pixel face, the usual joints
+const NORMAL = { shirt: 0x4f86c6, pants: 0x46506b, hair: 0x3b2716, hairStyle: 'short', skin: 0xe2ad83, girl: false, eyes: 'brown', face: 'plain' };
+// the moods: Nana's own faces (nana.js), and the pixel face a person of the game shows for the same mood (face-styles.js)
+const MOODS = { neutral: 'plain', happy: 'happy', angry: 'angry', sad: 'crying', love: 'love', scared: 'panic', sleepy: 'sleepy' };
+const IDS = [...Object.keys(CHARACTERS), 'normal'];
 let charId = IDS.includes(Q.get('char')) ? Q.get('char') : IDS[0];
 let night = Q.get('night') === '1', cam = Q.get('cam') || 'game', turning = Q.get('turn') ? Q.get('turn') === '1' : cam === 'game';
-let outfit = {}, hairColour = null;
+let outfit = {}, hairColour = null, mood = MOODS[Q.get('mood')] ? Q.get('mood') : 'neutral';
 let anim = 'idle', t = 0, yaw = 0, paused = false;
 let person = null;
 const crowd = []; // ?crowd=N&kind=nana|normal: N people standing about walking in place, to count what a crowd costs
@@ -63,6 +69,8 @@ const ANIMS = {
   wave: { act: 'life_wave' }, cheer: { act: 'life_cheer' }, point: { act: 'point', pointing: 1 }, feed: { act: 'feed' }, toss: { act: 'lab_toss' }, pet: { act: 'pet_animal' },
   carry: { carry: 'icecream', vel: SPEED.walk }, hold: { carry: 'icecream' }, sit: { posture: 'sit' }, lie: { posture: 'lie' }, dance: { posture: 'dance' }, jump: { posture: 'jump' }, pray: { act: 'pray' }, eat: { act: 'eat' }, shock: { act: 'life_shock' },
   ride: { ride: 'horse' },
+  // the everyday acts at home (game/life-acts.js); sitting on the porch is a posture as well
+  ...Object.fromEntries(LIFE_ACTS.map(id => [id, id === 'life_sit_porch' ? { act: id, posture: id } : { act: id }])),
 };
 // the feeding acts live in modules that need the game's screen (animal-actions.js, feed-toss.js): the same arm angles here
 const lab = (id, fn) => { if (!Registry.armPoses.has(id)) Registry.defineArmPose(id, fn); };
@@ -74,13 +82,15 @@ Registry.defineArmPose('lab_toss', (t0, a) => Registry.armPoses.get('toss')(t0 %
 function make() {
   if (person) { if (person._mount && person._mount.g.parent) person._mount.g.parent.remove(person._mount.g); person._mount = null; world.dynamicRoot.remove(person.g); }
   const def = CHARACTERS[charId];
-  person = Object.assign(personModel({ character: charId, ...def.look, skin: def.skin }), {
+  const look = def ? { character: charId, ...def.look, skin: def.skin } : { ...NORMAL, face: MOODS[mood] };
+  person = Object.assign(personModel(look), {
     sp: { y: 0 }, r: 0.36, heading: 0, vel: 0, stride: 0, amp: 0, state: 'stand', act: null, posture: null, place: null,
     overlay: null, tempItem: null, carry: null, seat: null, groundY: 0, ph: 0.4, name: 'Lab', _rigid: true,
   });
   world.dynamicRoot.add(person.g);
   person.g.position.set(0, 0, 0);
   setAnim(anim);
+  setFace(person, mood);
   applyOutfit(person, outfit); applyHair(person, hairColour ? { colour: hairColour } : null);
 }
 function setAnim(id) {
@@ -103,6 +113,8 @@ panel.innerHTML = `
   <div class="btns">${IDS.map(i => btn('char', i)).join('')}</div>
   <h3>Động tác</h3>
   <div class="btns">${Object.keys(ANIMS).map(k => btn('anim', k)).join('')}</div>
+  <h3>Nét mặt</h3>
+  <div class="btns">${Object.keys(MOODS).map(k => btn('mood', k)).join('')}</div>
   <h3>Cảm xúc</h3>
   <div class="btns">${FEELINGS.map(k => btn('feel', k)).join('')}</div>
   <h3>Mặc đồ</h3>
@@ -114,6 +126,7 @@ panel.addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.char) { charId = b.dataset.char; make(); }
   else if (b.dataset.anim) setAnim(b.dataset.anim);
+  else if (b.dataset.mood) setMood(b.dataset.mood);
   else if (b.dataset.feel) feel(person, b.dataset.feel, 2600);
   else if (b.dataset.hat) hatToggle(b.dataset.hat === 'off');
   else if (b.dataset.wear) { wear(b.dataset.wear); sync(); }
@@ -122,6 +135,12 @@ panel.addEventListener('click', e => {
   else if (b.dataset.opt === 'turn') { turning = !turning; sync(); }
   else if (b.dataset.opt === 'night') { night = !night; applySky(); sync(); }
 });
+/** A mood: Nana shows her own face for it; a person of the game is rebuilt with the matching pixel face. */
+function setMood(id) {
+  mood = MOODS[id] ? id : 'neutral';
+  if (CHARACTERS[charId]) setFace(person, mood); else make();
+  sync();
+}
 let looseHat = null; // the hat taken off (the prank game's thief would carry it): left lying beside her
 function hatToggle(off) {
   if (looseHat) { looseHat.parent && looseHat.parent.remove(looseHat); looseHat = null; }
@@ -138,7 +157,7 @@ function wear(id) {
 function sync() {
   panel.querySelectorAll('button').forEach(b => {
     const d = b.dataset;
-    b.classList.toggle('on', d.char === charId || d.anim === anim || d.cam === cam || (d.wear && Object.values(outfit).includes(d.wear)) || (d.hair && d.hair === hairColour) || (d.opt === 'turn' && turning) || (d.opt === 'night' && night));
+    b.classList.toggle('on', d.char === charId || d.anim === anim || d.mood === mood || d.cam === cam || (d.wear && Object.values(outfit).includes(d.wear)) || (d.hair && d.hair === hairColour) || (d.opt === 'turn' && turning) || (d.opt === 'night' && night));
   });
 }
 if (Q.get('hud') === '0') panel.style.display = 'none';
@@ -157,7 +176,7 @@ function applySky() {
 const VIEWS = { front: [0, 0.04, 1], '3q': [0.55, 0.3, 0.75], side: [1, 0.04, 0], back: [0, 0.04, -1], head: [0.55, 0.3, 0.75] };
 const CMP = { dist: 8.8, mid: 2.0, fov: 38 };
 function setCam() {
-  const def = CHARACTERS[charId], s = def.scale;
+  const def = CHARACTERS[charId] || { scale: 0.46 }, s = def.scale; // a person of the game is as tall as Nana (~1.9)
   if (VIEWS[cam]) {
     engine.setCameraType('perspective');
     engine.controls.enabled = false;
@@ -231,6 +250,6 @@ window.__charlab = {
   hat: off => hatToggle(off),
   wear: id => { wear(id); sync(); }, hair: c => { hairColour = c; applyHair(person, c ? { colour: c } : null); },
   feel: (name, ms) => feel(person, name, ms),
-  set: o => { if (o.char) { charId = o.char; make(); } if (o.anim) setAnim(o.anim); if (o.cam) { cam = o.cam; setCam(); } if (o.night !== undefined) { night = !!o.night; applySky(); } if (o.yaw !== undefined) yaw = o.yaw; if (o.turn !== undefined) turning = !!o.turn; if (o.pause !== undefined) paused = !!o.pause; sync(); },
+  set: o => { if (o.char) { charId = o.char; make(); } if (o.anim) setAnim(o.anim); if (o.mood) setMood(o.mood); if (o.cam) { cam = o.cam; setCam(); } if (o.night !== undefined) { night = !!o.night; applySky(); } if (o.yaw !== undefined) yaw = o.yaw; if (o.turn !== undefined) turning = !!o.turn; if (o.pause !== undefined) paused = !!o.pause; sync(); },
   advance: sec => { for (let i = 0; i < Math.round(sec * 60); i++) tick(1 / 60); engine.render(); },
 };

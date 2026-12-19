@@ -594,6 +594,7 @@ const FAMILY = {
   pygmy_elephant: 'trumpet', proboscis_monkey: 'monkey', orangutan: 'monkey', aye_aye: 'squeak', gharial: 'grunt',
   okapi: 'whinny', whooping_crane: 'honk', javan_rhino: 'grunt', amur_leopard: 'roar', kakapo: 'squawk', philippine_eagle: 'squawk',
   cow: 'moo', pig: 'oink', sheep: 'baa', goat: 'baa', chicken: 'cluck', duck: 'quack', horse: 'whinny',
+  chick: 'chirp', rooster: 'cluck', dog: 'bark', cat: 'squeak', piglet: 'oink', duckling: 'quack',
   // Wild rare species (species-wild.js, the Săn Ảnh Thú Hiếm event)
   cheo_cheo: 'squeak', cao_vit_gibbon: 'howl', snub_nosed_monkey: 'monkey', owston_civet: 'squeak',
   swinhoe_turtle: 'hiss', sarus_crane: 'honk', shoebill: 'clatter', malayan_tapir: 'squeak', sifaka: 'squeak',

@@ -7,7 +7,7 @@
  * What the model is made of (all meshes in the ONE shared vertex-colour toon material, like merged people):
  *   g (the body, origin on the soles)  ·  legs[0..1] (hips)  ·  arms[0..1] (shoulders)  ·  headG (the neck)
  *   headG holds the head with its hair, the hat (its own mesh: it can come off, or hide under a worn hat), and one
- *   mesh for each of the two faces (neutral and its blink); one shows at a time. Feelings are not faces: the game
+ *   mesh for each of the two faces (neutral and its blink), and one for each mood face (setFace) once it is shown; one shows at a time. Feelings are not faces: the game
  *   shows them as stickers over the head (ui/feeling-bubbles.js).
  * Every part is one mesh with its boxes merged, so rigid-skin.js folds the person into a few draw calls and
  * crowd-instanced.js / crowd-impostor.js draw her in a crowd. Geometry is shared by every model of a look.
@@ -208,8 +208,10 @@ function rig(m, dt, t) {
     cx.yaw[i] = yaw;
     if (i === 0) m.hand.scale.set(1, 1 / sy, 1);
   }
-  // the neutral face blinks every few seconds; lying down, the eyes stay shut
-  let name = (m.pw && (m.pw.lie > 0.5 || m.pw.sleep > 0.5)) || m.posture === 'lie' || m.posture === 'sleep' ? 'blink' : 'neutral';
+  // the neutral face blinks every few seconds; lying down, the eyes stay shut; a mood (setFace) shows its own face, no blink
+  const lying = (m.pw && (m.pw.lie > 0.5 || m.pw.sleep > 0.5)) || m.posture === 'lie' || m.posture === 'sleep';
+  let name = lying ? 'blink' : cx.mood || 'neutral';
+  if (!cx.faces[name]) { const f = faceMesh(cx, name); f.visible = false; cx.headG.add(f); cx.faces[name] = f; } // built the first time it shows: a crowd pays only for the faces it sees
   if (name === 'neutral') {
     cx.blinkIn -= dt;
     if (cx.blinkIn < -BLINK.hold) cx.blinkIn = BLINK.every[0] + Math.random() * (BLINK.every[1] - BLINK.every[0]);
@@ -222,6 +224,22 @@ function rig(m, dt, t) {
   // the cap: a worn hat takes its place
   if (cx.hat) cx.hat.visible = !!hatShown(m);
 }
+
+/**
+ * Show a mood's face (a key of the character's `faces`: happy, angry, sad, love, scared, sleepy…) instead of the
+ * neutral one; null / an unknown mood goes back to neutral (and its blink). The mood's mesh is built the first time
+ * it shows (not folded into the person's rigid skin: one more draw while a mood shows). Lying down still shuts the eyes.
+ * @returns {boolean} the character has that face
+ */
+export function setFace(model, mood) {
+  const cx = model && model.cx;
+  if (!cx) return false;
+  const ok = !!(mood && mood !== 'blink' && cx.def.faces[mood]);
+  cx.mood = ok && mood !== 'neutral' ? mood : null;
+  return ok;
+}
+/** The moods a character has a face for (beside neutral and its blink). */
+export const moodsOf = id => Object.keys((CHARACTERS[id] && CHARACTERS[id].faces) || {}).filter(k => k !== 'neutral' && k !== 'blink');
 
 /** Her own hat is on: not taken off, and no worn hat in its place (a worn cap only repaints it: wear.js). */
 function hatShown(m) {
@@ -271,7 +289,7 @@ export function characterModel(look) {
     const hg = memo(ckey + '|hat', () => bake([{ pos: def.head.hat.at, boxes: def.head.hat.boxes }], colours, F.base, def.trim, whole));
     hat = mesh(hg, headG, 'hat');
   }
-  const cx = { def, colours, headG, hat, faces: {}, shown: null, blinkIn: 2 + Math.random() * 2, lean: [0, 0], yaw: [0, 0], hatOff: false };
+  const cx = { def, colours, headG, hat, faces: {}, mood: null, shown: null, blinkIn: 2 + Math.random() * 2, lean: [0, 0], yaw: [0, 0], hatOff: false };
   for (const mood of ['neutral', 'blink']) { const f = faceMesh(cx, mood); headG.add(f); cx.faces[mood] = f; }
   cx.faces.neutral.visible = true; cx.shown = 'neutral';
   const o = { g, legs, arms, map: false, hand, heldId: null, held: null, heldCache: {}, look, baseLook: look, skin: def.skin, body, headG,

@@ -73,6 +73,7 @@ import './game/moment/plugin.js'; // Sở Thú moments: a penguin parade, monkey
 import './game/wild-beast/plugin.js'; // Thú Hoang: a giant wild Linh Thú at Sở Thú's stage on its hours, the room's raid boss (server: server/src/wild-beast/plugin.js)
 import './game/ca-khia/plugin.js'; // Cà khịa at Sở Thú: the Tương tác card's button, the squads' brawl, bandages, titles, help (server: server/src/ca-khia/plugin.js)
 import './game/home-social/plugin.js'; // two players together (greet, hug, dance, photo, hold hands, piggyback): the old actions, downloaded once the page is up (server: the old server/src/interactions.js)
+import './game/live-view/plugin.js'; // the AI live channel's view: a resident account (or ?live=1 on a dev / QA build) sees the 16:9 stage, side column and calm camera (server: the resident skips in server/src/homequest, league.js)
 import { HudBar } from './ui/hud-registry.js';
 import { installMultiTouchTaps } from './ui/tap.js';
 import { installTapTips } from './ui/tap-tip.js';

@@ -17,7 +17,7 @@ import { fresh } from '../../fresh-import.js';
 
 const loadIntro = fresh(() => import('../intro/index.js'));
 
-Network.on('onHomeQuest', d => Quest.heard(d));
+Network.on('onHomeQuest', d => { if (!Hooks.call('live.resident', false)) Quest.heard(d); }); // (a resident of the live channel has no quest line nor scenario: game/live-view)
 Network.on('onLeagueResult', d => Quest.lastWeek(d));
 Profile.on(p => { if (!p) Quest.clear(); });
 Quest.setZooCtx(() => { // what Sở Thú has now, for the tasks that wait on it (./pick.js)

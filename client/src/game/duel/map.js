@@ -30,6 +30,7 @@ import { coverUp } from './cover.js';
 import { mountScreen } from './screen-shell.js';
 import { quickFlags } from './quick-flags.js';
 import { MapState, onMap, beastName, goalText, goalTip, mapIcon } from './map-entry.js';
+import { nextFrame } from '../frame-hooks.js';
 
 const M = () => gameData.duelMap;
 const SLOW_MS = 9000, BEAT_MS = 30, OPENING_MS = 3000, WON_MS = 350;
@@ -264,7 +265,7 @@ export function openMap(over = false, focus = null) {
     waiting: 0, beat: 0, wonTimer: 0, popTimer: 0, openingTimer: 0, stop: null,
   };
   S.stop = onMap(changed);
-  if (S.scroll) S.scroll.addEventListener('scroll', S.onScroll = () => { if (S && !S.frame && typeof requestAnimationFrame === 'function') S.frame = requestAnimationFrame(paintNear); }, { passive: true }); // (once a frame at most)
+  if (S.scroll) S.scroll.addEventListener('scroll', S.onScroll = () => { if (S && !S.frame) S.frame = nextFrame(paintNear, 'skip'); }, { passive: true }); // (once a frame at most)
   Sound.play('pop');
   if (MapState.marks) told(); // (told before, by the warm-up or the last visit: drawn at once, the answer only corrects it)
   else {
@@ -277,7 +278,7 @@ export function closeMap() {
   if (!S) return;
   for (const k of ['waiting', 'beat', 'wonTimer', 'popTimer', 'openingTimer']) clearTimeout(S[k]);
   if (S.stop) S.stop();
-  if (S.frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(S.frame);
+  if (S.frame) S.frame();
   if (S.scroll && S.onScroll) S.scroll.removeEventListener('scroll', S.onScroll);
   const shell = S.shell;
   S = null;

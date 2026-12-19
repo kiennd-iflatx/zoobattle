@@ -53,3 +53,20 @@ export function runFrameHooks(now, perf = null) {
 
 /** Labels of the hooks now running (tests, ?stats). */
 export function frameHookLabels() { return hooks.map(h => h.label); }
+
+/**
+ * Run `fn(now)` once on the next animation frame (one-shot DOM timing: layout exists, a transition starts, a read-then-write
+ * after the next paint). Returns a cancel function (safe to call after it ran). When there is no requestAnimationFrame
+ * (a test, a worker) `miss` decides: 'timer' (default) runs it after 16 ms, 'sync' runs it now and returns null, 'skip' never
+ * runs it and returns null.
+ */
+export function nextFrame(fn, miss = 'timer') {
+  if (typeof requestAnimationFrame !== 'function') {
+    if (miss === 'skip') return null;
+    if (miss === 'sync') { fn(); return null; }
+    const id = setTimeout(fn, 16);
+    return () => clearTimeout(id);
+  }
+  const id = requestAnimationFrame(fn);
+  return () => { if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id); };
+}

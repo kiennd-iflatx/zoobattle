@@ -15,20 +15,21 @@ import { t } from '../../i18n.js';
 import { planNow } from './v3/mood.js';
 import { snd } from './sounds.js';
 import './jar.css';
+import { nextFrame } from '../frame-hooks.js';
 
 const HINT = 'duel_jar_hint', STEPS = 7, FLY_MS = 620;
 
 /** A number counted up (or down) from `from` to `to` in `ms` by frames: `write(n)`. @returns a stop function */
 export function roll(write, from, to, ms = 380) {
   if (from === to || ms <= 0) { write(to); return () => {}; }
-  let raf = 0;
+  let cancel = null;
   const t0 = performance.now(), step = now => {
     const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) * (1 - k);
     write(Math.round((from + (to - from) * e) / 1000) * 1000);
-    if (k < 1) raf = requestAnimationFrame(step); else write(to);
+    if (k < 1) cancel = nextFrame(step); else write(to);
   };
-  raf = requestAnimationFrame(step);
-  return () => cancelAnimationFrame(raf);
+  cancel = nextFrame(step);
+  return () => { if (cancel) cancel(); };
 }
 
 export class Jar {

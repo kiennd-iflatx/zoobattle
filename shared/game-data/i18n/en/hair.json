@@ -226,6 +226,12 @@
    },
    "clown": {
     "name": "Clown Face"
+   },
+   "angry": {
+    "name": "Grumpy"
+   },
+   "love": {
+    "name": "Heart Eyes"
    }
   },
   "shapes": {

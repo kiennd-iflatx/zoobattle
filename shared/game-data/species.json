@@ -1783,6 +1783,134 @@
         "Móng ngựa cứng như móng tay người và mọc dài mãi."
       ]
     },
+    "chick": {
+      "rarity": "common",
+      "name": "Gà con",
+      "zone": "farm",
+      "favorite": [
+        "grain",
+        "corn"
+      ],
+      "personality": "Líu lo",
+      "age": [
+        1,
+        2
+      ],
+      "facts": [
+        "Gà con mổ vỡ vỏ trứng bằng một chiếc mấu nhỏ trên đầu mỏ, gọi là răng trứng.",
+        "Gà con mới nở đã tự đi và tự mổ thóc ăn được.",
+        "Bộ lông tơ vàng của gà con sẽ thay dần bằng lông thật sau vài tuần.",
+        "Gà con kêu chiêm chiếp để gọi mẹ khi bị lạc hay thấy lạnh.",
+        "Gà mẹ xoè cánh che cho cả đàn gà con ngủ cho ấm."
+      ]
+    },
+    "rooster": {
+      "rarity": "uncommon",
+      "name": "Gà trống",
+      "zone": "farm",
+      "favorite": [
+        "corn",
+        "grain",
+        "sunflower"
+      ],
+      "personality": "Oai phong",
+      "age": [
+        1,
+        8
+      ],
+      "facts": [
+        "Gà trống gáy vang mỗi sáng nhờ một chiếc đồng hồ trong người, cả khi trời còn tối.",
+        "Mào và yếm đỏ to là dấu hiệu gà trống khoẻ mạnh.",
+        "Gà trống tìm được mồi ngon thì cục cục gọi cả đàn gà mái tới ăn.",
+        "Tiếng gáy của gà trống có thể nghe xa hơn một cây số.",
+        "Lông đuôi dài óng ánh của gà trống chỉ để làm đẹp, không giúp bay."
+      ]
+    },
+    "dog": {
+      "rarity": "uncommon",
+      "name": "Chó",
+      "zone": "farm",
+      "favorite": [
+        "pumpkin",
+        "carrot",
+        "apple"
+      ],
+      "personality": "Trung thành",
+      "age": [
+        1,
+        15
+      ],
+      "facts": [
+        "Mũi chó thính hơn mũi người hàng chục nghìn lần.",
+        "Chó vẫy đuôi để tỏ ra vui, tò mò hay đang chờ đợi.",
+        "Mỗi chiếc mũi chó có vân riêng, giống như vân tay người.",
+        "Chó là loài vật đầu tiên được con người nuôi trong nhà.",
+        "Giống chó Shiba lông vàng, tai dựng, đuôi cong tròn trên lưng."
+      ]
+    },
+    "cat": {
+      "rarity": "uncommon",
+      "name": "Mèo",
+      "zone": "farm",
+      "favorite": [
+        "pumpkin",
+        "corn"
+      ],
+      "personality": "Điệu đà",
+      "age": [
+        1,
+        18
+      ],
+      "facts": [
+        "Mèo ngủ tới mười mấy tiếng mỗi ngày.",
+        "Mèo kêu gừ gừ khi thấy dễ chịu và yên tâm.",
+        "Ria mèo giúp nó đo được khe hở có đủ rộng để chui qua hay không.",
+        "Mèo rơi từ trên cao xuống biết xoay người để tiếp đất bằng bốn chân.",
+        "Mèo liếm lông cả ngày để giữ mình luôn sạch sẽ."
+      ]
+    },
+    "piglet": {
+      "rarity": "common",
+      "name": "Heo con",
+      "zone": "farm",
+      "favorite": [
+        "pumpkin",
+        "apple"
+      ],
+      "personality": "Tinh nghịch",
+      "age": [
+        1,
+        2
+      ],
+      "facts": [
+        "Heo con mới đẻ chỉ nặng chừng một ký.",
+        "Mỗi heo con có một chỗ bú quen trên bụng mẹ và giữ chỗ đó suốt mùa bú.",
+        "Heo con nhận ra tiếng kêu của mẹ giữa cả đàn heo.",
+        "Heo con thích chạy nhảy và vật nhau đùa với anh chị em.",
+        "Heo con lớn rất nhanh, vài tháng đã nặng gấp nhiều lần lúc mới sinh."
+      ]
+    },
+    "duckling": {
+      "rarity": "common",
+      "name": "Vịt con",
+      "zone": "farm",
+      "favorite": [
+        "grain",
+        "corn"
+      ],
+      "personality": "Hiếu động",
+      "age": [
+        1,
+        2
+      ],
+      "facts": [
+        "Vịt con mới nở đi theo vật chuyển động đầu tiên mà nó thấy.",
+        "Vịt con biết bơi ngay khi vừa nở được một hai ngày.",
+        "Lông tơ vịt con chưa có dầu nên vịt mẹ phải giữ cho con khỏi ướt lạnh.",
+        "Vịt con hay đi thành một hàng dài nối đuôi theo mẹ.",
+        "Vịt con kêu chíp chíp, lớn lên mới kêu cạp cạp như vịt mẹ."
+      ]
+    },
     "pygmy_hippo": {
       "rarity": "uncommon",
       "name": "Hà mã lùn",

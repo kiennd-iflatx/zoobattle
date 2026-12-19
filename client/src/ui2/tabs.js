@@ -1,5 +1,6 @@
 import { el } from './dom.js';
 import { arm, need, node, setAttr, setClass, setDisabled, setOwn, setText, setUi, view } from './live.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 function face() {
   const inner = document.createElement('span');
@@ -147,7 +148,7 @@ export function tabs(items, opt) {
         bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left;
       } else bar.scrollLeft = 0;
     };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
+    const queue = () => { if (!raf) raf = nextFrame(fit); };
     new ResizeObserver(queue).observe(bar);
     new MutationObserver(queue).observe(bar, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'], childList: true });
   }

@@ -38,6 +38,7 @@ import { panelRef } from '../ui2/ref.js';
 import { loadFeature } from '../ui-packs/loader.js';
 import { t, tn } from '../i18n.js';
 import * as Hooks from '../game/feature-hooks.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const EASE = 160; // ms: the cover comes and goes (wardrobe.css --wd-ease)
 const FOOT_GAP = 6; // px: air between the figure's foot and the buy bar
@@ -452,7 +453,7 @@ const closer = registerCloser(close, () => opened);
 let floorFrame = 0;
 window.addEventListener('resize', () => { // (the buy bar may wrap differently: only the figure's floor follows; the buttons are never rebuilt)
   if (!opened || floorFrame) return;
-  floorFrame = requestAnimationFrame(() => {
+  floorFrame = nextFrame(() => {
     floorFrame = 0;
     if (opened && !root.hidden && Profile.state) WardrobeStage.room({ dark: place.startsWith('f:') || Object.keys(wearNow().flair).length > 0, foot: trying ? bar.offsetHeight + FOOT_GAP : 0 });
   });

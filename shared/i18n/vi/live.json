@@ -1,0 +1,17 @@
+{
+  "badge": "LIVE",
+  "chat": "Chat",
+  "chatEmpty": "Chưa có ai nhắn. Gửi lời chào đầu tiên nhé!",
+  "doing": "{name} đang…",
+  "idle": "Ngắm nhà mình…",
+  "music": "Đang phát: {song}",
+  "musicNone": "Chưa phát bài nào",
+  "walkPorch": "Đi ra hiên nhà…",
+  "walkGarden": "Đi dạo vườn…",
+  "walkCoop": "Ghé chuồng gà…",
+  "walkBench": "Tản bộ ra ghế đá…",
+  "atPorch": "Ngồi hiên ngắm trời…",
+  "atGarden": "Tưới vườn rau…",
+  "atCoop": "Ngó đàn gà…",
+  "atBench": "Ngồi nghỉ ở ghế đá…"
+}

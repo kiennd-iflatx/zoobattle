@@ -17,6 +17,7 @@ import { send } from './state.js';
 import { dressed } from './pieces.js';
 import { challenge } from './challenge.js';
 import { roofFlags } from './flags.js';
+import { nextFrame } from '../frame-hooks.js';
 
 const F = gameData.homeFriends.flags;
 const corner = () => [...document.querySelectorAll('[data-ui^="hud-btn-"]')].filter(b => b.offsetParent).pop() || document.body.firstElementChild;
@@ -62,8 +63,7 @@ const oldTotal = () => { const d = roofFlags(); return d && d.mine ? d.by.reduce
 function refresh() { if (host.isOpen) flags.update(dataOf()); }
 function schedule() {
   if (queued || !host.isOpen) return;
-  if (typeof requestAnimationFrame !== 'function') { refresh(); return; }
-  queued = requestAnimationFrame(() => { queued = 0; refresh(); });
+  queued = nextFrame(() => { queued = 0; refresh(); }, 'sync');
 }
 
 /** A pull goes to the server once: the buttons ignore taps until its answer lifts `asked`. */

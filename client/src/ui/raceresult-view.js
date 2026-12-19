@@ -19,6 +19,7 @@ import { el } from '../ui2/dom.js';
 import { avatarEl } from '../ui2/widgets.js';
 import { rowEl, pillEl } from '../ui2/list.js';
 import { reward } from '../ui2/kit.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 /* Pack texts start with an emoji (☁️, 🏁, 🔥, 🎁): the target draws none, and no emoji is a UI graphic. */
 const bare = (s) => String(s == null ? '' : s).replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\s]+/u, '');
@@ -216,11 +217,9 @@ export function createRaceResultView({ t, tn, icon, done, again, formatGain, for
 
   /* ---------- my row stays in view ---------- */
   let raf = 0;
-  const queue = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn) => setTimeout(fn, 16);
-  const unqueue = typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : clearTimeout;
   function keepMine() {
     if (raf) return;
-    raf = queue(() => {
+    raf = nextFrame(() => {
       raf = 0;
       const o = mineId != null ? rows.get(mineId) : null;
       if (!o || !body) return;
@@ -272,7 +271,7 @@ export function createRaceResultView({ t, tn, icon, done, again, formatGain, for
   }
 
   function destroy() {
-    if (raf) unqueue(raf);
+    if (raf) raf();
     raf = 0;
     if (ro) ro.disconnect();
     frame.destroy();

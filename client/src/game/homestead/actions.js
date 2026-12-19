@@ -27,6 +27,7 @@ import { MSG } from '@shared/protocol';
 import { Bag } from '../../ui/bag.js';
 import { t as tt } from '../../i18n.js';
 import { startRest } from './rest.js';
+import '../life-acts.js'; // the everyday acts (cook, sweep, water, read…): every screen draws them on anyone at home
 
 const IDLE_M = 26;
 /** When the hen's egg / the cow's milk is ready again (ms, this tab's clock; the server keeps the real wait): the quest arrow (homequest/go.js) walks to the one that is ready. */

@@ -21,6 +21,7 @@ import { el } from '../ui2/dom.js';
 import { pillEl } from '../ui2/list.js';
 import { bar as xpBar } from '../ui2/widgets.js';
 import { tileEl } from '../ui2/tiles.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const COIN = '\u{1FA99}';
 const LOCK = '\u{1F512}';
@@ -477,7 +478,7 @@ export function createWardrobeView({
   }
   function scheduleCue() {
     if (dead || raf) return;
-    raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(paintCue) : 0;
+    raf = nextFrame(paintCue, 'skip');
   }
   grid.addEventListener('scroll', scheduleCue, { passive: true });
   dotRow.addEventListener('scroll', scheduleCue, { passive: true });
@@ -518,7 +519,7 @@ export function createWardrobeView({
     if (dead) return;
     dead = true;
     if (buyBtn && buyBtn.destroy) buyBtn.destroy();
-    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+    if (raf) raf();
     grid.removeEventListener('scroll', scheduleCue);
     dotRow.removeEventListener('scroll', scheduleCue);
     for (const o of obs) o.disconnect();

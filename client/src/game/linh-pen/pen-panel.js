@@ -24,6 +24,7 @@ import { walkingNow } from './walk-rules.js';
 import { eggOrder } from './egg-order.js';
 import { feedMenu, hasFood } from './linh-feed.js';
 import { GomXu } from './gom-xu.js';
+import { nextFrame } from '../frame-hooks.js';
 
 const send = (op, extra = {}) => Network.send(MSG.HOME_PEN, { op, ...extra });
 const EGG_ICON = { rare: 'egg_forest', epic: 'egg_crystal', legendary: 'egg_meteor' };
@@ -144,8 +145,7 @@ function paint() {
 function refresh() { if (host && host.isOpen) paint(); }
 function schedule() {
   if (queued || !host || !host.isOpen) return;
-  if (typeof requestAnimationFrame !== 'function') { refresh(); return; }
-  queued = requestAnimationFrame(() => { queued = 0; refresh(); });
+  queued = nextFrame(() => { queued = 0; refresh(); }, 'sync');
 }
 /** Drop the sheet without a sound (a put, a take, a feed that walks away, the beast gone). */
 function dropSheet() {

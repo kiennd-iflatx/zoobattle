@@ -953,6 +953,66 @@
       "sfx": "whinny",
       "skillTags": ["tho", "skirmisher", "walk", "kick"]
     },
+    "chick": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.4, "way": "walk"},
+      "base": {"hp": 90, "atk": 10, "arm": 0, "spd": 7.2, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 1, "rng": 1.4, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1","rock_projectile_crush_1"], "ult": null},
+      "sfx": "chirp",
+      "skillTags": ["tho","skirmisher","walk","wings"]
+    },
+    "rooster": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.7, "way": "walk"},
+      "base": {"hp": 125, "atk": 15, "arm": 0, "spd": 7.8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.95, "rng": 1.7, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1","rock_projectile_crush_1"], "ult": null},
+      "sfx": "cluck",
+      "skillTags": ["tho","skirmisher","walk","wings"]
+    },
+    "dog": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 1, "way": "walk"},
+      "base": {"hp": 170, "atk": 19, "arm": 0, "spd": 8.4, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.5, "rng": 2.2, "cd": 0.9},
+      "kit": {"passive": [], "skills": ["rock_dash_quake_1","rock_strike_crush_1"], "ult": null},
+      "sfx": "bark",
+      "skillTags": ["tho","bruiser","walk"]
+    },
+    "cat": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "skirmisher",
+      "body": {"len": 0.9, "way": "walk"},
+      "base": {"hp": 115, "atk": 15, "arm": 0, "spd": 8.6, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.95, "rng": 1.7, "cd": 0.75},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1","rock_dash_quake_1"], "ult": null},
+      "sfx": "squeak",
+      "skillTags": ["tho","skirmisher","walk"]
+    },
+    "piglet": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "bruiser",
+      "body": {"len": 0.8, "way": "walk"},
+      "base": {"hp": 140, "atk": 15, "arm": 0, "spd": 6.8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.5, "rng": 2, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_circle_quake_1","rock_dash_quake_1"], "ult": null},
+      "sfx": "oink",
+      "skillTags": ["tho","bruiser","walk"]
+    },
+    "duckling": {
+      "kinds": ["zoo"],
+      "element": "tho",
+      "role": "support",
+      "body": {"len": 0.45, "way": "walk"},
+      "base": {"hp": 105, "atk": 9, "arm": 0.02, "spd": 6.8, "accel": 1.22, "mass": 0.5, "grip": 1.12, "agi": 0.6, "rng": 1.7, "cd": 1},
+      "kit": {"passive": [], "skills": ["rock_strike_crush_1","rock_self_guard_1"], "ult": null},
+      "sfx": "quack",
+      "skillTags": ["tho","support","walk","wings"]
+    },
     "pygmy_hippo": {
       "kinds": ["precious"],
       "element": "thuy",

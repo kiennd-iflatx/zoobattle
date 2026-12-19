@@ -21,6 +21,7 @@ import { rowEl } from '../ui2/list.js';
 import { arm, setAttr, setClass, setText } from '../ui2/live.js';
 import { loadFeature } from '../ui-packs/loader.js';
 import { el } from '../ui2/dom.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const COIN = '\u{1FA99}';
 const RANKS = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
@@ -566,7 +567,7 @@ export function createPenView({
     const c = cards.get(id);
     if (!c) return;
     const go = () => { if (c.r.el.isConnected && typeof c.r.el.scrollIntoView === 'function') c.r.el.scrollIntoView({ block: 'center' }); };
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go); else go();
+    nextFrame(go, 'sync');
   }
 
   function update(data) {

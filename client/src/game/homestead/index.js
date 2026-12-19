@@ -34,6 +34,7 @@ import { setSwarmSpots } from '../sky-life.js';
 export const WATER_Y = -0.38; // the pond's surface from the slab's top: a duck's space sits there (animals take their height from their space, not from the lift)
 const rad = d => (d || 0) * Math.PI / 180;
 const BUILDERS = { fence: P.fence, veg_bed: P.vegBed, shed: P.shed, crates: P.crates, coop: P.coop, hay: P.hay, bench: P.bench, birdhouse: P.birdhouse, tree: P.tree, bush: P.bush, sunflowers: P.sunflowers, flowers: P.flowers, bouquet: P.bouquet, logs: P.logs, rocker: P.rocker, pebbles: P.pebbles, lamp: P.lamp, well: P.well, bridge: P.bridge, stones: P.stones, hutch: P.hutch,
+  doghouse: P.doghouse, cat_bed: P.catBed, trough: P.trough, water_bowl: P.waterBowl, mailbox: P.mailbox, woodpile: P.woodpile, flower_box: P.flowerBox,
   terrace: A.terrace, stairs: A.stairs, treehouse: A.treehouse, telescope: A.telescope, windmill: A.windmill, field: A.field, beehive: A.beehive, scarecrow: A.scarecrow, planks: A.planks, plot: A.plot, sign: A.sign, gate: A.gate, jetty: A.jetty, lilies: A.lilies, reeds: A.reeds, laundry: A.laundry, };
 
 let live = null;

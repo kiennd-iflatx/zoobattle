@@ -1134,6 +1134,81 @@ const ART = {
     cheeks(p, 19, 4);
   },
 
+  /* ── Farm newcomers of the homestead ── */
+
+  chick(p) {
+    const y = '#f6cd4a', d = '#e2ac2c', o = '#e8893c';
+    p.rect(11, 28, 3, 2.5, o).rect(18, 28, 3, 2.5, o);
+    p.ell(16, 22, 10, 7.5, y);
+    p.pair(m => p.ell(m(7), 21.5, 2.4, 4.4, d, true));
+    p.circ(15, 5.2, 1.7, y).circ(17.6, 4.8, 1.5, y);                                   // fluff on top
+    p.circ(16, 13, 8, y);
+    p.poly([[13.5, 15], [18.5, 15], [16, 18]], o);
+    eyes(p, 11.5, 3);
+    cheeks(p, 15.5, 5);
+  },
+  rooster(p) {
+    const red = '#d2403a', gold = '#e0953e', tail = '#2f5650';
+    p.pair(m => p.path([[m(10), 24], [m(4.5), 16], [m(3), 8]], 3, tail).path([[m(9), 26], [m(3.5), 21], [m(1.5), 15]], 2.2, '#335a44'));
+    for (const [x, y, r] of [[12, 5.2, 2.4], [16, 3.4, 2.8], [20, 5.2, 2.4]]) p.circ(x, y, r, red);
+    p.ell(16, 23.5, 10.5, 7.5, '#b8582c');
+    p.pair(m => p.ell(m(7), 23, 2.6, 5, '#9a4422', true));
+    p.ell(16, 29.5, 8, 3.5, '#335a44', true);
+    p.ell(16, 17, 8, 6.5, gold);                                                       // golden hackles
+    p.circ(16, 12, 7.2, gold);
+    p.ell(16, 12.5, 5.6, 4.2, '#c8402e', true);                                        // red face
+    p.poly([[13, 13.8], [19, 13.8], [16, 17.6]], '#f6bd3c');
+    p.pair(m => p.ell(m(14.7), 19.2, 1.3, 2, red));
+    eyes(p, 10.5, 3);
+  },
+  dog(p) {
+    const coat = '#d98a44', cream = '#f6e8cc';
+    p.ell(16, 28.5, 7.5, 4, coat).ell(16, 29.5, 5, 3, cream, true);                   // chest
+    p.pair(m => p.poly([[m(5.5), 14], [m(7), 2.5], [m(13.5), 9]], coat).poly([[m(7.4), 11], [m(8), 6], [m(11), 9]], '#f3d0a8'));
+    p.ell(16, 17, 11, 9.5, coat);
+    p.ell(16, 23, 8.5, 5.5, cream, true);                                              // the shiba's pale cheeks
+    p.pair(m => p.ell(m(11.5), 11.5, 1.6, 1, cream));                                   // eyebrow dots
+    p.ell(16, 19.6, 2.3, 1.4, '#3a2a20');
+    mouthW(p, 21.3, '#3a2a20');
+    eyes(p, 13.5, 3.5);
+    cheeks(p, 18, 6.5);
+  },
+  cat(p) {
+    const coat = '#e39a52', dark = '#b8662e', cream = '#f6e6cc';
+    p.pair(m => p.poly([[m(5), 14], [m(6), 3.5], [m(13), 9]], coat).poly([[m(6.8), 11.5], [m(7.2), 6.5], [m(10.6), 9.5]], '#f4b0b4'));
+    p.ell(16, 18, 11, 9, coat);
+    for (const x of [13.5, 16, 18.5]) p.line(x, 9.5, x, 12.5, 1, dark, true);            // tabby "M" on the forehead
+    p.pair(m => p.line(m(5.5), 16.5, m(8.5), 17, 1, dark, true).line(m(5.5), 19.5, m(8.5), 19, 1, dark, true));
+    p.ell(16, 22.5, 5, 3.5, cream);
+    p.pair(m => p.line(m(3.5), 21.5, m(9.5), 22, 0.8, cream, true));                   // whiskers
+    noseTri(p, 20.4, '#e8808f', 3, 1.5);
+    mouthW(p, 22, '#9a6050');
+    eyes(p, 14.5, 3.5);
+    cheeks(p, 19.5, 7);
+  },
+  piglet(p) {
+    p.pair(m => p.poly([[m(6), 13], [m(6.5), 5.5], [m(12.5), 9.5]], '#e8a29b').poly([[m(7.5), 11], [m(7.8), 7.5], [m(10.5), 9.4]], '#d07e78'));
+    p.ell(16, 18.5, 10, 8.5, '#f7c4bb');
+    p.ell(16, 21.8, 4.6, 3.4, '#eba29c');
+    p.pair(m => p.ell(m(14.3), 21.8, 0.9, 1.4, '#9a4f4c'));
+    p.path([[14, 25.8], [16, 26.5], [18, 25.8]], 1, '#b5625e');
+    eyes(p, 14.5, 3.5, { h: 3 });
+    cheeks(p, 18.5, 6.5);
+  },
+  duckling(p) {
+    const y = '#f8da6a', d = '#e6be44', o = '#f09a32';
+    p.rect(11, 28.5, 3, 2, o).rect(16, 28.5, 3, 2, o);
+    p.poly([[3, 20], [4.5, 15.5], [9, 20]], d);
+    p.ell(14, 23, 10, 6.5, y);
+    p.ell(11.5, 22, 5, 3.2, d, true);
+    p.circ(18, 5.4, 1.6, y).circ(20.6, 5, 1.4, y);                                     // fluff on top
+    p.circ(19.5, 12.5, 7, y);
+    p.poly([[25, 11.5], [31, 12.5], [30.5, 15], [25, 15]], o);
+    p.line(26, 13.4, 30, 13.6, 0.8, '#c8741c', true);
+    eye(p, 21, 9.5, { h: 3 });
+    p.rect(19, 14.5, 2, 1, BLUSH);
+  },
+
   /* ── Red List species of the Chuồng Quý (speciesSets.precious) ── */
 
   pygmy_hippo(p) {

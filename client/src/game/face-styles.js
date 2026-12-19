@@ -48,6 +48,8 @@ const EYES = {
   up: { r: ['kkk', 'wIw', 'www', 'www'] },        // the pupil rolled up
   panic: { r: ['kkk', 'www', 'wkw', 'www'] },
   star: { r: ['..y..', '.yyy.', 'yyyyy', '.yYy.', '.y.y.'], dx: -1, dy: -1 },
+  glare: { r: ['kkk', 'wii', 'III'], dy: 1 },     // narrowed (angry)
+  heart: { r: ['PP.PP', 'PwPPP', '.PPP.', '..P..'], dx: -1 }, // heart eyes (love)
 };
 const LASH = new Set(['open', 'sparkle', 'sleepy']);
 /* Mouth stamps, centred on columns 7–8, first row at 12: tiny */
@@ -57,11 +59,12 @@ const MOUTHS = {
   open: ['.mm.', '.tt.'],
   smirk: ['...m', '.mm.'],
   under: ['', '.mm.'],
+  frown: ['.mm.', 'm..m'],
 };
 
 /**
  * id → face recipe: eyes (both, or [left, right]), brow kind, mouth (null = none), extras, marks.
- * brow: 'soft' (by sex) · 'bold' · 'lift' (the cool one) · 'uni' (one brow across) · 'worried' · 'high' · 'none'
+ * brow: 'soft' (by sex) · 'bold' · 'lift' (the cool one) · 'uni' (one brow across) · 'worried' · 'cross' (angry) · 'high' · 'none'
  * — extras: blush, freckles, glasses, moustache.
  */
 export const FACE_STYLES = {
@@ -99,6 +102,9 @@ export const FACE_STYLES = {
   clown: { eyes: 'open', brow: 'high', mouth: null,                                        // mặt hề má đỏ
     marks: [[4, 4, ['c']], [4, 10, ['c']], [11, 4, ['c']], [11, 10, ['c']], [1, 9, ['rr', 'rr']], [13, 9, ['rr', 'rr']],
       [7, 9, ['rr', 'rr']], [3, 12, ['r........r', '.rrrrrrrr.', '..rrrrrr..']]] },
+  // Moods (NANA-ASSETS §2: the expressions the game lacked)
+  angry: { eyes: 'glare', brow: 'cross', mouth: 'frown' },                                // giận dỗi
+  love: { eyes: 'heart', brow: 'high', mouth: 'open', blush: 1 },                          // mắt tim
 };
 
 /** The face a look has: its own choice, else the plain eyes. */
@@ -126,6 +132,7 @@ export function faceRows(id, girl) {
       else if (brow === 'lift') put(x, 3, 'b');
       else if (brow === 'high') put(x, 2, 'b');
       else if (brow === 'worried') put(x, inner ? 3 : 4, 'b'); // inner ends up: sad / scared
+      else if (brow === 'cross') put(x, inner ? 5 : c === 1 ? 4 : 3, 'b'); // inner ends down: angry
       else if (brow !== 'none') put(x, girl && x === outer ? 5 : 4, 'b');
     }
   });

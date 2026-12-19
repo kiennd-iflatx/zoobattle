@@ -14,11 +14,12 @@ import { t, languages } from '../i18n.js';
 import { Portal } from '../portal/index.js';
 import { iconUrl } from '../ui-packs/loader.js';
 import { createSettingsView } from './settings-view.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const host = makePanel(t('settings.tab'), {
   cls: 'settingsPanel', render() {},
   tab: { id: 'settings', icon: '⚙️', order: 10, host: SystemPanel },
-  onOpen() { requestAnimationFrame(fitOpen); },
+  onOpen() { nextFrame(fitOpen, 'sync'); },
 });
 
 const offs = [];

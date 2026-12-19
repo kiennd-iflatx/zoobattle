@@ -25,6 +25,7 @@ import { loadFeature } from '../ui-packs/loader.js';
 import { el } from '../ui2/dom.js';
 import { pillEl, rowEl } from '../ui2/list.js';
 import { avatarEl } from '../ui2/widgets.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const POP_MS = 4500;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -617,7 +618,7 @@ export function createHuntMapView({
   }
   let lastSeen = -1;
   const onScroll = () => {
-    if (!raf && typeof requestAnimationFrame === 'function') raf = requestAnimationFrame(markSeen);
+    if (!raf) raf = nextFrame(markSeen, 'skip');
   };
   scroller.addEventListener('scroll', onScroll, { passive: true });
 
@@ -755,7 +756,7 @@ export function createHuntMapView({
     paintPop(d);
     paintJourney(d);
     placeStart(d);
-    if (!placed && d.told && typeof requestAnimationFrame === 'function') requestAnimationFrame(() => placeStart(last));
+    if (!placed && d.told) nextFrame(() => placeStart(last), 'skip');
     const sel = d.selected || '';
     if (sel !== selSig) { selSig = sel; if (sel && placed) show(sel); }
     const look = d.look || '';
@@ -768,7 +769,7 @@ export function createHuntMapView({
     if (dead) return;
     dead = true;
     if (popTimer) clearTimeout(popTimer);
-    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+    if (raf) raf();
     if (ro) ro.disconnect();
     if (orient) orient.removeEventListener('change', onOrient);
     scroller.removeEventListener('scroll', onScroll);

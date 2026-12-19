@@ -23,6 +23,7 @@ import { CoinCounter } from './coin-counter.js';
 import { packIcon, viewIcon } from './pack-icon.js';
 import { t, tn } from '../i18n.js';
 import { LOW, PHONE } from './screen.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const PORTRAIT = typeof matchMedia === 'function' ? matchMedia('(orientation: portrait)') : { matches: false, addEventListener() {}, removeEventListener() {} };
 
@@ -136,7 +137,6 @@ function createHud({ mount = true } = {}) {
 
   /* ---- drawing: once a frame at most ---- */
   let queued = false;
-  const later = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
   function flush() {
     queued = false;
     try {
@@ -155,7 +155,7 @@ function createHud({ mount = true } = {}) {
   function schedule() {
     if (queued) return;
     queued = true;
-    later(flush);
+    nextFrame(flush);
   }
 
   const stops = [HudBar.subscribe(schedule)];

@@ -27,6 +27,7 @@ const FILES = sources(SRC);
 // file → number of requestAnimationFrame mentions it may have
 const RAF_ALLOWED = {
   'game/app.js': 2,           // the frame loop
+  'game/frame-hooks.js': 2,   // nextFrame(): the one shared one-shot next-frame helper (every view uses it)
   'perf-beacon.js': 2,        // measures the screen's refresh rate: must see every vsync
   // one-shot: wait one paint (a CSS transition starts, a layout exists), never a loop
   // the dim fades in
@@ -35,7 +36,8 @@ const RAF_ALLOWED = {
   // map editor redraw, coalesced
   // dev lab pages (not the game): their own page, their own frame
   'character-lab/main.js': 4,
-  'skill-fx-lab.js': 3, 'vfx-lab.js': 3, 'sound-lab.js': 3, 'spirit-lab.js': 2, 'review-lab.js': 2, 'skill-lab/main.js': 2,
+  'size-lab.js': 1,
+  'skill-fx-lab.js': 3, 'vfx-lab.js': 3, 'home-lab.js': 2, 'sound-lab.js': 3, 'spirit-lab.js': 2, 'review-lab.js': 2, 'skill-lab/main.js': 2,
 };
 
 describe('one frame loop', () => {

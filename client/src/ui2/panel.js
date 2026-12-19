@@ -2,6 +2,7 @@ import { button } from './button.js';
 import { listen, need, node, nodes, setAttr, setClass, setText, view } from './live.js';
 import { watchHudStack } from './hud-stack.js';
 import { panelRef } from './ref.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 /**
  * Panel shell. kind "side" or "full" (data-kind). Header: optional back, title icon,
@@ -71,8 +72,7 @@ export function panel(opt = {}) {
   };
   const scheduleCue = () => {
     if (dead || raf) return;
-    const queue = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn) => setTimeout(fn, 16);
-    raf = queue(() => { raf = 0; paintCue(); });
+    raf = nextFrame(() => { raf = 0; paintCue(); });
   };
   body.addEventListener('scroll', scheduleCue, { passive: true });
   if (typeof ResizeObserver !== 'undefined') {
@@ -233,7 +233,7 @@ export function panel(opt = {}) {
   api.destroy = () => {
     if (dead) return;
     dead = true;
-    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+    if (raf) raf();
     raf = 0;
     body.removeEventListener('scroll', scheduleCue);
     for (const o of obs) o.disconnect();

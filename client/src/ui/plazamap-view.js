@@ -15,6 +15,7 @@ import { arm, setAttr, setClass, setText } from '../ui2/live.js';
 import { iconUrl, loadFeature } from '../ui-packs/loader.js';
 import { el } from '../ui2/dom.js';
 import { pillEl } from '../ui2/list.js';
+import { nextFrame } from '../game/frame-hooks.js';
 
 const num = (v) => {
   const n = Number(v);
@@ -476,12 +477,10 @@ export function createPlazaMapView({ t, tn, icon, close, goSpot, goFriend, goMom
 
   let raf = 0;
   let want = 0; // 1 = moment only, 2 = everything
-  const queue = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn) => setTimeout(fn, 16);
-  const unqueue = typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : clearTimeout;
   function schedule(level) {
     want = Math.max(want, level);
     if (raf) return;
-    raf = queue(() => {
+    raf = nextFrame(() => {
       raf = 0;
       const w = want;
       want = 0;
@@ -519,7 +518,7 @@ export function createPlazaMapView({ t, tn, icon, close, goSpot, goFriend, goMom
   }
 
   function destroy() {
-    if (raf) unqueue(raf);
+    if (raf) raf();
     raf = 0;
     if (ro) ro.disconnect();
     frame.destroy();
